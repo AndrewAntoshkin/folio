@@ -1407,8 +1407,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
   <style id="carCss">
     /* ── car: flat, high-contrast cockpit for a wide head unit (1600×800). Map is its own module; climate in the dock; zero drop shadows, clean surface hierarchy ── */
     .car-map,.car-side,.car-dock,.car-rail,.car-x,.car-ctl,.car-th,.car-orb,.cn-man,.cn-eta,.cn-chips{display:none}
-    html.ff-car{--car-bg:#ececea;--car-tile:#fff;--car-info:#e3e3e0;--car-line:rgba(23,24,26,.09);--car-hi:#f4f4f2;--car-fill:rgba(23,24,26,.06);--car-fill2:rgba(23,24,26,.11);--car-on:#fff;--car-sheet:#f2f2f0;--car-heat:#ff9a3d;--car-on-heat:#2b1700;--car-blue:#5aa9ff;--car-bldg-roof:#f6f6f3;--car-bldg-side:rgba(23,24,26,.13);--car-bldg-line:rgba(23,24,26,.08)}
-    html.ff-car body.night{--car-bg:#0a0a0c;--car-tile:#1a1a1d;--car-info:#121215;--car-line:rgba(255,255,255,.09);--car-hi:#242428;--car-fill:rgba(255,255,255,.07);--car-fill2:rgba(255,255,255,.13);--car-on:#0d1428;--car-sheet:#111113;--car-bldg-roof:#27282d;--car-bldg-side:rgba(0,0,0,.46);--car-bldg-line:rgba(255,255,255,.08)}
+    html.ff-car{--car-bg:#ececea;--car-tile:#fff;--car-info:#e3e3e0;--car-line:rgba(23,24,26,.09);--car-hi:#f4f4f2;--car-fill:rgba(23,24,26,.06);--car-fill2:rgba(23,24,26,.11);--car-on:#fff;--car-sheet:#f2f2f0;--car-heat:#ff9a3d;--car-on-heat:#2b1700;--car-blue:#5aa9ff;--car-green:#18a957;--car-green-bg:rgba(24,169,87,.12);--car-bldg-roof:#f6f6f3;--car-bldg-side:rgba(23,24,26,.13);--car-bldg-line:rgba(23,24,26,.08)}
+    html.ff-car body.night{--car-bg:#0a0a0c;--car-tile:#1a1a1d;--car-info:#121215;--car-line:rgba(255,255,255,.09);--car-hi:#242428;--car-fill:rgba(255,255,255,.07);--car-fill2:rgba(255,255,255,.13);--car-on:#0d1428;--car-sheet:#111113;--car-green:#34d37e;--car-green-bg:rgba(52,211,126,.16);--car-bldg-roof:#27282d;--car-bldg-side:rgba(0,0,0,.46);--car-bldg-line:rgba(255,255,255,.08)}
     html.ff-car .ff-screen{background:var(--car-bg)}
     html.ff-car .mist,html.ff-car .grain{display:none}
     html.ff-car .ff-shell{background:#08080a}
@@ -1450,7 +1450,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car.car-map-full .home{grid-template-columns:348px minmax(0,1fr) 0px;grid-template-rows:48px 276px 120px 96px minmax(0,1fr) 0px}
     html.ff-car .home>*{min-width:0;min-height:0;margin:0}
     html.ff-car :is(.home-time,.home-date,.home-apps,.home-spaces){display:none}
-    html.ff-car :is(.home-line,.car-media,.cq,.car-dock){background:var(--car-tile);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+    html.ff-car :is(.home-line,.car-nrg,.car-media,.cq,.car-dock){background:var(--car-tile);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car .home-line{grid-area:1/1/2/3;position:relative;z-index:3;left:auto;right:auto;width:100%;max-width:1042px;height:48px;min-height:0;padding:0 4px 0 6px;align-items:center;gap:10px;border-radius:24px;transform:none}
     html.ff-car .home-line textarea{height:40px;max-height:40px;padding:6px 0;font-size:19px;line-height:28px;align-self:center}
     html.ff-car .home-line :is(.cmd,.mic){display:none}
@@ -1579,22 +1579,41 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .cd-seat .lv i{width:14px;height:5px;border-radius:3px;background:currentColor;opacity:.2;transition:opacity .2s}.cd-seat .lv i.on{opacity:1}
     .cd-sep{flex:none;width:1px;height:48px;background:var(--car-line);margin:0 4px}
 
-    html.ff-car .car-side{display:flex;flex-direction:column;gap:14px;grid-area:2/3/6/4;min-height:0;z-index:2;overflow:hidden;transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.22,1,.36,1)}
+    html.ff-car .car-side{display:flex;flex-direction:column;gap:12px;grid-area:2/3/6/4;min-height:0;z-index:2;overflow:hidden;transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.22,1,.36,1)}
     html.ff-car .car-side>*{min-width:404px}
     html.ff-car.car-map-full .car-side{opacity:0;transform:translateX(44px);pointer-events:none}
-    html.ff-car .car-media{flex:none;height:224px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;border-radius:32px}
-    .cm-top{display:flex;align-items:center;gap:16px;height:88px;flex:none;width:100%;border:0;background:none;color:var(--ink);text-align:left}
-    .cm-cv{width:88px;height:88px;flex:none}.cm-cv .cover{width:100%;height:100%;border-radius:20px}.cm-cv .cover b{display:none}
+
+    /* energy & range card — glanceable charge, range, arrival SoC; tap opens extended energy drawer */
+    html.ff-car .car-nrg{flex:none;height:126px;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:15px 18px 16px;border-radius:30px;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .2s,transform .12s cubic-bezier(.2,.8,.2,1)}
+    .car-nrg:hover{background:var(--car-hi)}.car-nrg:active{transform:scale(.985)}
+    .cnrg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    .cnrg-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:17px;font-weight:600;color:var(--quiet)}
+    .cnrg-tag .ic{width:16px;height:16px;color:var(--car-green);stroke-width:2}
+    .cnrg-arr{display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:17px;font-weight:500;color:var(--quiet);font-variant-numeric:tabular-nums}
+    .cnrg-arr .ic{width:15px;height:15px;opacity:.6}
+    .cnrg-mid{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%}
+    .cnrg-val{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+    .cnrg-val b{font-size:34px;line-height:36px;font-weight:700;letter-spacing:-.04em}
+    .cnrg-val span{font-size:19px;line-height:22px;font-weight:500;color:var(--quiet);letter-spacing:-.01em}
+    .cnrg-rate{font-size:13px;line-height:17px;font-weight:500;color:var(--quiet);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .cnrg-bar{position:relative;width:100%;height:10px;border-radius:999px;background:var(--car-fill2)}
+    .cnrg-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--car-green);transition:width .4s cubic-bezier(.22,1,.36,1)}
+    .cnrg-lim{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.45;pointer-events:none}
+
+    /* compact horizontal media player right beneath energy card */
+    html.ff-car .car-media{flex:none;height:90px;display:flex;flex-direction:column;justify-content:space-between;padding:13px 16px 11px;border-radius:26px}
+    .cm-row{display:flex;align-items:center;gap:12px;min-width:0}
+    .cm-top{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:52px;padding:0;border:0;background:none;color:var(--ink);text-align:left}
+    .cm-cv{width:52px;height:52px;flex:none}.cm-cv .cover{width:100%;height:100%;border-radius:13px}.cm-cv .cover b{display:none}
     .cm-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .cm-l small{font-size:14px;line-height:18px;color:var(--quiet);font-weight:500}
-    .cm-l b{font-size:23px;line-height:28px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cm-l span{font-size:16px;line-height:20px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cm-bar{flex:none;height:4px;margin-top:14px;border-radius:2px;background:var(--car-fill2);overflow:hidden}.cm-fill{display:block;height:100%;background:var(--ink);transition:width .5s linear}
-    .cm-ctl{flex:none;display:flex;align-items:center;gap:10px;margin-top:14px}
-    .cm-ctl button{flex:1;height:56px;display:grid;place-items:center;border:0;border-radius:28px;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s}
-    .cm-ctl button .ic{width:26px;height:26px}
-    .cm-ctl button:hover{background:var(--car-fill2)}.cm-ctl button:active{transform:scale(.95)}
-    .cm-ctl .cm-pp{flex:1.25;background:var(--ink);color:var(--car-bg)}.cm-ctl .cm-pp:hover{background:var(--ink);filter:brightness(1.1)}
+    .cm-l b{font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cm-l span{font-size:14px;line-height:18px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cm-ctl{flex:none;display:flex;align-items:center;gap:6px}
+    .cm-ctl button{width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s}
+    .cm-ctl button .ic{width:20px;height:20px}
+    .cm-ctl button:hover{background:var(--car-fill2)}.cm-ctl button:active{transform:scale(.93)}
+    .cm-ctl .cm-pp{width:48px;height:48px;background:var(--ink);color:var(--car-bg)}.cm-ctl .cm-pp .ic{width:21px;height:21px}.cm-ctl .cm-pp:hover{background:var(--ink);filter:brightness(1.1)}
+    .cm-bar{flex:none;height:3px;border-radius:2px;background:var(--car-fill2);overflow:hidden}.cm-fill{display:block;height:100%;background:var(--ink);transition:width .5s linear}
 
     html.ff-car .car-q{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
     html.ff-car .cq{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px;border-radius:28px;color:var(--ink);text-align:left;transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -1622,7 +1641,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .kp-h h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
     .kp-x{width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink)}.kp-x:hover{background:var(--car-fill2)}.kp-x .ic{width:22px;height:22px}
     .kp-tabs{flex:none;display:flex;gap:4px;margin:0 24px 14px;padding:4px;border-radius:28px;background:var(--car-tile)}
-    .kp-tab{flex:1;height:56px;min-width:0;border:0;border-radius:24px;background:transparent;color:var(--quiet);font-size:16px;font-weight:500;white-space:nowrap;transition:background-color .25s,color .25s,transform .12s}
+    .kp-tab{flex:1;height:56px;min-width:0;padding:0 8px;border:0;border-radius:24px;background:transparent;color:var(--quiet);font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .25s,color .25s,transform .12s}
     .kp-tab:hover{color:var(--ink)}.kp-tab:active{transform:scale(.97)}
     .kp-tab.on{background:var(--ink);color:var(--car-bg)}
     .kp-body{flex:1;min-height:0;overflow:auto;padding:0 24px 24px;scrollbar-width:none}.kp-body::-webkit-scrollbar{display:none}
@@ -1672,6 +1691,51 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .kp-win b{display:block;font-size:16px;line-height:20px;font-weight:600}.kp-win small{display:block;font-size:13px;line-height:17px;color:var(--quiet)}
     .kp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 4px}
     .kp-row>span{font-size:18px;font-weight:500}
+    /* energy tab inside car drawer */
+    .kp-card.nrg-c{padding:14px 18px;margin-bottom:10px}
+    .nrg-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+    .nrg-big{display:flex;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+    .nrg-big b{font-size:42px;line-height:42px;font-weight:700;letter-spacing:-.045em}
+    .nrg-big span{font-size:21px;line-height:24px;font-weight:600;color:var(--quiet);letter-spacing:-.02em}
+    .nrg-sub{margin-top:3px;font-size:13px;line-height:17px;color:var(--quiet);font-variant-numeric:tabular-nums}
+    .nrg-badge{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:var(--car-green-bg);color:var(--car-green);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .nrg-badge .ic{width:15px;height:15px;stroke-width:2}
+    .nrg-gauge{position:relative;height:12px;border-radius:999px;background:var(--car-fill2);margin-bottom:5px}
+    .nrg-gauge .cnrg-fill{border-radius:999px}
+    .nrg-gauge .cnrg-lim{top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;opacity:.65}
+    .nrg-scale{position:relative;height:15px;font-size:11px;line-height:15px;color:var(--quiet);font-variant-numeric:tabular-nums;margin-bottom:8px}
+    .nrg-scale span{position:absolute;top:0}
+    .nrg-lim-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+    .nrg-lim-h span{font-size:13px;font-weight:500;color:var(--quiet)}
+    .nrg-lim-h b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+    .nrg-pre{display:flex;gap:6px}
+    .nrg-pre button{height:30px;padding:0 12px;border:0;border-radius:15px;background:var(--car-fill);color:var(--ink);font-size:12px;font-weight:600;transition:background-color .2s,color .2s}
+    .nrg-pre button.on{background:var(--ink);color:var(--car-bg)}
+    .sl.nrg{height:36px}.sl.nrg .sl-k{background:var(--car-green)}
+    .kp-two.nrg-two{margin-bottom:10px}.kp-two.nrg-two .kp-card{padding:14px 16px}
+    .nrg-stat{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+    .nrg-stat b{font-size:24px;line-height:26px;font-weight:700;letter-spacing:-.03em}
+    .nrg-stat small{font-size:12px;color:var(--quiet)}
+    .nrg-bars{display:flex;align-items:flex-end;gap:7px;height:38px;margin-bottom:10px}
+    .nrg-bars span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+    .nrg-bars i{display:block;width:100%;border-radius:5px;background:var(--car-fill2)}
+    .nrg-bars span.now i{background:var(--car-green)}
+    .nrg-bars em{font-style:normal;font-size:11px;line-height:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+    .nrg-split{display:flex;flex-direction:column;gap:6px}
+    .nrg-sr{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;font-size:12px;line-height:15px}
+    .nrg-sr b{font-weight:600;font-variant-numeric:tabular-nums}
+    .nrg-sr span{color:var(--quiet)}
+    .nrg-sr .nrg-st{grid-column:1/-1;height:4px;border-radius:999px;background:var(--car-fill2);overflow:hidden}
+    .nrg-sr .nrg-st i{display:block;height:100%;border-radius:999px;background:var(--c,var(--ink))}
+    .nrg-trip{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .nrg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:16px;background:var(--car-fill)}
+    .nrg-row b{display:block;font-size:14px;line-height:18px;font-weight:600}
+    .nrg-row small{display:block;margin-top:1px;font-size:12px;line-height:15px;color:var(--quiet)}
+    .nrg-row em{font-style:normal;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--car-green);white-space:nowrap}
+    .nrg-go{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;background:var(--ink);color:var(--car-bg);font-size:14px;font-weight:600;transition:transform .12s,filter .2s}
+    .nrg-go:hover{filter:brightness(1.08)}.nrg-go:active{transform:scale(.97)}
+    .nrg-go .ic{width:17px;height:17px}
+    .kp-grid.nrg-g{margin-bottom:0}.kp-grid.nrg-g .kp-t{height:78px;padding:12px 15px}
     .kp-seg{display:flex;gap:4px;padding:4px;border-radius:28px;background:var(--car-tile)}
     .kp-seg button{min-width:76px;height:56px;padding:0 18px;border:0;border-radius:24px;background:transparent;color:var(--ink);font-size:16px;font-weight:500;transition:background-color .25s,color .25s}
     .kp-seg button:hover{background:var(--car-hi)}
@@ -1777,7 +1841,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       <div class="home-spaces" id="homeSpaces"></div>
       <div class="car-map" id="carMap"><div class="cm-stage"><div class="cm-plane" id="cmPlane"><svg class="cm-svg" id="cmSvg" viewBox="0 0 680 574" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div><i class="cm-sky" aria-hidden="true"></i><div class="cm-tools" id="carTools"></div></div>
       <div class="cn-man" id="carMan"></div><div class="cn-eta" id="carEta"></div><div class="cn-chips" id="carChips"></div>
-      <div class="car-side"><div class="car-media" id="carMedia"></div><div class="car-q" id="carQuick"></div></div>
+      <div class="car-side"><button type="button" class="car-nrg" id="carEnergy" aria-label="Energy and range"></button><div class="car-media" id="carMedia"></div><div class="car-q" id="carQuick"></div></div>
       <div class="car-dock" id="carDock" role="toolbar"><div class="tc" id="tcL"></div><div class="cd-tog" id="carTog"></div><div class="tc" id="tcR"></div></div>
       <button class="timeline-hint" id="timelineHint"></button>
     </section>
@@ -4979,7 +5043,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
        also understands "make it warmer"; the OS adds one reason at a time. Motion borrowed from the UI Lab studies: Detent Dial, Rubber Dock, Hold Button,
        Rolling Counter, Morph Island, Thinking Orbs ── */
     const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,z:0,ov:false,full:false,d3:false,ang:0,autoTheme:0,
-      v:{tL:21,tR:21,sL:0,sR:0,wheel:0,defrost:0,rear:0,recirc:0,ac:1,auto:1,fan:3,sync:0,mirror:0,mass:0,win:[0,0,0,0],lock:1,trunk:0,fold:0,amb:1,hue:215,bri:70,lights:1,fog:0,mode:1,pre:0},tab:"climate"};
+      v:{tL:21,tR:21,sL:0,sR:0,wheel:0,defrost:0,rear:0,recirc:0,ac:1,auto:1,fan:3,sync:0,mirror:0,mass:0,win:[0,0,0,0],lock:1,trunk:0,fold:0,amb:1,hue:215,bri:70,lights:1,fog:0,mode:1,pre:0,soc:74,kwh:82,lim:80,regen:1,bpre:0},tab:"climate"};
     function carOn(){return FF.dev==="car"}
     const carFmt=n=>String(n).replace(".",LANG==="ru"?",":".");
     const civ=(d,w=1.6)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -5016,7 +5080,10 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       auto:`<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/><path d="M9.6 15 12 9.4 14.4 15M10.4 13.4h3.2"/>`,
       bulb:`<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.4 1.2 2.4h5.2c.1-1 .5-1.8 1.2-2.4A6 6 0 0 0 12 3z"/>`,
       expand:`<path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/>`,
-      shrink:`<path d="M14 10V5m0 5h5m-5 0 6-6M10 14v5m0-5H5m5 0-6 6"/>`
+      shrink:`<path d="M14 10V5m0 5h5m-5 0 6-6M10 14v5m0-5H5m5 0-6 6"/>`,
+      bolt:`<path d="M13 2.5 5 13.5h6.5L10.5 21.5 19 10.5h-6.5z"/>`,
+      regen:`<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M12.5 8 9.5 12.5h3l-.8 3.5 3.3-4.5h-3z"/>`,
+      chevR:`<path d="m9 6 6 6-6 6"/>`
     };
 
     /* a tiny spring engine (the Motion Studies one): springs, one rAF loop that sleeps when nothing moves */
@@ -5048,6 +5115,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         cal:{name:ev?ev.w:T("Studio","Студия"),min:12,km:5.5},
         home:{name:T("Home","Дом"),min:24,km:11.8},
         gas:{name:T("Gas station","АЗС"),min:6,km:2.4},
+        charge:{name:T("Fast charger","ЭЗС · 150 кВт"),min:6,km:2.4},
         coffee:{name:"Fábrica Coffee",min:9,km:3.6},
         park:{name:T("Parking","Парковка"),min:5,km:1.9}
       };
@@ -5124,12 +5192,25 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       const chip=(k,ic,l)=>`<button type="button" class="cn-chip${CAR.dest===k?" on":""}" data-cc="${k}">${civ(CI[ic])}<span>${esc(l)}</span></button>`;
       return chip("home","home",T("Home","Домой"))+chip("gas","gas",T("Fuel","АЗС"))+chip("coffee","coffee",T("Coffee","Кофе"));
     }
+    function carEnergyStats(P){
+      const v=CAR.v,modeMul=[.92,1,1.1][v.mode],climKw=(v.ac?.6:0)+(v.pre?1.8:0)+(v.defrost?.9:0)+(v.sL+v.sR)*.22+(v.wheel?.25:0)+(v.bpre?1.2:0);
+      const rate=+(15.1*modeMul+climKw).toFixed(1),kwhLeft=+(v.kwh*v.soc/100).toFixed(1),range=Math.round(kwhLeft/rate*100);
+      const tripKwh=(P?.km||5.4)*rate/100,arrSoc=Math.max(1,Math.round(v.soc-tripKwh/v.kwh*100)),arrKm=Math.max(0,Math.round(range-(P?.km||5.4)));
+      const climPct=cClamp(Math.round(8+climKw*6),7,32),elecPct=8,drvPct=100-climPct-elecPct;
+      return{soc:v.soc,kwh:v.kwh,kwhLeft,lim:v.lim,rate,range,arrSoc,arrKm,drvPct,climPct,elecPct};
+    }
+    function carEnergyHTML(P){
+      const e=carEnergyStats(P);
+      return `<div class="cnrg-top"><span class="cnrg-tag">${civ(CI.bolt,2)}${esc(T("Battery","Заряд"))} · ${carFmt(e.kwhLeft.toFixed(0))} ${esc(T("kWh","кВт·ч"))}</span><span class="cnrg-arr">${esc(T(`On arrival ${e.arrSoc}%`,`По прибытии ${e.arrSoc}%`))}${civ(CI.chevR,2)}</span></div>
+        <div class="cnrg-mid"><span class="cnrg-val"><b>${e.soc}%</b><span>${e.range} ${esc(T("km","км"))}</span></span><span class="cnrg-rate">${carFmt(e.rate.toFixed(1))} ${esc(T("kWh/100","кВт·ч/100"))}</span></div>
+        <div class="cnrg-bar" aria-hidden="true"><i class="cnrg-fill" style="width:${e.soc}%"></i><i class="cnrg-lim" style="left:${e.lim}%"></i></div>`;
+    }
     function carMediaHTML(){
       const m=carPlayer();if(!m)return "";
       const d=m.data,tr=d.tracks[d.track],dur=secs(tr[2]),b=(a,l,i,c="")=>`<button type="button"${c?` class="${c}"`:""} data-cm="${a}" aria-label="${esc(l)}">${ic(i)}</button>`;
-      return `<button type="button" class="cm-top" data-cm="open" aria-label="${esc(T("Open music","Открыть музыку"))}"><span class="cm-cv">${coverHTML(d.seed+d.track,tr[0])}</span><span class="cm-l"><small>${esc(d.playing?T("Playing now","Сейчас играет"):T("Paused","Пауза"))}</small><b>${esc(tr[0])}</b><span>${esc(tr[1])}</span></span></button>
-        <div class="cm-bar"><i class="cm-fill" style="width:${(d.t/dur*100).toFixed(2)}%"></i></div>
-        <div class="cm-ctl">${b("prev",T("Previous","Назад"),"prev")}${b("play",d.playing?T("Pause","Пауза"):T("Play","Играть"),d.playing?"pause":"play","cm-pp")}${b("next",T("Next","Дальше"),"next")}</div>`;
+      return `<div class="cm-row"><button type="button" class="cm-top" data-cm="open" aria-label="${esc(T("Open music","Открыть музыку"))}"><span class="cm-cv">${coverHTML(d.seed+d.track,tr[0])}</span><span class="cm-l"><b>${esc(tr[0])}</b><span>${esc(tr[1])}</span></span></button>
+        <div class="cm-ctl">${b("prev",T("Previous","Назад"),"prev")}${b("play",d.playing?T("Pause","Пауза"):T("Play","Играть"),d.playing?"pause":"play","cm-pp")}${b("next",T("Next","Дальше"),"next")}</div></div>
+        <div class="cm-bar"><i class="cm-fill" style="width:${(d.t/dur*100).toFixed(2)}%"></i></div>`;
     }
     const carWinOpen=()=>CAR.v.win.some(x=>x);
     function cdSeat(k,lv,l){return `<button type="button" class="cd-b cd-seat heat${lv?" on":""}" data-cd="${k}" aria-label="${esc(l)}" title="${esc(l)}"><span class="cd-i">${civ(CI.seat)}</span><span class="lv">${[1,2,3].map(i=>`<i${i<=lv?' class="on"':""}></i>`).join("")}</span></button>`}
@@ -5151,7 +5232,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     }
     function carCtlHTML(){
       const v=CAR.v,night=document.body.classList.contains("night"),tab=CAR.tab,
-        tabs=[["climate",T("Climate","Климат")],["seats",T("Seats","Сиденья")],["light",T("Light","Свет")],["access",T("Windows and doors","Окна и двери")],["drive",T("Drive","Движение")]],
+        tabs=[["energy",T("Energy","Энергия")],["climate",T("Climate","Климат")],["seats",T("Seats","Сиденья")],["light",T("Light","Свет")],["access",T("Access","Доступ")],["drive",T("Drive","Движение")]],
         lv=n=>n?T(`Level ${n}`,`Уровень ${n}`):T("Off","Выкл"),wn=[T("Closed","Закрыто"),T("Ajar","Щель"),T("Open","Открыто")],
         tx=s=>`<span class="cd-i">${s}</span>`,
         t=(k,a,l,i,on,s,c="")=>`<button type="button" class="kp-t ${c}${on?" on":""}" data-cd="${k}"${a!==undefined?` data-a="${a}"`:""} aria-pressed="${!!on}">${i}<span><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:""}</span></button>`,
@@ -5161,7 +5242,37 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         seg=(k,items,cur)=>`<div class="kp-seg" role="radiogroup">${items.map(([a,l])=>`<button type="button" role="radio" aria-checked="${String(a)===String(cur)}" class="${String(a)===String(cur)?"on":""}" data-cd="${k}" data-a="${a}">${l}</button>`).join("")}</div>`,
         row=(l,s)=>`<div class="kp-row"><span>${esc(l)}</span>${s}</div>`;
       let body="";
-      if(tab==="climate")body=`<div class="kp-two">${zone("tL",T("Driver","Водитель"))}${zone("tR",T("Passenger","Пассажир"))}</div>
+      if(tab==="energy"){
+        const P=carProg(),e=carEnergyStats(P),hist=[15.4,17.2,16.1,15.8,16.9,e.rate],maxH=Math.max(...hist,20),
+          regens=[T("Low","Слабая"),T("Standard","Стандарт"),T("High","Высокая")],
+          modes=[T("Eco","Эко"),T("Comfort","Комфорт"),T("Sport","Спорт")];
+        body=`<div class="kp-card nrg-c">
+          <div class="nrg-hero"><div><div class="nrg-big"><b>${e.soc}%</b><span>${e.range} ${esc(T("km","км"))}</span></div><div class="nrg-sub">${carFmt(e.kwhLeft.toFixed(1))} / ${e.kwh} ${esc(T("kWh","кВт·ч"))} · ${esc(T("Est. 460 km at 100%","~460 км при 100%"))}</div></div><span class="nrg-badge">${civ(CI.bolt,2)}${esc(T("Battery 23° · 98% SOH","Батарея 23° · 98% SOH"))}</span></div>
+          <div class="nrg-gauge"><i class="cnrg-fill" style="width:${e.soc}%"></i><i class="cnrg-lim" style="left:${e.lim}%"></i></div>
+          <div class="nrg-scale"><span style="left:0">0%</span><span style="left:50%;transform:translateX(-50%)">50%</span><span style="left:80%;transform:translateX(-50%)">80%</span><span style="right:0">100%</span></div>
+          <div class="nrg-lim-h"><span>${esc(T("Charge limit","Лимит зарядки"))}: <b data-v="lim">${e.lim}%</b></span><div class="nrg-pre"><button type="button" class="${e.lim===80?"on":""}" data-cd="lim" data-a="80">${esc(T("80% Daily","80% Ежедневно"))}</button><button type="button" class="${e.lim===100?"on":""}" data-cd="lim" data-a="100">${esc(T("100% Trip","100% Поездка"))}</button></div></div>
+          ${sl("lim","nrg","linear-gradient(90deg,var(--car-fill2),var(--car-green))")}
+        </div>
+        <div class="kp-two nrg-two">
+          <div class="kp-card"><h3>${esc(T("Consumption · last 60 km","Расход · последние 60 км"))}</h3><div class="nrg-stat"><b>${carFmt(e.rate.toFixed(1))}</b><small>${esc(T("kWh / 100 km","кВт·ч / 100 км"))}</small></div>
+            <div class="nrg-bars">${hist.map((x,i)=>`<span class="${i===hist.length-1?"now":""}"><i style="height:${Math.round(x/maxH*22)}px"></i><em>${carFmt(x.toFixed(0))}</em></span>`).join("")}</div>
+            <div class="nrg-split">
+              <div class="nrg-sr"><span>${esc(T("Driving","Движение"))}</span><b>${e.drvPct}%</b><div class="nrg-st"><i style="width:${e.drvPct}%;--c:var(--car-green)"></i></div></div>
+              <div class="nrg-sr"><span>${esc(T("Climate","Климат"))}</span><b>${e.climPct}%</b><div class="nrg-st"><i style="width:${e.climPct}%;--c:var(--car-blue)"></i></div></div>
+              <div class="nrg-sr"><span>${esc(T("Electronics","Электроника"))}</span><b>${e.elecPct}%</b><div class="nrg-st"><i style="width:${e.elecPct}%;--c:var(--quiet)"></i></div></div>
+            </div>
+          </div>
+          <div class="kp-card"><h3>${esc(T("Route & charging","Маршрут и зарядка"))}</h3>
+            <div class="nrg-trip">
+              <div class="nrg-row"><div><b>${esc(P.d.name)}</b><small>${carFmt(P.km.toFixed(1))} ${esc(T("km","км"))} · ${esc(T(`~${e.arrKm} km left`,`~${e.arrKm} км останется`))}</small></div><em>${e.arrSoc}%</em></div>
+              <div class="nrg-row"><div><b>${esc(T("Moscow Energy · 150 kW","Энергия Москвы · 150 кВт"))}</b><small>${esc(T("2.4 km · 6 min · 20→80% in 22 min","2,4 км · 6 мин · 20→80% за 22 мин"))}</small></div><em>DC</em></div>
+              <button type="button" class="nrg-go" data-cd="toCharge">${civ(CI.bolt,1.9)}${esc(T("Route to charger","Маршрут к зарядке"))}</button>
+            </div>
+          </div>
+        </div>
+        <div class="kp-grid g3 nrg-g">${t("regen",undefined,T("Regen braking","Рекуперация"),civ(CI.regen),v.regen===2,regens[v.regen])}${t("bpre",undefined,T("Battery warm-up","Прогрев батареи"),civ(CI.temp),v.bpre,v.bpre?T("Preconditioning","Идёт прогрев"):T("Off","Выкл"),"heat")}${t("mode",undefined,T("Drive mode","Режим"),civ(CI.gauge),v.mode===0,modes[v.mode])}</div>`;
+      }
+      else if(tab==="climate")body=`<div class="kp-two">${zone("tL",T("Driver","Водитель"))}${zone("tR",T("Passenger","Пассажир"))}</div>
         <div class="kp-card"><div class="kp-ch"><h3>${esc(T("Fan","Вентилятор"))}</h3><button type="button" class="kp-pill${v.auto?" on":""}" data-cd="auto" aria-pressed="${!!v.auto}">${esc(T("Auto","Авто"))}</button></div><div class="fanbars">${[1,2,3,4,5,6,7].map(n=>`<button type="button" class="fb${!v.auto&&v.fan>=n?" on":""}" style="--hh:${10+n*5.2}px" data-cd="fan" data-a="${n}" aria-label="${esc(T(`Fan ${n}`,`Вентилятор ${n}`))}"></button>`).join("")}</div></div>
         <div class="kp-grid g3">${t("ac",undefined,"A/C",civ(CI.snow),v.ac)}${t("recirc",undefined,T("Recirculation","Рециркуляция"),civ(CI.recirc),v.recirc)}${t("sync",undefined,T("Sync zones","Синхр. зон"),civ(CI.temp),v.sync)}
           ${t("defrost",undefined,T("Windshield","Лобовое"),civ(CI.defrost),v.defrost,"","heat")}${t("rear",undefined,T("Rear glass","Заднее стекло"),civ(CI.rear),v.rear,"","heat")}${t("mirror",undefined,T("Mirrors","Зеркала"),civ(CI.mirror),v.mirror,v.mirror?T("Heated","Подогрев"):"","heat")}</div>`;
@@ -5288,7 +5399,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     });
 
     /* the temperature of a zone: big rolling number (Rolling Counter), − and +, and a heat-gradient slider under it (the Detent Dial's gradient, as a strip) */
-    const CS={tL:[17,27,1],tR:[17,27,1],hue:[0,359,1],bri:[10,100,1]};
+    const CS={tL:[17,27,1],tR:[17,27,1],hue:[0,359,1],bri:[10,100,1],lim:[50,100,5]};
     const csVal=k=>CAR.v[k],csPct=k=>(csVal(k)-CS[k][0])/(CS[k][1]-CS[k][0])*100;
     const HEATS=[[0,[90,169,255]],[.5,[201,163,230]],[1,[255,154,61]]],heatAt=t=>{t=cClamp(t,0,1);const j=t<=.5?0:1,[t0,c0]=HEATS[j],[t1,c1]=HEATS[j+1],u=(t-t0)/(t1-t0);return`rgb(${c0.map((v,i)=>Math.round(v+(c1[i]-v)*u)).join(",")})`};
     function carTC(host,key){
@@ -5307,11 +5418,12 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       carSync();if(was!==v.pre)carRefresh();
     }
     function carAmb(){const v=CAR.v,r=document.documentElement.style;r.setProperty("--amb",`hsl(${v.hue} 90% 58%)`);r.setProperty("--ambo",v.amb?(.25+v.bri/100*.75).toFixed(2):"0")}
-    const carVText=k=>k==="bri"?CAR.v.bri+"%":CAR.v[k]+"°";
+    const carVText=k=>k==="bri"||k==="lim"?CAR.v[k]+"%":CAR.v[k]+"°";
     function carSync(){
       const v=CAR.v;
       $$(".sl[data-sl]").forEach(el=>{const k=el.dataset.sl,p=csPct(k);el.style.setProperty("--p",p.toFixed(1));el.setAttribute("aria-valuenow",csVal(k));if(k==="tL"||k==="tR")el.style.setProperty("--kc",heatAt(p/100))});
       $$("[data-v]").forEach(el=>{const t=carVText(el.dataset.v);if(el.textContent!==t)el.textContent=t});
+      $$(".cnrg-lim").forEach(el=>{el.style.left=v.lim+"%"});
       CAR.tcs?.L.sync(v.tL);CAR.tcs?.R.sync(v.tR);carAmb();
     }
     function csSet(k,val){const[a,b,st]=CS[k];val=cClamp(Math.round(val/st)*st,a,b);if(k==="tL"||k==="tR")return carTemp(k,val);CAR.v[k]=val;if(k==="hue"||k==="bri")CAR.v.amb=1;carSync()}
@@ -5346,6 +5458,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     }
     function carRefresh(){
       if(!carOn())return;
+      morphHTML($("#carEnergy"),carEnergyHTML(carProg()));
       morphHTML($("#carTog"),carTogHTML());morphHTML($("#carQuick"),carQuickHTML());
       if(CAR.ctl)morphHTML($("#carCtl"),carCtlHTML());
       morphHTML($("#carNavB"),carRailHTML());
@@ -5389,6 +5502,10 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         case"trunk":v.trunk=v.trunk?0:1;showToast(v.trunk?T("Trunk opened","Багажник открыт"):T("Trunk closed","Багажник закрыт"));break;
         case"amb":v.amb=a===undefined?(v.amb?0:1):+a;break;case"lights":v.lights=+a;break;
         case"mode":v.mode=a===undefined?(v.mode+1)%3:+a;break;
+        case"lim":v.lim=cClamp(+a,50,100);break;
+        case"regen":v.regen=a===undefined?(v.regen+1)%3:+a;break;
+        case"bpre":v.bpre=v.bpre?0:1;showToast(v.bpre?T("Battery preconditioning on","Прогрев батареи включён"):T("Battery preconditioning off","Прогрев батареи выключен"));break;
+        case"toCharge":CAR.ctl=false;carRoute("charge",true);return;
         case"pre":
           if(!v.pre){v.pre=1;v.tL=v.tR=22;v.sL=v.sR=2;v.wheel=1;v.defrost=1;v.ac=0;v.auto=1;showToast(T("Warming up: 22°, seats, wheel and glass","Прогреваю: 22°, сиденья, руль и стёкла"))}
           else{v.pre=0;v.sL=v.sR=0;v.wheel=0;v.defrost=0;showToast(T("Warm-up off","Прогрев выключен"))}break;
@@ -5419,6 +5536,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       if(/парков|parking/.test(x))return orbSay("think",900),carRoute("park",true),true;
       if(/3d|3д/.test(x)){CAR.d3=!off;if(CAR.d3)CAR.ov=false;carMapUpdate(carProg(),true);morphHTML($("#carTools"),carToolsHTML());return say(CAR.d3?T("3D view on","3D вид включён"):T("2D view on","2D вид включён"))}
       if(/полн[а-яё]*\s*экран|вес[а-яё]*\s*экран|разверн[а-яё]*\s*карт|сверн[а-яё]*\s*карт|fullscreen/.test(x)){CAR.full=/сверн/.test(x)?false:!off;document.documentElement.classList.toggle("car-map-full",CAR.full);carNavRender(carProg());carMapUpdate(carProg(),true);morphHTML($("#carTools"),carToolsHTML());return say(CAR.full?T("Fullscreen map","Карта на весь экран"):T("Standard view","Обычный вид"))}
+      if(/заряд|батаре|энерг|топлив|запас\s*хода|battery|range|energy|charge|fuel/.test(x)){const e=carEnergyStats(carProg());CAR.tab="energy";CAR.ctl=true;return say(T(`Battery ${e.soc}% · ${e.range} km left`,`Заряд ${e.soc}% · осталось ${e.range} км`))}
       return false;
     }
 
@@ -5448,6 +5566,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     });
     const carAct=e=>{const b=e.target.closest("[data-cd]");if(!b)return;if(b.hasAttribute("data-hold")&&e.detail!==0)return;carDo(b.dataset.cd,b.dataset.a)};
     ["#carTog","#carQuick","#carCtl"].forEach(s=>$(s).addEventListener("click",carAct));
+    $("#carEnergy").addEventListener("click",()=>{if(CAR.ctl&&CAR.tab==="energy"){CAR.ctl=false;carRefresh()}else{CAR.tab="energy";CAR.ctl=true;carRefresh()}});
     $("#carMedia").addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(!b)return;if(b.dataset.cm==="open"){CAR.ctl=false;carRefresh();enterSpace("music")}else carMedia(b.dataset.cm)});
     $("#carChips").addEventListener("click",e=>{const b=e.target.closest("[data-cc]");if(b)carRoute(b.dataset.cc,true)});
     $("#carTools").addEventListener("click",e=>{
