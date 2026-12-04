@@ -1762,6 +1762,59 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .cp-b .ic{width:24px;height:24px}
     html.ff-car .cp-p{height:4px;margin-top:20px;background:var(--car-fill2)}
 
+    /* car music space: recently played visual cards + most played filterable track shelf */
+    .cmus{display:flex;flex-direction:column;gap:26px;padding:6px 0 8px}
+    .cmus-sec{display:flex;flex-direction:column;min-width:0}
+    .cmus-h{margin:0 0 14px;font-size:24px;line-height:29px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+    .cmus-rec{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+    .cmus-pl{position:relative;aspect-ratio:1/1;border:0;padding:0;border-radius:20px;overflow:hidden;text-align:left;color:#fff;background:#1a1a1d;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1);isolation:isolate}
+    .cmus-pl:hover{transform:translateY(-2px)}.cmus-pl:active{transform:scale(.97)}
+    .cmus-pl-eq{position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:flex-end;gap:2.5px;height:14px;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    .cmus-pl-eq i{display:block;width:2.5px;border-radius:2px;background:#fff;animation:eq .9s ease-in-out infinite alternate}
+    .cmus-pl-eq i:nth-child(1){height:7px;animation-delay:0s}.cmus-pl-eq i:nth-child(2){height:13px;animation-delay:.22s}.cmus-pl-eq i:nth-child(3){height:9px;animation-delay:.45s}
+    .cmus-pl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+    .cmus-pl.bw .cmus-pl-bg{filter:grayscale(1) contrast(1.12) brightness(.88)}
+    .cmus-pl-wash{position:absolute;inset:0;pointer-events:none}
+    .cmus-pl-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 24%,rgba(0,0,0,.62) 100%);pointer-events:none}
+    .cmus-pl.mix .cmus-pl-scrim{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.22) 100%)}
+    .cmus-badge{position:absolute;top:12px;left:12px;z-index:2;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+    .cmus-badge .ic{width:16px;height:16px;stroke-width:1.85}
+    .cmus-disc{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);z-index:1;width:48%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid rgba(255,255,255,.28)}
+    .cmus-disc img{width:100%;height:100%;object-fit:cover;display:block}
+    .cmus-pl-foot{position:absolute;left:14px;right:14px;bottom:13px;z-index:2;display:flex;align-items:center;gap:10px;min-width:0}
+    .cmus-mini{flex:none;width:34px;height:34px;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid rgba(255,255,255,.26)}
+    .cmus-mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .cmus-pl-t{min-width:0;flex:1}
+    .cmus-pl-t b{display:block;font-size:15px;line-height:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+    .cmus-pl-t small{display:block;margin-top:2px;font-size:12px;line-height:16px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cmus-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .cmus-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .cmus-pill{height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--car-fill);color:var(--quiet);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .18s,color .18s,transform .12s}
+    .cmus-pill:hover{background:var(--car-fill2);color:var(--ink)}.cmus-pill:active{transform:scale(.95)}
+    .cmus-pill.on{background:var(--ink);color:var(--car-bg);font-weight:600}
+    .cmus-all{height:36px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--car-line);border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .18s,transform .12s}
+    .cmus-all:hover{background:var(--car-fill)}.cmus-all:active{transform:scale(.96)}
+    .cmus-shelf{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.cmus-shelf::-webkit-scrollbar{display:none}
+    .cmus-shelf.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+    .cmus-tr{flex:0 0 224px;min-width:0;display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+    .cmus-shelf.grid .cmus-tr{flex:none;width:100%}
+    .cmus-art{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#141518;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+    .cmus-tr:active .cmus-art{transform:scale(.97)}
+    .cmus-art>img,.cmus-art>.cmus-wave{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .38s cubic-bezier(.22,1,.36,1),filter .34s cubic-bezier(.22,1,.36,1)}
+    .cmus-tr.playing .cmus-art>img,.cmus-tr.playing .cmus-art>.cmus-wave{filter:blur(16px) saturate(1.25) brightness(.82);transform:scale(1.16)}
+    .cmus-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,18,22,.16);opacity:0;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
+    .cmus-tr:hover .cmus-ov,.cmus-tr.playing .cmus-ov{opacity:1}
+    .cmus-tr:hover:not(.playing) .cmus-art>img,.cmus-tr:hover:not(.playing) .cmus-art>.cmus-wave{filter:blur(10px) brightness(.84);transform:scale(1.08)}
+    .cmus-ov .cmus-pp{width:64px;height:64px;display:grid;place-items:center;color:#fff}
+    .cmus-ov .cmus-pp .ic{width:54px;height:54px}
+    .cmus-opt{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;opacity:0;transition:opacity .2s,background-color .18s}
+    .cmus-tr:hover .cmus-opt,.cmus-tr.playing .cmus-opt{opacity:1}
+    .cmus-opt:hover{background:rgba(255,255,255,.4)}
+    .cmus-opt .ic{width:16px;height:16px}
+    .cmus-meta{min-width:0}
+    .cmus-meta b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+    .cmus-meta small{display:block;margin-top:2px;font-size:13px;line-height:17px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+
     html.ff-car .ph-scrim{left:0;background:rgba(10,10,12,.36)}
     html.ff-car.ph-sheet .os.view-space .ph-scrim,html.ff-car.car-ctl-open .ph-scrim{opacity:1;pointer-events:auto;transition:opacity .24s cubic-bezier(.2,.8,.2,1)}
     html.ff-car.car-ctl-open .ph-scrim{z-index:43}
@@ -5022,6 +5075,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     function renderStack(){
       const el=$("#stack");if(!el)return;
       if(!S||view!=="space"||!isMob()){if(el.firstChild)el.innerHTML="";return}
+      if(carOn()&&S.id==="music"){morphHTML(el,carMusicHTML());return}
       const am=activeModule();
       morphHTML(el,stackHTML(S,am));
       if(el.dataset.am!==am?.id){el.dataset.am=am?.id||"";el.querySelector(".cp.on")?.scrollIntoView({block:"nearest",behavior:reduce.matches?"auto":"smooth"})}
@@ -5042,7 +5096,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
        stay in the dock; quick vehicle actions sit beside the music (doors and trunk need a hold); the intent line is the destination field with an orb and
        also understands "make it warmer"; the OS adds one reason at a time. Motion borrowed from the UI Lab studies: Detent Dial, Rubber Dock, Hold Button,
        Rolling Counter, Morph Island, Thinking Orbs ── */
-    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,z:0,ov:false,full:false,d3:false,ang:0,autoTheme:0,
+    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,z:0,ov:false,full:false,d3:false,ang:0,autoTheme:0,mg:"all",mAll:false,
       v:{tL:21,tR:21,sL:0,sR:0,wheel:0,defrost:0,rear:0,recirc:0,ac:1,auto:1,fan:3,sync:0,mirror:0,mass:0,win:[0,0,0,0],lock:1,trunk:0,fold:0,amb:1,hue:215,bri:70,lights:1,fog:0,mode:1,pre:0,soc:74,kwh:82,lim:80,regen:1,bpre:0},tab:"climate"};
     function carOn(){return FF.dev==="car"}
     const carFmt=n=>String(n).replace(".",LANG==="ru"?",":".");
@@ -5083,7 +5137,13 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       shrink:`<path d="M14 10V5m0 5h5m-5 0 6-6M10 14v5m0-5H5m5 0-6 6"/>`,
       bolt:`<path d="M13 2.5 5 13.5h6.5L10.5 21.5 19 10.5h-6.5z"/>`,
       regen:`<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M12.5 8 9.5 12.5h3l-.8 3.5 3.3-4.5h-3z"/>`,
-      chevR:`<path d="m9 6 6 6-6 6"/>`
+      chevR:`<path d="m9 6 6 6-6 6"/>`,
+      disc:`<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/>`,
+      pl:`<path d="M4 7h12M4 12h12M4 17h7M17 15v5l3.5-2.5z"/>`,
+      mix:`<circle cx="8.5" cy="8.5" r="2.6"/><circle cx="15.5" cy="8.5" r="2.6"/><circle cx="8.5" cy="15.5" r="2.6"/><circle cx="15.5" cy="15.5" r="2.6"/>`,
+      dots:`<circle cx="12" cy="6.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/>`,
+      pauseB:`<rect x="5.8" y="4.2" width="4.6" height="15.6" rx="2.3" fill="currentColor" stroke="none"/><rect x="13.6" y="4.2" width="4.6" height="15.6" rx="2.3" fill="currentColor" stroke="none"/>`,
+      playB:`<path d="M7.2 5.1c0-1.1 1.2-1.8 2.2-1.2l9.8 6.9c.8.5.8 1.9 0 2.4l-9.8 6.9c-1 .6-2.2-.1-2.2-1.2z" fill="currentColor" stroke="none"/>`
     };
 
     /* a tiny spring engine (the Motion Studies one): springs, one rAF loop that sleeps when nothing moves */
@@ -5211,6 +5271,68 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       return `<div class="cm-row"><button type="button" class="cm-top" data-cm="open" aria-label="${esc(T("Open music","Открыть музыку"))}"><span class="cm-cv">${coverHTML(d.seed+d.track,tr[0])}</span><span class="cm-l"><b>${esc(tr[0])}</b><span>${esc(tr[1])}</span></span></button>
         <div class="cm-ctl">${b("prev",T("Previous","Назад"),"prev")}${b("play",d.playing?T("Pause","Пауза"):T("Play","Играть"),d.playing?"pause":"play","cm-pp")}${b("next",T("Next","Дальше"),"next")}</div></div>
         <div class="cm-bar"><i class="cm-fill" style="width:${(d.t/dur*100).toFixed(2)}%"></i></div>`;
+    }
+    const CAR_WAVE_SVG=`<svg class="cmus-wave" viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#0d0e11"/><path d="M0 120h26c6 0 9-36 12-36s5 72 8 72 6-54 9-54 5 36 8 36 6-46 9-46 5 58 8 58 6-76 9-76 5 88 8 88 6-62 9-62 5 44 8 44 6-66 9-66 5 74 8 74 6-82 9-82 5 70 8 70 6-52 9-52 5 40 8 40 6-64 9-64 5 72 8 72 6-48 9-48 5 32 8 32 6-24 9-24 5 12 8 12h16" fill="none" stroke="#f2f3f5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    function carMusicLists(){
+      return[
+        {id:"m0",mi:0,kind:"mix",title:T("Mix","Микс"),sub:T("6 songs · 20 mins","6 треков · 20 мин"),grad:"linear-gradient(155deg,#f8d6ba 0%,#eea48a 58%,#dc7f69 100%)",imgs:[1,3,7,10]},
+        {id:"m1",mi:0,tr:2,kind:"album",title:"Afterglow",sub:T("The Lanterns · Album","The Lanterns · Альбом"),img:2,wash:"linear-gradient(155deg,rgba(255,148,205,.38),rgba(130,174,255,.32))"},
+        {id:"m2",mi:1,kind:"pl",title:T("Chill","Чилл"),sub:T("12 songs · 1h 2m","12 треков · 1 ч 2 мин"),img:5,wash:"linear-gradient(180deg,rgba(28,96,245,.18) 0%,rgba(12,62,216,.84) 100%)",mini:[5,8,2,4]},
+        {id:"m3",mi:1,tr:0,kind:"album",title:T("Deep Focus","Фокус"),sub:T("Oru · Album","Oru · Альбом"),img:8,wash:"linear-gradient(180deg,rgba(138,195,145,.12),rgba(78,125,84,.48))"},
+        {id:"m4",mi:2,kind:"mix",title:T("Mix","Микс"),sub:T("10 songs · 1 hour","10 треков · 1 час"),grad:"linear-gradient(155deg,#cce6ff 0%,#8ebaf8 58%,#5a85f0 100%)",imgs:[4,6,9,11]},
+        {id:"m5",mi:2,tr:2,kind:"pl",bw:1,title:T("Late Night Vibes","Ночной драйв"),sub:T("14 songs · 52 mins","14 треков · 52 мин"),img:6,wash:"linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.72))",mini:[6,3,11,1]}
+      ];
+    }
+    const CAR_TRACKS=[
+      {t:"Run It Back",a:"Mira",d:"02:58",g:"rnb",mi:0,ti:1,img:3},
+      {t:"Afterglow",a:"The Lanterns",d:"03:41",g:"pop",mi:0,ti:2,img:7},
+      {t:"Paper Light",a:"Oru",d:"05:12",g:"lofi",mi:1,ti:0,img:9},
+      {t:"Higher Ground",a:"Odo",d:"03:12",g:"rnb",mi:0,ti:3,img:4},
+      {t:"Neon Pulse",a:"Kaya",d:"03:24",g:"pop",mi:0,ti:0,img:10},
+      {t:"Glass Hearts",a:"Vela",d:"02:47",g:"rock",mi:0,ti:4,wave:1},
+      {t:"Blue Hour",a:"Mira",d:"03:58",g:"lofi",mi:2,ti:0,img:11},
+      {t:"Cool Down",a:"Sora",d:"04:05",g:"pop",mi:0,ti:5,img:1},
+      {t:"Slow Tide",a:"Hana",d:"04:36",g:"lofi",mi:1,ti:1,img:2},
+      {t:"Last Train",a:"The Lanterns",d:"03:44",g:"rock",mi:2,ti:2,img:5}
+    ];
+    function carMusicHTML(){
+      const sp=spaceOf("music"),mods=sp?.flows?.[0]?.modules||[],curM=carPlayer(),curTr=curM?.data?.tracks?.[curM.data.track]?.[0],curPlay=!!curM?.data?.playing;
+      const lists=carMusicLists(),genres=[["all",T("All","Все")],["pop",T("Pop","Поп")],["rnb","RnB"],["lofi","Lo-fi"],["rock",T("Rock","Рок")]];
+      const shown=CAR.mg==="all"?CAR_TRACKS:CAR_TRACKS.filter(x=>x.g===CAR.mg);
+      const plCard=(p,i)=>{
+        const mod=mods[p.mi],isOn=mod&&mod===curM&&curPlay&&(p.tr===undefined||mod.data.track===p.tr);
+        const bi=p.kind==="mix"?CI.mix:p.kind==="album"?CI.disc:CI.pl;
+        const bg=p.kind==="mix"?`<span class="cmus-pl-wash" style="background:${p.grad}"></span><span class="cmus-disc">${p.imgs.map(n=>`<img src="${IMG}c-${n}.jpg" alt="" draggable="false">`).join("")}</span>`:
+          `<img class="cmus-pl-bg" src="${IMG}c-${p.img}.jpg" alt="" draggable="false">${p.wash?`<span class="cmus-pl-wash" style="background:${p.wash}"></span>`:""}`;
+        const mini=p.mini?`<span class="cmus-mini">${p.mini.map(n=>`<img src="${IMG}c-${n}.jpg" alt="" draggable="false">`).join("")}</span>`:"";
+        return `<button type="button" class="cmus-pl ${p.kind}${p.bw?" bw":""}${isOn?" on":""}" data-mpl="${i}">${bg}<span class="cmus-pl-scrim"></span><span class="cmus-badge">${civ(bi,1.8)}</span>${isOn?`<span class="cmus-pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>`:""}<span class="cmus-pl-foot">${mini}<span class="cmus-pl-t"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span></span></button>`;
+      };
+      const trCard=(x)=>{
+        const idx=CAR_TRACKS.indexOf(x),isPlay=curPlay&&curTr===x.t;
+        const art=x.wave?CAR_WAVE_SVG:`<img src="${IMG}c-${x.img}.jpg" alt="" draggable="false">`;
+        return `<div class="cmus-tr${isPlay?" playing":""}" role="button" tabindex="0" data-mtr="${idx}"><div class="cmus-art">${art}<div class="cmus-ov"><span class="cmus-pp">${civ(isPlay?CI.pauseB:CI.playB)}</span></div><button type="button" class="cmus-opt" data-mopt="${idx}" aria-label="${esc(T("Open player","Открыть плеер"))}">${civ(CI.dots)}</button></div><div class="cmus-meta"><b>${esc(x.t)}</b><small>${esc(x.a)} · ${x.d}</small></div></div>`;
+      };
+      return `<div class="cmus">
+        <section class="cmus-sec"><h2 class="cmus-h">${esc(T("Recently played list","Недавно слушали"))}</h2><div class="cmus-rec">${lists.map(plCard).join("")}</div></section>
+        <section class="cmus-sec"><h2 class="cmus-h">${esc(T("Most played song","Часто слушаете"))}</h2>
+          <div class="cmus-bar"><div class="cmus-pills" role="tablist">${genres.map(([k,l])=>`<button type="button" role="tab" aria-selected="${CAR.mg===k}" class="cmus-pill${CAR.mg===k?" on":""}" data-mg="${k}">${esc(l)}</button>`).join("")}</div>
+            <button type="button" class="cmus-all" data-mall="1">${esc(CAR.mAll?T("Show row","В строку"):T("See All →","Смотреть все →"))}</button></div>
+          <div class="cmus-shelf${CAR.mAll?" grid":""}">${shown.map(trCard).join("")}</div>
+        </section>
+      </div>`;
+    }
+    function carMusicPlayList(i){
+      const sp=spaceOf("music"),mods=sp?.flows?.[0]?.modules||[],p=carMusicLists()[i],m=mods[p?.mi];if(!m)return;
+      mods.forEach(x=>{if(x!==m)x.data.playing=false});
+      m.data.track=p.tr||0;m.data.t=0;m.data.playing=true;
+      refresh(m,false);proj();
+    }
+    function carMusicPlayTrack(i){
+      const sp=spaceOf("music"),mods=sp?.flows?.[0]?.modules||[],x=CAR_TRACKS[i],m=mods[x?.mi];if(!m)return;
+      const same=m.data.playing&&m.data.tracks[m.data.track]?.[0]===x.t;
+      mods.forEach(o=>{if(o!==m)o.data.playing=false});
+      if(same){m.data.playing=false}else{m.data.track=x.ti;m.data.t=0;m.data.playing=true}
+      refresh(m,false);proj();
     }
     const carWinOpen=()=>CAR.v.win.some(x=>x);
     function cdSeat(k,lv,l){return `<button type="button" class="cd-b cd-seat heat${lv?" on":""}" data-cd="${k}" aria-label="${esc(l)}" title="${esc(l)}"><span class="cd-i">${civ(CI.seat)}</span><span class="lv">${[1,2,3].map(i=>`<i${i<=lv?' class="on"':""}></i>`).join("")}</span></button>`}
@@ -6315,10 +6437,15 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       e.preventDefault();e.stopImmediatePropagation();setDevice(DEVICES[i].id);
     },true);
     $("#stack")?.addEventListener("click",e=>{
+      const mpl=e.target.closest("[data-mpl]");if(mpl){carMusicPlayList(+mpl.dataset.mpl);return}
+      const mg=e.target.closest("[data-mg]");if(mg){CAR.mg=mg.dataset.mg;renderStack();return}
+      const mall=e.target.closest("[data-mall]");if(mall){CAR.mAll=!CAR.mAll;renderStack();return}
+      const mopt=e.target.closest("[data-mopt]");if(mopt){e.stopPropagation();const sp=spaceOf("music"),x=CAR_TRACKS[+mopt.dataset.mopt],m=sp?.flows?.[0]?.modules?.[x?.mi];if(m)openFull(m);return}
+      const mtr=e.target.closest("[data-mtr]");if(mtr){carMusicPlayTrack(+mtr.dataset.mtr);return}
       const a=e.target.closest("[data-ca]");if(a){e.stopPropagation();const m=findModuleById(a.dataset.ca);if(m)rep(m).acts[0]?.run();proj();return}
       const c=e.target.closest("[data-cid]");if(c)openFull(findModuleById(c.dataset.cid));
     });
-    $("#stack")?.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".cp")){e.preventDefault();openFull(findModuleById(e.target.dataset.cid))}});
+    $("#stack")?.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;if(e.target.matches(".cp")){e.preventDefault();openFull(findModuleById(e.target.dataset.cid))}else if(e.target.matches(".cmus-tr")){e.preventDefault();carMusicPlayTrack(+e.target.dataset.mtr)}});
     $("#homeSpaces")?.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(b)enterSpace(b.dataset.hs)});
     $("#phScrim")?.addEventListener("click",()=>{if(carOn()&&CAR.ctl){carCtl(false);return}setSheet(false)});
     /* sheet detents: large (56px from the top) and medium (46%); between them the sheet resizes, so its actions stay pinned to the bottom;
