@@ -1401,7 +1401,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
   <style id="carCss">
     /* ── car: our own cockpit for a wide head unit (1600×800). The map is its own module; climate lives in the dock with a heat-gradient slider; the Motion Studies vocabulary (flat
        surfaces, inverse highlight, heat gradient, dotted orb, rolling numbers, hold button), the OS's own light and dark themes. Touch targets from 56px, climate always in reach ── */
-    .car-map,.car-side,.car-dock,.car-rail,.car-x,.car-ctl,.car-th,.car-orb{display:none}
+    .car-map,.car-side,.car-dock,.car-rail,.car-x,.car-ctl,.car-th,.car-orb,.cn-man,.cn-eta,.cn-chips{display:none}
     html.ff-car{--car-bg:#efefee;--car-tile:#fff;--car-glass:rgba(255,255,255,.84);--car-hi:#f2f2f1;--car-fill:rgba(23,24,26,.06);--car-fill2:rgba(23,24,26,.1);--car-sh:0 10px 30px -14px rgba(0,0,0,.28);--car-on:#fff;--car-sheet:#fafafa;--car-heat:#ff9a3d;--car-on-heat:#2b1700;--car-blue:#5aa9ff}
     html.ff-car body.night{--car-bg:#0c0c0c;--car-tile:#1c1c1c;--car-glass:rgba(26,26,26,.84);--car-hi:#262626;--car-fill:rgba(255,255,255,.07);--car-fill2:rgba(255,255,255,.12);--car-sh:none;--car-on:#0d1428;--car-sheet:#111}
     html.ff-car .ff-screen{background:var(--car-bg)}
@@ -1427,23 +1427,23 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .handoff button{min-height:44px;padding:0 20px;font-size:16px;background:var(--ink);color:var(--car-bg);font-weight:600}
 
     /* rail: a Rubber Dock. The inverse highlight stretches toward the item it moves to (two edges, two springs) */
-    html.ff-car .car-rail{display:flex;flex-direction:column;justify-content:space-between;position:absolute;z-index:41;left:20px;top:72px;bottom:20px;width:72px;pointer-events:none}
-    .cr-nav{position:relative;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:36px;background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);pointer-events:auto}
+    html.ff-car .car-rail{display:flex;flex-direction:column;justify-content:space-between;position:absolute;z-index:41;left:16px;top:68px;bottom:20px;width:84px;pointer-events:none}
+    .cr-nav{position:relative;display:flex;flex-direction:column;gap:8px;padding:4px;border-radius:42px;background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);pointer-events:auto}
     .cr-nav>div{display:contents}
-    .cr-hl{position:absolute;left:4px;right:4px;top:0;height:0;border-radius:32px;background:var(--ink);opacity:0;pointer-events:none}
-    .cr-b{position:relative;z-index:1;width:64px;height:64px;flex:none;display:grid;place-items:center;border:0;border-radius:32px;background:transparent;color:var(--quiet);transition:color .2s,transform .12s cubic-bezier(.2,.8,.2,1)}
-    .cr-b .ic{width:28px;height:28px;stroke-width:1.5}
+    .cr-hl{position:absolute;left:4px;right:4px;top:0;height:0;border-radius:38px;background:var(--ink);opacity:0;pointer-events:none}
+    .cr-b{position:relative;z-index:1;width:76px;height:76px;flex:none;display:grid;place-items:center;border:0;border-radius:38px;background:transparent;color:var(--quiet);transition:color .2s,transform .12s cubic-bezier(.2,.8,.2,1)}
+    .cr-b .ic{width:32px;height:32px;stroke-width:1.5}
     .cr-b:hover{color:var(--ink)}.cr-b:active{transform:scale(.92)}
     .cr-b:focus-visible,.cr-set:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     .cr-b.on{color:var(--car-bg)}
-    .cr-set{position:relative;width:72px;height:72px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);color:var(--quiet);pointer-events:auto;transition:color .2s,transform .12s cubic-bezier(.2,.8,.2,1)}
-    .cr-set:hover{color:var(--ink)}.cr-set:active{transform:scale(.94)}.cr-set .ic{width:28px;height:28px}
+    .cr-set{position:relative;width:84px;height:84px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);color:var(--quiet);pointer-events:auto;transition:color .2s,transform .12s cubic-bezier(.2,.8,.2,1)}
+    .cr-set:hover{color:var(--ink)}.cr-set:active{transform:scale(.94)}.cr-set .ic{width:32px;height:32px}
 
-    html.ff-car .home{inset:0;padding:4px 20px 20px 108px;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:48px minmax(0,1fr) 136px;gap:16px;align-items:stretch;justify-items:stretch;justify-content:stretch;overflow:visible;-webkit-mask:none;mask:none}
+    html.ff-car .home{inset:0;padding:4px 20px 20px 116px;display:grid;grid-template-columns:348px minmax(0,1fr) 404px;grid-template-rows:48px 214px 104px 88px minmax(0,1fr) 140px;gap:16px;align-items:stretch;justify-items:stretch;justify-content:stretch;overflow:visible;-webkit-mask:none;mask:none}
     html.ff-car .home>*{min-width:0;min-height:0;margin:0}
     html.ff-car :is(.home-time,.home-date,.home-apps,.home-spaces){display:none}
     html.ff-car :is(.home-line,.car-media,.cq,.car-dock){background:var(--car-tile);border:0;box-shadow:var(--car-sh);-webkit-backdrop-filter:none;backdrop-filter:none}
-    html.ff-car .home-line{grid-area:1/1;position:relative;z-index:3;left:auto;right:auto;width:min(100%,680px);height:48px;min-height:0;padding:0 4px 0 6px;align-items:center;gap:8px;border-radius:24px;transform:none}
+    html.ff-car .home-line{grid-area:1/1/2/3;position:relative;z-index:3;left:auto;right:auto;width:min(100%,680px);height:48px;min-height:0;padding:0 4px 0 6px;align-items:center;gap:8px;border-radius:24px;transform:none}
     html.ff-car .home-line textarea{height:40px;max-height:40px;padding:6px 0;font-size:20px;line-height:28px;align-self:center}
     html.ff-car .home-line :is(.cmd,.mic){display:none}
     html.ff-car .home-line .send{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--car-bg);opacity:.25;transform:none;transition:opacity .2s}
@@ -1453,39 +1453,53 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .car-orb canvas{width:34px;height:34px;display:block}
     html.ff-car .home-parse{display:none}
 
-    html.ff-car .car-map{display:block;grid-area:2/1;position:relative;z-index:0;overflow:hidden;border-radius:36px;background:var(--m-block);box-shadow:var(--car-sh)}
+    html.ff-car .car-map{display:block;grid-area:2/2/6/3;position:relative;z-index:0;overflow:hidden;border-radius:36px;background:var(--m-block);box-shadow:var(--car-sh)}
     .cm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .cm-svg text{font:600 17px GoogleSans,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--m-street);stroke-width:5px;stroke-linejoin:round}
+    .cm-svg text{font:600 18px GoogleSans,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--m-street);stroke-width:5px;stroke-linejoin:round}
     .cm-svg .cm-me{transition:transform .5s linear}
-    .cn-man{position:absolute;z-index:2;left:16px;top:16px;width:372px;height:96px;overflow:hidden;border-radius:32px;background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);cursor:pointer;transition:height .55s cubic-bezier(.2,1.15,.32,1)}
-    .cn-man.open{height:316px}
-    .cn-head{display:flex;align-items:center;gap:16px;height:96px;padding:0 24px 0 16px}
-    .cn-ar{flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:22px;background:var(--ink);color:var(--car-bg)}.cn-ar .ic{width:36px;height:36px;stroke-width:2}
-    .cn-t{min-width:0;display:flex;flex-direction:column}
-    .cn-t b{font-size:38px;line-height:42px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.cn-t b small{margin-left:4px;font-size:20px;font-weight:500;color:var(--quiet);letter-spacing:0}
-    .cn-t span{font-size:17px;line-height:22px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cn-steps{padding:0 16px 16px;display:flex;flex-direction:column;gap:4px}
-    .cn-st{display:flex;align-items:center;gap:16px;height:56px;padding:0 12px;border-radius:20px;background:var(--car-fill)}
-    .cn-st .ic{width:26px;height:26px;color:var(--quiet);stroke-width:1.8}
-    .cn-st span{flex:1;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cn-st em{font-style:normal;font-size:16px;color:var(--quiet);font-variant-numeric:tabular-nums}
-    .cn-bar{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;height:64px;display:flex;align-items:stretch;gap:12px}
-    .cn-spd,.cn-chip,.cn-eta{background:var(--car-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--car-sh);border:0}
-    .cn-spd{flex:none;position:relative;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:24px}
-    .cn-spd b{font-size:32px;line-height:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.cn-spd small{font-size:12px;line-height:14px;color:var(--quiet)}
-    .cn-spd i{position:absolute;right:-8px;top:-12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3.5px #e5413a;font-style:normal;font-size:14px;font-weight:700;color:#222}
-    .cn-chips{display:flex;gap:12px;min-width:0}
-    .cn-chip{flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 24px 0 18px;border-radius:32px;font-size:18px;font-weight:500;color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
-    .cn-chip .ic{width:24px;height:24px;color:var(--quiet);transition:color .2s}
-    .cn-chip:active{transform:scale(.96)}
-    .cn-chip.on{background:var(--ink);color:var(--car-bg)}.cn-chip.on .ic{color:inherit}
-    .cn-eta{flex:none;margin-left:auto;display:flex;align-items:center;gap:14px;padding:0 24px;border-radius:32px;text-align:left;color:var(--ink)}
-    .cn-eta b{font-size:30px;line-height:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-    .cn-eta span{display:flex;flex-direction:column;font-size:14px;line-height:18px;color:var(--quiet);white-space:nowrap}.cn-eta span em{font-style:normal;color:var(--ink);font-size:17px}
+    #cmWorld{transition:transform .5s linear}
+    .cm-tools{position:absolute;z-index:2;right:16px;top:16px;display:flex;flex-direction:column;gap:16px}
+    .cm-tools button{width:76px;height:76px;display:grid;place-items:center;border:0;border-radius:26px;background:var(--car-tile);color:var(--ink);box-shadow:var(--car-sh);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,opacity .2s}
+    .cm-tools button .ic{width:32px;height:32px;stroke-width:1.7}
+    .cm-tools button:active{transform:scale(.92)}.cm-tools button:disabled{opacity:.35}
+    .cm-tools button.on{background:var(--ink);color:var(--car-bg)}
+    .cm-tools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-    html.ff-car #blueprints{position:absolute;right:492px;top:84px;width:468px;height:96px;display:block;z-index:3;pointer-events:none}
-    html.ff-car .blueprints .sig{display:none;height:96px;padding:12px 24px;border-radius:32px;pointer-events:auto;--sig-2:var(--quiet)}
-    html.ff-car .blueprints .sig.car-on{display:block;background:var(--car-glass);border:0;box-shadow:var(--car-sh);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+    /* navigation column: info cards are outlined, tappable ones are filled, so the two never look alike */
+    html.ff-car :is(.cn-man,.cn-eta){display:flex;background:transparent;box-shadow:inset 0 0 0 2px var(--car-fill2);-webkit-backdrop-filter:none;backdrop-filter:none}
+    html.ff-car .cn-man{grid-area:2/1;flex-direction:column;gap:8px;padding:14px;border-radius:32px;overflow:hidden;transition:background-color .35s,color .35s,box-shadow .35s}
+    .cn-head{display:flex;align-items:center;gap:14px;height:72px;flex:none}
+    .cn-ar{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:24px;background:var(--ink);color:var(--car-bg);transition:background-color .35s,color .35s}.cn-ar .ic{width:40px;height:40px;stroke-width:2}
+    .cn-t{min-width:0;display:flex;flex-direction:column}
+    .cn-t b{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.cn-t b small{margin-left:4px;font-size:22px;font-weight:500;color:var(--quiet);letter-spacing:0;transition:color .35s}
+    .cn-t span{font-size:20px;line-height:24px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
+    .cn-steps{display:flex;flex-direction:column;gap:6px}
+    .cn-st{display:flex;align-items:center;gap:12px;height:50px;padding:0 14px;border-radius:18px;background:var(--car-fill);transition:background-color .35s}
+    .cn-st .ic{flex:none;width:26px;height:26px;color:var(--quiet);stroke-width:1.8;transition:color .35s}
+    .cn-st span{flex:1;min-width:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cn-st em{flex:none;font-style:normal;font-size:17px;color:var(--quiet);font-variant-numeric:tabular-nums;transition:color .35s}
+    html.ff-car .cn-man.soon{background:var(--ink);color:var(--car-bg);box-shadow:none}
+    .cn-man.soon .cn-ar{background:var(--car-bg);color:var(--ink)}
+    .cn-man.soon :is(.cn-t span,.cn-t b small,.cn-st .ic,.cn-st em){color:inherit;opacity:.72}
+    .cn-man.soon .cn-st{background:rgba(127,127,127,.28)}
+    html.ff-car .cn-eta{grid-area:3/1;align-items:stretch;border-radius:32px;overflow:hidden}
+    .cn-spd{position:relative;flex:none;width:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset -2px 0 0 var(--car-fill2)}
+    .cn-spd b{font-size:50px;line-height:52px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.cn-spd small{font-size:16px;line-height:18px;color:var(--quiet)}
+    .cn-spd i{position:absolute;right:10px;top:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3.5px #e5413a;font-style:normal;font-size:14px;font-weight:700;color:#222}
+    .cn-eb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 16px 0 20px}
+    .cn-eb b{font-size:40px;line-height:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+    .cn-eb span{font-size:19px;line-height:24px;color:var(--quiet);white-space:nowrap}
+    html.ff-car .cn-chips{display:grid;grid-area:4/1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .cn-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;border:0;border-radius:28px;background:var(--car-tile);box-shadow:var(--car-sh);font-size:18px;font-weight:500;color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+    .cn-chip .ic{width:32px;height:32px;color:var(--quiet);stroke-width:1.5;transition:color .2s}
+    .cn-chip:active{transform:scale(.95)}.cn-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .cn-chip.on{background:var(--ink);color:var(--car-bg)}.cn-chip.on .ic{color:inherit}
+
+    html.ff-car #blueprints{grid-area:5/1;position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;height:auto;display:block;z-index:3;pointer-events:none}
+    html.ff-car.car-soon #blueprints .sig{opacity:.4}
+    html.ff-car #blueprints .sig{transition:opacity .35s}
+    html.ff-car .blueprints .sig{display:none;height:100%;padding:10px 20px;border-radius:32px;pointer-events:auto;--sig-2:var(--quiet)}
+    html.ff-car .blueprints .sig.car-on{display:block;background:var(--car-tile);border:0;box-shadow:var(--car-sh);-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car .sig-in{height:100%;display:flex;flex-direction:column;justify-content:center}
     html.ff-car .sig-top{height:22px;margin-bottom:4px;font-size:15px;line-height:22px}
     html.ff-car .sig-sp .ic{width:18px;height:18px}
@@ -1494,15 +1508,15 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .sig-go .sig-verb{font-size:15px}
     html.ff-car .sig-t{font-size:20px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     html.ff-car .sig-d{margin:0;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    html.ff-car .sig:hover{background:var(--car-glass)}
+    html.ff-car .sig:hover{background:var(--car-tile)}
 
-    html.ff-car .car-dock{position:relative;display:flex;grid-area:3/1/4/3;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;border-radius:40px;z-index:2}
+    html.ff-car .car-dock{position:relative;display:flex;grid-area:6/1/7/4;align-items:center;justify-content:space-between;gap:10px;padding:8px 20px;border-radius:40px;z-index:2}
     .car-dock::before,.car-dock::after{content:"";position:absolute;left:72px;right:72px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--amb,#5aa9ff);opacity:var(--ambo,.7);pointer-events:none;transition:opacity .3s}
     .car-dock::before{bottom:-5px;height:10px;filter:blur(10px);opacity:calc(var(--ambo,.7)*.9)}
     @keyframes carRollIn{from{transform:translateY(calc(var(--rd,1)*70%));opacity:0}to{transform:none;opacity:1}}
     @keyframes carRollOut{from{transform:none;opacity:1}to{transform:translateY(calc(var(--rd,1)*-70%));opacity:0}}
-    .tc{flex:none;display:flex;align-items:center;gap:4px;width:248px}
-    .tc-b{flex:none;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,opacity .2s}
+    .tc{flex:none;display:flex;align-items:center;gap:4px;width:268px}
+    .tc-b{flex:none;width:76px;height:76px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,opacity .2s}
     .tc-b .ic{width:26px;height:26px;stroke-width:2}
     .tc-b:hover{background:var(--car-fill2)}.tc-b:active{transform:scale(.9)}.tc-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     .tc-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
@@ -1510,7 +1524,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .tc-val>span{position:absolute;left:0;right:0;top:0}
     .tc-val .rl-in{animation:carRollIn .46s cubic-bezier(.2,1.2,.32,1) both}
     .tc-val .rl-out{animation:carRollOut .26s cubic-bezier(.4,0,1,1) both}
-    .tc-mid small{display:block;margin-top:-2px;text-align:center;font-size:13px;line-height:16px;color:var(--quiet)}
+    .tc-mid small{display:block;margin-top:-2px;text-align:center;font-size:15px;line-height:16px;color:var(--quiet)}
     .sl{--kh:14px;position:relative;display:block;height:32px;touch-action:none;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
     .sl.sm{--kh:11px;height:26px}
     .sl-t{position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--cs-g,linear-gradient(90deg,#5aa9ff,#c9a3e6,#ff9a3d))}
@@ -1519,22 +1533,22 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .sl:active .sl-k{transform:scale(1.18)}
     .sl:focus-visible .sl-k{outline:2px solid var(--accent);outline-offset:3px}
     .cd-tog{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0}
-    .cd-b{position:relative;flex:none;width:72px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:28px;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+    .cd-b{position:relative;flex:none;width:76px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:28px;background:var(--car-fill);color:var(--ink);transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
     .cd-b .ic{width:30px;height:30px;stroke-width:1.5}
-    .cd-b small{font-size:13px;line-height:15px;color:var(--quiet);white-space:nowrap;transition:color .2s}
+    .cd-b small{font-size:15px;line-height:17px;color:var(--quiet);white-space:nowrap;transition:color .2s}
     .cd-b .cd-i{display:grid;place-items:center;height:32px;font-size:18px;font-weight:700;letter-spacing:.02em}
     .cd-b:hover{background:var(--car-fill2)}.cd-b:active{transform:scale(.94)}
     .cd-b:focus-visible,.cq:focus-visible,.kp-t:focus-visible,.cn-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     .cd-b.on{background:var(--ink);color:var(--car-bg)}.cd-b.on small{color:inherit;opacity:.75}
     .cd-b.heat.on{background:var(--car-heat);color:var(--car-on-heat)}
     .cd-b.cool.on{background:var(--car-blue);color:#06182e}
-    .cd-seat{width:84px}
+    .cd-seat{width:80px}
     .cd-seat .ic{width:36px;height:36px}
     .cd-seat .lv{display:flex;gap:4px;height:15px;align-items:center}
     .cd-seat .lv i{width:14px;height:5px;border-radius:3px;background:currentColor;opacity:.2;transition:opacity .2s}.cd-seat .lv i.on{opacity:1}
     .cd-sep{flex:none;width:1px;height:48px;background:var(--car-fill2);margin:0 4px}
 
-    html.ff-car .car-side{display:flex;flex-direction:column;gap:16px;grid-area:2/2;min-height:0;z-index:2}
+    html.ff-car .car-side{display:flex;flex-direction:column;gap:16px;grid-area:2/3/6/4;min-height:0;z-index:2}
     html.ff-car .car-media{flex:none;height:224px;display:flex;flex-direction:column;padding:16px 20px 20px;border-radius:36px}
     .cm-top{display:flex;align-items:center;gap:18px;height:96px;flex:none;width:100%;border:0;background:none;color:var(--ink);text-align:left}
     .cm-cv{width:96px;height:96px;flex:none}.cm-cv .cover{width:100%;height:100%;border-radius:24px}
@@ -1550,11 +1564,13 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .cm-ctl .cm-pp{flex:1.5;background:var(--ink);color:var(--car-bg)}.cm-ctl .cm-pp:hover{background:var(--ink);filter:brightness(1.1)}
 
     html.ff-car .car-q{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
-    html.ff-car .cq{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px;border-radius:32px;color:var(--ink);text-align:left;transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    html.ff-car .cq{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px;border-radius:32px;color:var(--ink);text-align:left;transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
     .cq>*{position:relative}
+    .cq-top{display:flex;align-self:stretch;justify-content:space-between;align-items:flex-start}
+    .cq .hint{display:grid;place-items:center;width:28px;height:28px;color:var(--quiet);opacity:.7}.cq .hint .ic{width:24px;height:24px}.cq.on .hint,.cq.holding .hint{color:inherit}
     .cq .ic{width:36px;height:36px;stroke-width:1.5;color:var(--quiet);transition:color .2s}
-    .cq b{display:block;font-size:18px;line-height:22px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-    .cq small{display:block;margin-top:2px;font-size:14px;line-height:18px;color:var(--quiet);white-space:nowrap;transition:color .2s}
+    .cq b{display:block;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+    .cq small{display:block;margin-top:2px;font-size:15px;line-height:18px;color:var(--quiet);white-space:nowrap;transition:color .2s}
     .cq:active{transform:scale(.97)}
     html.ff-car .cq.on{background:var(--ink);color:var(--car-bg)}.cq.on .ic,.cq.on small{color:inherit;opacity:.8}
     html.ff-car .cq.heat.on{background:var(--car-heat);color:var(--car-on-heat);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1567,9 +1583,9 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car.car-ctl-open .car-ctl{transform:none;pointer-events:auto;transition:transform .3s cubic-bezier(.2,1,.32,1)}
     .kp-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 12px 0 32px}
     .kp-h h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}
-    .kp-x{width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink)}.kp-x .ic{width:24px;height:24px}
+    .kp-x{width:64px;height:64px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink)}.kp-x .ic{width:24px;height:24px}
     .kp-tabs{flex:none;display:flex;gap:4px;margin:0 28px 16px;padding:4px;border-radius:32px;background:var(--car-tile)}
-    .kp-tab{flex:1;height:52px;min-width:0;border:0;border-radius:28px;background:transparent;color:var(--quiet);font-size:17px;font-weight:500;white-space:nowrap;transition:background-color .25s,color .25s,transform .12s}
+    .kp-tab{flex:1;height:64px;min-width:0;border:0;border-radius:28px;background:transparent;color:var(--quiet);font-size:17px;font-weight:500;white-space:nowrap;transition:background-color .25s,color .25s,transform .12s}
     .kp-tab:hover{color:var(--ink)}.kp-tab:active{transform:scale(.97)}
     .kp-tab.on{background:var(--ink);color:var(--car-bg)}
     .kp-body{flex:1;min-height:0;overflow:auto;padding:0 28px 28px;scrollbar-width:none}.kp-body::-webkit-scrollbar{display:none}
@@ -1581,7 +1597,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .kp-card{padding:18px 22px;border-radius:32px;background:var(--car-tile);margin-bottom:12px}.kp-two .kp-card{margin:0}
     .kp-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
     .kp-card h3{margin:0;font-size:15px;line-height:20px;font-weight:500;color:var(--quiet)}
-    .kp-pill{height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--car-fill);color:var(--ink);font-size:16px;font-weight:600;transition:background-color .2s,color .2s,transform .12s}
+    .kp-pill{height:56px;padding:0 24px;border:0;border-radius:28px;background:var(--car-fill);color:var(--ink);font-size:16px;font-weight:600;transition:background-color .2s,color .2s,transform .12s}
     .kp-pill:active{transform:scale(.95)}.kp-pill.on{background:var(--ink);color:var(--car-bg)}
     .kp-lbl{margin:16px 0 4px;font-size:14px;line-height:18px;color:var(--quiet)}
     .zr{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
@@ -1601,7 +1617,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .kp-t.xl{height:132px;padding:18px 20px}.kp-t.xl .ic{width:40px;height:40px}.kp-t.xl b{font-size:19px;line-height:23px}.kp-t.xl small{font-size:14px;line-height:18px;margin-top:2px}
     .sh{display:flex;align-items:center;gap:16px;margin-bottom:16px}.sh .ic{width:56px;height:56px;stroke-width:1.2;color:var(--quiet);flex:none}.sh b{display:block;font-size:26px;line-height:30px;font-weight:600;letter-spacing:-.02em}
     .lvls{display:flex;gap:6px}
-    .lvls button{flex:1;height:60px;border:0;border-radius:20px;background:var(--car-fill);color:var(--ink);font-size:18px;font-weight:600;transition:background-color .2s,color .2s,transform .12s}.lvls button:active{transform:scale(.95)}.lvls button:hover{background:var(--car-fill2)}
+    .lvls button{flex:1;height:76px;border:0;border-radius:20px;background:var(--car-fill);color:var(--ink);font-size:18px;font-weight:600;transition:background-color .2s,color .2s,transform .12s}.lvls button:active{transform:scale(.95)}.lvls button:hover{background:var(--car-fill2)}
     .lvls button.on{background:var(--ink);color:var(--car-bg)}
     .lvls .l1.on{background:#ffc58a;color:#2b1700}.lvls .l2.on{background:#ff9a3d;color:#2b1700}.lvls .l3.on{background:#ff6a1f;color:#fff}
     .amb-prev{position:relative;height:132px;margin-bottom:16px;border-radius:24px;overflow:hidden;background:var(--car-fill);display:grid;place-items:center;color:var(--quiet)}
@@ -1609,7 +1625,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .ap-glow{position:absolute;left:8%;right:8%;bottom:-40px;height:110px;border-radius:50%;background:var(--amb,#5aa9ff);filter:blur(34px);opacity:var(--ambo,.7);transition:opacity .3s}
     .sl.amb .sl-k{background:var(--amb)}
     .hues{display:flex;gap:10px;margin-top:16px}
-    .hues button{flex:1;height:52px;border:0;border-radius:26px;background:hsl(var(--h) 90% 58%);transition:transform .12s cubic-bezier(.2,1.2,.32,1),box-shadow .2s}
+    .hues button{flex:1;height:76px;border:0;border-radius:38px;background:hsl(var(--h) 90% 58%);transition:transform .12s cubic-bezier(.2,1.2,.32,1),box-shadow .2s}
     .hues button:active{transform:scale(.92)}.hues button.on{box-shadow:0 0 0 3px var(--car-tile),0 0 0 6px var(--ink)}
     .kp-win{display:flex;align-items:flex-end;gap:14px;height:132px;padding:16px;border:0;border-radius:28px;background:var(--car-tile);color:var(--ink);text-align:left;transition:transform .12s,background-color .2s}
     .kp-win:hover{background:var(--car-hi)}.kp-win:active{transform:scale(.97)}
@@ -1619,11 +1635,11 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .kp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 12px}
     .kp-row>span{font-size:18px;font-weight:500}
     .kp-seg{display:flex;gap:4px;padding:4px;border-radius:32px;background:var(--car-tile)}
-    .kp-seg button{min-width:60px;height:56px;padding:0 18px;border:0;border-radius:28px;background:transparent;color:var(--ink);font-size:17px;font-weight:500;transition:background-color .25s,color .25s}
+    .kp-seg button{min-width:76px;height:64px;padding:0 18px;border:0;border-radius:28px;background:transparent;color:var(--ink);font-size:17px;font-weight:500;transition:background-color .25s,color .25s}
     .kp-seg button:hover{background:var(--car-hi)}
     .kp-seg button.on{background:var(--ink);color:var(--car-bg)}
 
-    html.ff-car .os.view-space .mstack{display:block;inset:64px 24px 20px 112px;padding:0 0 24px}
+    html.ff-car .os.view-space .mstack{display:block;inset:64px 24px 20px 124px;padding:0 0 24px}
     html.ff-car .st-head{margin:0;padding:0;min-height:72px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car .st-head .st-t{font-size:32px;font-weight:600;letter-spacing:-.02em}
     html.ff-car .st-head .plan-strip{font-size:18px;line-height:26px}
@@ -1670,7 +1686,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .notif-list{padding:4px 20px 20px 20px}
     html.ff-car .notif-item{padding:20px}
     html.ff-car .notif-item button:not(.notif-x){min-height:48px;padding:0 22px;font-size:16px}
-    html.ff-car .car-x{display:grid;place-items:center;position:absolute;z-index:6;top:12px;right:12px;width:56px;height:56px;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink)}
+    html.ff-car .car-x{display:grid;place-items:center;position:absolute;z-index:6;top:12px;right:12px;width:64px;height:64px;border:0;border-radius:50%;background:var(--car-fill);color:var(--ink)}
     html.ff-car .car-x .ic{width:24px;height:24px}
     html.ff-car .car-x:hover{background:var(--car-fill2)}
     html.ff-car .os:not(.view-space) .car-x{display:none}
@@ -1719,7 +1735,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       <div class="home-apps" id="homeApps"></div>
       <div class="blueprints" id="blueprints"></div>
       <div class="home-spaces" id="homeSpaces"></div>
-      <div class="car-map" id="carMap"><svg class="cm-svg" id="cmSvg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="cn-man" id="carMan"></div><div class="cn-bar" id="carBar"></div></div>
+      <div class="car-map" id="carMap"><svg class="cm-svg" id="cmSvg" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="cm-tools" id="carTools"></div></div>
+      <div class="cn-man" id="carMan"></div><div class="cn-eta" id="carEta"></div><div class="cn-chips" id="carChips"></div>
       <div class="car-side"><div class="car-media" id="carMedia"></div><div class="car-q" id="carQuick"></div></div>
       <div class="car-dock" id="carDock" role="toolbar"><div class="tc" id="tcL"></div><div class="cd-tog" id="carTog"></div><div class="tc" id="tcR"></div></div>
       <button class="timeline-hint" id="timelineHint"></button>
@@ -4921,7 +4938,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
        stay in the dock; quick vehicle actions sit beside the music (doors and trunk need a hold); the intent line is the destination field with an orb and
        also understands "make it warmer"; the OS adds one reason at a time. Motion borrowed from the UI Lab studies: Detent Dial, Rubber Dock, Hold Button,
        Rolling Counter, Morph Island, Thinking Orbs ── */
-    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,manOpen:false,
+    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,z:0,ov:false,autoTheme:0,
       v:{tL:21,tR:21,sL:0,sR:0,wheel:0,defrost:0,rear:0,recirc:0,ac:1,auto:1,fan:3,sync:0,mirror:0,mass:0,win:[0,0,0,0],lock:1,trunk:0,fold:0,amb:1,hue:215,bri:70,lights:1,fog:0,mode:1,pre:0},tab:"climate"};
     function carOn(){return FF.dev==="car"}
     const carFmt=n=>String(n).replace(".",LANG==="ru"?",":".");
@@ -4952,6 +4969,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       holdr:`<circle cx="12" cy="12" r="8.5" stroke-dasharray="2.2 3.4"/><circle cx="12" cy="12" r="2"/>`,
       left:`<path d="M8 20v-7a3 3 0 0 1 3-3h8M15 6l4 4-4 4" transform="translate(24 0) scale(-1 1)"/>`,
       right:`<path d="M8 20v-7a3 3 0 0 1 3-3h8M15 6l4 4-4 4"/>`,
+      route:`<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 16v-3a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3V8"/>`,
       end:`<path d="M6 20.5V4M6 5.5h11l-2.4 3.6L17 12.7H6"/>`,
       minus:`<path d="M6 12h12"/>`,plus:`<path d="M6 12h12M12 6v12"/>`
     };
@@ -4999,38 +5017,49 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       return{d,f,eta:Math.max(1,Math.ceil(d.min*left)),km:d.km*left,arr:timeStr(new Date(Date.now()+Math.ceil(d.min*left)*60000))};
     }
     function carMapSvg(P){
-      const dst=CAR_RT.at(-1),maj=[300,460,620,780,940,1060,1220,1400].map(x=>`M${x} -40V840`).concat([140,240,320,420,500,690].map(y=>`M-40 ${y}H1640`)),
-        min=[380,700,1000,1300].map(x=>`M${x} -40V840`).concat([190,370,600,760].map(y=>`M-40 ${y}H1640`));
-      return `<rect width="1600" height="800" fill="var(--m-block)"/>
-        <path d="M-60 610C140 560 260 660 380 760S560 900 700 880" fill="none" stroke="var(--water)" stroke-width="70" stroke-linecap="round"/>
-        <rect x="474" y="334" width="124" height="68" rx="14" fill="var(--park)"/><rect x="800" y="440" width="132" height="44" rx="12" fill="var(--park)"/><rect x="1080" y="344" width="100" height="62" rx="12" fill="var(--park)"/><rect x="330" y="200" width="110" height="74" rx="14" fill="var(--park)"/>
+      const dst=CAR_RT.at(-1),xs=[300,460,620,780,940,1060,1220,1400],ys=[140,240,320,420,500,690],mx=[380,700,1000,1300],my=[190,370,600,760],
+        maj=xs.map(x=>`M${x} -700V1500`).concat(ys.map(y=>`M-700 ${y}H2300`)),min=mx.map(x=>`M${x} -700V1500`).concat(my.map(y=>`M-700 ${y}H2300`));
+      return `<g id="cmWorld"><rect x="-800" y="-800" width="3200" height="2600" fill="var(--m-block)"/>
+        <path d="M-300 610C140 560 260 660 380 760S560 900 700 880S900 1100 1000 1300" fill="none" stroke="var(--water)" stroke-width="70" stroke-linecap="round"/>
+        <rect x="474" y="334" width="124" height="68" rx="14" fill="var(--park)"/><rect x="800" y="440" width="132" height="44" rx="12" fill="var(--park)"/><rect x="1080" y="344" width="100" height="62" rx="12" fill="var(--park)"/><rect x="330" y="200" width="110" height="74" rx="14" fill="var(--park)"/><rect x="1240" y="520" width="120" height="70" rx="14" fill="var(--park)"/><rect x="540" y="-120" width="130" height="80" rx="14" fill="var(--park)"/>
         <path d="M960 450c40-18 90-4 96 22s-40 46-84 38-52-44-12-60z" fill="var(--water)"/>
-        <g fill="none" stroke="var(--m-street)" stroke-linecap="round"><path d="M-60 800 760 -60M1000 -60 1700 700" stroke-width="20"/>${min.map(d=>`<path d="${d}" stroke-width="8"/>`).join("")}${maj.map(d=>`<path d="${d}" stroke-width="16"/>`).join("")}</g>
+        <g fill="none" stroke="var(--m-street)" stroke-linecap="round"><path d="M-400 1100 900 -200M1000 -200 1900 900" stroke-width="20"/>${min.map(d=>`<path d="${d}" stroke-width="8"/>`).join("")}${maj.map(d=>`<path d="${d}" stroke-width="16"/>`).join("")}</g>
         <path id="cmPath" d="${CAR_D}" fill="none" stroke="var(--accent)" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
         <path id="cmR1" d="${CAR_D}" fill="none" stroke="var(--m-street)" stroke-width="24" stroke-linecap="round"/>
         <path id="cmR2" d="${CAR_D}" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round"/>
         <g transform="translate(${dst[0]} ${dst[1]})"><circle r="22" fill="var(--accent)" opacity=".2"/><circle r="13" fill="var(--accent)"/><circle r="5" fill="#fff"/><text x="0" y="-30" text-anchor="middle">${esc(P.d.name)}</text></g>
-        <g class="cm-me" id="cmMe"><circle r="28" fill="var(--accent)" opacity=".16"/><circle r="16" fill="var(--accent)" stroke="#fff" stroke-width="3.5"/><path d="M0-7.5 6.5 5.5 0 3-6.5 5.5z" fill="#fff"/></g>`;
+        <g class="cm-me" id="cmMe"><circle r="28" fill="var(--accent)" opacity=".16"/><circle r="16" fill="var(--accent)" stroke="#fff" stroke-width="3.5"/><path d="M0-7.5 6.5 5.5 0 3-6.5 5.5z" fill="#fff"/></g></g>`;
     }
+    const CAR_Z=[.7,.9,1.1,1.4];
     function carMapUpdate(P){
-      const path=$("#cmPath"),me=$("#cmMe");if(!path||!me||!path.getTotalLength)return;
+      const path=$("#cmPath"),me=$("#cmMe"),w=$("#cmWorld"),map=$("#carMap");if(!path||!me||!w||!path.getTotalLength)return;
       const L=path.getTotalLength(),s=Math.min(P.f,.9995)*L,a=path.getPointAtLength(s),b=path.getPointAtLength(Math.min(L,s+3)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
       me.style.transform=`translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${ang.toFixed(0)}deg)`;
       const da=`0 ${s.toFixed(1)} ${(L-s).toFixed(1)} ${L.toFixed(1)}`;$("#cmR1").setAttribute("stroke-dasharray",da);$("#cmR2").setAttribute("stroke-dasharray",da);
+      const W=map.clientWidth||680,H=map.clientHeight||560,sv=$("#cmSvg");sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
+      const z=CAR.ov?.95:CAR_Z[CAR.z],fx=CAR.ov?840:a.x,fy=CAR.ov?370:a.y,cx=CAR.ov?W/2:W*.3,cy=CAR.ov?H/2:H*.72;
+      w.style.transform=`translate(${(cx-fx*z).toFixed(1)}px,${(cy-fy*z).toFixed(1)}px) scale(${z})`;
+    }
+    function carToolsHTML(){
+      const b=(k,i,l,on,dis)=>`<button type="button" data-mt="${k}" class="${on?"on":""}" aria-label="${esc(l)}"${dis?" disabled":""}>${civ(CI[i],1.8)}</button>`;
+      return b("in","plus",T("Zoom in","Приблизить"),false,CAR.z>=CAR_Z.length-1||CAR.ov)+b("out","minus",T("Zoom out","Отдалить"),false,CAR.z<=0||CAR.ov)+b("ov","route",T("Whole route","Весь маршрут"),CAR.ov);
     }
     function carManHTML(P){
       const i=carSegI(P.f),turn=carTurn(i),m=Math.max(10,Math.round((CAR_SEG[i].f1-P.f)*P.d.km*1000/10)*10),km=P.d.km*1000,
         fm=v=>v>=1000?`${carFmt((v/1000).toFixed(1))} ${T("km","км")}`:`${v} ${T("m","м")}`,
         dist=m>=1000?`${carFmt((m/1000).toFixed(1))}<small>${esc(T("km","км"))}</small>`:`${m}<small>${esc(T("m","м"))}</small>`,
         name=j=>CAR_ST()[j+1]||T(`Arrive: ${P.d.name}`,`Прибытие: ${P.d.name}`),
-        steps=[1,2,3].map(n=>i+n).filter(j=>j<CAR_SEG.length).map(j=>`<div class="cn-st">${civ(CI[carTurn(j)])}<span>${esc(name(j))}</span><em>${esc(fm(Math.round((CAR_SEG[j].f1-P.f)*km/10)*10))}</em></div>`).join("");
+        steps=[1,2].map(n=>i+n).filter(j=>j<CAR_SEG.length).map(j=>`<div class="cn-st">${civ(CI[carTurn(j)])}<span>${esc(name(j))}</span><em>${esc(fm(Math.round((CAR_SEG[j].f1-P.f)*km/10)*10))}</em></div>`).join("");
       return `<div class="cn-head"><span class="cn-ar">${civ(CI[turn],2)}</span><div class="cn-t"><b>${dist}</b><span>${esc(turn==="end"?T(`Arrive: ${P.d.name}`,`Прибытие: ${P.d.name}`):T(`onto ${name(i)}`,`на ${name(i)}`))}</span></div></div><div class="cn-steps">${steps}</div>`;
     }
-    function carBarHTML(P){
-      const sp=50+Math.round(7*Math.sin(CAR.tick/5)),chip=(k,ic,l)=>`<button type="button" class="cn-chip${CAR.dest===k?" on":""}" data-cc="${k}">${civ(CI[ic])}<span>${esc(l)}</span></button>`;
-      return `<div class="cn-spd"><b>${sp}</b><small>${esc(T("km/h","км/ч"))}</small><i>60</i></div>
-        <div class="cn-chips">${chip("home","home",T("Home","Домой"))}${chip("gas","gas",T("Fuel","АЗС"))}${chip("coffee","coffee",T("Coffee","Кофе"))}</div>
-        <button type="button" class="cn-eta" data-cc="cal-open" aria-label="${esc(T("Route details","О маршруте"))}"><b>${P.arr}</b><span><em>${P.eta} ${esc(T("min","мин"))}</em>${carFmt(P.km.toFixed(1))} ${esc(T("km","км"))}</span></button>`;
+    const carSoon=P=>{const i=carSegI(P.f);return carTurn(i)!=="end"&&(CAR_SEG[i].f1-P.f)*P.d.km*1000<150};
+    function carEtaHTML(P){
+      const sp=50+Math.round(7*Math.sin(CAR.tick/5));
+      return `<div class="cn-spd"><b>${sp}</b><small>${esc(T("km/h","км/ч"))}</small><i>60</i></div><div class="cn-eb"><b>${P.arr}</b><span>${P.eta} ${esc(T("min","мин"))} · ${carFmt(P.km.toFixed(1))} ${esc(T("km","км"))}</span></div>`;
+    }
+    function carChipsHTML(){
+      const chip=(k,ic,l)=>`<button type="button" class="cn-chip${CAR.dest===k?" on":""}" data-cc="${k}">${civ(CI[ic])}<span>${esc(l)}</span></button>`;
+      return chip("home","home",T("Home","Домой"))+chip("gas","gas",T("Fuel","АЗС"))+chip("coffee","coffee",T("Coffee","Кофе"));
     }
     function carMediaHTML(){
       const m=carPlayer();if(!m)return "";
@@ -5049,11 +5078,11 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         `<i class="cd-sep"></i>`+cdSeat("sR",v.sR,T("Passenger seat heating","Подогрев сиденья пассажира"));
     }
     function carQuickHTML(){
-      const v=CAR.v,q=(k,i,l,s,on,o={})=>`<button type="button" class="cq${on?" on":""}${o.heat?" heat":""}"${o.hold?" data-hold":""} data-cd="${k}" aria-pressed="${!!on}">${o.hold?`<i class="hold"></i>`:""}<span class="cq-top">${civ(CI[i],1.5)}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span></button>`;
-      return q("pre","temp",T("Warm up","Прогрев"),v.pre?T("On · 22°","Идёт · 22°"):T("Cabin, seats","Салон, сиденья"),v.pre,{heat:1})+
+      const v=CAR.v,q=(k,i,l,s,on,o={})=>`<button type="button" class="cq${on?" on":""}${o.heat?" heat":""}"${o.hold?" data-hold":""} data-cd="${k}" aria-pressed="${!!on}">${o.hold?`<i class="hold"></i>`:""}<span class="cq-top">${civ(CI[i],1.5)}${o.hold?`<em class="hint" title="${esc(T("Hold to confirm","Удерживайте"))}">${civ(CI.holdr,1.6)}</em>`:""}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span></button>`;
+      return q("pre","temp",T("Warm up","Прогрев"),v.pre?T("On · 22°","Идёт · 22°"):T("Cabin 22°","Салон 22°"),v.pre,{heat:1})+
         q("vent","window",T("Air out","Проветрить"),carWinOpen()?T("Ajar","Приоткрыты"):T("Closed","Закрыты"),carWinOpen())+
-        q("lock",v.lock?"lock":"unlock",T("Doors","Двери"),(v.lock?T("Locked","Закрыты"):T("Open","Открыты"))+" · "+T("hold","удерж."),!v.lock,{hold:1})+
-        q("trunk","trunk",T("Trunk","Багажник"),(v.trunk?T("Open","Открыт"):T("Closed","Закрыт"))+" · "+T("hold","удерж."),v.trunk,{hold:1})+
+        q("lock",v.lock?"lock":"unlock",T("Doors","Двери"),v.lock?T("Locked","Закрыты"):T("Open","Открыты"),!v.lock,{hold:1})+
+        q("trunk","trunk",T("Trunk","Багажник"),v.trunk?T("Open","Открыт"):T("Closed","Закрыт"),v.trunk,{hold:1})+
         q("mode","gauge",T("Drive mode","Режим"),[T("Eco","Эко"),T("Comfort","Комфорт"),T("Sport","Спорт")][v.mode],false)+
         q("more","more",T("All controls","Все функции"),T("Climate, light","Климат, свет"),CAR.ctl);
     }
@@ -5086,7 +5115,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         body=`<div class="kp-grid">${wnm.map((n,i)=>`<button type="button" class="kp-win" data-cd="win" data-a="${i}"><span class="wb"><i style="height:${[0,45,100][v.win[i]]}%"></i></span><span><b>${esc(n)}</b><small>${esc(wn[v.win[i]])}</small></span></button>`).join("")}</div>
           <div class="kp-grid g3">${t("lock",undefined,T("Doors","Двери"),civ(v.lock?CI.lock:CI.unlock),!v.lock,v.lock?T("Locked","Закрыты"):T("Unlocked","Открыты"),"xl")}${t("trunk",undefined,T("Trunk","Багажник"),civ(CI.trunk),v.trunk,v.trunk?T("Open","Открыт"):T("Closed","Закрыт"),"xl")}${t("fold",undefined,T("Fold mirrors","Сложить зеркала"),civ(CI.fold),v.fold,"","xl")}</div>`}
       else body=`<div class="kp-grid g3">${[[T("Eco","Эко"),T("Smooth, saves charge","Плавно, экономит заряд")],[T("Comfort","Комфорт"),T("Balanced","Сбалансированно")],[T("Sport","Спорт"),T("Sharper response","Отзывчивее")]].map(([n,d],i)=>t("mode",i,n,civ(CI.gauge),v.mode===i,d,"xl")).join("")}</div>
-        <div class="kp-grid g2">${t("theme","day",T("Day","День"),civ(CI.sun),!night,T("Light display","Светлый экран"),"xl")}${t("theme","night",T("Night","Ночь"),civ(CI.moon),night,T("Dark display","Тёмный экран"),"xl")}</div>`;
+        <div class="kp-grid g3">${t("theme","day",T("Day","День"),civ(CI.sun),!night&&!CAR.autoTheme,T("Light display","Светлый экран"),"xl")}${t("theme","night",T("Night","Ночь"),civ(CI.moon),night&&!CAR.autoTheme,T("Dark display","Тёмный экран"),"xl")}${t("theme","auto",T("Auto","Авто"),civ(CI.gauge),CAR.autoTheme,T("By time of day","По времени суток"),"xl")}</div>`;
       return `<header class="kp-h"><h2>${esc(T("Car","Автомобиль"))}</h2><button type="button" class="kp-x" data-cd="more" aria-label="${esc(T("Close","Закрыть"))}">${ic("x")}</button></header>
         <nav class="kp-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" class="kp-tab${tab===k?" on":""}" data-cd="tab" data-a="${k}">${esc(l)}</button>`).join("")}</nav>
         <div class="kp-body">${body}</div>`;
@@ -5173,14 +5202,18 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       const i=CAR.rot%all.length;all.forEach((el,k)=>el.classList.toggle("car-on",k===i));
     }
     function carThemeBtn(){const b=$("#carTheme");if(b)b.innerHTML=civ(document.body.classList.contains("night")?CI.sun:CI.moon)}
+    function carNavRender(P){
+      const soon=carSoon(P);morphHTML($("#carMan"),carManHTML(P));morphHTML($("#carEta"),carEtaHTML(P));morphHTML($("#carChips"),carChipsHTML());morphHTML($("#carTools"),carToolsHTML());
+      $("#carMan").classList.toggle("soon",soon);document.documentElement.classList.toggle("car-soon",soon);
+    }
+    function carAutoTheme(){const h=new Date().getHours();setNight(h>=19||h<7)}
     function renderCar(){
       if(!carOn())return;
       const P=carProg(),sig=P.d.name+"|"+LANG;
       if(!CAR.tcs){CAR.tcs={L:carTC($("#tcL"),"tL"),R:carTC($("#tcR"),"tR")}}
       if(CAR.svgSig!==sig){$("#cmSvg").innerHTML=carMapSvg(P);CAR.svgSig=sig}
       carMapUpdate(P);
-      morphHTML($("#carMan"),carManHTML(P));
-      morphHTML($("#carBar"),carBarHTML(P));
+      carNavRender(P);
       morphHTML($("#carMedia"),carMediaHTML());
       carRefresh();carSig();carThemeBtn();
       CAR.tcs.L.label();CAR.tcs.R.label();
@@ -5198,10 +5231,10 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       if(!carOn())return;
       CAR.tick++;
       const P=carProg();carMapUpdate(P);
-      if(CAR.tick%2===0){morphHTML($("#carMan"),carManHTML(P));morphHTML($("#carBar"),carBarHTML(P))}
+      if(CAR.tick%2===0)carNavRender(P);
+      if(CAR.autoTheme&&CAR.tick%60===0)carAutoTheme();
       const m=carPlayer(),box=$("#carMedia");
       if(m&&box){const d=m.data,dur=secs(d.tracks[d.track][2]),f=box.querySelector(".cm-fill");if(f)f.style.width=d.t/dur*100+"%"}
-      if(CAR.tick%24===0&&!$("#blueprints").matches(":hover,:focus-within")){CAR.rot++;carSig()}
     }
     function carMedia(act){
       const m=carPlayer();if(!m)return;const d=m.data,n=d.tracks.length;
@@ -5233,7 +5266,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
         case"pre":
           if(!v.pre){v.pre=1;v.tL=v.tR=22;v.sL=v.sR=2;v.wheel=1;v.defrost=1;v.ac=0;v.auto=1;showToast(T("Warming up: 22°, seats, wheel and glass","Прогреваю: 22°, сиденья, руль и стёкла"))}
           else{v.pre=0;v.sL=v.sR=0;v.wheel=0;v.defrost=0;showToast(T("Warm-up off","Прогрев выключен"))}break;
-        case"theme":setNight(a==="night");renderCar();return;
+        case"theme":CAR.autoTheme=a==="auto"?1:0;if(a==="auto")carAutoTheme();else setNight(a==="night");renderCar();return;
         case"more":carCtl();return;
       }
       carRefresh();
@@ -5288,11 +5321,16 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     const carAct=e=>{const b=e.target.closest("[data-cd]");if(!b)return;if(b.hasAttribute("data-hold")&&e.detail!==0)return;carDo(b.dataset.cd,b.dataset.a)};
     ["#carTog","#carQuick","#carCtl"].forEach(s=>$(s).addEventListener("click",carAct));
     $("#carMedia").addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(!b)return;if(b.dataset.cm==="open"){CAR.ctl=false;carRefresh();enterSpace("music")}else carMedia(b.dataset.cm)});
-    $("#carBar").addEventListener("click",e=>{const b=e.target.closest("[data-cc]");if(!b)return;if(b.dataset.cc==="cal-open")enterSpace("calendar");else carRoute(b.dataset.cc,true)});
-    $("#carMan").addEventListener("click",()=>{CAR.manOpen=!CAR.manOpen;$("#carMan").classList.toggle("open",CAR.manOpen)});
+    $("#carChips").addEventListener("click",e=>{const b=e.target.closest("[data-cc]");if(b)carRoute(b.dataset.cc,true)});
+    $("#carTools").addEventListener("click",e=>{
+      const b=e.target.closest("[data-mt]");if(!b||b.disabled)return;const k=b.dataset.mt;
+      if(k==="in")CAR.z=Math.min(CAR_Z.length-1,CAR.z+1);else if(k==="out")CAR.z=Math.max(0,CAR.z-1);else CAR.ov=!CAR.ov;
+      carMapUpdate(carProg());morphHTML($("#carTools"),carToolsHTML());
+    });
+    new ResizeObserver(()=>{if(carOn())carMapUpdate(carProg())}).observe($("#carMap"));
     $("#carOrb").addEventListener("click",()=>{orbSay("listen",2400);openVoice()});
     $("#carOrb").setAttribute("aria-label",T("Voice","Голос"));
-    $("#carTheme").addEventListener("click",()=>{setNight(!document.body.classList.contains("night"));renderCar()});
+    $("#carTheme").addEventListener("click",()=>{CAR.autoTheme=0;setNight(!document.body.classList.contains("night"));renderCar()});
     $("#carTheme").setAttribute("aria-label",T("Day or night display","День или ночь"));
     $("#carX").addEventListener("click",()=>setSheet(false));
     $("#carX").setAttribute("aria-label",T("Close","Закрыть"));$("#carX").innerHTML=ic("x");
