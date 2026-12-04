@@ -1035,11 +1035,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .voice{position:fixed;z-index:80;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:72px 24px 48px;background:rgba(236,236,236,.72);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
     body.night .voice{background:rgba(16,16,16,.72)}
     .voice.on{opacity:1;pointer-events:auto}
-    .voice-orb{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--accent) 42%,transparent 70%);box-shadow:0 0 0 10px var(--accent-soft);animation:orb 1.6s var(--ease) infinite}
-    .voice.thinking .voice-orb{animation:orb 0.7s linear infinite}
-    .voice.answering .voice-orb{animation:none;transform:scale(.92)}
-    .voice.waiting .voice-orb{animation:none;box-shadow:0 0 0 10px rgba(226,59,59,.15)}
-    @keyframes orb{50%{transform:scale(1.06);box-shadow:0 0 0 18px var(--accent-soft)}}
+    .voice-orb{width:96px;height:96px;display:block;border-radius:0;background:none;box-shadow:none;animation:none}
     .voice-state{font-size:13px;color:var(--quiet)}
     .voice-line{margin:0;max-width:640px;min-height:44px;font-size:26px;font-weight:400;letter-spacing:-.03em;text-align:center}
     .voice-chip{border:0;border-radius:999px;background:var(--paper);padding:8px 16px;box-shadow:0 8px 24px -12px rgba(0,0,0,.3);font-size:13px}
@@ -1692,6 +1688,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .sys-win{zoom:1.25}
     html.ff-car .cc{zoom:1.25;top:68px;right:20px;width:320px;box-shadow:none;border:1px solid var(--car-line)}
     html.ff-car .voice{zoom:1.3}
+    html.ff-car .voice-chip{background:var(--car-tile);border:1px solid var(--car-line);box-shadow:none}
     html.ff-car .switcher{padding:80px 40px 24px}
     html.ff-car .sw-card{min-height:200px;padding:20px 24px;border-radius:32px;box-shadow:none}
     html.ff-car .sheet-card{zoom:1.25}
@@ -5155,25 +5152,89 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       carKick();
     }
 
-    /* Thinking Orbs: a dotted sphere is the assistant. It turns slowly, listens when you type, thinks when the car is acting on a command */
-    const ORB={pts:(()=>{const a=[],N=240;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.399963;a.push([Math.cos(th)*r,y,Math.sin(th)*r])}return a})(),t:0,mode:"idle",until:0,amp:cS(0,180,16)};
+    /* UI Lab #42 (Thinking Orbs): exact 4-mode dotted 3D canvas engine — searching (globe), breathing/thinking (ring), solving (rubik), listening (wave) */
+    const LAB_ORB=(()=>{
+      const hD=(a,b)=>{const h=Math.sin(a*12.9898+b*78.233)*43758.5453;return h-Math.floor(h)};
+      const aDel=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+      const rSc=(s,p)=>Math.pow(s/300,p);
+      const mkP=(yaw,tilt,cx,cy,sc)=>{const st=Math.sin(tilt),ct=Math.cos(tilt),sy=Math.sin(yaw),cw=Math.cos(yaw);return(x,y,z)=>{const x1=x*cw+z*sy,z1=-x*sy+z*cw,y1=y*ct-z1*st,z2=y*st+z1*ct;return[cx+x1*sc,cy-y1*sc,z2]}};
+      const mvCache=new Map(),getMoves=n=>{if(mvCache.has(n))return mvCache.get(n);const m=[];for(let i=0;i<n;i++){const ax=Math.min(2,Math.floor(hD(i,2.3)*3)),lo=-1+.5*Math.min(3,Math.floor(hD(i,5.9)*4)),dir=hD(i,7.7)<.5?1:-1;m.push([ax,lo,lo+.5,dir*Math.PI/2])}mvCache.set(n,m);return m};
+      const BASE={
+        globe:{latRings:17,lonDensity:44,rBase:.6,rDepth:1.7,rBoost:1,inkFar:.62,inkSpan:.54,rsPow:.6,rMin:.3},
+        rubik:{latRings:15,lonDensity:40,moveCount:14,rBase:.6,rDepth:1.7,rActive:.3,inkFar:.62,inkSpan:.54,rsPow:.6,rMin:.3},
+        wave:{rings:15,lonDensity:40,rBase:.6,rDepth:1.7,rsPow:.6,rMin:.3},
+        ring:{lanes:5,segs:88,faceOn:1,rBase:1.1,rDepth:1.7,rsPow:.6,rMin:.3}
+      };
+      const MAP={searching:"globe",breathing:"ring",solving:"rubik",listening:"wave"};
+      const PRE={
+        globe:{64:{sp:2.015,cnt:.42,sz:1.15,ex:{scanMul:4.08,dimBase:.45}},32:{sp:2.3803,cnt:.1839,sz:1.4769,ex:{scanMul:4.2301,dimBase:.45}}},
+        rubik:{64:{sp:1.82,cnt:.35,sz:1.05},32:{sp:1.8964,cnt:.1537,sz:1.4951}},
+        wave:{64:{sp:4.388,cnt:.341,sz:1},32:{sp:4.1512,cnt:.169,sz:1.3232}},
+        ring:{64:{sp:3.24,cnt:.25,sz:.956,ex:{spin:0,bandMul:3.627,wobMul:.368}},32:{sp:3.5517,cnt:.0678,sz:1.31,ex:{spin:0,bandMul:3.8265,wobMul:.4751}}}
+      };
+      const resCache=new Map();
+      function resolve(state,tier){
+        const k=state+tier;if(resCache.has(k))return resCache.get(k);
+        const mode=MAP[state]||"globe",p=PRE[mode][tier],o={...BASE[mode]},rt=Math.sqrt(p.cnt);
+        for(const[a,b]of[["latRings","lonDensity"],["rings","lonDensity"],["lanes","segs"]])if(o[a]!=null&&o[b]!=null){o[a]=Math.max(2,Math.round(o[a]*rt));o[b]=Math.max(2,Math.round(o[b]*rt))}
+        for(const rk of["rBase","rDepth","rActive"])if(o[rk]!=null)o[rk]*=p.sz;
+        if(p.ex)Object.assign(o,p.ex);
+        const r={mode,sp:p.sp,o};resCache.set(k,r);return r;
+      }
+      function frameGlobe(s,t,o){
+        const sp=.5,pt=mkP(t*sp,.4+.06*Math.sin(t*.35),s/2,s/2,s/2*.82),scan=t*(sp+(1.7-sp)*(o.scanMul||1)),rs=rSc(s,o.rsPow),db=o.dimBase??1,dots=[];
+        for(let li=0;li<=o.latRings;li++){const lat=-Math.PI/2+(li/o.latRings)*Math.PI,cL=Math.cos(lat),sL=Math.sin(lat),n=Math.max(1,Math.round(Math.abs(cL)*o.lonDensity));
+          for(let lj=0;lj<n;lj++){const lon=lj/n*6.2831853,[px,py,z]=pt(cL*Math.cos(lon),sL,cL*Math.sin(lon)),dp=(z+1)/2,d=aDel(lon+t*sp,scan),bo=Math.exp(-d*d/.18)*Math.max(0,z);
+            dots.push({x:px,y:py,z,r:Math.max(o.rMin,(o.rBase+o.rDepth*dp+o.rBoost*bo)*rs),w:o.inkFar-o.inkSpan*dp,a:db+(1-db)*Math.min(1,bo)})}}
+        return dots;
+      }
+      function frameRubik(s,t,o){
+        const pt=mkP(t*.55,.35+.1*Math.sin(t*.9),s/2,s/2,s/2*.82),rs=rSc(s,o.rsPow),mc=o.moveCount,moves=getMoves(mc),sd=.42,cyc=2*mc*sd+1.2,tc=t%cyc,amt=new Array(mc).fill(0);let act=-1;
+        if(tc<2*mc*sd){const sl=Math.floor(tc/sd),cl=Math.min(1,(tc-sl*sd)/sd/.7),ep=1-Math.pow(1-cl,3);if(sl<mc){for(let i=0;i<sl;i++)amt[i]=1;amt[sl]=ep;act=sl}else{const u=2*mc-1-sl;for(let i=0;i<u;i++)amt[i]=1;amt[u]=1-ep;act=u}}
+        const dots=[];
+        for(let li=0;li<=o.latRings;li++){const lat=-Math.PI/2+(li/o.latRings)*Math.PI,cL=Math.cos(lat),sL=Math.sin(lat),n=Math.max(1,Math.round(Math.abs(cL)*o.lonDensity));
+          for(let lj=0;lj<n;lj++){const lon=lj/n*6.2831853;let x=cL*Math.cos(lon),y=sL,z=cL*Math.sin(lon),inA=false;
+            for(let i=0;i<mc;i++){if(amt[i]<=0)continue;const[ax,lo,hi,ang]=moves[i],co=ax===0?x:ax===1?y:z;if(co<lo||co>=hi)continue;if(i===act)inA=true;const a=ang*amt[i],ca=Math.cos(a),sa=Math.sin(a);if(ax===0){const y2=y*ca-z*sa;z=y*sa+z*ca;y=y2}else if(ax===1){const x2=x*ca+z*sa;z=-x*sa+z*ca;x=x2}else{const x2=x*ca-y*sa;y=x*sa+y*ca;x=x2}}
+            const[px,py,zr]=pt(x,y,z),dp=(zr+1)/2;
+            dots.push({x:px,y:py,z:zr,r:Math.max(o.rMin,(o.rBase+o.rDepth*dp+(inA?o.rActive:0))*rs),w:o.inkFar-o.inkSpan*dp-(inA?.14:0),a:1})}}
+        return dots;
+      }
+      function frameWave(s,t,o){
+        const R=s/2*.874,pt=mkP(t*.18,.38,s/2,s/2,1),rs=rSc(s,o.rsPow),dots=[];
+        for(let ri=0;ri<=o.rings;ri++){const lat=-Math.PI/2+(ri/o.rings)*Math.PI,cL=Math.cos(lat),sL=Math.sin(lat),wv=.62*Math.sin(t*2.1-ri*.52)+.38*Math.sin(t*1.27+ri*.83),rr=R*(.88+.105*wv),n=Math.max(1,Math.round(Math.abs(cL)*o.lonDensity)),cr=Math.max(0,wv);
+          for(let lj=0;lj<n;lj++){const lon=lj/n*6.2831853,[px,py,z]=pt(cL*Math.cos(lon)*rr,sL*rr,cL*Math.sin(lon)*rr),dp=(z/R+1)/2;
+            dots.push({x:px,y:py,z,r:Math.max(o.rMin,(o.rBase+o.rDepth*dp)*(1+.4*cr)*rs),w:.66-.56*dp-.1*cr,a:1})}}
+        return dots;
+      }
+      function frameRing(s,t,o){
+        const R=s/2*.78,pt=mkP(0,.3,s/2,s/2,1),rs=rSc(s,o.rsPow),ta=-.3,vx=0,vy=Math.cos(ta),vz=Math.sin(ta),ny=-vz,nz=vy,wM=o.wobMul??1,bR=R/(1+.85*.23*wM),lanes=Math.max(1,Math.round(o.lanes*(o.bandMul??1))),dots=[];
+        for(let w=0;w<lanes;w++){const lOff=(w-(lanes-1)/2)*.075,edge=Math.abs(w-(lanes-1)/2)/Math.max(1,(lanes-1)/2);
+          for(let k=0;k<o.segs;k++){const a=k/o.segs*6.2831853,wob=(.16*Math.sin(a*3-t*1.7+w*.22)+.07*Math.sin(a*5+t*1.1))*wM,x=Math.cos(a),y=vy*Math.sin(a)+ny*lOff,z=vz*Math.sin(a)+nz*lOff,l=Math.hypot(x,y,z),rr=bR*(1+wob),[px,py,zr]=pt(x/l*rr,y/l*rr,z/l*rr),dp=(zr/R+1)/2;
+            dots.push({x:px,y:py,z:zr,r:Math.max(o.rMin,(o.rBase+o.rDepth*dp)*(1-.25*edge)*rs),w:.52-.44*dp+.18*edge,a:.4+.6*dp})}}
+        return dots;
+      }
+      const FNS={globe:frameGlobe,rubik:frameRubik,wave:frameWave,ring:frameRing};
+      return function draw(cv,state,size,tSec,dark){
+        const dpr=Math.min(devicePixelRatio||1,2),c=cv.getContext("2d");if(!c)return;
+        if(cv.width!==Math.round(size*dpr)||cv.height!==Math.round(size*dpr)){cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr)}
+        const res=resolve(state,size<=44?32:64),dots=FNS[res.mode](size,tSec*res.sp,res.o);
+        dots.sort((a,b)=>a.z-b.z);
+        c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,size,size);
+        for(const d of dots){if(d.a<.02)continue;const w=Math.min(1,Math.max(0,d.w)),g=Math.round((dark?1-w:w)*255);c.fillStyle=`rgba(${g},${g},${g},${d.a})`;c.beginPath();c.arc(d.x,d.y,d.r,0,6.2831853);c.fill()}
+      };
+    })();
+
+    const ORB={mode:"idle",until:0};
     function orbSay(mode,ms){ORB.mode=mode;ORB.until=performance.now()+ms;carKick()}
     carAnim.comps.push({
-      frame(dt){ORB.t+=dt*({idle:.45,listen:1,think:2.4}[ORB.mode]||.45);cStep(ORB.amp,dt)},
+      frame(){},
       render(){
         const cv=$("#carOrbC");if(!cv||!cv.offsetWidth)return;
         if(ORB.mode!=="idle"&&performance.now()>ORB.until)ORB.mode="idle";
-        const typing=$("#homeLine")?.classList.contains("has-text"),m=ORB.mode==="idle"&&typing?"listen":ORB.mode;ORB.amp.t=m==="idle"?0:1;
-        const d=Math.min(devicePixelRatio||1,2),w=34,c=cv.getContext("2d");if(cv.width!==w*d){cv.width=cv.height=w*d}
-        c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,w);
-        const col=getComputedStyle(cv).color,R=w/2-3,pulse=1+ORB.amp.x*.1*Math.sin(ORB.t*5),tilt=.38,ca=Math.cos(tilt),sa=Math.sin(tilt),cy=Math.cos(ORB.t),sy=Math.sin(ORB.t);
-        c.fillStyle=col;
-        for(const p of ORB.pts){
-          let x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];const y2=y*ca-z*sa,z2=y*sa+z*ca;
-          const j=m==="think"?1+.14*Math.sin(ORB.t*7+p[0]*9+p[1]*7):1,k=(z2+1)/2;
-          c.globalAlpha=.18+.82*k;c.beginPath();c.arc(w/2+x*R*pulse*j,w/2+y2*R*pulse*j,.5+.95*k,0,6.283);c.fill();
-        }
-        c.globalAlpha=1;
+        const typing=$("#homeLine")?.classList.contains("has-text"),m=ORB.mode==="idle"&&typing?"listen":ORB.mode;
+        const st=m==="think"?"breathing":m==="listen"?"listening":"searching";
+        const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+        LAB_ORB(cv,st,34,red?.6:performance.now()/1000,document.body.classList.contains("night"));
       },
       rest:()=>!(carOn()&&view==="home")
     });
@@ -5345,7 +5406,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       carMapUpdate(carProg());morphHTML($("#carTools"),carToolsHTML());
     });
     new ResizeObserver(()=>{if(carOn())carMapUpdate(carProg())}).observe($("#carMap"));
-    $("#carOrb").addEventListener("click",()=>{orbSay("listen",2400);openVoice()});
+    $("#carOrb").addEventListener("click",()=>{orbSay("listen",2400);openVoice({from:"car"})});
     $("#carOrb").setAttribute("aria-label",T("Voice","Голос"));
     $("#carTheme").addEventListener("click",()=>{CAR.autoTheme=0;setNight(!document.body.classList.contains("night"));renderCar()});
     $("#carTheme").setAttribute("aria-label",T("Day or night display","День или ночь"));
@@ -5471,7 +5532,18 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       renderCC();
     }
     function voiceOn(){return voiceFlag}
-    function closeVoice(){voiceFlag=false;clearInterval(voiceTimer);clearTimeout(voiceTimer);const v=$("#voice");if(!v)return;v.className="voice";v.setAttribute("aria-hidden","true");v.innerHTML="";document.body.classList.remove("voice-on")}
+    let voiceOrbRaf=0,voiceOrbState="listening";
+    function startVoiceOrb(){
+      cancelAnimationFrame(voiceOrbRaf);
+      const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const tick=()=>{
+        const cv=$("#voiceOrb");if(!voiceFlag||!cv)return;
+        LAB_ORB(cv,voiceOrbState,96,red?.6:performance.now()/1000,document.body.classList.contains("night"));
+        if(!red)voiceOrbRaf=requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    function closeVoice(){voiceFlag=false;cancelAnimationFrame(voiceOrbRaf);clearInterval(voiceTimer);clearTimeout(voiceTimer);const v=$("#voice");if(!v)return;v.className="voice";v.setAttribute("aria-hidden","true");v.innerHTML="";document.body.classList.remove("voice-on")}
     function voicePhrase(){
       const m=S&&activeModule();
       if(m?.kind==="compose")return T(`Send to ${m.data.to||""}`,`Отправить: ${m.data.to||""}`);
@@ -5481,40 +5553,43 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     }
     function openVoice(opts={}){
       setMenu(false);setWx(false);
-      const phrase=opts.from==="home"?T("Plan a trip to Lisbon","Спланировать поездку в Лиссабон"):voicePhrase();
-      const risky=opts.from!=="home"&&/send|отправ|book|брон/i.test(phrase);
-      const target=opts.from==="home"?T("a new space","новое пространство"):(S?.title||"");
-      voiceFlag=true;document.body.classList.add("voice-on");
+      const isCar=opts.from==="car";
+      const phrase=isCar?(carPlayer()?.data?.playing?T("Pause the music","Поставить музыку на паузу"):T("Make it warmer","Сделай потеплее")):opts.from==="home"?T("Plan a trip to Lisbon","Спланировать поездку в Лиссабон"):voicePhrase();
+      const risky=!isCar&&opts.from!=="home"&&/send|отправ|book|брон/i.test(phrase);
+      const target=isCar?T("Car","Автомобиль"):opts.from==="home"?T("a new space","новое пространство"):(S?.title||"");
+      voiceFlag=true;voiceOrbState="listening";document.body.classList.add("voice-on");
       const root=$("#voice");
       root.className="voice on listening";root.setAttribute("aria-hidden","false");
-      root.innerHTML=`<div class="voice-orb"></div><div class="voice-state" id="voiceState">${esc(T("Listening","Слушает"))}</div><p class="voice-line" id="voiceLine"></p><button type="button" class="voice-chip" id="voiceChip">→ ${esc(target)}</button>`;
+      root.innerHTML=`<canvas class="voice-orb" id="voiceOrb" role="img" aria-label="${esc(T("Listening","Слушает"))}"></canvas><div class="voice-state" id="voiceState">${esc(T("Listening","Слушает"))}</div><p class="voice-line" id="voiceLine"></p><button type="button" class="voice-chip" id="voiceChip">→ ${esc(target)}</button>`;
+      startVoiceOrb();
       let i=0;clearInterval(voiceTimer);
       voiceTimer=setInterval(()=>{
         i++;const line=$("#voiceLine");if(line)line.textContent=phrase.slice(0,i);
         if(i<phrase.length)return;
         clearInterval(voiceTimer);
-        root.classList.remove("listening");root.classList.add("thinking");
+        root.classList.remove("listening");root.classList.add("thinking");voiceOrbState="breathing";
         const st=$("#voiceState");if(st)st.textContent=T("Thinking","Думает");
         voiceTimer=setTimeout(()=>{
           if(!voiceFlag)return;
           if(risky){
-            root.classList.remove("thinking");root.classList.add("waiting");
+            root.classList.remove("thinking");root.classList.add("waiting");voiceOrbState="searching";
             if(st)st.textContent=T("Waiting","Ждёт");
             const m=activeModule();
             if(m?.kind==="options")askDevice(phrase,()=>{m.data._bookGo=true;DO.book(m)},"book");
             else if(m?.kind==="compose")askDevice(phrase,()=>sendCompose(m,cardOf(m),true,true),"send");
             return;
           }
-          root.classList.remove("thinking");root.classList.add("answering");
+          root.classList.remove("thinking");root.classList.add("answering");voiceOrbState="solving";
           if(st)st.textContent=T("Answering","Отвечает");
           voiceTimer=setTimeout(()=>{
             closeVoice();
+            if(isCar){if(carPlayer()?.data?.playing)carMedia("play");else carIntent(phrase);return}
             if(opts.from==="home"){$("#intentInput").value=phrase;$("#intentInput").dispatchEvent(new Event("input"));$("#homeLine").requestSubmit();return}
             const m=S&&activeModule();
             if(m?.kind==="player"){toggleMusic();return}
             if(S){const was=overviewOpen;toggleOverview(true);showToast(T("Overview","Обзор"),T("Undo","Отменить"),()=>toggleOverview(was))}
-          },640);
-        },380);
+          },850);
+        },680);
       },26);
     }
     function dismissSheet(all){SHEET=null;if(all)sheetQ=[];$("#sheet")?.classList.remove("on");document.body.classList.remove("sheet-on");if(voiceFlag&&$("#voice")?.classList.contains("waiting"))closeVoice()}
