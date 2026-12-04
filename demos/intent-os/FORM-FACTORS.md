@@ -56,6 +56,13 @@ There is no keyboard-hints popup: the desktop's bottom hint bar already shows th
 - **Keyboard.** Inputs carry an `enterkeyhint` (go / send). The viewport resizes with the keyboard (`interactive-widget=resizes-content`) and the phone frame follows `visualViewport`, so the docked intent line and a sheet's reply field sit just above the keyboard on iOS as well.
 - Every desktop action reachable.
 
+## Car («Авто»)
+Third segment of the switcher (key `3`, `?device=car`). Same DOM and state as the other two; a landscape 1280×720 head unit (14px bezel, 28px radius), always night (warm brown-black glass, accent forced to orange `#ff8a3d`). Layout follows the infotainment reference, filled with Intent OS content, not a separate app:
+- **Top bar:** time left, weather and profile right. **Left rail** (64px icons): home, my day, messages, music, route, all spaces; voice and settings pinned at the bottom.
+- **Home grid:** the intent line is the destination bar (orange send) with the quick intents as a chip row under it; spaces are the app-tile grid (icon, short name, badge for unread or playing); centre column is the shared clock (same nodes as desktop and phone) and a route gauge (ETA to the next calendar event); right column is date and weather tiles (weather opens the control centre) and the music player module as a media tile (controls act on the real player); the bottom strip is one rotating OS context card with its "why" and one action.
+- **Space:** module glance cards (`compact`, same projection as phone) in a 3-column stack; actions are at least 56px. A card opens its full module as a right-side sheet (Esc, scrim or ✕ close it), the same "sheet is the card" rule as phone.
+- Touch rules as phone (`ff-touch`): no hover-only controls, 44+ targets. Typing, voice, handoff (drop a module on «Авто»), notifications and settings work as on the other devices.
+
 ## Acceptance (must demo end-to-end on each device)
 1. Open Лиссабон -> see flights, stay, weather modules -> book TAP (with confirm) -> plan progress updates -> profile counters update.
 2. Rule fires (rain Friday) -> suggestion appears in the right place for that device.
