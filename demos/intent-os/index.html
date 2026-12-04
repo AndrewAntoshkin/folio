@@ -1036,8 +1036,18 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     body.night .voice{background:rgba(16,16,16,.72)}
     .voice.on{opacity:1;pointer-events:auto}
     .voice-orb{width:96px;height:96px;display:block;border-radius:0;background:none;box-shadow:none;animation:none}
-    .voice-state{font-size:13px;color:var(--quiet)}
-    .voice-line{margin:0;max-width:640px;min-height:44px;font-size:26px;font-weight:400;letter-spacing:-.03em;text-align:center}
+    .voice-state{font-size:13px;color:var(--quiet);transition:opacity .25s var(--ease)}
+    .voice-line{margin:0;max-width:640px;min-height:44px;font-size:26px;font-weight:400;letter-spacing:-.03em;line-height:1.3;text-align:center;transition:opacity .35s var(--ease)}
+    .voice-line.said{opacity:.52}
+    .voice-line .vw-hint{color:var(--quiet);opacity:.6;animation:voiceFade .3s var(--ease) both}
+    .voice-line .vw{display:inline-block;margin:0 .16em;animation:voiceWord .34s cubic-bezier(.2,.9,.3,1) both}
+    .voice-line .vw.draft{opacity:.46;filter:blur(.6px);transition:opacity .2s var(--ease),filter .2s var(--ease)}
+    .voice-line .vw-cur{display:inline-block;width:2px;height:.9em;margin-left:2px;vertical-align:-.12em;border-radius:2px;background:currentColor;opacity:.55;animation:voiceBlink 1s ease-in-out infinite}
+    .voice-reply{margin:-4px 0 2px;max-width:560px;min-height:24px;font-size:16px;font-weight:500;color:var(--ink);text-align:center;opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+    .voice-reply.on{opacity:1;transform:none}
+    @keyframes voiceWord{from{opacity:0;transform:translateY(5px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+    @keyframes voiceFade{from{opacity:0}to{opacity:.6}}
+    @keyframes voiceBlink{0%,100%{opacity:.55}50%{opacity:.12}}
     .voice-chip{border:0;border-radius:999px;background:var(--paper);padding:8px 16px;box-shadow:0 8px 24px -12px rgba(0,0,0,.3);font-size:13px}
     .switcher{position:fixed;z-index:64;inset:0;display:flex;flex-direction:column;padding:80px 32px 24px;background:rgba(220,220,220,.5);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
     body.night .switcher{background:rgba(12,12,12,.55)}
@@ -5532,7 +5542,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       renderCC();
     }
     function voiceOn(){return voiceFlag}
-    let voiceOrbRaf=0,voiceOrbState="listening";
+    let voiceOrbRaf=0,voiceOrbState="listening",voiceTimers=[],carVoiceIdx=0;
+    function voiceAt(fn,ms){const id=setTimeout(()=>{voiceTimers=voiceTimers.filter(x=>x!==id);if(voiceFlag)fn()},ms);voiceTimers.push(id);return id}
     function startVoiceOrb(){
       cancelAnimationFrame(voiceOrbRaf);
       const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -5543,7 +5554,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       };
       tick();
     }
-    function closeVoice(){voiceFlag=false;cancelAnimationFrame(voiceOrbRaf);clearInterval(voiceTimer);clearTimeout(voiceTimer);const v=$("#voice");if(!v)return;v.className="voice";v.setAttribute("aria-hidden","true");v.innerHTML="";document.body.classList.remove("voice-on")}
+    function closeVoice(){voiceFlag=false;cancelAnimationFrame(voiceOrbRaf);clearInterval(voiceTimer);clearTimeout(voiceTimer);voiceTimers.forEach(clearTimeout);voiceTimers=[];const v=$("#voice");if(!v)return;v.className="voice";v.setAttribute("aria-hidden","true");v.innerHTML="";document.body.classList.remove("voice-on")}
     function voicePhrase(){
       const m=S&&activeModule();
       if(m?.kind==="compose")return T(`Send to ${m.data.to||""}`,`Отправить: ${m.data.to||""}`);
@@ -5551,46 +5562,91 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       if(m?.kind==="player")return T("Pause the music","Поставить музыку на паузу");
       return T("Show the overview","Покажи обзор");
     }
+    function carVoicePick(){
+      const playing=!!carPlayer()?.data?.playing,nextT=Math.min(27,CAR.v.tL+2);
+      const list=[
+        {p:T("Make the cabin a bit warmer","Сделай в салоне потеплее"),r:T(`Setting cabin to ${nextT}°`,`Ставлю ${nextT}° в салоне`),run:()=>carIntent(T("warmer","теплее"))},
+        {p:playing?T("Pause the music","Поставь музыку на паузу"):T("Resume the music","Включи музыку обратно"),r:playing?T("Music paused","Музыка на паузе"):T("Resuming playback","Включаю музыку"),run:()=>carMedia("play")},
+        {p:T("Turn on steering wheel heating","Включи подогрев руля"),r:T("Steering wheel heating is on","Подогрев руля включён"),run:()=>carIntent(T("heat steering wheel","включи подогрев руля"))},
+        {p:T("Take me home","Поехали домой"),r:T("Building route home","Строю маршрут домой"),run:()=>carIntent(T("home","домой"))}
+      ];
+      return list[(carVoiceIdx++)%list.length];
+    }
     function openVoice(opts={}){
       setMenu(false);setWx(false);
-      const isCar=opts.from==="car";
-      const phrase=isCar?(carPlayer()?.data?.playing?T("Pause the music","Поставить музыку на паузу"):T("Make it warmer","Сделай потеплее")):opts.from==="home"?T("Plan a trip to Lisbon","Спланировать поездку в Лиссабон"):voicePhrase();
+      const isCar=opts.from==="car",carCmd=isCar?carVoicePick():null;
+      const phrase=isCar?carCmd.p:opts.from==="home"?T("Plan a trip to Lisbon","Спланировать поездку в Лиссабон"):voicePhrase();
+      const reply=isCar?carCmd.r:opts.from==="home"?T("Opening a new space for Lisbon","Собираю пространство «Лиссабон»"):S&&activeModule()?.kind==="player"?T("Music paused","Ставлю музыку на паузу"):T("Opening the overview","Открываю обзор");
       const risky=!isCar&&opts.from!=="home"&&/send|отправ|book|брон/i.test(phrase);
       const target=isCar?T("Car","Автомобиль"):opts.from==="home"?T("a new space","новое пространство"):(S?.title||"");
+      closeVoice();
       voiceFlag=true;voiceOrbState="listening";document.body.classList.add("voice-on");
       const root=$("#voice");
       root.className="voice on listening";root.setAttribute("aria-hidden","false");
-      root.innerHTML=`<canvas class="voice-orb" id="voiceOrb" role="img" aria-label="${esc(T("Listening","Слушает"))}"></canvas><div class="voice-state" id="voiceState">${esc(T("Listening","Слушает"))}</div><p class="voice-line" id="voiceLine"></p><button type="button" class="voice-chip" id="voiceChip">→ ${esc(target)}</button>`;
+      root.innerHTML=`<canvas class="voice-orb" id="voiceOrb" role="img" aria-label="${esc(T("Listening","Слушает"))}"></canvas><div class="voice-state" id="voiceState">${esc(T("Listening","Слушает"))}</div><p class="voice-line" id="voiceLine"><span class="vw-hint">${esc(T("Speak…","Говорите…"))}</span></p><p class="voice-reply" id="voiceReply"></p><button type="button" class="voice-chip" id="voiceChip">→ ${esc(target)}</button>`;
       startVoiceOrb();
-      let i=0;clearInterval(voiceTimer);
-      voiceTimer=setInterval(()=>{
-        i++;const line=$("#voiceLine");if(line)line.textContent=phrase.slice(0,i);
-        if(i<phrase.length)return;
-        clearInterval(voiceTimer);
+
+      /* dictate word by word like live speech recognition: initial breath, tentative partial on long words, natural cadence, end-of-speech pause */
+      const words=phrase.split(/\s+/).filter(Boolean);
+      let draftEl=null,curEl=null;
+      const ensureCur=line=>{if(!curEl){line.innerHTML="";curEl=document.createElement("i");curEl.className="vw-cur";curEl.setAttribute("aria-hidden","true");line.appendChild(curEl)}};
+      const showDraft=txt=>{
+        const line=$("#voiceLine");if(!line)return;
+        ensureCur(line);
+        if(!draftEl){draftEl=document.createElement("span");draftEl.className="vw draft";line.insertBefore(draftEl,curEl)}
+        draftEl.textContent=txt;
+      };
+      const commitWord=txt=>{
+        const line=$("#voiceLine");if(!line)return;
+        ensureCur(line);
+        if(draftEl){draftEl.textContent=txt;draftEl.classList.remove("draft");draftEl=null}
+        else{const sp=document.createElement("span");sp.className="vw";sp.textContent=txt;line.insertBefore(sp,curEl)}
+      };
+      let t=480;
+      words.forEach(w=>{
+        if(w.length>=7){
+          const part=w.slice(0,Math.max(3,Math.round(w.length*.55)))+"…";
+          voiceAt(()=>showDraft(part),t);
+          t+=180;
+        }
+        voiceAt(()=>commitWord(w),t);
+        const punct=/[,.:!?]$/.test(w)?180:0;
+        t+=220+Math.min(260,w.length*30)+punct;
+      });
+      /* end-of-speech silence detection */
+      t+=560;
+      voiceAt(()=>{
+        if(curEl){curEl.remove();curEl=null}
         root.classList.remove("listening");root.classList.add("thinking");voiceOrbState="breathing";
         const st=$("#voiceState");if(st)st.textContent=T("Thinking","Думает");
-        voiceTimer=setTimeout(()=>{
-          if(!voiceFlag)return;
-          if(risky){
-            root.classList.remove("thinking");root.classList.add("waiting");voiceOrbState="searching";
-            if(st)st.textContent=T("Waiting","Ждёт");
-            const m=activeModule();
-            if(m?.kind==="options")askDevice(phrase,()=>{m.data._bookGo=true;DO.book(m)},"book");
-            else if(m?.kind==="compose")askDevice(phrase,()=>sendCompose(m,cardOf(m),true,true),"send");
-            return;
-          }
-          root.classList.remove("thinking");root.classList.add("answering");voiceOrbState="solving";
-          if(st)st.textContent=T("Answering","Отвечает");
-          voiceTimer=setTimeout(()=>{
-            closeVoice();
-            if(isCar){if(carPlayer()?.data?.playing)carMedia("play");else carIntent(phrase);return}
-            if(opts.from==="home"){$("#intentInput").value=phrase;$("#intentInput").dispatchEvent(new Event("input"));$("#homeLine").requestSubmit();return}
-            const m=S&&activeModule();
-            if(m?.kind==="player"){toggleMusic();return}
-            if(S){const was=overviewOpen;toggleOverview(true);showToast(T("Overview","Обзор"),T("Undo","Отменить"),()=>toggleOverview(was))}
-          },850);
-        },680);
-      },26);
+      },t);
+      t+=1350;
+      voiceAt(()=>{
+        const st=$("#voiceState");
+        if(risky){
+          root.classList.remove("thinking");root.classList.add("waiting");voiceOrbState="searching";
+          if(st)st.textContent=T("Waiting","Ждёт");
+          const m=activeModule();
+          if(m?.kind==="options")askDevice(phrase,()=>{m.data._bookGo=true;DO.book(m)},"book");
+          else if(m?.kind==="compose")askDevice(phrase,()=>sendCompose(m,cardOf(m),true,true),"send");
+          return;
+        }
+        root.classList.remove("thinking");root.classList.add("answering");voiceOrbState="solving";
+        if(st)st.textContent=T("Answering","Отвечает");
+        $("#voiceLine")?.classList.add("said");
+        const rep=$("#voiceReply");if(rep){rep.textContent=reply;rep.classList.add("on")}
+      },t);
+      if(!risky){
+        t+=1750;
+        voiceAt(()=>{
+          closeVoice();
+          if(isCar){carCmd.run();return}
+          if(opts.from==="home"){$("#intentInput").value=phrase;$("#intentInput").dispatchEvent(new Event("input"));$("#homeLine").requestSubmit();return}
+          const m=S&&activeModule();
+          if(m?.kind==="player"){toggleMusic();return}
+          if(S){const was=overviewOpen;toggleOverview(true);showToast(T("Overview","Обзор"),T("Undo","Отменить"),()=>toggleOverview(was))}
+        },t);
+      }
     }
     function dismissSheet(all){SHEET=null;if(all)sheetQ=[];$("#sheet")?.classList.remove("on");document.body.classList.remove("sheet-on");if(voiceFlag&&$("#voice")?.classList.contains("waiting"))closeVoice()}
     function pumpSheet(){if(!SHEET&&sheetQ.length)openSheet(sheetQ.shift())}
