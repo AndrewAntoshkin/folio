@@ -57,16 +57,16 @@ PROJECTS = [
         "kicker": ("Операционная система", "Operating System"),
         "badge": ("Интерактивный прототип", "Live Prototype"),
         "desc": (
-            "Операционная система без приложений и папок: рабочее пространство собирается из того, что человек хочет сделать.",
-            "An operating system with no apps or folders. The workspace is assembled from what you are trying to do.",
+            "Операционная система без приложений и папок: одно рабочее пространство собирается из намерения и работает на десктопе, телефоне и в автомобиле.",
+            "An operating system with no apps or folders: one intent-driven workspace projected across desktop, phone, and car.",
         ),
         "meta": (
-            "Интерактивный прототип операционной системы без приложений и папок: рабочее пространство собирается из того, что человек хочет сделать.",
-            "Interactive prototype of an operating system with no apps or folders. The workspace is assembled from what you are trying to do.",
+            "Интерактивный прототип операционной системы без приложений и папок: пространство собирается из намерения и адаптируется под десктоп, телефон и автомобиль.",
+            "Interactive prototype of an operating system with no apps or folders: a workspace assembled from intent across desktop, phone, and car.",
         ),
         "lead": (
-            "Прототип операционной системы без приложений и папок. Человек формулирует, что хочет сделать, а система собирает под это рабочее пространство. Модуль в нём — это предмет, действие и условие.",
-            "A prototype of an operating system with no apps and no folders. You say what you want to do, and the system assembles a workspace for it. A module is an item, an action, and a condition.",
+            "Прототип операционной системы без приложений и папок на трёх устройствах — десктопе, телефоне и в автомобиле. Человек формулирует намерение, а система собирает рабочее пространство из модулей и проецирует его под экран и контекст.",
+            "A prototype of an operating system with no apps or folders across desktop, phone, and car. You state what you intend to do, and the system assembles a workspace of modules and projects it to the screen and context.",
         ),
         "github": ("/demos/intent-os/", "/demos/intent-os/?lang=en"),
         "github_label": ("Открыть интерактивный прототип", "Open live prototype"),
