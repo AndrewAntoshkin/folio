@@ -204,7 +204,7 @@
     .flow:not(.current){opacity:.36;cursor:pointer}
     .flow-label{position:absolute;left:var(--lx);top:-30px;display:flex;gap:8px;align-items:baseline;font-size:11px;color:var(--quiet)}
     .flow-label b{color:var(--ink);font-weight:500;font-size:13px}
-    .track{position:absolute;top:0;left:0;display:flex;gap:var(--gap);transition:transform .7s var(--ease)}
+    .track{position:absolute;top:0;left:0;display:flex;gap:var(--gap);transition:transform .7s var(--ease);will-change:transform}
     .module{position:relative;flex:none;width:var(--mw);height:var(--mh);display:flex;flex-direction:column;border-radius:24px;background:var(--paper);border:1px solid var(--rim);box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px -26px rgba(0,0,0,.22);transition:opacity .7s var(--ease),transform .8s var(--ease),box-shadow .7s var(--ease)}
     .module:not(.active){opacity:.5;transform:scale(.93);cursor:pointer}
     .module:not(.active)>*{pointer-events:none}
@@ -1000,7 +1000,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .wxw-sec{min-width:0}
     .wxw-label{margin:0 0 8px;color:var(--quiet);font-size:13px;line-height:1.3}
     .wxw-hours-wrap{min-width:0}
-    .wxw-hours{display:flex;overflow-x:auto;scrollbar-width:none;padding:0;scroll-snap-type:x mandatory}
+    .wxw-hours{display:flex;overflow-x:auto;scrollbar-width:none;padding:0;scroll-snap-type:x proximity}
     .wxw-hours::-webkit-scrollbar{display:none}
     .wxw-hour{flex:0 0 20%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
     .wxw-hour span{font-size:11px;line-height:16px;color:var(--quiet);white-space:nowrap}
@@ -1369,7 +1369,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .ff-phone .switcher{padding:64px 0 32px;background:#ececec}
     .ff-phone body.night .switcher{background:#141414}
     .ff-phone .sw-bar{padding:0 16px}
-    .ff-phone .sw-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:8px 16px 24px;scrollbar-width:none;flex:1;align-items:stretch}
+    .ff-phone .sw-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:8px 16px 24px;scrollbar-width:none;flex:1;align-items:stretch}
     .ff-phone .sw-grid::-webkit-scrollbar{display:none}
     .ff-phone .sw-card{flex:none;width:78%;max-height:540px;padding:16px;scroll-snap-align:center;gap:8px;touch-action:pan-x}
     .sw-card.drag{transition:none!important}
@@ -1403,6 +1403,9 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     ::view-transition-old(*),::view-transition-new(*){animation-duration:.24s;animation-timing-function:ease-out}
     ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:ease}
     @media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}::view-transition-old(*),::view-transition-new(*){animation-duration:.2s!important;animation-timing-function:linear!important}}
+    /* promote all scroll containers across desktop, phone & car to smooth GPU-composited scrolling */
+    :is(.home,.m-body,.mstack,.ov-shell,.timeline,.kp-body,.sys-body,.notif-list,.cc,.wx-pop,.sw-grid,.rules,.cmus-shelf,.wxw-hours,.hm-scroll){overscroll-behavior:contain;-webkit-overflow-scrolling:touch;will-change:scroll-position}
+    :is(.cp,.sig,.cmus-tr,.cmus-pl,.notif-item){contain:layout style}
   </style>
   <style id="carCss">
     /* ── car: flat, high-contrast cockpit for a wide head unit (1600×800). Map is its own module; climate in the dock; zero drop shadows, clean surface hierarchy ── */
@@ -2453,20 +2456,31 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       $$("#blueprints .sig").forEach((el,i)=>paintSig(el,cards[i],i,false));
       carSig();fitHomeFade();
     }
-    /* narrow home: the list fades out above the intent line. A card that would show only its glass edge in that fade (its first row not clear of it)
-       is faded out whole instead, and the fade eases back to its stylesheet place over the first 40 px of scrolling */
-    function fitHomeFade(){
-      const h=$("#home");if(!h)return;h.style.removeProperty("--fade-b0");h.style.removeProperty("--fade-b1");
+    /* narrow home: the list fades out above the intent line. Measure card edge ONLY on layout/resize (never mid-scroll), then interpolate cleanly via rAF */
+    let homeFadeD=0,homeFadeDone=false,homeFadeRaf=0;
+    function measureHomeFade(){
+      const h=$("#home");homeFadeD=0;homeFadeDone=false;
+      if(!h||carOn()){h?.style.removeProperty("--fade-b0");h?.style.removeProperty("--fade-b1");return}
       const c=getComputedStyle(h);if((c.maskImage&&c.maskImage!=="none"?c.maskImage:c.webkitMaskImage||"none")==="none")return;
-      const blend=Math.min(1,h.scrollTop/40);if(blend>=1)return;
       for(const el of $$("#blueprints .sig")){
         let top=0;for(let p=el;p&&p!==h;p=p.offsetParent)top+=p.offsetTop;
         const bottom=top+el.offsetHeight,d=h.offsetHeight-top;
         if(d<=60)break;
         if(bottom<=h.offsetHeight-92||d-48>=92)continue;
-        h.style.setProperty("--fade-b0",d+(60-d)*blend+"px");h.style.setProperty("--fade-b1",d+24+(68-d)*blend+"px");break;
+        homeFadeD=d;break;
       }
+      applyHomeFade();
     }
+    function applyHomeFade(){
+      homeFadeRaf=0;
+      const h=$("#home");if(!h||carOn()||!homeFadeD)return;
+      const blend=Math.min(1,h.scrollTop/40);
+      if(blend>=1){if(!homeFadeDone){h.style.removeProperty("--fade-b0");h.style.removeProperty("--fade-b1");homeFadeDone=true}return}
+      homeFadeDone=false;
+      h.style.setProperty("--fade-b0",(homeFadeD+(60-homeFadeD)*blend).toFixed(1)+"px");
+      h.style.setProperty("--fade-b1",(homeFadeD+24+(68-homeFadeD)*blend).toFixed(1)+"px");
+    }
+    function fitHomeFade(){measureHomeFade()}
     function stepSignal(idx, nextState){
       const cards=HOME_SIGNALS(),g=cards[idx],el=$$("#blueprints .sig")[idx];
       if(!g||!el)return;
@@ -3960,27 +3974,122 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       metaAlone=false;
     });
     addEventListener("blur",()=>{metaDown=0;metaAlone=false;$("#modKbd")?.classList.remove("pressed")});
+    /* smooth wheel interpolator for discrete mouse-wheel clicks (leaves precision trackpads 100% native on the compositor) */
+    const SW=(()=>{
+      const map=new Map();let raf=0,last=0,prevT=0;
+      const cancel=()=>{map.clear();if(raf){cancelAnimationFrame(raf);raf=0}};
+      addEventListener("pointerdown",cancel,{passive:true});
+      addEventListener("touchstart",cancel,{passive:true});
+      function step(now){
+        const dt=Math.min((now-last)/1000,.05);last=now;
+        const k=1-Math.exp(-15*dt);
+        for(const[el,s]of map){
+          if(!el.isConnected){map.delete(el);continue}
+          let alive=false;
+          if(s.tx!==null){
+            const maxX=Math.max(0,el.scrollWidth-el.clientWidth);
+            s.tx=Math.max(0,Math.min(maxX,s.tx));
+            const dx=s.tx-s.cx;
+            if(Math.abs(dx)>.35){s.cx+=dx*k;el.scrollLeft=s.cx;alive=true}
+            else{el.scrollLeft=s.tx;s.tx=null}
+          }
+          if(s.ty!==null){
+            const maxY=Math.max(0,el.scrollHeight-el.clientHeight);
+            s.ty=Math.max(0,Math.min(maxY,s.ty));
+            const dy=s.ty-s.cy;
+            if(Math.abs(dy)>.35){s.cy+=dy*k;el.scrollTop=s.cy;alive=true}
+            else{el.scrollTop=s.ty;s.ty=null}
+          }
+          if(!alive)map.delete(el);
+        }
+        if(map.size)raf=requestAnimationFrame(step);else raf=0;
+      }
+      function isStepped(e,dx,dy){
+        const now=performance.now(),dt=now-prevT;prevT=now;
+        if(reduce.matches)return false;
+        if(e.deltaMode!==0)return true;
+        const m=Math.max(Math.abs(dx),Math.abs(dy));
+        return m>=48&&Math.abs(dx)<1&&Number.isInteger(dy)&&(dt>28||map.size>0);
+      }
+      function add(el,axis,delta){
+        let s=map.get(el);
+        if(!s){s={cx:el.scrollLeft,cy:el.scrollTop,tx:null,ty:null};map.set(el,s)}
+        if(axis==="x"){
+          if(s.tx===null){s.cx=el.scrollLeft;s.tx=s.cx}
+          s.tx=Math.max(0,Math.min(el.scrollWidth-el.clientWidth,s.tx+delta));
+        }else{
+          if(s.ty===null){s.cy=el.scrollTop;s.ty=s.cy}
+          s.ty=Math.max(0,Math.min(el.scrollHeight-el.clientHeight,s.ty+delta));
+        }
+        if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
+      }
+      return{isStepped,add,cancel};
+    })();
+    function normWheel(e){const m=e.deltaMode===1?32:e.deltaMode===2?400:1;return[e.deltaX*m,e.deltaY*m]}
+    function findScroller(start,dx,dy){
+      const horiz=Math.abs(dx)>Math.abs(dy),stop=$("#ffScreen");
+      for(let el=start?.nodeType===1?start:start?.parentElement;el&&el!==stop;el=el.parentElement){
+        const cs=getComputedStyle(el);
+        if(!horiz&&/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1){
+          const can=dy>0?el.scrollTop<el.scrollHeight-el.clientHeight-1:el.scrollTop>.5;
+          return{el,axis:"y",can};
+        }
+        if(horiz&&/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1){
+          const can=dx>0?el.scrollLeft<el.scrollWidth-el.clientWidth-1:el.scrollLeft>.5;
+          return{el,axis:"x",can};
+        }
+      }
+      return null;
+    }
     let pinchLock=0;
     addEventListener("wheel",e=>{
-      if(view!=="space")return;
-      if(e.ctrlKey){metaAlone=false;if(paletteOpen)closePalette();e.preventDefault();if(performance.now()<pinchLock)return;if(e.deltaY>4&&!overviewOpen){toggleOverview(true);pinchLock=performance.now()+700}else if(e.deltaY<-4&&overviewOpen){toggleOverview(false);pinchLock=performance.now()+700}return}
-      if(overviewOpen||e.target.closest(".palette,.map"))return;
+      if(e.ctrlKey){
+        if(view!=="space")return;
+        metaAlone=false;if(paletteOpen)closePalette();e.preventDefault();if(performance.now()<pinchLock)return;
+        if(e.deltaY>4&&!overviewOpen){toggleOverview(true);pinchLock=performance.now()+700}
+        else if(e.deltaY<-4&&overviewOpen){toggleOverview(false);pinchLock=performance.now()+700}
+        return;
+      }
+      if(e.target.closest(".map"))return;
+      const[dx,dy]=normWheel(e),horiz=Math.abs(dx)>Math.abs(dy),stepped=SW.isStepped(e,dx,dy);
+      /* vertical mouse wheel over strictly horizontal shelves (car music row, phone switcher) smoothly scrolls them sideways */
+      const hShelf=!horiz&&e.target.closest?.(".cmus-shelf:not(.grid),.ff-phone .sw-grid");
+      if(hShelf&&hShelf.scrollWidth>hShelf.clientWidth+1){
+        const canX=dy>0?hShelf.scrollLeft<hShelf.scrollWidth-hShelf.clientWidth-1:hShelf.scrollLeft>.5;
+        if(canX){e.preventDefault();SW.add(hShelf,"x",dy);return}
+      }
+      const modalOpen=!!document.querySelector(".sys-veil.open,.notif.open,.cc.open,.wx-wrap.open,.switcher.open,.palette.open")||document.documentElement.classList.contains("car-ctl-open");
+      /* Phone, Car, Home, Timeline, Overview, or any open modal/drawer: ALWAYS scroll natively (with smooth easing on stepped mouse wheels) */
+      if(isMob()||view!=="space"||overviewOpen||modalOpen||e.target.closest(".palette,.rules")){
+        const sc=findScroller(e.target,dx,dy);
+        if(sc&&sc.can&&stepped){e.preventDefault();SW.add(sc.el,sc.axis,sc.axis==="x"?dx:dy)}
+        return;
+      }
+      /* Desktop spatial flow/card navigation */
+      const now=performance.now(),mag=Math.max(Math.abs(dx),Math.abs(dy));
+      clearTimeout(swipe.idle);swipe.idle=setTimeout(()=>{swipe.x=swipe.y=0;swipe.done=swipe.inner=false;swipe.last=0},200);
+      const body=e.target.closest(".module.active .m-body");
+      if(!horiz&&body){
+        const room=dy>0?body.scrollHeight-body.clientHeight-body.scrollTop>1:body.scrollTop>.5;
+        if(room||swipe.inner){
+          swipe.inner=true;
+          /* leave trackpad scrolling 100% native on compositor; smooth discrete mouse wheel ticks */
+          if(stepped){e.preventDefault();SW.add(body,"y",dy)}
+          return;
+        }
+      }
       e.preventDefault();
-      const now=performance.now(),mag=Math.max(Math.abs(e.deltaX),Math.abs(e.deltaY));
-      clearTimeout(swipe.idle);swipe.idle=setTimeout(()=>{swipe.x=swipe.y=0;swipe.done=swipe.inner=false;swipe.last=0},140);
       if(swipe.done){
-        const fresh=now-swipe.t>260&&mag>4&&mag>swipe.last*1.35;
+        const fresh=now-swipe.t>280&&mag>4&&mag>swipe.last*1.35;
         swipe.last=mag;if(!fresh)return;
         swipe.done=swipe.inner=false;swipe.x=swipe.y=0;
       }
       swipe.last=mag;
-      const horiz=Math.abs(e.deltaX)>Math.abs(e.deltaY),body=e.target.closest(".module.active .m-body");
-      if(!horiz&&body){const room=e.deltaY>0?body.scrollHeight-body.clientHeight-body.scrollTop>1:body.scrollTop>0;if(room||swipe.inner){body.scrollTop+=e.deltaY;swipe.inner=true;return}}
       if(now<pinchLock)return;
-      swipe.x+=e.deltaX;swipe.y+=e.deltaY;
+      swipe.x+=dx;swipe.y+=dy;
       const fire=(df,dm)=>{go(df,dm);swipe.done=true;swipe.t=now};
-      if(Math.abs(swipe.x)>30&&Math.abs(swipe.x)>Math.abs(swipe.y)*1.1)fire(0,Math.sign(swipe.x));
-      else if(Math.abs(swipe.y)>30&&Math.abs(swipe.y)>=Math.abs(swipe.x))fire(Math.sign(swipe.y),0);
+      if(Math.abs(swipe.x)>40&&Math.abs(swipe.x)>Math.abs(swipe.y)*1.1)fire(0,Math.sign(swipe.x));
+      else if(Math.abs(swipe.y)>40&&Math.abs(swipe.y)>=Math.abs(swipe.x))fire(Math.sign(swipe.y),0);
     },{passive:false});
     const swipe={x:0,y:0,done:false,inner:false,idle:0,t:0,last:0};
     let touch=null;
@@ -4003,7 +4112,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     window.visualViewport?.addEventListener("resize",()=>{if(FF.dev==="phone"&&vpW()<=520){ffPlace();layout()}});
     window.visualViewport?.addEventListener("scroll",()=>{if(FF.dev==="phone"&&vpW()<=520)ffPlace()});
     document.fonts?.ready.then(()=>{renderFFSwitch();fitHomeFade()});
-    $("#home")?.addEventListener("scroll",fitHomeFade,{passive:true});
+    $("#home")?.addEventListener("scroll",()=>{if(!homeFadeRaf&&homeFadeD)homeFadeRaf=requestAnimationFrame(applyHomeFade)},{passive:true});
     if(window.ResizeObserver&&$("#home")){const ro=new ResizeObserver(()=>fitHomeFade());ro.observe($("#home"));[...$("#home").children].forEach(c=>ro.observe(c))}
 
     const mskParts=(d=new Date())=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:MSK,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(p=>[p.type,p.value]));
@@ -5591,11 +5700,13 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     function carTick(){
       if(!carOn())return;
       CAR.tick++;
-      const P=carProg();carMapUpdate(P);
-      if(CAR.tick%2===0)carNavRender(P);
+      if(view==="home"&&!CAR.ctl){
+        const P=carProg();carMapUpdate(P);
+        if(CAR.tick%2===0)carNavRender(P);
+      }
       if(CAR.autoTheme&&CAR.tick%60===0)carAutoTheme();
       const m=carPlayer(),box=$("#carMedia");
-      if(m&&box){const d=m.data,dur=secs(d.tracks[d.track][2]),f=box.querySelector(".cm-fill");if(f)f.style.width=d.t/dur*100+"%"}
+      if(m&&box&&view==="home"){const d=m.data,dur=secs(d.tracks[d.track][2]),f=box.querySelector(".cm-fill");if(f)f.style.width=d.t/dur*100+"%"}
     }
     function carMedia(act){
       const m=carPlayer();if(!m)return;const d=m.data,n=d.tracks.length;
