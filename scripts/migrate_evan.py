@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "63"
+CSS_V = "64"
 JS_V = "7"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)

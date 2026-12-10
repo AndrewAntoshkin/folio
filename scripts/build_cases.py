@@ -90,7 +90,8 @@ def wrap(inner):
 
 
 def cover(logo_name, bg):
-    return f'<div class="pcover "><div class="bg" style="background-image:url({bg})"></div><span class="plogo">{logo_name}</span></div>'
+    slug = bg.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    return f'<div class="pcover pshot"><img src="/img/peek/{slug}.jpg" alt="{logo_name}"></div>'
 
 
 # ──────────────────────────── Pulse UI ────────────────────────────
@@ -482,8 +483,9 @@ def dseval(lang):
     # drop any previously injected overview/takeaways so the script stays idempotent
     prose = re.sub(r'<section id="about">.*?</section>\n?', "", prose, flags=re.S)
     prose = re.sub(r'<section id="takeaways">.*?</section>\n?', "", prose, flags=re.S)
-    cover_html = re.search(r'<div class="pcover ">.*?</span></div>', prose, re.S).group(0)
-    rest = prose.replace(cover_html, "", 1)
+    old_cover = re.search(r'<div class="pcover[^"]*">(?:<div class="bg".*?</div><span.*?</span>|<img[^>]*>)</div>', prose, re.S).group(0)
+    cover_html = cover("ds-eval", "/img/gen/ds-eval.jpg")
+    rest = prose.replace(old_cover, "", 1)
     gh = '<div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-eval" target="_blank" rel="noopener">' + ("Репозиторий на&nbsp;GitHub" if ru else "Repository on&nbsp;GitHub") + "</a></div>"
     if ru:
         h = head(back, "ds-eval",

@@ -358,6 +358,8 @@ body:not(.has-art):not(.lab-wide) .top + main .col { padding-top: 48px; }
 .pcover .plogo { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: #fff; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25); text-align: center; padding: 0 16px; }
 .pcover .tag { position: absolute; top: 12px; right: 12px; background: rgba(0, 0, 0, 0.28); border-color: transparent; color: #fff; backdrop-filter: blur(8px); }
 .prose .pcover { margin: 0; }
+.pcover.pshot { aspect-ratio: 3 / 2; background: var(--stage); }
+.prose .pcover.pshot img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
 
 /* Figures, benchmarks */
 .prose figure.case-fig { margin: 48px 0 0; }
