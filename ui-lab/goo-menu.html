@@ -309,7 +309,7 @@ body{
 window.Motion = (() => {
   // theme: shared by every page through localStorage, live-updated by the gallery
   const setTheme = t => { document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; };
-  try { setTheme(localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
+  try { setTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
   addEventListener('storage', e => { if (e.key === 'ms-theme') setTheme(e.newValue); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -7,11 +7,13 @@
   var LANG = document.documentElement.lang === 'ru' ? 'ru' : 'en';
   var T = {
     ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Playground', replay: 'Запустить', reset: 'Сбросить',
-          stiff: 'Жёсткость', damp: 'Затухание', none: 'У этого примера нет настроек, он играет сам. Нажмите «Запустить», чтобы увидеть его с начала.',
-          tip: 'Жёсткость задаёт скорость отклика, затухание: как долго пружина качается.' },
+          scene: 'Пример', feel: 'Отклик', feelHint: 'Одним движением меняет жёсткость и затухание всех пружин.',
+          feels: ['Мягко', 'Норма', 'Резко'], adv: 'Пружины по отдельности', stiff: 'Жёсткость', damp: 'Затухание',
+          none: 'У этого примера нет настроек, он играет сам. «Запустить» показывает его с начала.' },
     en: { prev: 'Previous experiment', next: 'Next experiment', examples: 'Examples', play: 'Playground', replay: 'Play', reset: 'Reset',
-          stiff: 'Stiffness', damp: 'Damping', none: 'This one has no settings and plays by itself. Press Play to watch it from the start.',
-          tip: 'Stiffness sets how fast it responds, damping sets how long it wobbles.' }
+          scene: 'Example', feel: 'Feel', feelHint: 'Changes stiffness and damping of every spring at once.',
+          feels: ['Soft', 'Base', 'Snappy'], adv: 'Springs one by one', stiff: 'Stiffness', damp: 'Damping',
+          none: 'This one has no settings and plays by itself. Play shows it from the start.' }
   }[LANG];
 
   var sp = function (key, ru, en, def) { return { type: 'spring', key: key, label: { ru: ru, en: en }, def: def }; };
@@ -214,48 +216,26 @@
     hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 14.5a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>'
   };
 
-  // ---------------------------------------------------------------- variants
-  // Each study shows one to three variants. A variant is the study with its springs made softer or snappier
-  // (m: 'soft' | 'snap') and with some settings set by hand (o: { key: value }).
-  var BASE = { n: ['Основной', 'Default'] };
-  var SOFT = { n: ['Мягкий', 'Soft'], m: 'soft' };
-  var SNAP = { n: ['Резкий', 'Snappy'], m: 'snap' };
-  var vr = function (ru, en, m, o) { return { n: [ru, en], m: m, o: o }; };
-  var VARIANTS = {
-    'focus-mode': [BASE, SOFT, SNAP],
-    'plan-switch': [BASE, SOFT, SNAP],
-    'morph-tooltip': [BASE, vr('Быстрый обход', 'Fast tour', 'snap', { 'p.walk': .6 }), vr('Медленный обход', 'Slow tour', 'soft', { 'p.walk': 2 })],
-    'morph-island': [BASE, vr('Круглее', 'Rounder', 'soft', { 't.--island-radius': 40 }), vr('Строже', 'Sharper', 'snap', { 't.--island-radius': 14, 't.--island-cycle-ms': 2000 })],
-    'goo-menu': [BASE, vr('Плотный', 'Tight', null, { 't.--goo-radius': 84, 't.--goo-blur': 14, 't.--goo-stagger': 0 }), vr('Широкий', 'Wide', 'soft', { 't.--goo-radius': 146, 't.--goo-blur': 6, 't.--goo-stagger': 90 })],
-    'jelly-slider': [BASE, vr('Густой', 'Thick', 'soft', { 't.--slider-blur': 14 }), vr('Тугой', 'Tight', 'snap', { 't.--slider-blur': 4 })],
-    'hold-button': [BASE, vr('Быстро', 'Quick', null, { 't.--hold-ms': 600 }), vr('Долго', 'Slow', 'soft', { 't.--hold-ms': 2400 })],
-    'swipe-deck': [BASE, vr('Лёгкий бросок', 'Light throw', 'snap', { 't.--deck-threshold': 60 }), vr('Тугой бросок', 'Heavy throw', 'soft', { 't.--deck-threshold': 170 })],
-    'rubber-dock': [BASE, SOFT, SNAP],
-    'glass-lens': [BASE, vr('Сильная лупа', 'Strong lens', null, { 't.--lens-zoom': 2.6, 't.--lens-zoom-press': 3.6, 't.--lens-size': 190 }), vr('Малая лупа', 'Small lens', null, { 't.--lens-zoom': 1.3, 't.--lens-zoom-press': 1.7, 't.--lens-size': 110 })],
-    'pull-refresh': [BASE, vr('Лёгкий', 'Light', 'snap', { 't.--pull-threshold': 56, 't.--pull-hold-ms': 800 }), vr('Тугой', 'Stiff', 'soft', { 't.--pull-threshold': 130, 't.--pull-hold-ms': 2200 })],
-    'scramble-text': [BASE, vr('Быстро', 'Fast', null, { 'p.flicker': .03, 'p.step': .015, 'p.hold': 1.6 }), vr('Медленно', 'Slow', null, { 'p.flicker': .09, 'p.step': .07 })],
-    'magnetic-button': [BASE, vr('Сильное притяжение', 'Strong pull', null, { 'p.radius': 190, 'p.pull': .5 }), vr('Лёгкое притяжение', 'Subtle pull', null, { 'p.radius': 90, 'p.pull': .15 })],
-    'like-burst': [BASE, vr('Резкий и короткий', 'Snappy and short', 'snap', { 'p.burst': .3 })],
-    'dynamic-menu': [BASE, vr('Каскад', 'Cascade', 'soft', { 'p.stagger': .12 }), vr('Сразу', 'At once', 'snap', { 'p.stagger': 0 })],
-    'prompt-box': [BASE, SNAP],
-    'streaming-reply': [BASE, vr('Быстрый поток', 'Fast stream', 'snap', { 'p.rate': 16 }), vr('Медленный поток', 'Slow stream', 'soft', { 'p.rate': 4 })],
-    'ghost-suggestion': [BASE, SOFT],
-    'command-palette': [BASE, SOFT, SNAP],
-    'zip-confirm': [BASE, SOFT],
-    'slosh-level': [BASE, vr('Спокойная', 'Calm', 'soft', { 'p.spread': 800 }), vr('Бурная', 'Stormy', 'snap', { 'p.spread': 2600 })],
-    'ripple-field': [BASE, vr('Частая сетка', 'Fine grid', null, { 'p.cell': 11, 'p.speed': .4 }), vr('Крупная сетка', 'Coarse grid', null, { 'p.cell': 24, 'p.damp': .985 })],
-    'voice-room': [BASE, vr('Каскад', 'Cascade', 'soft', { 'p.stagger': .09 }), vr('Разом', 'At once', 'snap', { 'p.stagger': 0 })],
-    'flick-ruler': [BASE, vr('Плотная шкала', 'Dense scale', null, { 'p.gap': 7, 'p.fisheye': 1.1 }), vr('Широкая шкала', 'Wide scale', null, { 'p.gap': 16, 'p.fisheye': 0 })],
-    'sign-pad': [BASE, vr('Тонкая линия', 'Thin line', null, { 'p.ink': 1.8 })],
-    'fm-tuner': [BASE, SOFT, SNAP],
-    'shape-filters': [BASE, SNAP],
-    'distortion-wave': [BASE, vr('Мелкая волна', 'Small wave', null, { 'p.amp': .5, 'p.travel': .7, 'p.lean': .3 }), vr('Высокая волна', 'Tall wave', null, { 'p.amp': 1.7, 'p.travel': 1.7, 'p.lean': 1.2 })],
-    'thinking-orbs': [BASE],
-    'reorder-list': [BASE, vr('Лёгкая', 'Light', 'snap', { 't.--reorder-tilt': 6 }), vr('Тяжёлая', 'Heavy', 'soft', { 't.--reorder-tilt': 0 })],
-    'peel-sticker': [BASE, vr('Лёгкий отрыв', 'Easy tear', 'snap', { 't.--peel-threshold': .4 }), vr('Тугой отрыв', 'Hard tear', 'soft', { 't.--peel-threshold': .82 })],
-    'image-fx': [BASE],
-    'cursor-trail': [BASE, vr('Плотный след', 'Dense trail', null, { 'p.spacing': 40, 'p.keep': 10 }), vr('Редкий след', 'Sparse trail', null, { 'p.spacing': 120, 'p.keep': 4, 'p.life': 1.2 })]
+  // ---------------------------------------------------------------- examples
+  // Most studies are one scene. A few have real alternatives: another label, colour or icon, set by ?scene=.
+  var SCENES = {
+    'hold-button': [
+      { n: ['Удаление', 'Delete'] },
+      { id: 'send', n: ['Отправка', 'Send'], q: { 't.--red': '#8fb6ff' } },
+      { id: 'pay', n: ['Оплата', 'Pay'], q: { 't.--red': '#bfe8a8' } }
+    ],
+    'like-burst': [
+      { n: ['Звезда', 'Star'] },
+      { id: 'heart', n: ['Сердце', 'Heart'], q: { 't.--yellow': '#f2708a' } }
+    ],
+    'magnetic-button': [
+      { n: ['Заливка', 'Solid'] },
+      { id: 'ghost', n: ['Контур', 'Outline'] },
+      { id: 'blue', n: ['Цвет', 'Color'] }
+    ]
   };
+  var DARK_ONLY = { 'distortion-wave': 1, 'thinking-orbs': 1, 'image-fx': 1 };
+  var NAME = function (o) { return o.n[LANG === 'ru' ? 0 : 1]; };
 
   // ---------------------------------------------------------------- the view, built once
   var head = el('header', 'lv-head');
@@ -275,7 +255,6 @@
 
   var exHead = el('h3', 'lv-sub', T.examples);
   var examples = el('div', 'lv-examples');
-
   var pgHead = el('h3', 'lv-sub', T.play);
   var pg = el('div', 'pg');
   var pgStage = el('div', 'pg-stage');
@@ -283,98 +262,147 @@
   var playB = el('button', 'pg-play', T.replay); playB.type = 'button';
   pgStage.append(frame, playB);
   var panel = el('div', 'pg-controls');
-  var panelTop = el('div', 'pg-top');
-  var tip = el('p', 'pg-tip', T.tip);
   var reset = el('button', 'pg-reset', T.reset); reset.type = 'button'; reset.hidden = true;
-  panelTop.append(tip, reset);
   var controls = el('div', 'pg-fields');
   var none = el('p', 'pg-none', T.none);
-  panel.append(panelTop, controls, none);
+  panel.append(reset, controls, none);
   pg.append(pgStage, panel);
-
   view.append(head, lead, how, exHead, examples, pgHead, pg);
 
+  // ---------------------------------------------------------------- theme: the stages follow the site
+  var siteTheme = function () {
+    var t = document.documentElement.dataset.theme;
+    return t === 'light' || t === 'dark' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  };
+  var themeFor = function () { return DARK_ONLY[current] ? 'dark' : siteTheme(); };
+  function applyTheme() {
+    var t = themeFor();
+    view.dataset.stage = t;
+    [].slice.call(view.querySelectorAll('iframe')).forEach(function (f) {
+      try { f.contentWindow.postMessage({ type: 'motion:theme', theme: t }, '*'); } catch (e) {}
+    });
+  }
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
   // ---------------------------------------------------------------- values and addresses
-  var current = null, info = null, values = {}, inputs = [], timer = null;
+  var current = null, info = null, values = {}, scene = 0, inputs = [], timer = null, chips = [];
   var copy = function (d) { return d.slice ? d.slice() : d; };
   var same = function (s, v) { return s.type === 'spring' ? (v[0] === s.def[0] && v[1] === s.def[1]) : v === s.def; };
   var round = function (n) { return Math.round(n * 1000) / 1000; };
+  var feelOf = function (d, mode) {
+    if (mode === 0) return [Math.round(d[0] * .55 / 5) * 5, Math.max(4, round(d[1] * .75))];
+    if (mode === 2) return [Math.round(d[0] * 1.7 / 5) * 5, round(d[1] * 1.3)];
+    return d.slice();
+  };
+  var scenes = function () { return SCENES[current] || [{ n: ['Основной', 'Default'] }]; };
 
-  function variantValues(v) {
-    var out = {};
-    info.settings.forEach(function (s) {
-      var d = copy(s.def);
-      if (s.type === 'spring' && v.m) {
-        d = v.m === 'soft' ? [Math.round(d[0] * .55 / 5) * 5, Math.max(4, round(d[1] * .75))] : [Math.round(d[0] * 1.7 / 5) * 5, round(d[1] * 1.3)];
-      }
-      if (v.o && v.o[s.key] != null) d = v.o[s.key];
-      out[s.key] = d;
-    });
-    return out;
-  }
-  function address(vals) {
+  function address(vals, sc) {
     var q = new URLSearchParams(), changed = false;
     info.settings.forEach(function (s) {
       var v = vals[s.key];
       if (!same(s, v)) { changed = true; q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v)); }
     });
-    var str = q.toString();
-    return { url: withV('/ui-lab/' + current + '.html' + (str ? '?' + str : '')), changed: changed };
+    if (sc.id) q.set('scene', sc.id);
+    if (sc.q) Object.keys(sc.q).forEach(function (k) { q.set(k, sc.q[k]); });
+    q.set('theme', themeFor());
+    return { url: withV('/ui-lab/' + current + '.html?' + q.toString()), changed: changed };
   }
+  function defaults() { var o = {}; info.settings.forEach(function (s) { o[s.key] = copy(s.def); }); return o; }
 
   function buildExamples() {
     examples.textContent = '';
-    var list = VARIANTS[current] || [BASE];
+    var list = scenes();
+    var multi = list.length > 1;
+    exHead.hidden = examples.hidden = !multi;
+    if (!multi) return;
     examples.dataset.n = list.length;
-    list.forEach(function (v) {
-      var card = el('figure', 'lv-card');
-      var box = el('div', 'lv-card-stage');
+    list.forEach(function (sc, k) {
+      var box = el('div', 'lv-card');
       var f = document.createElement('iframe');
-      f.loading = 'lazy'; f.title = h.textContent + ', ' + v.n[LANG === 'ru' ? 0 : 1];
-      f.src = address(variantValues(v)).url;
+      f.loading = 'lazy'; f.title = h.textContent + ', ' + NAME(sc);
+      f.src = address(defaults(), sc).url;
       box.appendChild(f);
-      var cap = el('figcaption', 'lv-cap'); cap.textContent = v.n[LANG === 'ru' ? 0 : 1];
-      card.append(box, cap);
-      examples.appendChild(card);
+      examples.appendChild(box);
     });
   }
 
   // ---------------------------------------------------------------- playground
-  function reload() { var a = address(values); reset.hidden = !a.changed; frame.src = a.url; }
+  function reload() { var a = address(values, scenes()[scene]); reset.hidden = !a.changed && scene === 0; frame.src = a.url; }
   function later() { clearTimeout(timer); timer = setTimeout(reload, 280); }
+
+  function chipGroup(label, names, get, put, hint) {
+    var field = el('div', 'pg-field');
+    var t = el('span', 'pg-label'); t.textContent = label; field.appendChild(t);
+    var row = el('div', 'pg-tabs'); row.setAttribute('role', 'radiogroup'); if (names.some(function (n) { return n.length > 6; })) row.classList.add('is-wrap'); row.setAttribute('aria-label', label);
+    var btns = names.map(function (name, k) {
+      var b = el('button', 'pg-tab'); b.type = 'button'; b.textContent = name; b.setAttribute('role', 'radio');
+      b.addEventListener('click', function () { put(k); sync(); });
+      row.appendChild(b); return b;
+    });
+    function sync() { var on = get(); btns.forEach(function (b, k) { b.classList.toggle('is-active', k === on); b.setAttribute('aria-checked', k === on ? 'true' : 'false'); }); }
+    field.appendChild(row);
+    if (hint) { var p = el('p', 'pg-hint'); p.textContent = hint; field.appendChild(p); }
+    sync(); inputs.push(sync);
+    controls.appendChild(field);
+  }
+
+  function slider(host, s, label, min, max, step, get, put) {
+    var wrap = el('label', 'pg-vs');
+    var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
+    var l = el('span', 'pg-vs-l'); l.textContent = label;
+    var o = el('output', 'pg-vs-v');
+    r.setAttribute('aria-label', s.label[LANG] + (s.type === 'spring' ? ', ' + label : ''));
+    var sync = function () {
+      var v = get(); r.value = v;
+      o.textContent = v + (s.unit ? ' ' + s.unit : '');
+      wrap.style.setProperty('--fill', ((v - min) / (max - min) * 100) + '%');
+    };
+    r.addEventListener('input', function () { put(+r.value); sync(); inputs.forEach(function (f) { if (f !== sync) f(); }); later(); });
+    wrap.append(r, l, o); host.appendChild(wrap);
+    sync(); inputs.push(sync);
+  }
 
   function buildControls() {
     controls.textContent = ''; inputs = [];
-    info.settings.forEach(function (s) {
+    var springs = info.settings.filter(function (s) { return s.type === 'spring'; });
+    var nums = info.settings.filter(function (s) { return s.type !== 'spring'; });
+    var list = scenes();
+    if (list.length > 1) {
+      chipGroup(T.scene, list.map(NAME), function () { return scene; }, function (k) { scene = k; reload(); });
+    }
+    if (springs.length) {
+      chipGroup(T.feel, T.feels, function () {
+        for (var m = 0; m < 3; m++) {
+          if (springs.every(function (s) { var f = feelOf(s.def, m), v = values[s.key]; return v[0] === f[0] && v[1] === f[1]; })) return m === 1 ? 1 : m;
+        }
+        return -1;
+      }, function (m) {
+        springs.forEach(function (s) { values[s.key] = feelOf(s.def, m); });
+        inputs.forEach(function (f) { f(); });
+        clearTimeout(timer); reload();
+      }, T.feelHint);
+    }
+    nums.forEach(function (s) {
       var field = el('div', 'pg-field');
-      function slider(label, min, max, step, get, put) {
-        var wrap = el('label', 'pg-vs');
-        var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
-        var l = el('span', 'pg-vs-l'); l.textContent = label;
-        var o = el('output', 'pg-vs-v');
-        r.setAttribute('aria-label', s.type === 'spring' ? s.label[LANG] + ', ' + label : s.label[LANG]);
-        var sync = function () {
-          var v = get(); r.value = v;
-          o.textContent = v + (s.unit ? ' ' + s.unit : '');
-          wrap.style.setProperty('--fill', ((v - min) / (max - min) * 100) + '%');
-        };
-        r.addEventListener('input', function () { put(+r.value); sync(); later(); });
-        wrap.append(r, l, o); field.appendChild(wrap);
-        sync(); inputs.push(sync);
-      }
-      if (s.type === 'spring') {
-        var t = el('span', 'pg-label'); t.textContent = s.label[LANG]; field.appendChild(t);
-        slider(T.stiff, 40, 1200, 10, function () { return values[s.key][0]; }, function (v) { values[s.key][0] = v; });
-        slider(T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
-      } else {
-        slider(s.label[LANG], s.min, s.max, s.step, function () { return round(values[s.key]); }, function (v) { values[s.key] = v; });
-      }
+      slider(field, s, s.label[LANG], s.min, s.max, s.step, function () { return round(values[s.key]); }, function (v) { values[s.key] = v; });
       controls.appendChild(field);
     });
+    if (springs.length) {
+      var adv = el('details', 'pg-adv'); var sm = el('summary'); sm.textContent = T.adv; adv.appendChild(sm);
+      springs.forEach(function (s) {
+        var field = el('div', 'pg-field');
+        var t = el('span', 'pg-label'); t.textContent = s.label[LANG]; field.appendChild(t);
+        slider(field, s, T.stiff, 40, 1200, 10, function () { return values[s.key][0]; }, function (v) { values[s.key][0] = v; });
+        slider(field, s, T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
+        adv.appendChild(field);
+      });
+      controls.appendChild(adv);
+    }
   }
 
   reset.addEventListener('click', function () {
-    info.settings.forEach(function (s) { values[s.key] = copy(s.def); });
+    values = defaults(); scene = 0;
     inputs.forEach(function (f) { f(); });
     clearTimeout(timer); reload();
   });
@@ -386,10 +414,10 @@
     items.forEach(function (a, k) { if (a.dataset.slug === slug) i = k; });
     if (i < 0 || !INFO[slug]) { if (!current) select(items[0].dataset.slug, { quiet: true }); return; }
     if (slug === current) return;
-    current = slug; info = INFO[slug]; values = {};
+    current = slug; info = INFO[slug]; scene = 0;
+    values = defaults();
     picker.value = slug;
     if (languageLink) languageLink.hash = slug;
-    info.settings.forEach(function (s) { values[s.key] = copy(s.def); });
 
     items.forEach(function (a, k) {
       var on = k === i;
@@ -403,10 +431,10 @@
     lead.textContent = info[LANG].what;
     howText.textContent = info[LANG].how;
     prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
-    var has = info.settings.length > 0;
+    var has = info.settings.length > 0 || scenes().length > 1;
     controls.hidden = !has; none.hidden = has; reset.hidden = true;
-    tip.hidden = !info.settings.some(function (s) { return s.type === 'spring'; });
     panel.classList.toggle('is-empty', !has);
+    applyTheme();
     buildExamples();
     buildControls();
     clearTimeout(timer); reload();

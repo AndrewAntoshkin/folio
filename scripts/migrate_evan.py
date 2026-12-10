@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "55"
+CSS_V = "56"
 JS_V = "5"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
@@ -482,12 +482,12 @@ def rewrite_page(rel: str, kind: str) -> None:
     if THEME_SCRIPT not in head:
         head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
     head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
-    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=64", head)
+    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=68", head)
 
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=64" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=68" defer></script>')
 
     # main
     if kind == "home":

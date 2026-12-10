@@ -279,13 +279,25 @@ body{
   <button class="mag" id="mag"><span class="lbl" id="lbl">Say hello <i class="arr"></i></span></button>
   <span class="cur" id="cur" aria-hidden="true"></span>
 </div>
+<script id="scene">
+(function () {
+  var id = new URLSearchParams(location.search).get('scene');
+  var S = {
+    ghost: { t: 'Book a call', css: '.mag{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text-2)}' },
+    blue: { t: 'Get started', css: '.mag{background:var(--blue);color:#0b1a33}' }
+  }[id];
+  if (!S) return;
+  var st = document.createElement('style'); st.textContent = S.css; document.head.appendChild(st);
+  document.getElementById('lbl').firstChild.textContent = S.t + ' ';
+})();
+</script>
 <script>
 // Tiny spring engine shared by every component.
 // Springs, sim-time timers (so slow-mo slows them too), one rAF loop, and token readers.
 window.Motion = (() => {
   // theme: shared by every page through localStorage, live-updated by the gallery
   const setTheme = t => { document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; };
-  try { setTheme(localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
+  try { setTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
   addEventListener('storage', e => { if (e.key === 'ms-theme') setTheme(e.newValue); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

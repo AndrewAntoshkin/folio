@@ -283,13 +283,21 @@ body{
   </span>
   <span class="num" id="num"><span class="col" id="col"><b>342</b><b>343</b></span></span>
 </button>
+<script id="scene">
+(function () {
+  if (new URLSearchParams(location.search).get('scene') !== 'heart') return;
+  document.getElementById('hp').setAttribute('d', 'M12 20.2s-7.6-4.6-7.6-10.3A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 2.7c0 5.7-7.6 10.3-7.6 10.3z');
+  var b = document.querySelectorAll('#col b'); b[0].textContent = '128'; b[1].textContent = '129';
+  document.getElementById('like').setAttribute('aria-label', 'Like');
+})();
+</script>
 <script>
 // Tiny spring engine shared by every component.
 // Springs, sim-time timers (so slow-mo slows them too), one rAF loop, and token readers.
 window.Motion = (() => {
   // theme: shared by every page through localStorage, live-updated by the gallery
   const setTheme = t => { document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; };
-  try { setTheme(localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
+  try { setTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
   addEventListener('storage', e => { if (e.key === 'ms-theme') setTheme(e.newValue); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
