@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local preview server matching GitHub Pages clean-URL resolution."""
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 import sys
 import urllib.parse
@@ -37,4 +37,4 @@ class PagesHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-    HTTPServer(("127.0.0.1", port), PagesHandler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), PagesHandler).serve_forever()
