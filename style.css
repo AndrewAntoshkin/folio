@@ -179,10 +179,10 @@ body:not(.has-art):not(.lab-wide) .top + main .col { padding-top: 48px; }
 .who-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
 .who-name { font-size: 18px; line-height: 23px; font-weight: 600; letter-spacing: -0.015em; }
 .who-role { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 18px; line-height: 24px; color: var(--fg2); letter-spacing: -0.01em; }
-.role { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 100%; height: 26px; padding: 0 8px 0 10px; border: 0; border-radius: 10px; background: var(--pill); box-shadow: inset 0 0 0 1px var(--line); color: var(--rc); font: inherit; font-weight: 500; letter-spacing: inherit; text-align: left; cursor: pointer; transition: background 0.15s, color 0.3s; }
+.role { position: relative; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: 26px; padding: 0 8px 0 10px; border: 0; border-radius: 10px; background: var(--pill); box-shadow: inset 0 0 0 1px var(--line); color: var(--rc); font: inherit; font-weight: 500; letter-spacing: inherit; text-align: left; cursor: pointer; transition: background 0.15s, color 0.3s; }
 .role:hover { background: var(--hover); }
-.role-labels { display: grid; min-width: 0; }
-.rl { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; filter: blur(3px); transform: translateY(5px); transition: opacity 0.22s, filter 0.22s, transform 0.3s var(--ease); }
+.role-labels { display: grid; min-width: 0; transition: width 0.4s var(--ease); }
+.rl { grid-area: 1 / 1; justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; opacity: 0; filter: blur(3px); transform: translateY(5px); transition: opacity 0.22s, filter 0.22s, transform 0.3s var(--ease); }
 .rl.on { opacity: 1; filter: none; transform: none; }
 .role-sw { flex: none; width: 16px; height: 16px; color: var(--fg3); transition: color 0.15s, transform 0.4s var(--ease); }
 .role:hover .role-sw { color: var(--fg); }
@@ -193,7 +193,15 @@ body:not(.has-art):not(.lab-wide) .top + main .col { padding-top: 48px; }
 .social svg { width: 18px; height: 18px; }
 .intro { display: grid; margin-top: 24px; }
 .iv { grid-area: 1 / 1; opacity: 0; visibility: hidden; filter: blur(4px); transition: opacity 0.25s, filter 0.25s, visibility 0s 0.25s; }
-.iv.on { opacity: 1; visibility: visible; filter: none; transition: opacity 0.3s 0.08s, filter 0.3s 0.08s, visibility 0s; }
+.iv.on { opacity: 1; visibility: visible; filter: none; transition: opacity 0.1s, visibility 0s; }
+.w { animation: none; }
+.iv.anim .w { animation: word 0.6s var(--ease) both; animation-delay: calc(var(--i) * 14ms); }
+@keyframes word {
+  0% { opacity: 0; filter: blur(6px); color: #e5543a; }
+  45% { opacity: 1; filter: blur(2px); color: #e8a23a; }
+  70% { color: #4a7be0; }
+  100% { filter: blur(0); }
+}
 .intro p { font-size: 16px; line-height: 25.6px; color: var(--fg2); }
 .intro p + p { margin-top: 16px; }
 .intro p.lead { font-weight: 500; color: var(--fg); }

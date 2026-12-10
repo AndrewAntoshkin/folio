@@ -38,17 +38,53 @@
   const role = document.querySelector(".role");
   const who = document.querySelector(".who");
   if (role && who) {
+    const box = role.querySelector(".role-labels");
     const labels = role.querySelectorAll(".rl");
     const icons = who.querySelectorAll(".who-ico svg");
     const views = document.querySelectorAll(".iv");
     let i = 0;
-    const show = (n) => {
-      i = n;
-      who.dataset.role = String(n);
-      [labels, icons, views].forEach((list) => list.forEach((el, k) => el.classList.toggle("on", k === n)));
-      views.forEach((el, k) => { if (k === n) el.removeAttribute("inert"); else el.setAttribute("inert", ""); });
+
+    if (!reduced) {
+      let n = 0;
+      views.forEach((view) => {
+        const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((node) => {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement("span");
+            w.className = "w";
+            w.style.setProperty("--i", Math.min(n++, 40));
+            w.textContent = part;
+            frag.appendChild(w);
+          });
+          node.replaceWith(frag);
+        });
+        n = 0;
+      });
+    }
+
+    const fit = () => { box.style.width = labels[i].scrollWidth + "px"; };
+    const show = (k) => {
+      i = k;
+      who.dataset.role = String(k);
+      [labels, icons, views].forEach((list) => list.forEach((el, x) => el.classList.toggle("on", x === k)));
+      views.forEach((el, x) => {
+        el.classList.remove("anim");
+        if (x === k) {
+          el.removeAttribute("inert");
+          if (!reduced) { void el.offsetWidth; el.classList.add("anim"); }
+        } else el.setAttribute("inert", "");
+      });
+      fit();
     };
     show(0);
+    views[0].classList.remove("anim");
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener("resize", fit);
     role.addEventListener("click", () => {
       show((i + 1) % labels.length);
       role.classList.toggle("spin");
