@@ -450,18 +450,89 @@ def lab_items(src: str) -> list[tuple[str, str]]:
     return [(slug, title) for slug, title in LAB_ITEM.findall(src) if slug not in LAB_REMOVED]
 
 
-def build_lab(lang: str, rel: str) -> str:
+LAB_GROUPS = [
+    ("Кнопки и переключатели", "Controls",
+     ["hold-button", "magnetic-button", "like-burst", "plan-switch", "zip-confirm", "jelly-slider", "flick-ruler", "fm-tuner"]),
+    ("Меню и навигация", "Menus and navigation",
+     ["goo-menu", "dynamic-menu", "rubber-dock", "command-palette", "morph-island", "morph-tooltip", "focus-mode", "swipe-deck", "reorder-list", "pull-refresh"]),
+    ("Текст и ввод", "Text and input",
+     ["prompt-box", "streaming-reply", "ghost-suggestion", "scramble-text", "sign-pad"]),
+    ("Эффекты", "Effects",
+     ["glass-lens", "ripple-field", "slosh-level", "cursor-trail", "peel-sticker", "shape-filters", "voice-room", "distortion-wave", "thinking-orbs", "image-fx"]),
+]
+_G = lambda d: f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+LAB_GLYPH = {
+    "focus-mode": '<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/>',
+    "plan-switch": '<rect x="2" y="5" width="12" height="6" rx="3"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/>',
+    "morph-tooltip": '<path d="M3 3.5h10v7H8.5L6 13v-2.5H3z"/>',
+    "morph-island": '<rect x="2" y="5.5" width="12" height="5" rx="2.5"/>',
+    "goo-menu": '<circle cx="5.5" cy="8" r="3"/><circle cx="11.5" cy="8" r="2"/>',
+    "jelly-slider": '<path d="M2 8h12"/><circle cx="10" cy="8" r="2.4" fill="currentColor"/>',
+    "hold-button": '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/>',
+    "swipe-deck": '<rect x="4.5" y="3" width="9" height="10" rx="2"/><path d="M2 5.5v5"/>',
+    "rubber-dock": '<rect x="2" y="9" width="12" height="4" rx="2"/><circle cx="5" cy="5.5" r="1.2"/><circle cx="8" cy="5" r="1.2"/><circle cx="11" cy="5.5" r="1.2"/>',
+    "glass-lens": '<circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/>',
+    "pull-refresh": '<path d="M8 3v8M5 8l3 3 3-3M3 13.5h10"/>',
+    "scramble-text": '<path d="M2.5 12 5.5 4l3 8M3.7 9.5h3.6M11 6.5h2.5M11 9.5h2.5"/>',
+    "magnetic-button": '<path d="M4 3v5a4 4 0 0 0 8 0V3M4 5.5h2M10 5.5h2"/>',
+    "like-burst": '<path d="m8 2 1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.2l-3.7 2.1.8-4.1L2 6.3l4.2-.5z"/>',
+    "dynamic-menu": '<path d="M3 4.5h10M3 8h10M3 11.5h6"/>',
+    "prompt-box": '<rect x="2" y="4" width="12" height="8" rx="2"/><path d="M5 8h4"/>',
+    "streaming-reply": '<path d="M3 5h6M3 8h10M3 11h8"/>',
+    "ghost-suggestion": '<path d="M4 13V7a4 4 0 0 1 8 0v6l-1.5-1.2L9 13l-1-1.2L7 13l-1.5-1.2z"/>',
+    "command-palette": '<path d="M6 3.5a2 2 0 1 0-2 2h8a2 2 0 1 0-2-2v9a2 2 0 1 0 2-2H4a2 2 0 1 0 2 2z"/>',
+    "zip-confirm": '<path d="M8 2v12M6.5 4h3M6.5 7h3M6.5 10h3"/>',
+    "slosh-level": '<rect x="2" y="4.5" width="12" height="7" rx="3.5"/><circle cx="8" cy="8" r="1.5"/>',
+    "ripple-field": '<circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="4.5"/>',
+    "voice-room": '<rect x="6" y="2.5" width="4" height="7" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/>',
+    "flick-ruler": '<path d="M2 11h12M4 11V8M6.5 11V6M9 11V8M11.5 11V6"/>',
+    "sign-pad": '<path d="M2.5 11c2-5 3-6 4-4s1 4 3 1 1-3 4-3M2.5 13.5h11"/>',
+    "fm-tuner": '<rect x="2" y="6" width="12" height="7" rx="2"/><path d="m4 6 7-3"/><circle cx="5.5" cy="9.5" r="1.4"/><path d="M9.5 9.5h2.5"/>',
+    "shape-filters": '<path d="m3 13 3-7 3 7z"/><circle cx="11" cy="5.5" r="2.5"/>',
+    "distortion-wave": '<path d="M1.5 8c1.5-3 3-3 4.5 0s3 3 4.5 0 2.5-3 4 0"/>',
+    "thinking-orbs": '<circle cx="8" cy="8" r="5.5" stroke-dasharray="1 2.3"/>',
+    "reorder-list": '<path d="M5 13V3M3 5l2-2 2 2M11 3v10M9 11l2 2 2-2"/>',
+    "peel-sticker": '<path d="M3 3h10v6l-4 4H3z"/><path d="M13 9H9v4"/>',
+    "image-fx": '<rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="6" cy="7" r="1"/><path d="m3 12 3.5-3.5 2.5 2 2-2 3 3"/>',
+    "cursor-trail": '<path d="m4 3 8 3.5-3.5 1.2L7 11.5z"/>',
+}
+
+
+def lab_nav(lang: str) -> str:
     t = S[lang]
-    src = orig(rel)
-    app = re.search(r'<div class="lab-app">.*?</section>\n</div>', src, re.S).group(0)
-    items = "\n".join(
-        f'<a class="lab-item" href="/ui-lab/{slug}.html" data-slug="{slug}"><span class="lab-num">{i:02d}</span><span class="lab-title">{title}</span></a>'
-        for i, (slug, title) in enumerate(lab_items(src), 1)
+    pills = "".join(
+        '<a class="lb-pill is-on" aria-current="page" href="%s">%s</a>' % (link(lang, slug), label)
+        if slug == "ui-lab" else '<a class="lb-pill" href="%s">%s</a>' % (link(lang, slug), label)
+        for slug, label in t["nav"]
     )
-    app = re.sub(r'(<nav class="lab-list"[^>]*>\n).*?(\n</nav>)', lambda m: m.group(1) + items + m.group(2), app, flags=re.S)
-    app = re.sub(r'(<p class="lab-index">[^<]*<span>)\d+(</span>)', lambda m: m.group(1) + str(len(lab_items(src))) + m.group(2), app)
     return (
-        f'<main id="main"><div class="col">\n  <header class="page-head"><h1>UI Lab</h1><p class="sub">{t["lab_sub"]}</p></header>\n  {app}\n</div></main>'
+        '<header class="lb-nav"><div class="lb-nav-in">'
+        f'<a class="lb-brand" href="{link(lang, "home")}" aria-label="{t["home_label"]}"><span class="lb-mark">A</span>'
+        '<span class="lb-word"><b>antoshkin</b><i>.tech</i></span></a>'
+        f'<nav class="lb-menu" aria-label="{t["nav_label"]}">{pills}</nav>'
+        '<div class="lb-right">'
+        f'<a class="lb-pill lb-pill--icon" href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener">{ICON["github"]}<span>GitHub</span></a>'
+        f'<button class="theme lb-theme" type="button" aria-label="{t["theme"]}">{ICON["theme"]}</button>'
+        '</div></div></header>\n'
+    )
+
+
+def build_lab(lang: str, rel: str) -> str:
+    src = orig(rel)
+    titles = dict(lab_items(src))
+    groups = []
+    for ru, en, slugs in LAB_GROUPS:
+        label = ru if lang == "ru" else en
+        links = "\n".join(
+            f'<a class="lab-item" href="/ui-lab/{slug}.html" data-slug="{slug}"><span class="lab-ico">{_G(LAB_GLYPH[slug])}</span><span class="lab-title">{titles[slug]}</span></a>'
+            for slug in slugs
+        )
+        groups.append(f'<div class="lab-group"><p class="lab-label">{label}</p>\n{links}\n</div>')
+    label = "Эксперименты" if lang == "ru" else "Experiments"
+    return (
+        '<main id="main" class="lb"><div class="lab-app">\n'
+        f'<aside class="lab-rail" aria-label="{label}">\n' + "\n".join(groups) + '\n</aside>\n'
+        '<section class="lab-view"></section>\n</div></main>'
     )
 
 
@@ -482,12 +553,12 @@ def rewrite_page(rel: str, kind: str) -> None:
     if THEME_SCRIPT not in head:
         head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
     head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
-    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=68", head)
+    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=71", head)
 
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=68" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=71" defer></script>')
 
     # main
     if kind == "home":
@@ -508,7 +579,7 @@ def rewrite_page(rel: str, kind: str) -> None:
             main = main.replace('<div class="col">', '<div class="col">', 1)
 
     is_art = "<article" in main
-    body_cls = "has-art" if is_art else ("lab-wide" if kind == "lab" else "")
+    body_cls = "has-art" if is_art else ("lab-wide lab-page" if kind == "lab" else "")
     body_open = f'<body class="{body_cls}">' if body_cls else "<body>"
 
     # trailing leftovers after </main> that must survive (skill modal + scripts)
@@ -524,7 +595,7 @@ def rewrite_page(rel: str, kind: str) -> None:
         head
         + body_open
         + f'\n<a class="skip" href="#main">{S[lang]["skip"]}</a>\n'
-        + top(lang, kind != "home")
+        + (lab_nav(lang) if kind == "lab" else top(lang, kind != "home"))
         + main
         + "\n"
         + footer(lang, rel, other, lab=(kind == "lab"))

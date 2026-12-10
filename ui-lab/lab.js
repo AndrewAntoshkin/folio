@@ -9,11 +9,13 @@
     ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Playground', replay: 'Запустить', reset: 'Сбросить',
           scene: 'Пример', feel: 'Отклик', feelHint: 'Одним движением меняет жёсткость и затухание всех пружин.',
           feels: ['Мягко', 'Норма', 'Резко'], adv: 'Пружины по отдельности', stiff: 'Жёсткость', damp: 'Затухание',
-          none: 'У этого примера нет настроек, он играет сам. «Запустить» показывает его с начала.' },
+          none: 'У этого примера нет настроек, он играет сам. «Запустить» показывает его с начала.',
+          open: 'Открыть', link: 'Копировать ссылку', copied: 'Скопировано', copyCode: 'Скопировать код' },
     en: { prev: 'Previous experiment', next: 'Next experiment', examples: 'Examples', play: 'Playground', replay: 'Play', reset: 'Reset',
           scene: 'Example', feel: 'Feel', feelHint: 'Changes stiffness and damping of every spring at once.',
           feels: ['Soft', 'Base', 'Snappy'], adv: 'Springs one by one', stiff: 'Stiffness', damp: 'Damping',
-          none: 'This one has no settings and plays by itself. Play shows it from the start.' }
+          none: 'This one has no settings and plays by itself. Play shows it from the start.',
+          open: 'Open', link: 'Copy link', copied: 'Copied', copyCode: 'Copy code' }
   }[LANG];
 
   var sp = function (key, ru, en, def) { return { type: 'spring', key: key, label: { ru: ru, en: en }, def: def }; };
@@ -199,20 +201,25 @@
 
   var app = document.querySelector('.lab-app');
   if (!app) return;
-  var listEl = app.querySelector('.lab-list');
+  var listEl = app.querySelector('.lab-rail');
   var view = app.querySelector('.lab-view');
   var items = [].slice.call(listEl.querySelectorAll('.lab-item'));
   var languageLink = document.querySelector('.lab-language');
   var picker = el('select', 'lab-picker');
   picker.setAttribute('aria-label', listEl.getAttribute('aria-label'));
-  items.forEach(function (item) {
-    picker.add(new Option(item.querySelector('.lab-num').textContent + ' · ' + item.querySelector('.lab-title').textContent, item.dataset.slug));
+  [].slice.call(listEl.querySelectorAll('.lab-group')).forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g.querySelector('.lab-label').textContent;
+    [].slice.call(g.querySelectorAll('.lab-item')).forEach(function (item) { og.appendChild(new Option(item.querySelector('.lab-title').textContent, item.dataset.slug)); });
+    picker.appendChild(og);
   });
-  listEl.before(picker);
+  listEl.prepend(picker);
   picker.addEventListener('change', function () { select(picker.value); });
   var ICON = {
     prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    open: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M6 4H4.5A1.5 1.5 0 0 0 3 5.5v6A1.5 1.5 0 0 0 4.5 13h6a1.5 1.5 0 0 0 1.5-1.5V10"/></svg>',
+    copy: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 5.5v-1A1.5 1.5 0 0 0 9 3H4.5A1.5 1.5 0 0 0 3 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>',
     hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 14.5a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>'
   };
 
@@ -238,36 +245,62 @@
   var NAME = function (o) { return o.n[LANG === 'ru' ? 0 : 1]; };
 
   // ---------------------------------------------------------------- the view, built once
-  var head = el('header', 'lv-head');
-  var titleBox = el('div', 'lv-titles');
-  var num = el('span', 'lv-num'); var h = el('h2', 'lv-title'); h.id = 'lv-title';
-  titleBox.appendChild(num); titleBox.appendChild(h);
-  var nav = el('div', 'lv-nav');
+  var arrows = el('div', 'lv-arrows');
   var prevB = el('button', 'lv-arrow', ICON.prev); prevB.type = 'button'; prevB.setAttribute('aria-label', T.prev);
   var nextB = el('button', 'lv-arrow', ICON.next); nextB.type = 'button'; nextB.setAttribute('aria-label', T.next);
-  nav.appendChild(prevB); nav.appendChild(nextB);
-  head.appendChild(titleBox); head.appendChild(nav);
-  h.setAttribute('aria-live', 'polite');
+  arrows.append(prevB, nextB);
 
-  var lead = el('p', 'lv-lead');
+  var head = el('header', 'lv-head');
+  var iconBox = el('span', 'lv-icon');
+  var h = el('h1', 'lv-title'); h.id = 'lv-title'; h.setAttribute('aria-live', 'polite');
+  var lead = el('p', 'lv-sub');
+  head.append(iconBox, h, lead);
+
+  var row = el('div', 'lv-row');
   var how = el('p', 'lv-how');
   how.appendChild(el('span', 'lv-how-i', ICON.hand)); var howText = el('span', 'lv-how-t'); how.appendChild(howText);
+  var actions = el('div', 'lv-actions');
+  var openA = el('a', 'lv-btn'); openA.target = '_blank'; openA.rel = 'noopener'; openA.innerHTML = ICON.open + '<span>' + T.open + '</span>';
+  var linkB = el('button', 'lv-btn'); linkB.type = 'button'; linkB.innerHTML = ICON.copy + '<span>' + T.link + '</span>';
+  actions.append(openA, linkB);
+  row.append(how, actions);
 
-  var exHead = el('h3', 'lv-sub', T.examples);
   var examples = el('div', 'lv-examples');
-  var pgHead = el('h3', 'lv-sub', T.play);
+  var pgHead = el('p', 'lv-label', T.play);
   var pg = el('div', 'pg');
   var pgStage = el('div', 'pg-stage');
   var frame = document.createElement('iframe'); frame.setAttribute('title', '');
   var playB = el('button', 'pg-play', T.replay); playB.type = 'button';
   pgStage.append(frame, playB);
   var panel = el('div', 'pg-controls');
-  var reset = el('button', 'pg-reset', T.reset); reset.type = 'button'; reset.hidden = true;
   var controls = el('div', 'pg-fields');
+  var reset = el('button', 'pg-tab pg-reset', T.reset); reset.type = 'button'; reset.hidden = true;
   var none = el('p', 'pg-none', T.none);
-  panel.append(reset, controls, none);
+  panel.append(controls, reset, none);
   pg.append(pgStage, panel);
-  view.append(head, lead, how, exHead, examples, pgHead, pg);
+  var snip = el('div', 'lv-code');
+  var code = el('code', 'lv-code-t');
+  var copyB = el('button', 'lv-code-copy', ICON.copy); copyB.type = 'button'; copyB.setAttribute('aria-label', T.copyCode);
+  snip.append(code, copyB);
+  view.append(arrows, head, row, examples, pgHead, pg, snip);
+
+  var flash = function (btn, html, back) {
+    btn.innerHTML = html; clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.innerHTML = back; }, 1400);
+  };
+  var toClipboard = function (text, done) {
+    var ok = function () { done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () {});
+    else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  };
+  linkB.addEventListener('click', function () {
+    toClipboard(location.origin + location.pathname + '#' + current, function () {
+      flash(linkB, ICON.check + '<span>' + T.copied + '</span>', ICON.copy + '<span>' + T.link + '</span>');
+    });
+  });
+  copyB.addEventListener('click', function () {
+    toClipboard(code.textContent, function () { flash(copyB, ICON.check, ICON.copy); });
+  });
 
   // ---------------------------------------------------------------- theme: the stages follow the site
   var siteTheme = function () {
@@ -314,10 +347,10 @@
     examples.textContent = '';
     var list = scenes();
     var multi = list.length > 1;
-    exHead.hidden = examples.hidden = !multi;
+    examples.hidden = !multi;
     if (!multi) return;
     examples.dataset.n = list.length;
-    list.forEach(function (sc, k) {
+    list.forEach(function (sc) {
       var box = el('div', 'lv-card');
       var f = document.createElement('iframe');
       f.loading = 'lazy'; f.title = h.textContent + ', ' + NAME(sc);
@@ -328,13 +361,20 @@
   }
 
   // ---------------------------------------------------------------- playground
-  function reload() { var a = address(values, scenes()[scene]); reset.hidden = !a.changed && scene === 0; frame.src = a.url; }
+  function reload() {
+    var a = address(values, scenes()[scene]);
+    reset.hidden = !a.changed && scene === 0;
+    frame.src = a.url;
+    var u = new URL(a.url, location.origin);
+    u.searchParams.delete('v'); u.searchParams.delete('theme');
+    code.textContent = '<iframe src="' + u.href + '" width="480" height="360" loading="lazy" style="border:0;border-radius:16px"></iframe>';
+  }
   function later() { clearTimeout(timer); timer = setTimeout(reload, 280); }
 
   function chipGroup(label, names, get, put, hint) {
     var field = el('div', 'pg-field');
     var t = el('span', 'pg-label'); t.textContent = label; field.appendChild(t);
-    var row = el('div', 'pg-tabs'); row.setAttribute('role', 'radiogroup'); if (names.some(function (n) { return n.length > 6; })) row.classList.add('is-wrap'); row.setAttribute('aria-label', label);
+    var row = el('div', 'pg-tabs'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', label);
     var btns = names.map(function (name, k) {
       var b = el('button', 'pg-tab'); b.type = 'button'; b.textContent = name; b.setAttribute('role', 'radio');
       b.addEventListener('click', function () { put(k); sync(); });
@@ -425,7 +465,8 @@
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
     var a = items[i], name = a.querySelector('.lab-title').textContent;
-    num.textContent = '#' + a.querySelector('.lab-num').textContent;
+    iconBox.innerHTML = a.querySelector('.lab-ico').innerHTML;
+    openA.href = withV('/ui-lab/' + slug + '.html');
     h.textContent = name;
     frame.title = name + ', ' + T.play;
     lead.textContent = info[LANG].what;
