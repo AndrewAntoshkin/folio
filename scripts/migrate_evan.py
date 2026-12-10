@@ -8,11 +8,13 @@ and leaves article, case and skill bodies as they are (style.css restyles them).
 from __future__ import annotations
 
 import html as H
+import json
 import re
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+RU_COPY = json.loads((ROOT / "content/portfolio.ru.json").read_text(encoding="utf8"))
 BASE = "d3d7f21"
 CSS_V = "64"
 JS_V = "7"
@@ -41,30 +43,30 @@ S = {
         "name": "Андрей Антошкин", "role_pre": "Я —", "role_hint": "Сменить роль",
         "role_defs": [
             ("design engineer",
-             "Проектирую дизайн-системы и интерфейсы для AI-агентов, а ещё собираю инструменты, которые проверяют результат.",
-             'Сейчас — ведущий дизайнер дизайн-системы в <a href="#experience">Яндекс HR Tech</a>. До этого делал дизайн-системы и продукты в <a href="#experience">Сбере</a>, <a href="#experience">Открытие Брокере</a> и <a href="#experience">МТС</a>.'),
+             "Проектирую интерфейсы и проверяю в коде то, чего не видно на макете: как открывается окно, куда переходит фокус, что происходит при ошибке.",
+             'Сейчас веду дизайн-систему в <a href="#experience">Яндекс HR Tech</a>. До этого работал над <a href="/pulse-ui">Pulse UI</a> в Сбере и проектировал сервис для инвесторов в <a href="/open-social">«Открытие Брокер»</a>.'),
             ("дизайнер дизайн-систем",
-             "Веду дизайн-систему от токенов до документации, чтобы макет в Figma и код в репозитории не расходились.",
-             'Сейчас — в <a href="#experience">Яндекс HR Tech</a>. Раньше строил <a href="{pre}/pulse-ui">Pulse UI</a> в Сбере: общие токены, вклад продуктовых команд и проверка качества. Adoption дошёл до 60%, CSI до 81%.'),
+             "Делаю компоненты, которыми дизайнеры пользуются в Figma, а разработчики — в коде. Слежу, чтобы в обеих версиях совпадали размеры, состояния и поведение.",
+             'В Сбере я руководил работой над <a href="{pre}/pulse-ui">Pulse UI</a>. Вместе с продуктовыми командами мы перевели интерфейсы «Пульса» на общие цветовые токены.'),
             ("автор инструментов для агентов",
-             "Собираю утилиты, которые проверяют, берёт ли агент компоненты дизайн-системы или рисует свои.",
-             '<a href="{pre}/ds-eval">ds-eval</a> сравнивает результат агента с системой, <a href="{pre}/ds-lint">ds-lint</a> ищет захардкоженные цвета и отступы, а <a href="{pre}/figma-to-design-md">figma-to-design-md</a> отдаёт переменные Figma агенту в markdown.'),
+             "Когда агент собирает экран, он может написать кнопку заново, хотя в проекте уже есть подходящая. Я делаю инструменты, которые помогают это заметить.",
+             '<a href="{pre}/figma-to-design-md">figma-to-design-md</a> описывает библиотеку Figma в Markdown, <a href="{pre}/ds-lint">ds-lint</a> находит цвета и отступы, заданные вручную, а <a href="{pre}/ds-eval">ds-eval</a> проверяет, использованы ли нужные компоненты.'),
         ],
         "social": "Контакты", "all": "Все",
         "sec": {"cases": "Кейсы", "tools": "Инструменты", "writing": "Статьи", "exp": "Опыт", "practice": "Чем занимаюсь", "faq": "Частые вопросы"},
         "subs": {
             "pulse-ui": "дизайн-система HR-платформы в Сбере",
             "open-social": "социальная сеть для инвесторов",
-            "intent-os": "операционная система из намерения",
+            "intent-os": "прототип рабочего пространства для одной задачи",
             "ds-eval": "бенчмарк: берёт ли агент компоненты системы",
             "ui-lab": "живые эксперименты с интерфейсом",
             "agent-ui": "компоненты для чатов и агентов",
             "figma-to-design-md": "переменные Figma в markdown для агента",
-            "ds-lint": "ищет хардкод: цвета, отступы, шрифты",
+            "ds-lint": "поиск цветов и отступов, заданных вручную",
             "ds-coverage": "какие компоненты системы используются в коде",
         },
-        "projects_sub": "Кейсы, инструменты, утилиты и скиллы: всё, что я проектирую и собираю на стыке дизайна, кода и AI.",
-        "writing_sub": "Эссе и практические разборы о дизайн-системах, процессах и работе с AI-агентами.",
+        "projects_sub": "Как мы развивали дизайн-систему в Сбере, как я проектировал сервис для инвесторов и какие инструменты пишу для работы с интерфейсами.",
+        "writing_sub": "Пишу о работе дизайнера: как описать компонент, проверить реализацию и решить, какую часть задачи поручить агенту.",
         "lab_sub": "Живые эксперименты с интерфейсом. Выберите пример слева, справа его можно потрогать и настроить.",
         "contact_labels": {"mailto": "Почта", "github": "GitHub", "t.me": "Telegram", "setka": "Сетка"},
         "place": "Локация", "min": "мин",
@@ -271,6 +273,19 @@ def parse_home(src: str) -> dict:
     return d
 
 
+def article_copy(entry):
+    """Keep the Russian indexes in sync with the published article source."""
+    slug = entry["href"].strip("/")
+    meta = json.loads((ROOT / "content/articles" / f"{slug}.json").read_text(encoding="utf8"))
+    return {**entry, "name": meta["h1"], "desc": meta["tldr"]}
+
+
+def project_description(card, lang):
+    if lang == "ru":
+        return RU_COPY["projects"][card["href"].strip("/")]
+    return lab_count(card)
+
+
 # ───────────────────────── page builders ─────────────────────────
 def row(href: str, name: str, sub: str, end: str, peek: tuple[str, str] | None = None) -> str:
     attrs = f' data-peek="{esc(peek[0])}" data-cap="{esc(peek[1])}"' if peek else ""
@@ -290,6 +305,11 @@ def build_home(lang: str, rel: str) -> str:
     src_rel = {"ru": "index.html", "en": "en.html"}[lang]
     src = orig(src_rel)
     data = parse_home(src)
+    if lang == "ru":
+        data.update(services=RU_COPY["services"], faq=RU_COPY["faq"])
+        for entry in data["exp"]:
+            entry["desc"] = RU_COPY["experience"][entry["name"]]
+        data["articles"] = [article_copy(a) for a in data["articles"]]
     proj_src, _ = parse_projects(orig("projects.html" if lang == "ru" else "projects-en.html"))
     plist = {k: cards for k, _, _, cards in proj_src}
     pre = prefix(lang)
@@ -297,7 +317,7 @@ def build_home(lang: str, rel: str) -> str:
     def project_row(c: dict, tools: bool = False) -> str:
         slug = c["href"].rstrip("/").split("/")[-1]
         bg = c["bg"]
-        peek = (f"url(/img/peek/{slug}.jpg)", strip_tags(lab_count(c)))
+        peek = (f"url(/img/peek/{slug}.jpg)", strip_tags(project_description(c, lang)))
         end = {"pulse-ui": "Adoption 60%"}.get(slug) or esc(c["tag"])
         return row(c["href"], strip_tags(c["name"]), t["subs"].get(slug, ""), end, peek)
 
@@ -372,12 +392,16 @@ def build_projects(lang: str, rel: str) -> str:
     t = S[lang]
     src = orig("projects.html" if lang == "ru" else "projects-en.html")
     sections, sub = parse_projects(src)
+    if lang == "ru":
+        sub = t["projects_sub"]
     h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S).group(1))
     parts = []
     for i, (key, label, _, cards) in enumerate(sections):
         items = '<div class="items">' + "".join(
-            item(c["href"], c["name"], lab_count(c), tag=c["tag"]) for c in cards
+            item(c["href"], c["name"], project_description(c, lang), tag=c["tag"]) for c in cards
         ) + "</div>"
+        if lang == "ru" and key == "skills":
+            label = "Инструкции для агентов"
         parts.append(sec(f'{label} <span class="count">{len(cards)}</span>', items, None, key))
     inner = "".join(parts)
     return (
@@ -391,9 +415,13 @@ def build_writing(lang: str, rel: str) -> str:
     t = S[lang]
     src = orig("writing.html" if lang == "ru" else "writing-en.html")
     sections, sub = parse_writing(src)
+    if lang == "ru":
+        sub = t["writing_sub"]
     h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S).group(1))
     parts = []
     for title, items in sections:
+        if lang == "ru":
+            items = [article_copy(a) for a in items]
         body = '<div class="items">' + "".join(item(a["href"], a["name"], a["desc"], a["date"], a["read"]) for a in items) + "</div>"
         parts.append(sec(title, body))
     return (
@@ -430,6 +458,10 @@ def build_contact(lang: str, rel: str) -> str:
     for tag, name, attrs in fields:
         field_html += f"<{tag} name=\"{name}\"{attrs}>" + ("</textarea>" if tag == "textarea" else "")
     btn = strip_tags(re.search(r'<button type="submit">(.*?)</button>', src, re.S).group(1))
+    if lang == "ru":
+        h1, place_k, f_h = "Как со мной связаться", "Город", "Обсудить задачу"
+        lead = "Расскажите, над чем работаете и в чём нужна помощь. Кнопка откроет черновик письма в вашей почте."
+        btn = "Открыть письмо"
     return (
         f'<main id="main"><div class="col">\n  <header class="page-head"><h1>{h1}</h1></header>\n'
         + sec(label, clist)
