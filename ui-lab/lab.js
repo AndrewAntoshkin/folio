@@ -1,16 +1,14 @@
-/* UI Lab page: keeps the studies light and opens the study viewer.
-   - Each study is its own small page in an iframe. They mount when they come near the screen,
-     play by themselves while they are mostly visible (a few at a time, nearest the middle first),
-     and unmount again once they are far away.
-   - The viewer is one screen: the study large on the left, and on the right what it is, how to use it and its parameters (tuned live). */
+/* UI Lab page: a list of studies on the left, and on the right the chosen study with its description and settings.
+   - Every study is its own small page. Only one iframe lives on the page: picking another study swaps its address.
+   - The settings are tuned live: a change reloads the study with the new values in its address. */
 (function () {
   'use strict';
   var LANG = document.documentElement.lang === 'ru' ? 'ru' : 'en';
   var T = {
-    ru: { open: 'Открыть', close: 'Закрыть', what: 'Что это', how: 'Как пользоваться', set: 'Настройки', reset: 'Сбросить',
+    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', set: 'Настройки', reset: 'Сбросить',
           stiff: 'жёсткость', damp: 'затухание',
           tip: 'Жёсткость задаёт скорость отклика, затухание: как долго пружина качается. После изменения пример перезапускается.' },
-    en: { open: 'Open', close: 'Close', what: 'What it is', how: 'How to use it', set: 'Settings', reset: 'Reset',
+    en: { prev: 'Previous experiment', next: 'Next experiment', set: 'Settings', reset: 'Reset',
           stiff: 'stiffness', damp: 'damping',
           tip: 'Stiffness sets how fast it responds, damping sets how long it wobbles. The study restarts after a change.' }
   }[LANG];
@@ -259,173 +257,85 @@
   // ---------------------------------------------------------------- helpers
   var V = (function () { var c = document.currentScript, m = c && c.src.match(/[?&]v=(\d+)/); return m ? m[1] : ''; })();
   var withV = function (u) { return V ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + V : u; };
-  var cells = [].slice.call(document.querySelectorAll('.lab-cell'));
-  var slugOf = function (cell) { return cell.querySelector('iframe').dataset.base.split('/').pop().replace('.html', ''); };
   var el = function (tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-  var modal = null;
 
-  // ---------------------------------------------------------------- mounting and playing
-  var MAX = innerWidth > 1100 ? 6 : 4;       // how many studies may play at once
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ratios = new Map(), hovered = null, queued = false;
+  var app = document.querySelector('.lab-app');
+  if (!app) return;
+  var listEl = app.querySelector('.lab-list');
+  var view = app.querySelector('.lab-view');
+  var items = [].slice.call(listEl.querySelectorAll('.lab-item'));
+  var ICON = {
+    prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 14.5a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>'
+  };
 
-  function frameOf(cell) { return cell.querySelector('iframe'); }
-  function post(cell, msg) { try { frameOf(cell).contentWindow.postMessage(msg, '*'); } catch (e) {} }
-  // Studies start one after another, 120 ms apart, so a fast scroll does not boot six pages in the same frame.
-  var queue = [], draining = false;
-  function drain() {
-    var cell = queue.shift();
-    if (!cell) { draining = false; return; }
-    var f = frameOf(cell);
-    if (f.dataset.mounted === '1' && f.dataset.pending === '1') {
-      f.dataset.pending = '';
-      f.src = withV(f.dataset.base + '?still=1');
-    }
-    setTimeout(drain, queue.length ? 120 : 0);
+  // ---------------------------------------------------------------- the view, built once
+  var head = el('header', 'lv-head');
+  var titleBox = el('div', 'lv-titles');
+  var num = el('span', 'lv-num'); var h = el('h2', 'lv-title'); h.id = 'lv-title';
+  titleBox.appendChild(num); titleBox.appendChild(h);
+  var nav = el('div', 'lv-nav');
+  var prevB = el('button', 'lv-arrow', ICON.prev); prevB.type = 'button'; prevB.setAttribute('aria-label', T.prev);
+  var nextB = el('button', 'lv-arrow', ICON.next); nextB.type = 'button'; nextB.setAttribute('aria-label', T.next);
+  nav.appendChild(prevB); nav.appendChild(nextB);
+  head.appendChild(titleBox); head.appendChild(nav);
+
+  var lead = el('p', 'lv-lead');
+  var stage = el('div', 'lv-stage');
+  var frame = document.createElement('iframe'); frame.setAttribute('title', '');
+  stage.appendChild(frame);
+  var how = el('p', 'lv-how');
+  var howIcon = el('span', 'lv-how-i', ICON.hand); var howText = el('span', 'lv-how-t');
+  how.appendChild(howIcon); how.appendChild(howText);
+
+  var set = el('section', 'lv-set');
+  var sh = el('div', 'lv-set-head'); sh.appendChild(el('h3', '', T.set));
+  var reset = el('button', 'lv-reset', T.reset); reset.type = 'button'; reset.hidden = true; sh.appendChild(reset);
+  var tip = el('p', 'lv-tip', T.tip);
+  var controls = el('div', 'lv-controls');
+  set.appendChild(sh); set.appendChild(tip); set.appendChild(controls);
+
+  view.appendChild(head); view.appendChild(lead); view.appendChild(stage); view.appendChild(how); view.appendChild(set);
+
+  // the study was drawn for a card-sized box: grow it to fill the stage, never below 1:1
+  function fit() {
+    var w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return;
+    var s = Math.max(1, Math.min(1.6, w / 520, hh / 480));
+    frame.style.width = (w / s) + 'px'; frame.style.height = (hh / s) + 'px';
+    frame.style.transform = s === 1 ? '' : 'scale(' + s + ')';
   }
-  function mount(cell) {
-    var f = frameOf(cell);
-    if (f.dataset.mounted === '1') return;
-    f.dataset.mounted = '1'; f.dataset.booted = ''; f.dataset.pending = '1';
-    queue.push(cell);
-    if (!draining) { draining = true; drain(); }
-  }
-  function unmount(cell) {
-    var f = frameOf(cell);
-    if (f.dataset.mounted !== '1') return;
-    f.dataset.mounted = ''; f.dataset.booted = ''; f.dataset.pending = ''; cell._on = false;
-    var i = queue.indexOf(cell); if (i > -1) queue.splice(i, 1);
-    f.src = 'about:blank';
-  }
-  function apply() {
-    queued = false;
-    var mid = innerHeight / 2;
-    var want = [];
-    if (!modal && !document.hidden) {
-      want = cells.filter(function (c) { return c === hovered || (!reduce && (ratios.get(c) || 0) >= 0.5); });
-      want.sort(function (a, b) {
-        if (a === hovered) return -1;
-        if (b === hovered) return 1;
-        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-        return Math.abs(ra.top + ra.height / 2 - mid) - Math.abs(rb.top + rb.height / 2 - mid);
-      });
-      want = want.slice(0, MAX);
-    }
-    cells.forEach(function (c) {
-      var f = frameOf(c), on = want.indexOf(c) > -1;
-      if (f.dataset.booted !== '1' || c._on === on) return;
-      c._on = on;
-      post(c, on ? 'lab:play' : 'lab:stop');
-    });
-  }
-  function later() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
+  new ResizeObserver(fit).observe(stage);
 
-  var near = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var c = e.target.closest('.lab-cell'); if (e.isIntersecting) mount(c); });
-  }, { rootMargin: '50% 0px' });
-  var far = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var c = e.target.closest('.lab-cell'); if (!e.isIntersecting) unmount(c); });
-  }, { rootMargin: '70% 0px' });
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { ratios.set(e.target.closest('.lab-cell'), e.isIntersecting ? e.intersectionRatio : 0); });
-    later();
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  // ---------------------------------------------------------------- picking a study
+  var current = null, info = null, values = {}, inputs = [], timer = null;
 
-  cells.forEach(function (cell) {
-    var f = frameOf(cell);
-    f.dataset.base = f.getAttribute('src').split('?')[0];
-    f.dataset.mounted = f.getAttribute('src') !== 'about:blank' ? '1' : '';
-    var stage = cell.querySelector('.lab-stage');
-    near.observe(stage); far.observe(stage); seen.observe(stage);
-    f.addEventListener('load', function () {
-      if (f.getAttribute('src') === 'about:blank') return;
-      f.dataset.booted = '1'; cell._on = false; later();
-    });
-    cell.addEventListener('pointerenter', function () { hovered = cell; later(); });
-    cell.addEventListener('pointerleave', function () { if (hovered === cell) hovered = null; later(); });
-    var open = function (e) { e.preventDefault(); openModal(cell); };
-    var b = cell.querySelector('.lab-open'); if (b) b.addEventListener('click', open);
-    var n = cell.querySelector('.lab-name'); if (n) n.addEventListener('click', open);
-  });
-  addEventListener('scroll', later, { passive: true });
-  document.addEventListener('visibilitychange', later);
-
-  // ---------------------------------------------------------------- the viewer
-  var lastFocus = null;
-  var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-
-  function openModal(cell) {
-    if (modal) return;
-    var slug = slugOf(cell), info = INFO[slug];
-    if (!info) return;
-    lastFocus = document.activeElement;
-    var title = (LANG === 'ru' ? 'Эксперимент ' : 'Experiment ') + (cell.querySelector('.lab-name') ? cell.querySelector('.lab-name').textContent : slug);
-    var values = {};                         // key -> current value (number, or [k, c] for springs)
-    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
-
-    var root = el('div', 'lab-modal');
-    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'lm-title');
-
-    // left: the study, as large as the screen allows, centered by the study itself
-    var stage = el('div', 'lm-stage');
-    var frame = document.createElement('iframe'); frame.title = title;
-    stage.appendChild(frame);
-
-    // right: everything about it
-    var panel = el('aside', 'lm-panel');
-    var head = el('header', 'lm-head');
-    var h = el('h2'); h.id = 'lm-title'; h.textContent = title;
-    var close = el('button', 'lm-close', ICON_X); close.type = 'button'; close.setAttribute('aria-label', T.close);
-    head.appendChild(h); head.appendChild(close);
-
-    var body = el('div', 'lm-body');
-    var what = el('section', 'lm-sec'); what.appendChild(el('h3', '', T.what)); what.appendChild(el('p', '', info[LANG].what));
-    var how = el('section', 'lm-sec'); how.appendChild(el('h3', '', T.how)); how.appendChild(el('p', '', info[LANG].how));
-    var set = el('section', 'lm-sec lm-set');
-    var sh = el('div', 'lm-set-head'); sh.appendChild(el('h3', '', T.set));
-    var reset = el('button', 'lm-reset', T.reset); reset.type = 'button'; reset.hidden = true; sh.appendChild(reset);
-    set.appendChild(sh); set.appendChild(el('p', 'lm-tip', T.tip));
-    var list = el('div', 'lm-controls'); set.appendChild(list);
-    body.appendChild(what); body.appendChild(how); body.appendChild(set);
-    panel.appendChild(head); panel.appendChild(body);
-
-    root.appendChild(stage); root.appendChild(panel);
-
-    // the study was drawn for a card-sized box: grow it to fill the stage, never below 1:1
-    function fit() {
-      var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-      var s = Math.max(1, Math.min(1.6, w / 520, h / 480));
-      frame.style.width = (w / s) + 'px'; frame.style.height = (h / s) + 'px';
-      frame.style.transform = s === 1 ? '' : 'scale(' + s + ')';
-    }
-    var ro = new ResizeObserver(fit);
-
-    var timer = null;
-    function url() {
-      var q = new URLSearchParams();
-      info.settings.forEach(function (s) {
-        var v = values[s.key], d = s.def, same = s.type === 'spring' ? (v[0] === d[0] && v[1] === d[1]) : v === d;
-        if (!same) q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v));
-      });
-      var str = q.toString();
-      reset.hidden = !str;
-      return withV('/ui-lab/' + slug + '.html' + (str ? '?' + str : ''));
-    }
-    function reload() { frame.src = url(); }
-    function later2() { clearTimeout(timer); timer = setTimeout(reload, 280); }
-
-    var inputs = [];
+  function url() {
+    var q = new URLSearchParams();
     info.settings.forEach(function (s) {
-      var row = el('section', 'lm-row');
+      var v = values[s.key], d = s.def, same = s.type === 'spring' ? (v[0] === d[0] && v[1] === d[1]) : v === d;
+      if (!same) q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v));
+    });
+    var str = q.toString();
+    reset.hidden = !str;
+    return withV('/ui-lab/' + current + '.html' + (str ? '?' + str : ''));
+  }
+  function reload() { frame.src = url(); }
+  function later() { clearTimeout(timer); timer = setTimeout(reload, 280); }
+
+  function buildControls() {
+    controls.textContent = ''; inputs = [];
+    info.settings.forEach(function (s) {
+      var row = el('section', 'lv-row');
       var t = el('h4'); t.textContent = s.label[LANG]; row.appendChild(t);
       function slider(label, min, max, step, get, put) {
-        var wrap = el('label', 'lm-s');
-        var cap = el('span', 'lm-cap'); cap.textContent = label;
-        var out = el('output', 'lm-out');
+        var wrap = el('label', 'lv-s');
+        var cap = el('span', 'lv-cap'); cap.textContent = label;
+        var out = el('output', 'lv-out');
         var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
         r.setAttribute('aria-label', label ? s.label[LANG] + ', ' + label : s.label[LANG]);
         var sync = function () { r.value = get(); out.textContent = get() + (s.unit ? ' ' + s.unit : ''); r.style.setProperty('--fill', ((get() - min) / (max - min) * 100) + '%'); };
-        r.addEventListener('input', function () { put(+r.value); sync(); later2(); });
+        r.addEventListener('input', function () { put(+r.value); sync(); later(); });
         wrap.appendChild(cap); wrap.appendChild(out); wrap.appendChild(r); row.appendChild(wrap);
         sync(); inputs.push(sync);
       }
@@ -434,46 +344,67 @@
         slider(T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
       } else {
         slider('', s.min, s.max, s.step, function () { return values[s.key]; }, function (v) { values[s.key] = v; });
-        row.classList.add('lm-row-one');
+        row.classList.add('lv-row-one');
       }
-      list.appendChild(row);
+      controls.appendChild(row);
     });
-    reset.addEventListener('click', function () {
-      info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
-      inputs.forEach(function (f) { f(); });
-      clearTimeout(timer); reload();
-    });
-
-    function shut() {
-      clearTimeout(timer); ro.disconnect();
-      document.removeEventListener('keydown', onKey, true);
-      document.documentElement.classList.remove('lab-modal-open');
-      root.remove(); modal = null;
-      later();
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    }
-    function onKey(e) {
-      if (e.key === 'Escape') { e.preventDefault(); shut(); return; }
-      if (e.key !== 'Tab') return;
-      var f = [].slice.call(root.querySelectorAll('button:not([hidden]), a[href], input')).filter(function (n) { return n.offsetParent !== null; });
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    close.addEventListener('click', shut);
-    document.addEventListener('keydown', onKey, true);
-    // once you click inside the study the keyboard focus lives in the iframe: pass Escape up
-    frame.addEventListener('load', function () {
-      try { frame.contentWindow.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); shut(); } }); } catch (err) {}
-    });
-
-    modal = root;
-    document.documentElement.classList.add('lab-modal-open');
-    document.body.appendChild(root);
-    ro.observe(stage);
-    reload();
-    apply();                       // the cards behind go quiet
-    close.focus({ preventScroll: true });
   }
+
+  reset.addEventListener('click', function () {
+    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
+    inputs.forEach(function (f) { f(); });
+    clearTimeout(timer); reload();
+  });
+
+  function select(slug, opts) {
+    var i = -1;
+    items.forEach(function (a, k) { if (a.dataset.slug === slug) i = k; });
+    if (i < 0 || !INFO[slug]) { if (!current) select(items[0].dataset.slug, { quiet: true }); return; }
+    if (slug === current) return;
+    current = slug; info = INFO[slug]; values = {};
+    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
+
+    items.forEach(function (a, k) {
+      var on = k === i;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    var a = items[i], name = a.querySelector('.lab-title').textContent;
+    num.textContent = '#' + a.querySelector('.lab-num').textContent;
+    h.textContent = name;
+    frame.title = name;
+    lead.textContent = info[LANG].what;
+    howText.textContent = info[LANG].how;
+    prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
+    set.hidden = !info.settings.length;
+    buildControls();
+    clearTimeout(timer); reload();
+
+    // keep the picked name in sight inside the list without moving the page
+    var box = listEl.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (listEl.scrollHeight > listEl.clientHeight + 1) {
+      if (r.top < box.top + 8) listEl.scrollTop += r.top - box.top - 8;
+      else if (r.bottom > box.bottom - 8) listEl.scrollTop += r.bottom - box.bottom + 8;
+    }
+    if (listEl.scrollWidth > listEl.clientWidth + 1) listEl.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+
+    if (!(opts && opts.quiet)) { try { history.replaceState(null, '', '#' + slug); } catch (e) {} }
+  }
+
+  items.forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); select(a.dataset.slug); });
+  });
+  function step(d) { var i = items.findIndex(function (a) { return a.dataset.slug === current; }); var n = items[i + d]; if (n) { select(n.dataset.slug); return n; } }
+  prevB.addEventListener('click', function () { step(-1); });
+  nextB.addEventListener('click', function () { step(1); });
+  listEl.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    var n = step(d); if (n) n.focus({ preventScroll: true });
+  });
+  addEventListener('hashchange', function () { select(location.hash.slice(1)); });
+
+  select(location.hash.slice(1) || items[0].dataset.slug, { quiet: true });
+  app.classList.add('is-ready');
 })();
