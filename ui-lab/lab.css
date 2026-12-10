@@ -70,6 +70,12 @@
 @container (min-width: 816px) {
   .lv-work:has(.lv-set:not([hidden])) { grid-template-columns: minmax(0, 1fr) 244px; }
 }
+/* Keep the result in sight when tuning a study with a long inspector. */
+@media (min-height: 700px) {
+  @container (min-width: 816px) {
+    .lv-preview { position: sticky; top: 16px; }
+  }
+}
 @media (max-width: 809px) {
   .lab-shell { width: calc(100% - 32px); padding-bottom: 64px; }
   .lab-bar { min-height: 56px; }
