@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "52"
-JS_V = "3"
+CSS_V = "53"
+JS_V = "4"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
 
@@ -38,10 +38,18 @@ S = {
         "home_label": "Главная", "nav_label": "Навигация", "toc": "Содержание",
         "nav": [("projects", "Проекты"), ("writing", "Статьи"), ("approach", "Подход"), ("collab", "Связь"), ("ui-lab", "UI Lab")],
         "theme": "Сменить тему", "other_lang": "English", "other_code": "en", "skip": "К содержимому",
-        "name": "Андрей Антошкин", "role_pre": "Я —", "role_hint": "Сменить",
-        "roles": "design engineer|дизайнер дизайн-систем|автор инструментов для агентов",
-        "lead": "Проектирую дизайн-системы и интерфейсы для AI-агентов, а ещё собираю инструменты, которые проверяют результат.",
-        "p2": 'Сейчас — ведущий дизайнер дизайн-системы в <a href="#experience">Яндекс HR Tech</a>. До этого делал дизайн-системы и продукты в <a href="#experience">Сбере</a>, <a href="#experience">Открытие Брокере</a> и <a href="#experience">МТС</a>.',
+        "name": "Андрей Антошкин", "role_pre": "Я —", "role_hint": "Сменить роль",
+        "role_defs": [
+            ("design engineer",
+             "Проектирую дизайн-системы и интерфейсы для AI-агентов, а ещё собираю инструменты, которые проверяют результат.",
+             'Сейчас — ведущий дизайнер дизайн-системы в <a href="#experience">Яндекс HR Tech</a>. До этого делал дизайн-системы и продукты в <a href="#experience">Сбере</a>, <a href="#experience">Открытие Брокере</a> и <a href="#experience">МТС</a>.'),
+            ("дизайнер дизайн-систем",
+             "Веду дизайн-систему от токенов до документации, чтобы макет в Figma и код в репозитории не расходились.",
+             'Сейчас — в <a href="#experience">Яндекс HR Tech</a>. Раньше строил <a href="{pre}/pulse-ui">Pulse UI</a> в Сбере: общие токены, вклад продуктовых команд и проверка качества. Adoption дошёл до 60%, CSI до 81%.'),
+            ("автор инструментов для агентов",
+             "Собираю утилиты, которые проверяют, берёт ли агент компоненты дизайн-системы или рисует свои.",
+             '<a href="{pre}/ds-eval">ds-eval</a> сравнивает результат агента с системой, <a href="{pre}/ds-lint">ds-lint</a> ищет захардкоженные цвета и отступы, а <a href="{pre}/figma-to-design-md">figma-to-design-md</a> отдаёт переменные Figma агенту в markdown.'),
+        ],
         "social": "Контакты", "all": "Все",
         "sec": {"cases": "Кейсы", "tools": "Инструменты", "writing": "Статьи", "exp": "Опыт", "practice": "Чем занимаюсь", "faq": "Частые вопросы"},
         "subs": {
@@ -65,10 +73,18 @@ S = {
         "home_label": "Index", "nav_label": "Navigation", "toc": "On this page",
         "nav": [("projects", "Projects"), ("writing", "Writing"), ("approach", "Approach"), ("collab", "Contact"), ("ui-lab", "UI Lab")],
         "theme": "Toggle theme", "other_lang": "Русский", "other_code": "ru", "skip": "Skip to content",
-        "name": "Andrew Antoshkin", "role_pre": "is a", "role_hint": "Click to switch",
-        "roles": "design engineer|design system designer|builder of agent tooling",
-        "lead": "I design design systems and interfaces for AI agents, and build the tools that check the result.",
-        "p2": 'Now lead designer of the design system at <a href="#experience">Yandex HR Tech</a>. Before that I built design systems and products at <a href="#experience">Sber</a>, <a href="#experience">Otkritie Broker</a> and <a href="#experience">MTS</a>.',
+        "name": "Andrew Antoshkin", "role_pre": "is a", "role_hint": "Switch role",
+        "role_defs": [
+            ("design engineer",
+             "I design design systems and interfaces for AI agents, and build the tools that check the result.",
+             'Now lead designer of the design system at <a href="#experience">Yandex HR Tech</a>. Before that I built design systems and products at <a href="#experience">Sber</a>, <a href="#experience">Otkritie Broker</a> and <a href="#experience">MTS</a>.'),
+            ("design system designer",
+             "I run a design system from tokens to documentation, so the Figma file and the code in the repo stay the same thing.",
+             'Now at <a href="#experience">Yandex HR Tech</a>. Before that I built <a href="{pre}/pulse-ui">Pulse UI</a> at Sber: shared tokens, contributions from product teams and a quality gate. Adoption reached 60% and CSI 81%.'),
+            ("builder of agent tooling",
+             "I build utilities that check whether an agent uses the design system's components or draws its own.",
+             '<a href="{pre}/ds-eval">ds-eval</a> compares an agent\'s output with the system, <a href="{pre}/ds-lint">ds-lint</a> finds hardcoded colors and spacing, and <a href="{pre}/figma-to-design-md">figma-to-design-md</a> hands Figma variables to an agent as markdown.'),
+        ],
         "social": "Contacts", "all": "All",
         "sec": {"cases": "Case studies", "tools": "Tools", "writing": "Writing", "exp": "Experience", "practice": "What I do", "faq": "Most asked questions"},
         "subs": {
@@ -90,7 +106,15 @@ S = {
     },
 }
 
+ROLE_ICON = [
+    '<rect class="f" x="6" y="10" width="42" height="32" rx="5"/><path d="M6 19h42"/><path d="M22 26l-5 5 5 5M32 26l5 5-5 5"/>'
+    '<path class="f" d="M38 36v15l4-3.5 3.5 7.5 3.2-1.5-3.5-7.2H52Z"/>',
+    '<path class="f" d="M29 33 52 44 29 55 6 44Z"/><path class="f" d="M29 21 52 32 29 43 6 32Z"/><path class="f" d="M29 9 52 20 29 31 6 20Z"/>',
+    '<path class="f" d="M29 6 51 17v24L29 52 7 41V17Z"/><path d="M7 17l22 11 22-11M29 28v24"/>'
+    '<g transform="translate(7 17) skewY(26.565)"><path d="M5 9l5 4-5 4M13 18h6"/></g>',
+]
 ICON = {
+    "swap": '<svg class="role-sw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h9.5M10 3.5 12.5 6 10 8.5M13 10H3.5M6 7.5 3.5 10 6 12.5"/></svg>',
     "github": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
     "tg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 2.5L12.5 21 21 4Z"/><path d="m10 13.5 5-4.5"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>',
@@ -274,7 +298,8 @@ def build_home(lang: str, rel: str) -> str:
         slug = c["href"].rstrip("/").split("/")[-1]
         bg = c["bg"]
         peek = (bg if bg.startswith("linear") else bg, strip_tags(lab_count(c)))
-        return row(c["href"], strip_tags(c["name"]), t["subs"].get(slug, ""), esc(c["tag"]), peek)
+        end = {"pulse-ui": "Adoption 60%"}.get(slug) or esc(c["tag"])
+        return row(c["href"], strip_tags(c["name"]), t["subs"].get(slug, ""), end, peek)
 
     cases = '<div class="rows">' + "".join(project_row(c) for c in plist["cases"]) + "</div>"
     tools = '<div class="rows">' + "".join(project_row(c, True) for c in plist["tools"]) + "</div>"
@@ -299,15 +324,21 @@ def build_home(lang: str, rel: str) -> str:
         f'<a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub">{ICON["github"]}</a>'
         f'<a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email">{ICON["mail"]}</a></nav>'
     )
-    first_role = t["roles"].split("|")[0]
+    defs = t["role_defs"]
+    icons = "".join(f'<svg viewBox="0 0 58 58" class="{"on" if k == 0 else ""}">{ROLE_ICON[k]}</svg>' for k in range(len(defs)))
+    labels = "".join(f'<span class="rl{" on" if k == 0 else ""}">{d[0]}</span>' for k, d in enumerate(defs))
+    variants = "".join(
+        f'<div class="iv{" on" if k == 0 else ""}"><p class="lead">{d[1]}</p><p>{d[2].replace("{pre}", pre)}</p></div>'
+        for k, d in enumerate(defs)
+    )
     head = (
-        '  <header class="who">\n'
-        f'    <span class="who-ava" role="img" aria-label="{t["name"]}"></span>\n'
-        f'    <div class="who-main"><h1 class="who-name">{t["name"]}</h1>'
-        f'<div class="who-role"><span>{t["role_pre"]}</span><button class="role" type="button" data-roles="{esc(t["roles"])}"><span class="role-t">{first_role}</span>'
-        f'<span class="role-hint"><span class="rh-t">{t["role_hint"]}</span> &#8646;</span></button></div></div>\n'
-        f'    {social}\n  </header>\n'
-        f'  <div class="intro"><p class="lead">{t["lead"]}</p><p>{t["p2"]}</p></div>\n'
+        '  <header class="who" data-role="0">\n'
+        f'    <div class="who-ico" aria-hidden="true">{icons}</div>\n'
+        f'    <div class="who-main"><div class="who-top"><h1 class="who-name">{t["name"]}</h1>{social}</div>'
+        f'<p class="who-role"><span>{t["role_pre"]}</span><button class="role" type="button" aria-label="{t["role_hint"]}" title="{t["role_hint"]}">'
+        f'<span class="role-labels">{labels}</span>{ICON["swap"]}</button></p></div>\n'
+        '  </header>\n'
+        f'  <div class="intro" aria-live="polite">{variants}</div>\n'
     )
     body = (
         head

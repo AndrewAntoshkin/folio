@@ -34,21 +34,24 @@
     setInterval(tick, 20000);
   }
 
-  /* Role switcher */
+  /* Role switcher: icon, label and intro text change together */
   const role = document.querySelector(".role");
-  if (role) {
-    const label = role.querySelector(".role-t");
-    const roles = (role.dataset.roles || "").split("|").filter(Boolean);
+  const who = document.querySelector(".who");
+  if (role && who) {
+    const labels = role.querySelectorAll(".rl");
+    const icons = who.querySelectorAll(".who-ico svg");
+    const views = document.querySelectorAll(".iv");
     let i = 0;
+    const show = (n) => {
+      i = n;
+      who.dataset.role = String(n);
+      [labels, icons, views].forEach((list) => list.forEach((el, k) => el.classList.toggle("on", k === n)));
+      views.forEach((el, k) => { if (k === n) el.removeAttribute("inert"); else el.setAttribute("inert", ""); });
+    };
+    show(0);
     role.addEventListener("click", () => {
-      if (roles.length < 2) return;
-      i = (i + 1) % roles.length;
-      if (reduced) { label.textContent = roles[i]; return; }
-      role.classList.add("swap");
-      setTimeout(() => {
-        label.textContent = roles[i];
-        role.classList.remove("swap");
-      }, 160);
+      show((i + 1) % labels.length);
+      role.classList.toggle("spin");
     });
   }
 
