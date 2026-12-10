@@ -558,7 +558,7 @@ def rewrite_page(rel: str, kind: str) -> None:
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=71" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=72" defer></script>')
 
     # main
     if kind == "home":

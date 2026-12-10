@@ -260,16 +260,15 @@
   var how = el('p', 'lv-how');
   how.appendChild(el('span', 'lv-how-i', ICON.hand)); var howText = el('span', 'lv-how-t'); how.appendChild(howText);
   var actions = el('div', 'lv-actions');
-  var openA = el('a', 'lv-btn'); openA.target = '_blank'; openA.rel = 'noopener'; openA.innerHTML = ICON.open + '<span>' + T.open + '</span>';
   var linkB = el('button', 'lv-btn'); linkB.type = 'button'; linkB.innerHTML = ICON.copy + '<span>' + T.link + '</span>';
-  actions.append(openA, linkB);
+  actions.append(linkB);
   row.append(how, actions);
 
   var examples = el('div', 'lv-examples');
   var pgHead = el('p', 'lv-label', T.play);
   var pg = el('div', 'pg');
   var pgStage = el('div', 'pg-stage');
-  var frame = document.createElement('iframe'); frame.setAttribute('title', '');
+  var frame = document.createElement('iframe'); frame.setAttribute('aria-label', '');
   var playB = el('button', 'pg-play', T.replay); playB.type = 'button';
   pgStage.append(frame, playB);
   var panel = el('div', 'pg-controls');
@@ -353,7 +352,7 @@
     list.forEach(function (sc) {
       var box = el('div', 'lv-card');
       var f = document.createElement('iframe');
-      f.loading = 'lazy'; f.title = h.textContent + ', ' + NAME(sc);
+      f.loading = 'lazy'; f.setAttribute('aria-label', h.textContent + ', ' + NAME(sc));
       f.src = address(defaults(), sc).url;
       box.appendChild(f);
       examples.appendChild(box);
@@ -466,9 +465,8 @@
     });
     var a = items[i], name = a.querySelector('.lab-title').textContent;
     iconBox.innerHTML = a.querySelector('.lab-ico').innerHTML;
-    openA.href = withV('/ui-lab/' + slug + '.html');
     h.textContent = name;
-    frame.title = name + ', ' + T.play;
+    frame.setAttribute('aria-label', name + ', ' + T.play);
     lead.textContent = info[LANG].what;
     howText.textContent = info[LANG].how;
     prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
