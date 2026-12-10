@@ -144,6 +144,22 @@
     spy();
   }
 
+  /* Hand-drawn marks (highlight, underline, circle) animate in when read */
+  const marks = [...document.querySelectorAll(".m-hl, .m-ul, .m-ring")];
+  if (marks.length) {
+    if (!("IntersectionObserver" in window)) marks.forEach((m) => m.classList.add("mk-in"));
+    else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          e.target.classList.add("mk-in");
+        });
+      }, { rootMargin: "0px 0px -18% 0px", threshold: 0.6 });
+      marks.forEach((m) => io.observe(m));
+    }
+  }
+
   /* Contact forms → mailto */
   document.querySelectorAll("form[data-subject]").forEach((form) => {
     form.addEventListener("submit", (e) => {
