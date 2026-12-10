@@ -205,15 +205,23 @@
   var view = app.querySelector('.lab-view');
   var items = [].slice.call(listEl.querySelectorAll('.lab-item'));
   var languageLink = document.querySelector('.lab-language');
-  var picker = el('select', 'lab-picker');
-  picker.setAttribute('aria-label', listEl.getAttribute('aria-label'));
-  [].slice.call(listEl.querySelectorAll('.lab-group')).forEach(function (g) {
-    var og = document.createElement('optgroup'); og.label = g.querySelector('.lab-label').textContent;
-    [].slice.call(g.querySelectorAll('.lab-item')).forEach(function (item) { og.appendChild(new Option(item.querySelector('.lab-title').textContent, item.dataset.slug)); });
-    picker.appendChild(og);
-  });
-  listEl.prepend(picker);
-  picker.addEventListener('change', function () { select(picker.value); });
+  var dock = el('button', 'lab-dock');
+  dock.type = 'button'; dock.setAttribute('aria-expanded', 'false'); dock.setAttribute('aria-controls', 'lab-rail');
+  listEl.id = 'lab-rail';
+  var dockIco = el('span', 'lab-ico'); var dockT = el('span', 'lab-dock-t');
+  dock.append(dockIco, dockT);
+  dock.insertAdjacentHTML('beforeend', '<svg class="lab-dock-c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>');
+  var scrim = el('div', 'lab-scrim');
+  document.body.append(scrim, dock);
+  var sheet = function (on) {
+    document.body.classList.toggle('lab-open', on);
+    dock.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { var cur = listEl.querySelector('.is-on'); if (cur) listEl.scrollTop = Math.max(0, cur.offsetTop - listEl.clientHeight / 2 + 20); }
+  };
+  dock.addEventListener('click', function () { sheet(!document.body.classList.contains('lab-open')); });
+  scrim.addEventListener('click', function () { sheet(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', function () { sheet(false); });
   var ICON = {
     prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -455,7 +463,9 @@
     if (slug === current) return;
     current = slug; info = INFO[slug]; scene = 0;
     values = defaults();
-    picker.value = slug;
+    dockIco.innerHTML = items[i].querySelector('.lab-ico').innerHTML;
+    dockT.textContent = items[i].querySelector('.lab-title').textContent;
+    sheet(false);
     if (languageLink) languageLink.hash = slug;
 
     items.forEach(function (a, k) {
@@ -486,7 +496,7 @@
     }
     if (listEl.scrollWidth > listEl.clientWidth + 1) listEl.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
 
-    if (!(opts && opts.quiet)) { try { history.replaceState(null, '', '#' + slug); } catch (e) {} }
+    if (!(opts && opts.quiet)) { if (window.scrollY > 0) window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + slug); } catch (e) {} }
   }
 
   items.forEach(function (a) {

@@ -450,7 +450,10 @@ body:not(.has-art):not(.lab-wide) .top + main .col { padding-top: 48px; }
 /* ───────────── Small screens ───────────── */
 @media (max-width: 640px) {
   .col { padding-top: 56px; }
-  .top { padding-top: 24px; }
+  .top { padding-top: 20px; }
+  .top-home { justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); }
+  .top-home span { display: none; }
+  .top-home svg { width: 16px; height: 16px; color: var(--fg); }
   .sec { margin-top: 56px; }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding: 8px; }
   .row-main { display: contents; }

@@ -8,26 +8,13 @@ body.lab-page { --colw: 1192px; --stage-bg: #171717; --panel-bg: #1b1b1b; --chip
 }
 .lab-page .foot { margin-top: 64px; }
 
-/* top bar */
-.lb-nav, .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
-.lb-nav-in { display: flex; align-items: center; gap: 34px; padding: 16px 0; min-height: 68px; }
-.lb-brand { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 15px; line-height: 15px; font-weight: 500; letter-spacing: -0.01em; }
-.lb-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--fg); color: var(--bg); font-size: 13px; line-height: 1; font-weight: 600; }
-.lb-word i { font-style: normal; color: var(--fg3); }
-.lb-menu { display: flex; gap: 8px; margin-right: auto; }
-.lb-right { display: flex; gap: 8px; }
-.lb-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 50px; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0; color: var(--fg3); transition: background 0.15s, color 0.15s; }
-.lb-pill:hover { color: var(--fg); }
-.lb-pill.is-on { background: var(--hover); color: var(--fg); }
-.lb-pill--icon { background: var(--hover); color: var(--fg2); padding: 0 13px; }
-.lb-pill--icon svg { width: 16px; height: 16px; }
-.lb-pill--icon:hover { background: var(--line); }
-.lb-theme { margin: 0; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--hover); color: var(--fg2); cursor: pointer; transition: background 0.15s, color 0.15s; }
-.lb-theme:hover { background: var(--line); color: var(--fg); }
-.lb-theme svg { width: 16px; height: 16px; }
+/* the back link is the site's own, like on every other page */
+body.lab-page .top { width: min(1192px, calc(100% - 48px)); }
+body.lab-page main { animation: none; }
+body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 
 /* sidebar */
-.lab-app { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: start; padding: 32px 0 0; }
+.lab-app { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: start; padding: 28px 0 0; }
 .lab-rail { position: sticky; top: 16px; display: grid; align-content: start; gap: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; padding-bottom: 8px; scrollbar-width: none; }
 .lab-rail::-webkit-scrollbar { display: none; }
 .lab-group { display: grid; gap: 4px; }
@@ -124,23 +111,40 @@ body.lab-page { --colw: 1192px; --stage-bg: #171717; --panel-bg: #1b1b1b; --chip
 }
 .pg-controls.is-empty { max-height: none; }
 
+/* small screens: the list becomes a sheet opened from a pill at the bottom, like the contents pill on Evan's articles */
+.lab-dock, .lab-scrim { display: none; }
 @media (max-width: 860px) {
-  .lb-nav-in { gap: 12px; }
-  .lb-menu { display: none; }
-  .lb-right { margin-left: auto; }
-  .lab-app { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 12px; }
-  .lab-rail { position: static; max-height: none; overflow: visible; }
-  .lab-group { display: none; }
-  .lab-picker { display: block; width: 100%; min-height: 44px; padding: 0 12px; font: inherit; color: var(--fg); background: var(--surface); border: 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
-  .lv-arrows { top: 0; }
+  body.lab-page { padding-bottom: 88px; }
+  .lab-app { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+  .lab-picker { display: none; }
+  .lab-dock { position: fixed; z-index: 30; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); height: 48px; padding: 0 14px 0 10px; border: 0; border-radius: 24px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; box-shadow: var(--shadow), 0 8px 28px rgba(0, 0, 0, 0.25); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .lab-dock .lab-ico { width: 28px; height: 28px; border-radius: 8px; }
+  .lab-dock .lab-ico svg { width: 16px; height: 16px; }
+  .lab-dock-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lab-dock-c { flex: none; width: 16px; height: 16px; color: var(--fg3); transition: transform 0.25s var(--ease); }
+  .lab-open .lab-dock-c { transform: rotate(180deg); }
+  .lab-scrim { position: fixed; z-index: 40; inset: 0; display: block; background: rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .lab-open .lab-scrim { opacity: 1; pointer-events: auto; }
+  .lab-rail { position: fixed; z-index: 50; top: auto; left: 12px; right: 12px; bottom: 12px; max-height: min(72dvh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 8px calc(12px + env(safe-area-inset-bottom)); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow), 0 16px 48px rgba(0, 0, 0, 0.35); transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform 0.35s var(--ease), visibility 0s 0.35s; }
+  .lab-open .lab-rail { transform: none; visibility: visible; transition: transform 0.35s var(--ease); }
+  .lab-item { height: 44px; }
+  .lv-arrows { top: 0; gap: 8px; }
+  .lv-title { font-size: 28px; line-height: 34px; }
+  .lv-row { margin-top: 16px; }
   .lv-actions { width: 100%; margin-left: 0; }
-  .lv-btn { flex: 1; padding: 0 8px; }
-  .lv-title { font-size: 30px; line-height: 36px; }
-  .lv-card { height: 260px; }
-  .pg { --pgh: 400px; }
-  .pg-controls { max-height: none; }
+  .lv-btn { flex: 1; height: 40px; padding: 0 12px; }
+  .pg { --pgh: 380px; }
+  .pg-controls { max-height: none; padding: 16px; }
+  .pg-tab { height: 38px; padding: 0 15px; }
+  .pg-reset { height: 36px; }
+  .pg-vs { height: 40px; }
+  .pg-vs-l, .pg-vs-v { top: 13px; }
+  .pg-play { height: 36px; }
+  .lv-code { padding: 16px 52px 16px 16px; }
 }
-@media (max-width: 480px) {
-  .lb-pill--icon span { display: none; }
-  .lb-pill--icon { padding: 0; width: 36px; justify-content: center; }
+@media (max-width: 600px) {
+  .lab-view { --edge: 20px; }
+  .lv-examples { display: flex; gap: 10px; margin: 16px calc(-1 * var(--edge)) 20px; padding: 0 var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge); scrollbar-width: none; }
+  .lv-examples::-webkit-scrollbar { display: none; }
+  .lv-examples .lv-card { flex: none; width: 82%; height: 280px; scroll-snap-align: start; }
 }

@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "56"
+CSS_V = "57"
 JS_V = "5"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
@@ -181,7 +181,7 @@ def top(lang: str, with_home: bool = True) -> str:
     if not with_home:
         return ""
     t = S[lang]
-    return f'<header class="top"><a class="top-home" href="{link(lang, "home")}">{ICON["back"]}<span>{t["home_label"]}</span></a></header>\n'
+    return f'<header class="top"><a class="top-home" href="{link(lang, "home")}" aria-label="{t["home_label"]}">{ICON["back"]}<span>{t["home_label"]}</span></a></header>\n'
 
 
 def clean_attrs(s: str) -> str:
@@ -498,25 +498,6 @@ LAB_GLYPH = {
 }
 
 
-def lab_nav(lang: str) -> str:
-    t = S[lang]
-    pills = "".join(
-        '<a class="lb-pill is-on" aria-current="page" href="%s">%s</a>' % (link(lang, slug), label)
-        if slug == "ui-lab" else '<a class="lb-pill" href="%s">%s</a>' % (link(lang, slug), label)
-        for slug, label in t["nav"]
-    )
-    return (
-        '<header class="lb-nav"><div class="lb-nav-in">'
-        f'<a class="lb-brand" href="{link(lang, "home")}" aria-label="{t["home_label"]}"><span class="lb-mark">A</span>'
-        '<span class="lb-word"><b>antoshkin</b><i>.tech</i></span></a>'
-        f'<nav class="lb-menu" aria-label="{t["nav_label"]}">{pills}</nav>'
-        '<div class="lb-right">'
-        f'<a class="lb-pill lb-pill--icon" href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener">{ICON["github"]}<span>GitHub</span></a>'
-        f'<button class="theme lb-theme" type="button" aria-label="{t["theme"]}">{ICON["theme"]}</button>'
-        '</div></div></header>\n'
-    )
-
-
 def build_lab(lang: str, rel: str) -> str:
     src = orig(rel)
     titles = dict(lab_items(src))
@@ -553,12 +534,12 @@ def rewrite_page(rel: str, kind: str) -> None:
     if THEME_SCRIPT not in head:
         head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
     head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
-    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=71", head)
+    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=76", head)
 
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=72" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=76" defer></script>')
 
     # main
     if kind == "home":
@@ -595,7 +576,7 @@ def rewrite_page(rel: str, kind: str) -> None:
         head
         + body_open
         + f'\n<a class="skip" href="#main">{S[lang]["skip"]}</a>\n'
-        + (lab_nav(lang) if kind == "lab" else top(lang, kind != "home"))
+        + top(lang, kind != "home")
         + main
         + "\n"
         + footer(lang, rel, other, lab=(kind == "lab"))
