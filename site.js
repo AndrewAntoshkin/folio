@@ -93,15 +93,14 @@
 
   /* Hover preview that sits to the left of the column */
   const peek = document.querySelector(".peek");
-  if (peek && matchMedia("(min-width: 1240px)").matches) {
+  if (peek && matchMedia("(min-width: 1280px)").matches) {
     const img = peek.querySelector(".peek-img");
     const cap = peek.querySelector(".peek-cap");
     const rows = document.querySelectorAll("[data-peek]");
     const show = (row) => {
       img.style.backgroundImage = row.dataset.peek;
-      img.textContent = row.querySelector("b").textContent;
       cap.textContent = row.dataset.cap || "";
-      const top = Math.max(24, Math.min(row.getBoundingClientRect().top - 6, innerHeight - 230));
+      const top = Math.max(24, Math.min(row.getBoundingClientRect().top - 6, innerHeight - 270));
       peek.style.top = top + "px";
       peek.classList.add("on");
     };

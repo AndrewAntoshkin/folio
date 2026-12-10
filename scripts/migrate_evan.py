@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "61"
-JS_V = "6"
+CSS_V = "63"
+JS_V = "7"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
 
@@ -297,13 +297,13 @@ def build_home(lang: str, rel: str) -> str:
     def project_row(c: dict, tools: bool = False) -> str:
         slug = c["href"].rstrip("/").split("/")[-1]
         bg = c["bg"]
-        peek = (bg if bg.startswith("linear") else bg, strip_tags(lab_count(c)))
+        peek = (f"url(/img/peek/{slug}.jpg)", strip_tags(lab_count(c)))
         end = {"pulse-ui": "Adoption 60%"}.get(slug) or esc(c["tag"])
         return row(c["href"], strip_tags(c["name"]), t["subs"].get(slug, ""), end, peek)
 
     cases = '<div class="rows">' + "".join(project_row(c) for c in plist["cases"]) + "</div>"
     tools = '<div class="rows">' + "".join(project_row(c, True) for c in plist["tools"]) + "</div>"
-    arts = '<div class="rows">' + "".join(row(a["href"], a["name"], "", a["date"]) for a in data["articles"]) + "</div>"
+    arts = '<div class="rows">' + "".join(row(a["href"], a["name"], "", a["date"], (f'url(/img/peek/{a["href"].strip("/")}.jpg)', a["date"])) for a in data["articles"]) + "</div>"
     exp = '<div class="items items-plain">' + "".join(
         f'<div class="item"><span class="item-ico"><img src="{e["img"]}" alt=""></span><div class="item-body">'
         f'<div class="item-top"><b>{e["name"]}</b><span class="end">{e["when"]}</span></div>'
@@ -560,7 +560,7 @@ def rewrite_page(rel: str, kind: str) -> None:
             main = main.replace('<div class="col">', '<div class="col">', 1)
 
     is_art = "<article" in main
-    body_cls = "has-art" if is_art else ("lab-wide lab-page" if kind == "lab" else "")
+    body_cls = "has-art" if is_art else ("lab-wide lab-page" if kind == "lab" else ("home" if kind == "home" else ""))
     body_open = f'<body class="{body_cls}">' if body_cls else "<body>"
 
     # trailing leftovers after </main> that must survive (skill modal + scripts)
