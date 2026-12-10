@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "d3d7f21"
-CSS_V = "54"
+CSS_V = "55"
 JS_V = "5"
 
 SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
@@ -361,7 +361,7 @@ def item(href: str, name: str, desc: str, end: str = "", meta: str = "", tag: st
 
 
 def lab_count(c: dict) -> str:
-    n = len(re.findall(r'class="lab-item"', orig("ui-lab.html")))
+    n = len(lab_items(orig("ui-lab.html")))
     d = c["desc"]
     if c["href"].endswith("/ui-lab"):
         d = d.replace("двадцати", str(n)).replace("twenty", str(n))
@@ -439,10 +439,27 @@ def build_contact(lang: str, rel: str) -> str:
     )
 
 
+LAB_REMOVED = {
+    "pull-cord", "parallax-ticket", "word-roll", "weight-wave", "goo-morph", "otp-code", "segmented-control",
+    "step-progress", "stat-card", "detent-dial", "metronome-slide", "voice-memo", "goo-split",
+}
+LAB_ITEM = re.compile(r'<a class="lab-item" href="/ui-lab/([\w-]+)\.html" data-slug="[\w-]+"><span class="lab-num">\d+</span><span class="lab-title">([^<]*)</span></a>')
+
+
+def lab_items(src: str) -> list[tuple[str, str]]:
+    return [(slug, title) for slug, title in LAB_ITEM.findall(src) if slug not in LAB_REMOVED]
+
+
 def build_lab(lang: str, rel: str) -> str:
     t = S[lang]
     src = orig(rel)
     app = re.search(r'<div class="lab-app">.*?</section>\n</div>', src, re.S).group(0)
+    items = "\n".join(
+        f'<a class="lab-item" href="/ui-lab/{slug}.html" data-slug="{slug}"><span class="lab-num">{i:02d}</span><span class="lab-title">{title}</span></a>'
+        for i, (slug, title) in enumerate(lab_items(src), 1)
+    )
+    app = re.sub(r'(<nav class="lab-list"[^>]*>\n).*?(\n</nav>)', lambda m: m.group(1) + items + m.group(2), app, flags=re.S)
+    app = re.sub(r'(<p class="lab-index">[^<]*<span>)\d+(</span>)', lambda m: m.group(1) + str(len(lab_items(src))) + m.group(2), app)
     return (
         f'<main id="main"><div class="col">\n  <header class="page-head"><h1>UI Lab</h1><p class="sub">{t["lab_sub"]}</p></header>\n  {app}\n</div></main>'
     )
@@ -465,12 +482,12 @@ def rewrite_page(rel: str, kind: str) -> None:
     if THEME_SCRIPT not in head:
         head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
     head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
-    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=63", head)
+    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=64", head)
 
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=63" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=64" defer></script>')
 
     # main
     if kind == "home":

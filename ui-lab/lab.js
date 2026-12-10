@@ -1,16 +1,17 @@
-/* UI Lab page: a list of studies on the left, and on the right the chosen study with its description and settings.
-   - Every study is its own small page. Only one iframe lives on the page: picking another study swaps its address.
-   - The settings are tuned live: a change reloads the study with the new values in its address. */
+/* UI Lab page: a list of studies on the left, and on the right the chosen study:
+   - Examples: one to three live variants of the study, each tuned differently, side by side.
+   - Playground: one live copy with every setting as a slider, and a Play button that restarts it.
+   Every study is its own small page; a variant or a change of a setting only changes its address. */
 (function () {
   'use strict';
   var LANG = document.documentElement.lang === 'ru' ? 'ru' : 'en';
   var T = {
-    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', set: 'Настройки', reset: 'Сбросить',
-          stiff: 'жёсткость', damp: 'затухание',
-          tip: 'Жёсткость задаёт скорость отклика, затухание: как долго пружина качается. После изменения пример перезапускается.' },
-    en: { prev: 'Previous experiment', next: 'Next experiment', set: 'Settings', reset: 'Reset',
-          stiff: 'stiffness', damp: 'damping',
-          tip: 'Stiffness sets how fast it responds, damping sets how long it wobbles. The study restarts after a change.' }
+    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Playground', replay: 'Запустить', reset: 'Сбросить',
+          stiff: 'Жёсткость', damp: 'Затухание', none: 'У этого примера нет настроек, он играет сам. Нажмите «Запустить», чтобы увидеть его с начала.',
+          tip: 'Жёсткость задаёт скорость отклика, затухание: как долго пружина качается.' },
+    en: { prev: 'Previous experiment', next: 'Next experiment', examples: 'Examples', play: 'Playground', replay: 'Play', reset: 'Reset',
+          stiff: 'Stiffness', damp: 'Damping', none: 'This one has no settings and plays by itself. Press Play to watch it from the start.',
+          tip: 'Stiffness sets how fast it responds, damping sets how long it wobbles.' }
   }[LANG];
 
   var sp = function (key, ru, en, def) { return { type: 'spring', key: key, label: { ru: ru, en: en }, def: def }; };
@@ -28,11 +29,6 @@
       en: { what: 'A pricing card. The monthly / yearly switch moves the highlight, the price rolls over and a bonus row opens below. The button shrinks to a circle with a spinner and comes back green.', how: 'Plays by itself. Click the switch or the button.' },
       settings: [sp('t.--spring-lead', 'Ведущий край подсветки', 'Leading edge of the highlight', [620, 36]), sp('t.--spring-trail', 'Отстающий край', 'Trailing edge', [190, 19]),
                  sp('t.--spring-pop', 'Всплеск галочки и плашки', 'Check and chip pop', [520, 16]), sp('t.--spring-soft', 'Раскрытие строки и кнопки', 'Row and button resize', [260, 24])]
-    },
-    'pull-cord': {
-      ru: { what: 'Торшер со шнуром. Если потянуть за бусину, шнур растягивается, а торшер качается. После щелчка свет включается кругом от лампочки и заливает комнату.', how: 'Потяните за бусину или просто нажмите на неё.' },
-      en: { what: 'A floor lamp with a pull cord. Pull the bead and the cord stretches while the lamp sways. After the click the light spreads from the bulb across the room.', how: 'Pull the bead, or just tap it.' },
-      settings: [nm('p.gravity', 'Тяжесть шнура', 'Cord weight', 2600, 800, 4000, 100), nm('p.click', 'Растяжение для щелчка', 'Stretch that clicks', 22, 8, 50, 1, 'px'), nm('p.max', 'Предел растяжения', 'Most it gives', 54, 30, 100, 1, 'px')]
     },
     'morph-tooltip': {
       ru: { what: 'Одна подсказка на всю панель. Она переезжает от иконки к иконке и меняет ширину под новую надпись.', how: 'Наведите курсор на иконки. Нажатие выбирает инструмент.' },
@@ -72,11 +68,6 @@
       settings: [sp('t.--dock-lead', 'Передний край', 'Leading edge', [640, 38]), sp('t.--dock-trail', 'Задний край', 'Trailing edge', [150, 16]), sp('t.--dock-open-w', 'Раскрытие: ширина', 'Opening: width', [340, 21]),
                  sp('t.--dock-open-h', 'Раскрытие: высота', 'Opening: height', [230, 21]), sp('t.--dock-close', 'Закрытие', 'Closing', [420, 30]), sp('t.--dock-pop', 'Всплеск иконки', 'Icon pop', [520, 16])]
     },
-    'parallax-ticket': {
-      ru: { what: 'Визитка из голографической фольги. Фольгу рисует шейдер: в покое она серебряная, под курсором переливается радугой. Карточка наклоняется за курсором, фольга и текст расходятся по глубине. Клик переворачивает её: спереди имя и роль, сзади коротко обо мне и местах работы.', how: 'Водите курсором. Нажмите, чтобы перевернуть.' },
-      en: { what: 'A business card in holographic foil. The foil is drawn by a shader: silver at rest, rainbow under the pointer. The card tilts toward the pointer and the foil and text move apart in depth. A click flips it: name and role on the front, a short note about me and where I have worked on the back.', how: 'Move the pointer. Click to flip.' },
-      settings: [nm('t.--ticket-tilt', 'Наклон', 'Tilt', 14, 0, 30, 1, '°'), nm('t.--ticket-depth', 'Глубина слоёв', 'Layer depth', 12, 0, 30, 1, 'px'), sp('t.--ticket-flip', 'Переворот', 'Flip', [170, 15]), sp('t.--ticket-heat', 'Разогрев фольги', 'Foil heat-up', [90, 15])]
-    },
     'glass-lens': {
       ru: { what: 'Лупа над листом. Внутри три копии листа с разным увеличением, поэтому края искривляются. Лупа немного отстаёт от курсора, а при нажатии увеличивает сильнее.', how: 'Водите курсором. Нажмите и держите для большего увеличения.' },
       en: { what: 'A magnifying lens over a sheet. Inside are three copies of the sheet at different zoom levels, so the edges bend. The lens trails the pointer slightly and zooms further when pressed.', how: 'Move the pointer. Press and hold to zoom in more.' },
@@ -86,21 +77,6 @@
       ru: { what: 'Список, который тянется вниз с сопротивлением. Из шапки вытягивается капля, за порогом она отрывается и становится спиннером. Потом сверху появляется новая строка.', how: 'Потяните список вниз. Клавиша R обновляет без жеста.' },
       en: { what: 'A list you pull down against resistance. A drop stretches out of the header, separates past the threshold and becomes the spinner. Then a new row appears at the top.', how: 'Pull the list down. The R key refreshes without the gesture.' },
       settings: [nm('t.--pull-threshold', 'Порог обновления', 'Refresh threshold', 88, 40, 150, 2, 'px'), sp('t.--pull-return', 'Возврат списка', 'List returning', [260, 18]), nm('t.--pull-hold-ms', 'Сколько крутится спиннер', 'How long it spins', 1300, 500, 3500, 100, 'ms')]
-    },
-    'word-roll': {
-      ru: { what: 'Последнее слово фразы уезжает вверх по буквам, а следующее въезжает снизу. Ширина под слово меняется на пружине.', how: 'Играет само. Клик или Enter переключает слово.' },
-      en: { what: 'The last word of a line rolls up letter by letter and the next one rolls in from below. The space for the word resizes on a spring.', how: 'Plays by itself. Click or Enter turns it now.' },
-      settings: [nm('p.hold', 'Пауза на слове', 'Pause on a word', 2.4, .8, 5, .1, 's'), sp('p.letter', 'Буквы', 'Letters', [420, 26]), sp('p.width', 'Ширина места', 'Slot width', [320, 30])]
-    },
-    'weight-wave': {
-      ru: { what: 'Толщина каждой буквы зависит от расстояния до курсора, поэтому по строке бежит волна жирности. Нужен вариативный шрифт с осью толщины.', how: 'Водите курсором вдоль строки.' },
-      en: { what: 'The weight of each letter depends on its distance from the pointer, so a wave of bold runs along the line. It needs a variable font with a weight axis.', how: 'Move the pointer along the line.' },
-      settings: [nm('p.light', 'Тонкое начертание', 'Light weight', 300, 100, 500, 10), nm('p.bold', 'Жирное начертание', 'Bold weight', 820, 500, 900, 10), nm('p.spread', 'Ширина волны', 'Width of the swell', .13, .05, .3, .01), sp('p.letter', 'Буквы', 'Letters', [260, 22]), sp('p.swell', 'Волна за курсором', 'Swell following', [150, 22])]
-    },
-    'goo-morph': {
-      ru: { what: 'Одно слово перетекает в другое. Обе версии размываются в разные стороны, пороговый фильтр склеивает их в одну форму. Когда слово стоит на месте, края у него чёткие.', how: 'Играет само. Клик по слову переключает его.' },
-      en: { what: 'One word turns into the next. Both versions blur in opposite directions and a threshold filter joins them into one shape. When the word is still, its edges are sharp.', how: 'Plays by itself. Click the word to melt now.' },
-      settings: [nm('p.melt', 'Длительность перетекания', 'Melt time', 1.05, .4, 2.5, .05, 's'), nm('p.hold', 'Пауза на слове', 'Pause on a word', 1.6, .5, 4, .1, 's'), nm('p.blur', 'Сила размытия', 'Blur strength', 8, 2, 16, 1, 'px')]
     },
     'scramble-text': {
       ru: { what: 'Буквы мерцают случайными символами и по очереди встают на место слева направо. Моноширинный шрифт не даёт строке прыгать.', how: 'Играет само. Наведите курсор на строку, чтобы расшифровать заново.' },
@@ -142,26 +118,6 @@
       en: { what: 'A search bar that opens into a command palette. The highlight moves between rows with a quick front edge and a lagging back edge. On close the palette shrinks back to the bar.', how: 'Click the bar or press ⌘K (Ctrl+K). Arrows move the highlight, Enter runs, Esc closes.' },
       settings: [sp('p.open', 'Раскрытие палитры', 'Palette opening', [300, 24]), sp('p.hl-lead', 'Передний край выделения', 'Leading edge of the highlight', [620, 36]), sp('p.hl-trail', 'Задний край', 'Trailing edge', [190, 19])]
     },
-    'otp-code': {
-      ru: { what: 'Шесть ячеек поверх одного настоящего поля ввода. Каждая цифра появляется с небольшим всплеском. Верный код красит ячейки в зелёный, неверный встряхивает ряд.', how: 'Играет само. Введите шесть цифр. Верный код в демо: 482916.' },
-      en: { what: 'Six boxes over a single real input. Each digit lands with a small pop. A correct code turns the boxes green, a wrong one shakes the row.', how: 'Plays by itself. Type six digits. The demo\u2019s correct code is 482916.' },
-      settings: [sp('p.pop', 'Всплеск цифры', 'Digit pop', [520, 15]), sp('p.shake', 'Встряска при ошибке', 'Error shake', [900, 14])]
-    },
-    'segmented-control': {
-      ru: { what: 'Один бегунок под четырьмя сегментами. У него два края на разных пружинах: передний спешит, задний отстаёт, поэтому бегунок растягивается и садится. Число над подписью досчитывает до нового значения.', how: 'Нажмите на сегмент или двигайтесь стрелками.' },
-      en: { what: 'One thumb under four segments. Its two edges run on different springs, the front one fast and the back one slow, so the thumb stretches and settles. The number counts up to the new value.', how: 'Click a segment or use the arrow keys.' },
-      settings: [sp('p.lead', 'Ведущий край', 'Leading edge', [620, 36]), sp('p.trail', 'Задний край', 'Trailing edge', [190, 19]), sp('p.count', 'Счётчик', 'Counter', [150, 20])]
-    },
-    'step-progress': {
-      ru: { what: 'Четыре шага на линии. Линия заполняется на пружине, пройденные шаги получают галочку, текущий немного увеличивается. На последнем шаге «Далее» превращается в «Сначала».', how: 'Играет само. Жмите «Далее» и «Назад» или переходите по кружкам.' },
-      en: { what: 'Four steps on a line. The line fills on a spring, completed steps get a check and the current one swells slightly. On the last step Next becomes Start over.', how: 'Plays by itself. Use Next and Back or jump with the circles.' },
-      settings: [sp('p.line', 'Заполнение линии', 'Line fill', [210, 24]), sp('p.pop', 'Всплеск галочки', 'Check pop', [520, 15])]
-    },
-    'stat-card': {
-      ru: { what: 'Карточка с суммой, изменением и графиком. При смене периода двенадцать точек линии идут к новой высоте, каждая на своей пружине, а число досчитывает до нового значения.', how: 'Играет само. Переключайте период и ведите курсором по графику.' },
-      en: { what: 'A card with a total, a change badge and a chart. When the range changes, the twelve points of the line move to their new heights, each on its own spring, and the number counts to its new value.', how: 'Plays by itself. Switch the range and move across the chart.' },
-      settings: [sp('p.ripple', 'Движение точек', 'Point motion', [210, 17]), sp('p.count', 'Счётчик', 'Counter', [160, 20])]
-    },
     'zip-confirm': {
       ru: { what: 'Подтверждение застёжкой-молнией. Зубцы за бегунком сцеплены, впереди раскрыты, и каждый на своей пружине, поэтому смыкаются волной. Дотянули до конца, и заказ оформлен. Отпустили раньше, и молния расстёгивается.', how: 'Играет само. Потяните бегунок вправо. С клавиатуры: стрелки, Home и End.' },
       en: { what: 'A confirmation built as a zipper. The teeth behind the tab are closed and those ahead are open, each on its own spring, so they close in a wave. Zip it all the way and the order goes through. Let go early and it opens again.', how: 'Plays by itself. Drag the tab to the right. Keys: arrows, Home and End.' },
@@ -171,11 +127,6 @@
       ru: { what: 'Стакан, где поверхность воды это ряд связанных пружин. Когда наливаете, середина прогибается, и волны бегут к стенкам и обратно. Уровень двигается вверх и вниз, а в стороны его можно расплескать. Отпустили, и он встаёт на ближайшие 250 мл.', how: 'Играет само. Нажмите «+ 250 мл» или потяните воду. Стрелки тоже работают.' },
       en: { what: 'A glass where the water surface is a row of connected springs. Pouring pushes the middle down and waves run to the walls and back. Drag up and down to set the level, sideways to slosh it. Let go and it settles on the nearest 250 ml.', how: 'Plays by itself. Press + 250 ml or drag the water. The arrow keys work too.' },
       settings: [sp('p.level', 'Уровень воды', 'Water level', [120, 15]), sp('p.sway', 'Качание у стенок', 'Sway at the walls', [38, 2.1]), nm('p.spread', 'Скорость волны', 'Wave speed', 1400, 400, 3000, 50)]
-    },
-    'detent-dial': {
-      ru: { what: 'Ручка с одиннадцатью щелчками на 270 градусах. Она идёт за пальцем, но её тянет к ближайшему делению, поэтому щелчок чувствуется. На каждом делении риска вырастает, ручку слегка толкает, число прокручивается.', how: 'Играет само. Крутите ручку по кругу. Стрелки, PageUp, PageDown, Home и End тоже работают.' },
-      en: { what: 'A knob with eleven notches over 270 degrees. It follows your finger but is pulled toward the nearest notch, so the click is noticeable. At each notch the tick swells, the knob gets a small nudge and the number rolls.', how: 'Plays by itself. Turn the knob around its centre. Arrows, PageUp, PageDown, Home and End work too.' },
-      settings: [sp('p.knob', 'Поворот ручки', 'Knob turning', [520, 30])]
     },
     'ripple-field': {
       ru: { what: 'Сетка точек на простой модели волн: каждая точка стремится к среднему своих соседей, поэтому касание запускает кольцо, а кольца пересекаются и затухают. Точки меняют размер, цвет и наклон, и поле похоже на воду сверху.', how: 'Играет само. Коснитесь поля или проведите по нему пальцем.' },
@@ -192,30 +143,15 @@
       en: { what: 'A weight ruler with a tick every 100 grams. While you drag, the tape follows your finger. Throw it and it keeps its speed, slows down smoothly and stops exactly on a tenth. Ticks are larger near the needle and smaller toward the edges. Past the end of the scale the tape stretches and comes back.', how: 'Plays by itself. Flick the tape sideways. Arrows move it by 0.1, Shift by a whole kilo, PageUp and PageDown by five.' },
       settings: [sp('p.settle', 'Остановка ленты', 'Tape settling', [120, 22]), nm('p.gap', 'Шаг рисок', 'Tick spacing', 10, 6, 18, 1, 'px'), nm('p.fisheye', 'Рост у стрелки', 'Growth near the needle', .55, 0, 1.2, .05)]
     },
-    'metronome-slide': {
-      ru: { what: 'Регулятор темпа в виде маятника. Он качается в том темпе, который показывает. Грузик выше, и темп медленнее, ниже, и быстрее, как у метронома. В конце хода загорается лампа с этой стороны. Грузик сидит на пружине, число идёт за ним.', how: 'Играет само. Двигайте грузик по стержню. Стрелки меняют темп, с Shift сразу на десять.' },
-      en: { what: 'A tempo control shaped like a pendulum. It swings at the tempo it shows. A higher weight means a slower beat and a lower one a faster beat, as on a metronome. At the end of each swing the lamp on that side lights up. The weight sits on a spring and the number follows it.', how: 'Plays by itself. Slide the weight along the rod. Arrow keys change the tempo, Shift makes it ten at a time.' },
-      settings: [sp('p.weight', 'Грузик', 'Weight', [220, 22]), nm('p.swing', 'Размах', 'Swing', 24, 8, 40, 1, '°'), nm('p.slow', 'Самый медленный', 'Slowest tempo', 40, 30, 80, 1), nm('p.fast', 'Самый быстрый', 'Fastest tempo', 208, 120, 240, 1)]
-    },
     'sign-pad': {
       ru: { what: 'Кнопка раскрывается в поле для подписи, а потом складывается в зелёную плашку с маленькой копией того, что вы нарисовали. Линия сглаживается и становится тоньше, если рука идёт быстрее. Пустую подпись отправить нельзя, карточка качнётся.', how: 'Играет само. Нажмите «Start signing», распишитесь и нажмите «Finish signing». Кнопка с карандашом возвращает к подписи, стрелка сверху очищает поле.' },
       en: { what: 'The button opens into a signing area, then folds into a green pill with a small copy of what you drew. The line is smoothed and gets thinner when your hand moves faster. An empty signature cannot be sent, the card shakes instead.', how: 'Plays by itself. Press Start signing, sign, then Finish signing. The pencil button takes you back, the arrow at the top clears the pad.' },
       settings: [sp('p.box', 'Раскрытие карточки', 'Card opening', [260, 24]), nm('p.ink', 'Толщина линии', 'Line weight', 3.2, 1.5, 6, .1, 'px')]
     },
-    'voice-memo': {
-      ru: { what: 'Диктофон, у которого лента едет под красной головкой. Через каждые несколько пикселей записанного времени на ленте появляется столбик. Свежий столбик красный и по мере отъезда белеет. Пауза останавливает ленту, таймер при этом медленно мигает. Голос синтетический: слоги случайной длины и паузы между ними. Кнопка «Record» при старте делится на «Стоп» и «Паузу», после сохранения снова склеивается.', how: 'Играет само. Нажмите «Record», потом паузу или квадрат, чтобы сохранить.' },
-      en: { what: 'A voice recorder where the tape runs under a red playhead. A bar is added to the tape every few pixels of recorded time. A new bar starts red and fades to white as it moves away. Pause stops the tape while the timer pulses slowly. The voice is synthetic: syllables of random length with short gaps. The Record button splits into Stop and Pause on start and joins back after saving.', how: 'Plays by itself. Press Record, then pause, or the square to save.' },
-      settings: [nm('p.speed', 'Скорость ленты', 'Tape speed', 42, 20, 80, 1, 'px/s'), sp('p.split', 'Деление кнопки', 'Button split', [320, 24])]
-    },
     'fm-tuner': {
       ru: { what: 'Карманное радио с маленьким слушателем. Шкалу можно бросить: она докатится и встанет на станцию, если та рядом, или на ближайшую десятую. Чем ближе стрелка к станции, тем сильнее сигнал. Без станции на экране шум, а человечек оглядывается. Поймали станцию, и он кивает в её темп, из наушников летят ноты. Рисунок 16×16 пикселей перерисовывается каждый кадр.', how: 'Играет само. Тяните шкалу, или жмите кнопки по краям, чтобы прыгнуть к соседней станции. Стрелки двигают на 0,1, PageUp и PageDown прыгают по станциям.' },
       en: { what: 'A pocket radio with a small listener. You can flick the scale: it coasts and stops on a station if one is near, or on the nearest tenth. The closer the needle is to a station, the stronger the signal. Without a station the screen shows static and the character looks around. Tune one in and he nods to its tempo while notes float from his headphones. The 16 by 16 pixel drawing is redrawn every frame.', how: 'Plays by itself. Drag the scale, or use the side buttons to jump to the next station. Arrows move by 0.1, PageUp and PageDown jump between stations.' },
       settings: [sp('p.settle', 'Остановка шкалы', 'Scale settling', [120, 22]), sp('p.sweep', 'Переход между станциями', 'Station sweep', [70, 16]), nm('p.gap', 'Шаг рисок', 'Tick spacing', 9, 6, 16, 1, 'px')]
-    },
-    'goo-split': {
-      ru: { what: 'Панель и пузырь это две обычные фигуры под одним фильтром: их размывают вместе и обрезают по прозрачности. Пока они рядом, размытия складываются, и получается одна форма с перешейком. Включили, и пузырь вытягивается из конца панели, перешеек тонеет и рвётся, панель сдвигается, чтобы пара осталась по центру. Выключили, и пузырь втягивается обратно.', how: 'Играет само. Нажимайте «On» и «Off». Кнопки на панели тоже нажимаются.' },
-      en: { what: 'The toolbar and the bubble are two plain shapes under one filter: they are blurred together and cut by alpha. While they are close the blurs add up and read as one shape with a neck. Switch it on and the bubble pulls out of the end of the toolbar, the neck thins and breaks, and the toolbar shifts so the pair stays centred. Switch it off and the bubble is drawn back in.', how: 'Plays by itself. Press On and Off. The toolbar buttons press too.' },
-      settings: [sp('p.split', 'Отрыв пузыря', 'Bubble split', [150, 13]), sp('p.slide', 'Сдвиг панели', 'Toolbar slide', [170, 20])]
     },
     'shape-filters': {
       ru: { what: 'Кнопки, у которых форма показывает состояние. Без нажатия кнопка круглая. Зажали, и углы стягиваются в скруглённый квадрат. Выбрали, и она остаётся квадратной, но мягче, поэтому выбор виден даже без цвета. Углами управляет отдельная пружина с небольшим перелётом. Кнопка Filter работает так же: пилюля, пока ничего не выбрано, и скруглённый прямоугольник, когда выбрано. Счётчик на ней ставится по текущему радиусу угла.', how: 'Играет само. Зажимайте и отпускайте кружки, затем нажмите Filter.' },
@@ -278,6 +214,49 @@
     hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 14.5a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>'
   };
 
+  // ---------------------------------------------------------------- variants
+  // Each study shows one to three variants. A variant is the study with its springs made softer or snappier
+  // (m: 'soft' | 'snap') and with some settings set by hand (o: { key: value }).
+  var BASE = { n: ['Основной', 'Default'] };
+  var SOFT = { n: ['Мягкий', 'Soft'], m: 'soft' };
+  var SNAP = { n: ['Резкий', 'Snappy'], m: 'snap' };
+  var vr = function (ru, en, m, o) { return { n: [ru, en], m: m, o: o }; };
+  var VARIANTS = {
+    'focus-mode': [BASE, SOFT, SNAP],
+    'plan-switch': [BASE, SOFT, SNAP],
+    'morph-tooltip': [BASE, vr('Быстрый обход', 'Fast tour', 'snap', { 'p.walk': .6 }), vr('Медленный обход', 'Slow tour', 'soft', { 'p.walk': 2 })],
+    'morph-island': [BASE, vr('Круглее', 'Rounder', 'soft', { 't.--island-radius': 40 }), vr('Строже', 'Sharper', 'snap', { 't.--island-radius': 14, 't.--island-cycle-ms': 2000 })],
+    'goo-menu': [BASE, vr('Плотный', 'Tight', null, { 't.--goo-radius': 84, 't.--goo-blur': 14, 't.--goo-stagger': 0 }), vr('Широкий', 'Wide', 'soft', { 't.--goo-radius': 146, 't.--goo-blur': 6, 't.--goo-stagger': 90 })],
+    'jelly-slider': [BASE, vr('Густой', 'Thick', 'soft', { 't.--slider-blur': 14 }), vr('Тугой', 'Tight', 'snap', { 't.--slider-blur': 4 })],
+    'hold-button': [BASE, vr('Быстро', 'Quick', null, { 't.--hold-ms': 600 }), vr('Долго', 'Slow', 'soft', { 't.--hold-ms': 2400 })],
+    'swipe-deck': [BASE, vr('Лёгкий бросок', 'Light throw', 'snap', { 't.--deck-threshold': 60 }), vr('Тугой бросок', 'Heavy throw', 'soft', { 't.--deck-threshold': 170 })],
+    'rubber-dock': [BASE, SOFT, SNAP],
+    'glass-lens': [BASE, vr('Сильная лупа', 'Strong lens', null, { 't.--lens-zoom': 2.6, 't.--lens-zoom-press': 3.6, 't.--lens-size': 190 }), vr('Малая лупа', 'Small lens', null, { 't.--lens-zoom': 1.3, 't.--lens-zoom-press': 1.7, 't.--lens-size': 110 })],
+    'pull-refresh': [BASE, vr('Лёгкий', 'Light', 'snap', { 't.--pull-threshold': 56, 't.--pull-hold-ms': 800 }), vr('Тугой', 'Stiff', 'soft', { 't.--pull-threshold': 130, 't.--pull-hold-ms': 2200 })],
+    'scramble-text': [BASE, vr('Быстро', 'Fast', null, { 'p.flicker': .03, 'p.step': .015, 'p.hold': 1.6 }), vr('Медленно', 'Slow', null, { 'p.flicker': .09, 'p.step': .07 })],
+    'magnetic-button': [BASE, vr('Сильное притяжение', 'Strong pull', null, { 'p.radius': 190, 'p.pull': .5 }), vr('Лёгкое притяжение', 'Subtle pull', null, { 'p.radius': 90, 'p.pull': .15 })],
+    'like-burst': [BASE, vr('Резкий и короткий', 'Snappy and short', 'snap', { 'p.burst': .3 })],
+    'dynamic-menu': [BASE, vr('Каскад', 'Cascade', 'soft', { 'p.stagger': .12 }), vr('Сразу', 'At once', 'snap', { 'p.stagger': 0 })],
+    'prompt-box': [BASE, SNAP],
+    'streaming-reply': [BASE, vr('Быстрый поток', 'Fast stream', 'snap', { 'p.rate': 16 }), vr('Медленный поток', 'Slow stream', 'soft', { 'p.rate': 4 })],
+    'ghost-suggestion': [BASE, SOFT],
+    'command-palette': [BASE, SOFT, SNAP],
+    'zip-confirm': [BASE, SOFT],
+    'slosh-level': [BASE, vr('Спокойная', 'Calm', 'soft', { 'p.spread': 800 }), vr('Бурная', 'Stormy', 'snap', { 'p.spread': 2600 })],
+    'ripple-field': [BASE, vr('Частая сетка', 'Fine grid', null, { 'p.cell': 11, 'p.speed': .4 }), vr('Крупная сетка', 'Coarse grid', null, { 'p.cell': 24, 'p.damp': .985 })],
+    'voice-room': [BASE, vr('Каскад', 'Cascade', 'soft', { 'p.stagger': .09 }), vr('Разом', 'At once', 'snap', { 'p.stagger': 0 })],
+    'flick-ruler': [BASE, vr('Плотная шкала', 'Dense scale', null, { 'p.gap': 7, 'p.fisheye': 1.1 }), vr('Широкая шкала', 'Wide scale', null, { 'p.gap': 16, 'p.fisheye': 0 })],
+    'sign-pad': [BASE, vr('Тонкая линия', 'Thin line', null, { 'p.ink': 1.8 })],
+    'fm-tuner': [BASE, SOFT, SNAP],
+    'shape-filters': [BASE, SNAP],
+    'distortion-wave': [BASE, vr('Мелкая волна', 'Small wave', null, { 'p.amp': .5, 'p.travel': .7, 'p.lean': .3 }), vr('Высокая волна', 'Tall wave', null, { 'p.amp': 1.7, 'p.travel': 1.7, 'p.lean': 1.2 })],
+    'thinking-orbs': [BASE],
+    'reorder-list': [BASE, vr('Лёгкая', 'Light', 'snap', { 't.--reorder-tilt': 6 }), vr('Тяжёлая', 'Heavy', 'soft', { 't.--reorder-tilt': 0 })],
+    'peel-sticker': [BASE, vr('Лёгкий отрыв', 'Easy tear', 'snap', { 't.--peel-threshold': .4 }), vr('Тугой отрыв', 'Hard tear', 'soft', { 't.--peel-threshold': .82 })],
+    'image-fx': [BASE],
+    'cursor-trail': [BASE, vr('Плотный след', 'Dense trail', null, { 'p.spacing': 40, 'p.keep': 10 }), vr('Редкий след', 'Sparse trail', null, { 'p.spacing': 120, 'p.keep': 4, 'p.life': 1.2 })]
+  };
+
   // ---------------------------------------------------------------- the view, built once
   var head = el('header', 'lv-head');
   var titleBox = el('div', 'lv-titles');
@@ -288,78 +267,120 @@
   var nextB = el('button', 'lv-arrow', ICON.next); nextB.type = 'button'; nextB.setAttribute('aria-label', T.next);
   nav.appendChild(prevB); nav.appendChild(nextB);
   head.appendChild(titleBox); head.appendChild(nav);
-
-  var lead = el('p', 'lv-lead');
-  var stage = el('div', 'lv-stage');
-  var frame = document.createElement('iframe'); frame.setAttribute('title', '');
-  stage.appendChild(frame);
-  var how = el('p', 'lv-how');
-  var howIcon = el('span', 'lv-how-i', ICON.hand); var howText = el('span', 'lv-how-t');
-  how.appendChild(howIcon); how.appendChild(howText);
-
-  var set = el('section', 'lv-set');
-  var sh = el('div', 'lv-set-head'); sh.appendChild(el('h3', '', T.set));
-  var reset = el('button', 'lv-reset', T.reset); reset.type = 'button'; reset.hidden = true; sh.appendChild(reset);
-  var tip = el('p', 'lv-tip', T.tip);
-  var controls = el('div', 'lv-controls');
-  set.appendChild(sh); set.appendChild(tip); set.appendChild(controls);
-
-  var work = el('div', 'lv-work');
-  var preview = el('div', 'lv-preview');
-  preview.append(stage, how);
-  work.append(preview, set);
-  view.append(head, lead, work);
   h.setAttribute('aria-live', 'polite');
 
-  // ---------------------------------------------------------------- picking a study
-  var current = null, info = null, values = {}, inputs = [], timer = null;
+  var lead = el('p', 'lv-lead');
+  var how = el('p', 'lv-how');
+  how.appendChild(el('span', 'lv-how-i', ICON.hand)); var howText = el('span', 'lv-how-t'); how.appendChild(howText);
 
-  function url() {
-    var q = new URLSearchParams();
+  var exHead = el('h3', 'lv-sub', T.examples);
+  var examples = el('div', 'lv-examples');
+
+  var pgHead = el('h3', 'lv-sub', T.play);
+  var pg = el('div', 'pg');
+  var pgStage = el('div', 'pg-stage');
+  var frame = document.createElement('iframe'); frame.setAttribute('title', '');
+  var playB = el('button', 'pg-play', T.replay); playB.type = 'button';
+  pgStage.append(frame, playB);
+  var panel = el('div', 'pg-controls');
+  var panelTop = el('div', 'pg-top');
+  var tip = el('p', 'pg-tip', T.tip);
+  var reset = el('button', 'pg-reset', T.reset); reset.type = 'button'; reset.hidden = true;
+  panelTop.append(tip, reset);
+  var controls = el('div', 'pg-fields');
+  var none = el('p', 'pg-none', T.none);
+  panel.append(panelTop, controls, none);
+  pg.append(pgStage, panel);
+
+  view.append(head, lead, how, exHead, examples, pgHead, pg);
+
+  // ---------------------------------------------------------------- values and addresses
+  var current = null, info = null, values = {}, inputs = [], timer = null;
+  var copy = function (d) { return d.slice ? d.slice() : d; };
+  var same = function (s, v) { return s.type === 'spring' ? (v[0] === s.def[0] && v[1] === s.def[1]) : v === s.def; };
+  var round = function (n) { return Math.round(n * 1000) / 1000; };
+
+  function variantValues(v) {
+    var out = {};
     info.settings.forEach(function (s) {
-      var v = values[s.key], d = s.def, same = s.type === 'spring' ? (v[0] === d[0] && v[1] === d[1]) : v === d;
-      if (!same) q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v));
+      var d = copy(s.def);
+      if (s.type === 'spring' && v.m) {
+        d = v.m === 'soft' ? [Math.round(d[0] * .55 / 5) * 5, Math.max(4, round(d[1] * .75))] : [Math.round(d[0] * 1.7 / 5) * 5, round(d[1] * 1.3)];
+      }
+      if (v.o && v.o[s.key] != null) d = v.o[s.key];
+      out[s.key] = d;
+    });
+    return out;
+  }
+  function address(vals) {
+    var q = new URLSearchParams(), changed = false;
+    info.settings.forEach(function (s) {
+      var v = vals[s.key];
+      if (!same(s, v)) { changed = true; q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v)); }
     });
     var str = q.toString();
-    reset.hidden = !str;
-    return withV('/ui-lab/' + current + '.html' + (str ? '?' + str : ''));
+    return { url: withV('/ui-lab/' + current + '.html' + (str ? '?' + str : '')), changed: changed };
   }
-  function reload() { frame.src = url(); }
+
+  function buildExamples() {
+    examples.textContent = '';
+    var list = VARIANTS[current] || [BASE];
+    examples.dataset.n = list.length;
+    list.forEach(function (v) {
+      var card = el('figure', 'lv-card');
+      var box = el('div', 'lv-card-stage');
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.title = h.textContent + ', ' + v.n[LANG === 'ru' ? 0 : 1];
+      f.src = address(variantValues(v)).url;
+      box.appendChild(f);
+      var cap = el('figcaption', 'lv-cap'); cap.textContent = v.n[LANG === 'ru' ? 0 : 1];
+      card.append(box, cap);
+      examples.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------------- playground
+  function reload() { var a = address(values); reset.hidden = !a.changed; frame.src = a.url; }
   function later() { clearTimeout(timer); timer = setTimeout(reload, 280); }
 
   function buildControls() {
     controls.textContent = ''; inputs = [];
     info.settings.forEach(function (s) {
-      var row = el('section', 'lv-row');
-      var t = el('h4'); t.textContent = s.label[LANG]; row.appendChild(t);
+      var field = el('div', 'pg-field');
       function slider(label, min, max, step, get, put) {
-        var wrap = el('label', 'lv-s');
-        var cap = el('span', 'lv-cap'); cap.textContent = label;
-        var out = el('output', 'lv-out');
+        var wrap = el('label', 'pg-vs');
         var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
-        r.setAttribute('aria-label', label ? s.label[LANG] + ', ' + label : s.label[LANG]);
-        var sync = function () { r.value = get(); out.textContent = get() + (s.unit ? ' ' + s.unit : ''); r.style.setProperty('--fill', ((get() - min) / (max - min) * 100) + '%'); };
+        var l = el('span', 'pg-vs-l'); l.textContent = label;
+        var o = el('output', 'pg-vs-v');
+        r.setAttribute('aria-label', s.type === 'spring' ? s.label[LANG] + ', ' + label : s.label[LANG]);
+        var sync = function () {
+          var v = get(); r.value = v;
+          o.textContent = v + (s.unit ? ' ' + s.unit : '');
+          wrap.style.setProperty('--fill', ((v - min) / (max - min) * 100) + '%');
+        };
         r.addEventListener('input', function () { put(+r.value); sync(); later(); });
-        wrap.appendChild(cap); wrap.appendChild(out); wrap.appendChild(r); row.appendChild(wrap);
+        wrap.append(r, l, o); field.appendChild(wrap);
         sync(); inputs.push(sync);
       }
       if (s.type === 'spring') {
+        var t = el('span', 'pg-label'); t.textContent = s.label[LANG]; field.appendChild(t);
         slider(T.stiff, 40, 1200, 10, function () { return values[s.key][0]; }, function (v) { values[s.key][0] = v; });
         slider(T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
       } else {
-        slider('', s.min, s.max, s.step, function () { return values[s.key]; }, function (v) { values[s.key] = v; });
-        row.classList.add('lv-row-one');
+        slider(s.label[LANG], s.min, s.max, s.step, function () { return round(values[s.key]); }, function (v) { values[s.key] = v; });
       }
-      controls.appendChild(row);
+      controls.appendChild(field);
     });
   }
 
   reset.addEventListener('click', function () {
-    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
+    info.settings.forEach(function (s) { values[s.key] = copy(s.def); });
     inputs.forEach(function (f) { f(); });
     clearTimeout(timer); reload();
   });
+  playB.addEventListener('click', function () { clearTimeout(timer); reload(); });
 
+  // ---------------------------------------------------------------- picking a study
   function select(slug, opts) {
     var i = -1;
     items.forEach(function (a, k) { if (a.dataset.slug === slug) i = k; });
@@ -368,7 +389,7 @@
     current = slug; info = INFO[slug]; values = {};
     picker.value = slug;
     if (languageLink) languageLink.hash = slug;
-    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
+    info.settings.forEach(function (s) { values[s.key] = copy(s.def); });
 
     items.forEach(function (a, k) {
       var on = k === i;
@@ -378,12 +399,15 @@
     var a = items[i], name = a.querySelector('.lab-title').textContent;
     num.textContent = '#' + a.querySelector('.lab-num').textContent;
     h.textContent = name;
-    frame.title = name;
+    frame.title = name + ', ' + T.play;
     lead.textContent = info[LANG].what;
     howText.textContent = info[LANG].how;
     prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
-    set.hidden = !info.settings.length;
+    var has = info.settings.length > 0;
+    controls.hidden = !has; none.hidden = has; reset.hidden = true;
     tip.hidden = !info.settings.some(function (s) { return s.type === 'spring'; });
+    panel.classList.toggle('is-empty', !has);
+    buildExamples();
     buildControls();
     clearTimeout(timer); reload();
 
