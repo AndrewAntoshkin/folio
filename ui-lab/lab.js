@@ -264,6 +264,14 @@
   var listEl = app.querySelector('.lab-list');
   var view = app.querySelector('.lab-view');
   var items = [].slice.call(listEl.querySelectorAll('.lab-item'));
+  var languageLink = document.querySelector('.lab-language');
+  var picker = el('select', 'lab-picker');
+  picker.setAttribute('aria-label', listEl.getAttribute('aria-label'));
+  items.forEach(function (item) {
+    picker.add(new Option(item.querySelector('.lab-num').textContent + ' · ' + item.querySelector('.lab-title').textContent, item.dataset.slug));
+  });
+  listEl.before(picker);
+  picker.addEventListener('change', function () { select(picker.value); });
   var ICON = {
     prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -296,16 +304,12 @@
   var controls = el('div', 'lv-controls');
   set.appendChild(sh); set.appendChild(tip); set.appendChild(controls);
 
-  view.appendChild(head); view.appendChild(lead); view.appendChild(stage); view.appendChild(how); view.appendChild(set);
-
-  // the study was drawn for a card-sized box: grow it to fill the stage, never below 1:1
-  function fit() {
-    var w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return;
-    var s = Math.max(1, Math.min(1.6, w / 520, hh / 480));
-    frame.style.width = (w / s) + 'px'; frame.style.height = (hh / s) + 'px';
-    frame.style.transform = s === 1 ? '' : 'scale(' + s + ')';
-  }
-  new ResizeObserver(fit).observe(stage);
+  var work = el('div', 'lv-work');
+  var preview = el('div', 'lv-preview');
+  preview.append(stage, how);
+  work.append(preview, set);
+  view.append(head, lead, work);
+  h.setAttribute('aria-live', 'polite');
 
   // ---------------------------------------------------------------- picking a study
   var current = null, info = null, values = {}, inputs = [], timer = null;
@@ -362,6 +366,8 @@
     if (i < 0 || !INFO[slug]) { if (!current) select(items[0].dataset.slug, { quiet: true }); return; }
     if (slug === current) return;
     current = slug; info = INFO[slug]; values = {};
+    picker.value = slug;
+    languageLink.hash = slug;
     info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
 
     items.forEach(function (a, k) {
@@ -377,6 +383,7 @@
     howText.textContent = info[LANG].how;
     prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
     set.hidden = !info.settings.length;
+    tip.hidden = !info.settings.some(function (s) { return s.type === 'spring'; });
     buildControls();
     clearTimeout(timer); reload();
 
@@ -392,7 +399,10 @@
   }
 
   items.forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); select(a.dataset.slug); });
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault(); select(a.dataset.slug);
+    });
   });
   function step(d) { var i = items.findIndex(function (a) { return a.dataset.slug === current; }); var n = items[i + d]; if (n) { select(n.dataset.slug); return n; } }
   prevB.addEventListener('click', function () { step(-1); });
