@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+"""One-shot migration of the whole site to the light, single-column "index" design.
+
+Reads the pre-migration pages from git (BASE), rewrites the page chrome (top link,
+footer, scripts), regenerates the home, projects, writing, contact and UI Lab pages,
+and leaves article, case and skill bodies as they are (style.css restyles them).
+"""
+from __future__ import annotations
+
+import html as H
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "d3d7f21"
+CSS_V = "52"
+JS_V = "3"
+
+SVG_RE = re.compile(r"<svg.*?</svg>", re.S)
+
+
+def orig(path: str) -> str:
+    return subprocess.run(["git", "show", f"{BASE}:{path}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def strip_tags(s: str) -> str:
+    return H.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def esc(s: str) -> str:
+    return H.escape(s, quote=True)
+
+
+# ───────────────────────── site strings ─────────────────────────
+S = {
+    "ru": {
+        "home_label": "Главная", "nav_label": "Навигация", "toc": "Содержание",
+        "nav": [("projects", "Проекты"), ("writing", "Статьи"), ("approach", "Подход"), ("collab", "Связь"), ("ui-lab", "UI Lab")],
+        "theme": "Сменить тему", "other_lang": "English", "other_code": "en", "skip": "К содержимому",
+        "name": "Андрей Антошкин", "role_pre": "Я —", "role_hint": "Сменить",
+        "roles": "design engineer|дизайнер дизайн-систем|автор инструментов для агентов",
+        "lead": "Проектирую дизайн-системы и интерфейсы для AI-агентов, а ещё собираю инструменты, которые проверяют результат.",
+        "p2": 'Сейчас — ведущий дизайнер дизайн-системы в <a href="#experience">Яндекс HR Tech</a>. До этого делал дизайн-системы и продукты в <a href="#experience">Сбере</a>, <a href="#experience">Открытие Брокере</a> и <a href="#experience">МТС</a>.',
+        "social": "Контакты", "all": "Все",
+        "sec": {"cases": "Кейсы", "tools": "Инструменты", "writing": "Статьи", "exp": "Опыт", "practice": "Чем занимаюсь", "faq": "Частые вопросы"},
+        "subs": {
+            "pulse-ui": "дизайн-система HR-платформы в Сбере",
+            "open-social": "социальная сеть для инвесторов",
+            "intent-os": "операционная система из намерения",
+            "ds-eval": "бенчмарк: берёт ли агент компоненты системы",
+            "ui-lab": "живые эксперименты с интерфейсом",
+            "agent-ui": "компоненты для чатов и агентов",
+            "figma-to-design-md": "переменные Figma в markdown для агента",
+            "ds-lint": "ищет хардкод: цвета, отступы, шрифты",
+            "ds-coverage": "какие компоненты системы используются в коде",
+        },
+        "projects_sub": "Кейсы, инструменты, утилиты и скиллы: всё, что я проектирую и собираю на стыке дизайна, кода и AI.",
+        "writing_sub": "Эссе и практические разборы о дизайн-системах, процессах и работе с AI-агентами.",
+        "lab_sub": "Живые эксперименты с интерфейсом. Выберите пример слева, справа его можно потрогать и настроить.",
+        "contact_labels": {"mailto": "Почта", "github": "GitHub", "t.me": "Telegram", "setka": "Сетка"},
+        "place": "Локация", "min": "мин",
+    },
+    "en": {
+        "home_label": "Index", "nav_label": "Navigation", "toc": "On this page",
+        "nav": [("projects", "Projects"), ("writing", "Writing"), ("approach", "Approach"), ("collab", "Contact"), ("ui-lab", "UI Lab")],
+        "theme": "Toggle theme", "other_lang": "Русский", "other_code": "ru", "skip": "Skip to content",
+        "name": "Andrew Antoshkin", "role_pre": "is a", "role_hint": "Click to switch",
+        "roles": "design engineer|design system designer|builder of agent tooling",
+        "lead": "I design design systems and interfaces for AI agents, and build the tools that check the result.",
+        "p2": 'Now lead designer of the design system at <a href="#experience">Yandex HR Tech</a>. Before that I built design systems and products at <a href="#experience">Sber</a>, <a href="#experience">Otkritie Broker</a> and <a href="#experience">MTS</a>.',
+        "social": "Contacts", "all": "All",
+        "sec": {"cases": "Case studies", "tools": "Tools", "writing": "Writing", "exp": "Experience", "practice": "What I do", "faq": "Most asked questions"},
+        "subs": {
+            "pulse-ui": "design system for Sber's HR platform",
+            "open-social": "a social network for investors",
+            "intent-os": "an operating system built from intent",
+            "ds-eval": "a benchmark: does the agent use the system",
+            "ui-lab": "live interface experiments",
+            "agent-ui": "components for chat and agent UIs",
+            "figma-to-design-md": "Figma variables as markdown for agents",
+            "ds-lint": "finds hardcoded colors, spacing, fonts",
+            "ds-coverage": "which system components the code uses",
+        },
+        "projects_sub": "Case studies, tools, utilities, and skills: everything I design and build between design, code, and AI.",
+        "writing_sub": "Essays and practical notes on design systems, process, and working with AI agents.",
+        "lab_sub": "Live interface experiments. Pick one on the left, then play with it and tweak the settings on the right.",
+        "contact_labels": {"mailto": "Email", "github": "GitHub", "t.me": "Telegram", "setka": "Setka"},
+        "place": "Location", "min": "min",
+    },
+}
+
+ICON = {
+    "github": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
+    "tg": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 2.5L12.5 21 21 4Z"/><path d="m10 13.5 5-4.5"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>',
+    "back": '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10"/><path d="M2.5 6.5H10a3.5 3.5 0 0 1 0 7H8"/></svg>',
+    "theme": '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>',
+}
+
+THEME_SCRIPT = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+
+
+# ───────────────────────── helpers ─────────────────────────
+def lang_of(rel: str) -> str:
+    return "en" if rel.startswith("en/") or rel.endswith("-en.html") or rel == "en.html" else "ru"
+
+
+def prefix(lang: str) -> str:
+    return "/en" if lang == "en" else ""
+
+
+def link(lang: str, slug: str) -> str:
+    if slug == "home":
+        return "/en" if lang == "en" else "/"
+    return f"{prefix(lang)}/{slug}"
+
+
+WIRE = ("design-system-ai-starter", "spektr")
+
+
+def other_lang_href(rel: str, lang: str, old: str) -> str:
+    stem = re.sub(r"-en\.html$|\.html$", "", rel)
+    if stem in WIRE:
+        return f"/{stem}" if lang == "en" else f"/{stem}-en"
+    m = re.search(r'<a class="lang" href="([^"]+)"', old)
+    if m:
+        return m.group(1)
+    path = "/" + re.sub(r"(/index)?\.html$", "", rel)
+    path = re.sub(r"-en$", "", path)
+    if lang == "ru":
+        return "/en" if path in ("/", "/index") else "/en" + path
+    return "/" if path in ("/en", "/en/index") else re.sub(r"^/en", "", path)
+
+
+def footer(lang: str, rel: str, other_href: str, lab: bool = False) -> str:
+    t = S[lang]
+    nav = "".join(f'<a href="{link(lang, slug)}">{label}</a>' for slug, label in t["nav"])
+    nav += '<a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener">GitHub</a>'
+    nav += '<a href="https://t.me/andrewaitken" target="_blank" rel="noopener">Telegram</a>'
+    cls = "lang lab-language" if lab else "lang"
+    return (
+        '<footer class="foot">\n'
+        f'  <nav class="foot-nav" aria-label="{t["nav_label"]}">{nav}</nav>\n'
+        '  <div class="foot-bar">\n'
+        '    <time data-clock></time>\n'
+        '    <div class="foot-r">'
+        f'<a class="{cls}" href="{other_href}" lang="{t["other_code"]}">{t["other_lang"]}</a>'
+        '<a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a>'
+        f'<button class="theme" type="button" aria-label="{t["theme"]}">{ICON["theme"]}</button></div>\n'
+        '  </div>\n'
+        '</footer>'
+    )
+
+
+def top(lang: str, with_home: bool = True) -> str:
+    if not with_home:
+        return ""
+    t = S[lang]
+    return f'<header class="top"><a class="top-home" href="{link(lang, "home")}">{ICON["back"]}<span>{t["home_label"]}</span></a></header>\n'
+
+
+def clean_attrs(s: str) -> str:
+    s = re.sub(r'\sdata-split(?=[\s>])', "", s)
+    s = re.sub(r'\sdata-r(?=[\s>])', "", s)
+    s = re.sub(r'\sstyle="--d:[^"]*"', "", s)
+    return s
+
+
+# ───────────────────────── data parsing ─────────────────────────
+def parse_cards(chunk: str) -> list[dict]:
+    out = []
+    for m in re.finditer(r'<a class="(?:pcard|jrow)"[^>]*?href="([^"]+)".*?</a>', chunk, re.S):
+        t = m.group(0)
+        name = re.search(r'class="plogo">(.*?)</span>', t, re.S) or re.search(r'class="jtitle">(.*?)</div>', t, re.S)
+        tag = re.search(r'<span class="tag">(.*?)</span>', t, re.S)
+        desc = re.search(r"<p>(.*?)</p>", t, re.S)
+        bg = re.search(r'class="bg" style="background-image:([^"]+)"', t)
+        out.append({
+            "href": m.group(1),
+            "name": name.group(1).strip() if name else "",
+            "tag": strip_tags(tag.group(1)) if tag else "",
+            "desc": desc.group(1).strip() if desc else "",
+            "bg": bg.group(1) if bg else "",
+        })
+    return out
+
+
+def parse_projects(src: str) -> tuple[list[tuple[str, str, str, list[dict]]], str]:
+    tabs = re.findall(r'data-tab="(\w+)">(.*?)<sup', src)
+    panels = {}
+    for m in re.finditer(r'<section class="tab-panel"[^>]*?id="panel-(\w+)"[^>]*>(.*?)</section>', src, re.S):
+        panels[m.group(1)] = parse_cards(m.group(2))
+    sub = re.search(r'<p class="sub"[^>]*>(.*?)</p>', src, re.S)
+    sections = [(k, strip_tags(lbl), "", panels.get(k, [])) for k, lbl in tabs]
+    return sections, strip_tags(sub.group(1)) if sub else ""
+
+
+def parse_writing(src: str) -> tuple[list[tuple[str, list[dict]]], str]:
+    sections = []
+    for m in re.finditer(r'<section class="stack">(.*?)</section>', src, re.S):
+        body = m.group(1)
+        if 'class="prod"' in body:
+            continue
+        title = strip_tags(re.search(r"<h2>(.*?)</h2>", body, re.S).group(1))
+        items = []
+        for a in re.finditer(r'<a class="jrow"[^>]*?href="([^"]+)".*?</a>', body, re.S):
+            t = a.group(0)
+            spans = re.findall(r"<span>([^<]*)</span>", t.split('class="jmeta"')[1]) if 'class="jmeta"' in t else []
+            items.append({
+                "href": a.group(1),
+                "name": re.search(r'class="jtitle">(.*?)</div>', t, re.S).group(1).strip(),
+                "desc": (re.search(r"<p>(.*?)</p>", t, re.S) or [None, ""])[1].strip() if re.search(r"<p>", t) else "",
+                "date": spans[0] if spans else "",
+                "read": spans[1] if len(spans) > 1 else "",
+            })
+        sections.append((title, items))
+    sub = re.search(r'<p class="sub"[^>]*>(.*?)</p>', src, re.S)
+    return sections, strip_tags(sub.group(1)) if sub else ""
+
+
+def parse_home(src: str) -> dict:
+    d: dict = {}
+    d["services"] = [
+        (strip_tags(h), p.strip())
+        for h, p in re.findall(r'<div class="svc-in">.*?<h3>(.*?)</h3><p>(.*?)</p>', src, re.S)
+    ]
+    exp = []
+    for m in re.finditer(r'<div class="vcard">(.*?)</div></div>(?=<div data-r|</div></section>)', src, re.S):
+        v = m.group(1)
+        img = re.search(r'<img src="([^"]+)"', v).group(1)
+        name = strip_tags(re.search(r'class="vname">(.*?)</div>', v, re.S).group(1))
+        handle = strip_tags(re.search(r'class="vhandle">(.*?)</div>', v, re.S).group(1))
+        desc = re.search(r"<p>(.*?)</p>", v, re.S).group(1).strip()
+        role, _, when = handle.rpartition(" · ")
+        exp.append({"img": img, "name": name, "role": role, "when": when, "desc": desc})
+    d["exp"] = exp
+    d["faq"] = [
+        (strip_tags(q), a.strip())
+        for q, a in re.findall(r'<div class="qa".*?<button[^>]*><span>(.*?)</span>.*?<div class="ans"><div><p>(.*?)</p>', src, re.S)
+    ]
+    d["articles"] = []
+    for a in re.finditer(r'<a class="jrow"[^>]*?href="([^"]+)".*?</a>', src, re.S):
+        t = a.group(0)
+        spans = re.findall(r"<span>([^<]*)</span>", t)
+        d["articles"].append({"href": a.group(1), "name": re.search(r'class="jtitle">(.*?)</div>', t, re.S).group(1).strip(), "date": spans[0] if spans else ""})
+    return d
+
+
+# ───────────────────────── page builders ─────────────────────────
+def row(href: str, name: str, sub: str, end: str, peek: tuple[str, str] | None = None) -> str:
+    attrs = f' data-peek="{esc(peek[0])}" data-cap="{esc(peek[1])}"' if peek else ""
+    sub_html = f'<span class="comma">, </span><span class="sub">{sub}</span>' if sub else ""
+    end_html = f'<span class="end">{end}</span>' if end else ""
+    return f'<a class="row" href="{href}"{attrs}><span class="row-main"><b>{name}</b>{sub_html}</span>{end_html}</a>'
+
+
+def sec(title: str, body: str, more: tuple[str, str] | None = None, sid: str = "") -> str:
+    more_html = f'<a href="{more[0]}">{more[1]}</a>' if more else ""
+    ident = f' id="{sid}"' if sid else ""
+    return f'  <section class="sec"{ident}><div class="sec-h"><h2>{title}</h2>{more_html}</div>\n    {body}\n  </section>\n'
+
+
+def build_home(lang: str, rel: str) -> str:
+    t = S[lang]
+    src_rel = {"ru": "index.html", "en": "en.html"}[lang]
+    src = orig(src_rel)
+    data = parse_home(src)
+    proj_src, _ = parse_projects(orig("projects.html" if lang == "ru" else "projects-en.html"))
+    plist = {k: cards for k, _, _, cards in proj_src}
+    pre = prefix(lang)
+
+    def project_row(c: dict, tools: bool = False) -> str:
+        slug = c["href"].rstrip("/").split("/")[-1]
+        bg = c["bg"]
+        peek = (bg if bg.startswith("linear") else bg, strip_tags(lab_count(c)))
+        return row(c["href"], strip_tags(c["name"]), t["subs"].get(slug, ""), esc(c["tag"]), peek)
+
+    cases = '<div class="rows">' + "".join(project_row(c) for c in plist["cases"]) + "</div>"
+    tools = '<div class="rows">' + "".join(project_row(c, True) for c in plist["tools"]) + "</div>"
+    arts = '<div class="rows">' + "".join(row(a["href"], a["name"], "", a["date"]) for a in data["articles"]) + "</div>"
+    exp = '<div class="items items-plain">' + "".join(
+        f'<div class="item"><span class="item-ico"><img src="{e["img"]}" alt=""></span><div class="item-body">'
+        f'<div class="item-top"><b>{e["name"]}</b><span class="end">{e["when"]}</span></div>'
+        f'<p class="item-desc"><span>{e["role"]}.</span> {e["desc"]}</p></div></div>'
+        for e in data["exp"]
+    ) + "</div>"
+    practice = '<div class="items items-plain">' + "".join(
+        f'<div class="item"><span class="item-n">{i + 1:02d}</span><div class="item-body"><div class="item-top"><b>{h}</b></div><p class="item-desc">{p}</p></div></div>'
+        for i, (h, p) in enumerate(data["services"])
+    ) + "</div>"
+    faq = '<div class="faq">' + "".join(
+        f'<details><summary><b>{esc(q)}</b><i aria-hidden="true"></i></summary><p>{a}</p></details>' for q, a in data["faq"]
+    ) + "</div>"
+
+    social = (
+        f'<nav class="social" aria-label="{t["social"]}">'
+        f'<a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram">{ICON["tg"]}</a>'
+        f'<a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub">{ICON["github"]}</a>'
+        f'<a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email">{ICON["mail"]}</a></nav>'
+    )
+    first_role = t["roles"].split("|")[0]
+    head = (
+        '  <header class="who">\n'
+        f'    <span class="who-ava" role="img" aria-label="{t["name"]}"></span>\n'
+        f'    <div class="who-main"><h1 class="who-name">{t["name"]}</h1>'
+        f'<div class="who-role"><span>{t["role_pre"]}</span><button class="role" type="button" data-roles="{esc(t["roles"])}"><span class="role-t">{first_role}</span>'
+        f'<span class="role-hint"><span class="rh-t">{t["role_hint"]}</span> &#8646;</span></button></div></div>\n'
+        f'    {social}\n  </header>\n'
+        f'  <div class="intro"><p class="lead">{t["lead"]}</p><p>{t["p2"]}</p></div>\n'
+    )
+    body = (
+        head
+        + sec(t["sec"]["cases"], cases, (f"{pre}/projects#cases", t["all"]), "cases")
+        + sec(t["sec"]["tools"], tools, (f"{pre}/projects#tools", t["all"]), "tools")
+        + sec(t["sec"]["writing"], arts, (f"{pre}/writing", t["all"]), "writing")
+        + sec(t["sec"]["exp"], exp, None, "experience")
+        + sec(t["sec"]["practice"], practice, None, "practice")
+        + sec(t["sec"]["faq"], faq, None, "faq")
+    )
+    return f'<main id="main"><div class="col">\n{body}</div></main>\n<div class="peek" aria-hidden="true"><div class="peek-img"></div><p class="peek-cap"></p></div>'
+
+
+def item(href: str, name: str, desc: str, end: str = "", meta: str = "", tag: str = "") -> str:
+    tag_html = f'<span class="tag-sm">{esc(tag)}</span>' if tag else ""
+    end_html = f'<span class="end">{end}</span>' if end else ""
+    desc_html = f'<p class="item-desc">{desc}</p>' if desc else ""
+    meta_html = f'<p class="item-meta">{meta}</p>' if meta else ""
+    return f'<a class="item" href="{href}"><div class="item-body"><div class="item-top"><span><b>{name}</b>{tag_html}</span>{end_html}</div>{desc_html}{meta_html}</div></a>'
+
+
+def lab_count(c: dict) -> str:
+    n = len(re.findall(r'class="lab-item"', orig("ui-lab.html")))
+    d = c["desc"]
+    if c["href"].endswith("/ui-lab"):
+        d = d.replace("двадцати", str(n)).replace("twenty", str(n))
+    return d
+
+
+def build_projects(lang: str, rel: str) -> str:
+    t = S[lang]
+    src = orig("projects.html" if lang == "ru" else "projects-en.html")
+    sections, sub = parse_projects(src)
+    h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S).group(1))
+    parts = []
+    for i, (key, label, _, cards) in enumerate(sections):
+        items = '<div class="items">' + "".join(
+            item(c["href"], c["name"], lab_count(c), tag=c["tag"]) for c in cards
+        ) + "</div>"
+        parts.append(sec(f'{label} <span class="count">{len(cards)}</span>', items, None, key))
+    inner = "".join(parts)
+    return (
+        f'<main id="main"><div class="col">\n  <header class="page-head"><h1>{h1}</h1><p class="sub">{sub}</p></header>\n'
+        + inner.replace('class="sec"', 'class="sec"', 1)
+        + "</div></main>"
+    )
+
+
+def build_writing(lang: str, rel: str) -> str:
+    t = S[lang]
+    src = orig("writing.html" if lang == "ru" else "writing-en.html")
+    sections, sub = parse_writing(src)
+    h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S).group(1))
+    parts = []
+    for title, items in sections:
+        body = '<div class="items">' + "".join(item(a["href"], a["name"], a["desc"], a["date"], a["read"]) for a in items) + "</div>"
+        parts.append(sec(title, body))
+    return (
+        f'<main id="main"><div class="col">\n  <header class="page-head"><h1>{h1}</h1><p class="sub">{sub}</p></header>\n'
+        + "".join(parts)
+        + "</div></main>"
+    )
+
+
+def build_contact(lang: str, rel: str) -> str:
+    t = S[lang]
+    src = orig(rel)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S).group(1)
+    label = strip_tags(re.search(r'class="contact-k">(.*?)</p>', src, re.S).group(1))
+    links = re.findall(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', re.search(r'class="contact-body">(.*?)</div>', src, re.S).group(1), re.S)
+    labels = t["contact_labels"]
+
+    def lab(href: str) -> str:
+        for key, val in labels.items():
+            if key in href:
+                return val
+        return ""
+
+    clist = '<div class="contact-list">' + "".join(
+        f'<a href="{h}"{attrs}><b>{txt}</b><span>{lab(h)}</span></a>' for h, attrs, txt in links
+    ) + "</div>"
+    place_k = strip_tags(re.findall(r'class="contact-k">(.*?)</p>', src, re.S)[1])
+    place = strip_tags(re.search(r'class="contact-place">(.*?)</p>', src, re.S).group(1))
+    form = re.search(r'<form[^>]*data-subject="([^"]*)"', src).group(1)
+    f_h = strip_tags(re.search(r"<form.*?<h2>(.*?)</h2>", src, re.S).group(1))
+    lead = strip_tags(re.search(r'class="contact-lead">(.*?)</p>', src, re.S).group(1))
+    fields = re.findall(r'<(input|textarea) name="(\w+)"([^>]*)>', re.search(r'class="contact-fields">(.*?)</div>', src, re.S).group(1), re.S)
+    field_html = ""
+    for tag, name, attrs in fields:
+        field_html += f"<{tag} name=\"{name}\"{attrs}>" + ("</textarea>" if tag == "textarea" else "")
+    btn = strip_tags(re.search(r'<button type="submit">(.*?)</button>', src, re.S).group(1))
+    return (
+        f'<main id="main"><div class="col">\n  <header class="page-head"><h1>{h1}</h1></header>\n'
+        + sec(label, clist)
+        + sec(place_k, f'<p class="page-sub" style="margin:0">{place}</p>')
+        + sec(f_h, f'<p class="page-sub" style="margin:0 0 4px">{lead}</p><form class="contact-form" data-subject="{esc(form)}">{field_html}<button type="submit">{btn}</button></form>')
+        + "</div></main>"
+    )
+
+
+def build_lab(lang: str, rel: str) -> str:
+    t = S[lang]
+    src = orig(rel)
+    app = re.search(r'<div class="lab-app">.*?</section>\n</div>', src, re.S).group(0)
+    return (
+        f'<main id="main"><div class="col">\n  <header class="page-head"><h1>UI Lab</h1><p class="sub">{t["lab_sub"]}</p></header>\n  {app}\n</div></main>'
+    )
+
+
+# ───────────────────────── page rewrite ─────────────────────────
+def rewrite_page(rel: str, kind: str) -> None:
+    path = ROOT / rel
+    cur = path.read_text(encoding="utf8")
+    lang = lang_of(rel)
+    base_src = orig(rel) if kind in ("home", "projects", "writing", "contact", "lab") else None
+    old_for_lang = base_src or cur
+
+    other = other_lang_href(rel, lang, orig(rel) if subprocess.run(["git", "cat-file", "-e", f"{BASE}:{rel}"], cwd=ROOT).returncode == 0 else cur)
+
+    head_end = cur.index("<body")
+    head = cur[:head_end]
+    head = re.sub(r'<html lang="\w+"( class="nojs")?>', f'<html lang="{lang}">', head)
+    head = re.sub(r"<script>document\.documentElement\.classList\.remove\('nojs'\).*?</script>", THEME_SCRIPT, head, flags=re.S)
+    if THEME_SCRIPT not in head:
+        head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
+    head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
+    head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=63", head)
+
+    rest = cur[head_end:]
+    scripts_keep = []
+    if kind == "lab":
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=63" defer></script>')
+
+    # main
+    if kind == "home":
+        main = build_home(lang, rel)
+    elif kind == "projects":
+        main = build_projects(lang, rel)
+    elif kind == "writing":
+        main = build_writing(lang, rel)
+    elif kind == "contact":
+        main = build_contact(lang, rel)
+    elif kind == "lab":
+        main = build_lab(lang, rel)
+    else:
+        m = re.search(r"<main[^>]*>.*?</main>", rest, re.S)
+        main = clean_attrs(m.group(0))
+        main = re.sub(r"<main[^>]*>", '<main id="main">', main, count=1)
+        if "<article" in main:
+            main = main.replace('<div class="col">', '<div class="col">', 1)
+
+    is_art = "<article" in main
+    body_cls = "has-art" if is_art else ("lab-wide" if kind == "lab" else "")
+    body_open = f'<body class="{body_cls}">' if body_cls else "<body>"
+
+    # trailing leftovers after </main> that must survive (skill modal + scripts)
+    tail = rest[rest.index("</main>") + len("</main>"):]
+    tail = re.sub(r'\s*<section class="cta".*?</section>', "", tail, flags=re.S)
+    tail = re.sub(r'\s*<footer class="foot">.*?</footer>', "", tail, flags=re.S)
+    tail = re.sub(r'\s*<script src="/(motion\.js|site\.js)[^"]*"></script>', "", tail)
+    tail = re.sub(r'\s*<script src="/ui-lab/lab\.js[^"]*" defer></script>', "", tail)
+    tail = tail.replace("</body></html>", "").replace("</body>", "").replace("</html>", "").strip()
+    tail = re.sub(r'<div class="peek".*?</p></div>', "", tail, flags=re.S)
+
+    out = (
+        head
+        + body_open
+        + f'\n<a class="skip" href="#main">{S[lang]["skip"]}</a>\n'
+        + top(lang, kind != "home")
+        + main
+        + "\n"
+        + footer(lang, rel, other, lab=(kind == "lab"))
+        + ("\n" + tail if tail else "")
+        + "\n"
+        + "".join(s + "\n" for s in scripts_keep)
+        + f'<script src="/site.js?v={JS_V}"></script>\n</body>\n</html>\n'
+    )
+    path.write_text(out, encoding="utf8")
+
+
+def convert_wireframe(rel: str) -> None:
+    """Old wireframe-style project pages (assets/wireframe.css) become regular .art pages."""
+    path = ROOT / rel
+    src = path.read_text(encoding="utf8")
+    if 'assets/wireframe.css' not in src:
+        return
+    lang = lang_of(rel)
+    stem = re.sub(r"-en\.html$|\.html$", "", rel)
+    pick = lambda pat: re.search(pat, src, re.S)
+    title = pick(r"<title>(.*?)</title>").group(1)
+    desc = pick(r'<meta name="description" content="(.*?)">').group(1)
+    tag = strip_tags(pick(r'<p class="section-label">(.*?)</p>').group(1))
+    h1 = pick(r'<h1 class="title">(.*?)</h1>').group(1)
+    intro = pick(r'<p class="body-text">(.*?)</p>').group(1)
+    prose = pick(r'<div class="prose prose--docs">(.*?)</div>\s*<nav class="article-nav"').group(1)
+    pre = prefix(lang)
+
+    def fix(m: re.Match) -> str:
+        slug = re.sub(r"-en$", "", m.group(1))
+        return f'href="{pre}/{slug}"'
+
+    prose = re.sub(r'href="([\w-]+)\.html"', fix, prose)
+    icon = re.search(r'<link rel="icon" href="[^"]+">', orig("index.html")).group(0)
+    canon = f"https://antoshkin.tech/{stem}" + ("-en" if lang == "en" else "")
+    back_label = "Projects" if lang == "en" else "Проекты"
+    back_word = "Back" if lang == "en" else "Назад"
+    page = f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="{canon}">
+  {icon}
+  <link rel="stylesheet" href="/style.css?v={CSS_V}">
+</head>
+<body>
+<main><div class="col"><article class="art">
+  <header class="art-top">
+    <a class="back" href="{pre}/projects">&lsaquo; {back_word}</a>
+    <h1>{h1}</h1>
+    <div class="tags"><span class="tag">{tag}</span></div>
+  </header>
+  <div class="art-intro"><p>{intro}</p></div>
+  <div class="prose">{prose}</div>
+</article></div></main>
+</body></html>
+"""
+    path.write_text(page, encoding="utf8")
+
+
+def classify(rel: str) -> str | None:
+    name = rel
+    if re.fullmatch(r"(index|en|en/index)\.html", name):
+        return "home"
+    if re.fullmatch(r"(en/)?projects(-en)?\.html", name):
+        return "projects"
+    if re.fullmatch(r"(en/)?writing(-en)?\.html", name):
+        return "writing"
+    if re.fullmatch(r"(en/)?collab(-en)?\.html", name):
+        return "contact"
+    if re.fullmatch(r"(en/)?ui-lab(-en)?\.html", name):
+        return "lab"
+    return "page"
+
+
+def target_pages() -> list[str]:
+    pages = []
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(("newww/", "newnew/", "content/", "demos/", "agent-ui/", "ds-eval/", "scripts/", "ui-lab/", "spektr/", "node_modules/")):
+            continue
+        if rel in ("index.backup.html",) or rel.startswith(("about",)):
+            continue
+        txt = p.read_text(encoding="utf8", errors="ignore")
+        if 'http-equiv="refresh"' in txt[:1500]:
+            continue
+        if 'href="/style.css' not in txt:
+            continue
+        pages.append(rel)
+    return pages
+
+
+if __name__ == "__main__":
+    for rel in ("design-system-ai-starter.html", "design-system-ai-starter-en.html", "spektr.html", "spektr-en.html"):
+        convert_wireframe(rel)
+    n = 0
+    for rel in target_pages():
+        rewrite_page(rel, classify(rel))
+        n += 1
+    print("rewrote", n, "pages")

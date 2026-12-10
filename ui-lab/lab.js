@@ -367,7 +367,7 @@
     if (slug === current) return;
     current = slug; info = INFO[slug]; values = {};
     picker.value = slug;
-    languageLink.hash = slug;
+    if (languageLink) languageLink.hash = slug;
     info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
 
     items.forEach(function (a, k) {
