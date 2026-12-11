@@ -67,7 +67,7 @@ S = {
         },
         "projects_sub": "Как мы развивали дизайн-систему в Сбере, как я проектировал сервис для инвесторов и какие инструменты пишу для работы с интерфейсами.",
         "writing_sub": "Пишу о работе дизайнера: как описать компонент, проверить реализацию и решить, какую часть задачи поручить агенту.",
-        "lab_sub": "Живые эксперименты с интерфейсом. Выберите пример слева, справа его можно потрогать и настроить.",
+        "lab_sub": "Интерактивные примеры кнопок, меню, жестов и анимации. Выберите пример, попробуйте его в действии и измените настройки.",
         "contact_labels": {"mailto": "Почта", "github": "GitHub", "t.me": "Telegram", "setka": "Сетка"},
         "place": "Локация", "min": "мин",
     },
@@ -567,11 +567,15 @@ def rewrite_page(rel: str, kind: str) -> None:
         head = re.sub(r'(\s*<link rel="stylesheet" href="/style\.css)', "\n  " + THEME_SCRIPT + r"\1", head, count=1)
     head = re.sub(r'href="/style\.css\?v=\d+"', f'href="/style.css?v={CSS_V}"', head)
     head = re.sub(r'lab\.css\?v=\d+', "lab.css?v=76", head)
+    if lang == "ru" and kind in ("projects", "writing", "lab"):
+        desc = S["ru"][kind + "_sub"]
+        head = re.sub(r'(<meta (?:name="(?:twitter:)?description"|property="og:description") content=")[^"]*',
+                      lambda m: m[1] + esc(desc), head)
 
     rest = cur[head_end:]
     scripts_keep = []
     if kind == "lab":
-        scripts_keep.append('<script src="/ui-lab/lab.js?v=76" defer></script>')
+        scripts_keep.append('<script src="/ui-lab/lab.js?v=77" defer></script>')
 
     # main
     if kind == "home":
@@ -588,6 +592,12 @@ def rewrite_page(rel: str, kind: str) -> None:
         m = re.search(r"<main[^>]*>.*?</main>", rest, re.S)
         main = clean_attrs(m.group(0))
         main = re.sub(r"<main[^>]*>", '<main id="main">', main, count=1)
+        if lang == "ru" and rel.startswith("skills/"):
+            slug = rel.removesuffix("/index.html")
+            main = main.replace('href="/projects#skills">Скиллы', 'href="/projects#skills">Инструкции')
+            main = main.replace('class="tag">Скилл для агента', 'class="tag">Инструкция для агента')
+            main = re.sub(r'(<div class="art-intro"><p>).*?</p>',
+                          lambda m: m[1] + RU_COPY["projects"][slug] + "</p>", main, count=1)
         if "<article" in main:
             main = main.replace('<div class="col">', '<div class="col">', 1)
 

@@ -6,10 +6,10 @@
   'use strict';
   var LANG = document.documentElement.lang === 'ru' ? 'ru' : 'en';
   var T = {
-    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Playground', replay: 'Запустить', reset: 'Сбросить',
-          scene: 'Пример', feel: 'Отклик', feelHint: 'Одним движением меняет жёсткость и затухание всех пружин.',
+    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Попробовать', replay: 'Запустить', reset: 'Сбросить',
+          scene: 'Пример', feel: 'Отклик', feelHint: 'Меняет жёсткость и затухание сразу у всех пружин.',
           feels: ['Мягко', 'Норма', 'Резко'], adv: 'Пружины по отдельности', stiff: 'Жёсткость', damp: 'Затухание',
-          none: 'У этого примера нет настроек, он играет сам. «Запустить» показывает его с начала.',
+          none: 'Анимация запускается сама. Нажмите «Запустить», чтобы посмотреть её ещё раз.',
           open: 'Открыть', link: 'Копировать ссылку', copied: 'Скопировано', copyCode: 'Скопировать код' },
     en: { prev: 'Previous experiment', next: 'Next experiment', examples: 'Examples', play: 'Playground', replay: 'Play', reset: 'Reset',
           scene: 'Example', feel: 'Feel', feelHint: 'Changes stiffness and damping of every spring at once.',
@@ -23,7 +23,7 @@
 
   var INFO = {
     'focus-mode': {
-      ru: { what: 'Фокус-режим. Уведомления приходят по одному, переключатель собирает их в стопку под панелью и показывает счётчик. Если выключить, они раскрываются обратно.', how: 'Играет само. Переключатель можно нажать самому.' },
+      ru: { what: 'Уведомления приходят по одному. Включите режим фокусировки, и они соберутся под панелью в стопку со счётчиком. Выключите — и снова увидите список.', how: 'Попробуйте переключить режим, когда придёт уведомление.' },
       en: { what: 'A focus mode. Notifications arrive one by one, and the switch collapses them into a stack under the bar with a count. Switch it off and they spread out again.', how: 'Plays by itself. Flip the switch yourself.' },
       settings: [sp('t.--spring-soft', 'Перестроение карточек', 'Cards settling', [260, 24]), sp('t.--spring-pop', 'Всплеск счётчика', 'Counter pop', [520, 16]),
                  sp('t.--spring-fade', 'Появление и исчезание', 'Fade in and out', [420, 32]), sp('t.--spring-settle', 'Посадка переключателя', 'Switch settle', [280, 22])]
@@ -57,7 +57,7 @@
       settings: [sp('t.--slider-follow', 'Бегунок за курсором', 'Thumb following', [900, 50]), sp('t.--slider-bubble', 'Капля со значением', 'Value drop', [420, 22]), sp('t.--slider-release', 'Отскок от края', 'Snap back from the end', [300, 14]), nm('t.--slider-blur', 'Сила слияния', 'Goo strength', 8, 3, 14, 1)]
     },
     'hold-button': {
-      ru: { what: 'Удаление, которое нельзя нажать случайно: кнопку нужно держать. Слева заливается красный, крышка корзины приоткрывается. Отпустите раньше, и заливка откатится, а кнопка мотнёт головой. Дожмёте, и она станет красным кругом с галочкой.', how: 'Нажмите на кнопку и держите.' },
+      ru: { what: 'Одного нажатия недостаточно для удаления. Пока вы удерживаете кнопку, она заполняется красным, а крышка корзины приоткрывается. Если отпустить раньше, заливка исчезнет. Если дождаться конца, появится галочка.', how: 'Удерживайте кнопку до галочки или отпустите её раньше, чтобы отменить действие.' },
       en: { what: 'A delete button you have to hold. Red fills in from the left and the lid of the bin lifts. Release early and the fill rolls back and the button shakes. Hold to the end and it becomes a red circle with a check.', how: 'Press the button and hold.' },
       settings: [nm('t.--hold-ms', 'Сколько держать', 'How long to hold', 1200, 500, 3000, 100, 'ms'), sp('t.--hold-release', 'Отскок заливки', 'Fill spring-back', [260, 14]), sp('t.--hold-morph', 'Превращение в круг', 'Morph into the circle', [320, 20]), nm('t.--hold-done-ms', 'Галочка висит', 'Check stays', 1700, 800, 4000, 100, 'ms')]
     },
