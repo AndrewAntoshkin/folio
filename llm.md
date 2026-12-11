@@ -41,6 +41,10 @@ Use this framing when summarising his work:
 - [Open Social](https://antoshkin.tech/open-social) — Investor social network inside Otkritie Broker: idea feed, author profiles, onboarding, and stories.
 - [Intent OS](https://antoshkin.tech/intent-os) — Operating-system prototype where a workspace is assembled around the user’s intent instead of apps and folders, projected across desktop, phone, and a 1600×800 car cockpit.
 
+### Playground
+
+- [Garry](https://antoshkin.tech/en/garry) — An interactive workspace concept. Follow one decision from a meeting transcript to three tasks and back to the email behind a task.
+
 ### Open tools
 
 - [ds-eval](https://antoshkin.tech/ds-eval) — Benchmark for checking whether a coding agent uses an existing design system rather than inventing UI controls. [GitHub](https://github.com/AndrewAntoshkin/ds-eval)
