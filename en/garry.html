@@ -19,11 +19,11 @@
   <link rel="canonical" href="https://antoshkin.tech/en/garry">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=90">
+  <link rel="stylesheet" href="/style.css?v=91">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#visual">Visual system</a><a href="#architecture">Architecture</a><a href="#garry">Garry &amp; provenance</a><a href="#screens">Screens &amp; flows</a><a href="#takeaways">Takeaways</a></nav></header>
+<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#visual">Visual system</a><a href="#architecture">Architecture</a><a href="#garry">Garry &amp; provenance</a><a href="#screens">Screens</a><a href="#takeaways">Takeaways</a></nav></header>
 <main id="main"><div class="col"><article class="art">
   <header class="art-top">
     <h1>Garry</h1>
@@ -37,171 +37,95 @@
 <div class="pcover pshot"><img src="/img/garry/cover.jpg" alt="Garry"></div>
 
 <h2 id="overview">Overview</h2>
-<p class="case-lead"><strong>Garry</strong> is my take on what a unified team workspace feels like when every tool shares memory. Instead of a static deck with three mockups, I built a <span class="m-ring">live prototype</span> of a complete workday around one shared dataset: a Q4 product launch and the Northpeak customer pilot.</p>
-<p>Inside live <mark class="m-hl">seven working modules</mark> with real state, inline editing, up to five window tabs, global <code>⌘K</code> Spotlight search, and live RU/EN switching. From any email, call, task, file, or calendar slot you can jump straight into linked context and step back through history.</p>
+<p class="case-lead"><strong>Garry</strong> explores what a single team workspace feels like when every tool shares one memory. Instead of a static deck of three mockups, I built a <span class="m-ring">live prototype</span> of a full workday around one dataset: a Q4 launch and the Northpeak pilot.</p>
+<p>Inside live <mark class="m-hl">seven working modules</mark> with stateful interactions, inline editing, up to five window tabs, global <code>⌘K</code> search, and live RU/EN switching. From any email, call, task, file, or calendar slot you can jump straight to linked context and step back through history.</p>
 
 <div class="case-stat">
-  <div class="big"><b>7</b><span>connected modules inside one desktop shell sharing one context graph</span></div>
+  <div class="big"><b>7</b><span>modules inside one desktop shell sharing one context graph</span></div>
   <dl class="rows">
     <div><dt>Surface palette<small>borderless dark system without heavy dividers</small></dt><dd>7 shades</dd></div>
     <div><dt>Window chrome<small>closable titlebar tabs + back/forward history</small></dt><dd>up to 5 tabs</dd></div>
     <div><dt>Global search<small>tasks, mail, chats, files, calls, calendar</small></dt><dd>⌘K · 6 entities</dd></div>
-    <div><dt>Stack &amp; locales<small>zero frameworks or build step</small></dt><dd>HTML/JS · RU / EN</dd></div>
+    <div><dt>Implementation<small>zero frameworks or build step</small></dt><dd>HTML/JS · RU / EN</dd></div>
   </dl>
 </div>
-<p class="case-stat-note">Runs directly in the browser with stateful interactions — edits, checklists, replies, and new tasks persist throughout the session.</p>
+<p class="case-stat-note">Runs directly in the browser — task edits, checklists, replies, and notes persist across the session.</p>
 
 <h2 id="problem">The seam problem</h2>
-<p>I spent years inside internal team tools: issue trackers, mail clients, chat channels, call recordings, calendars, and document trees. Individually they can be great, yet <mark class="m-hl">context always leaks at the seams</mark>.</p>
-<p>A decision happens on a morning call, the task sits in a tracker without backstory, the budget lives in a spreadsheet, and the deadline sits in a customer email. Reconstructing what is happening right now forces people to bounce across six tabs and stitch facts together manually.</p>
-
-<figure class="pui-fx" data-garry-merge>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Fragmented tools vs one Garry window</span>
-    <button class="pui-pill-btn" type="button" data-gm-toggle>Unify in Garry</button>
-  </div>
-  <div class="gwf-merge-stage" title="Click to toggle">
-    <span class="gwf-app a1"><i style="--c:#5b8def"></i>Calls</span>
-    <span class="gwf-app a2"><i style="--c:#e85d4a"></i>Task tracker</span>
-    <span class="gwf-app a3"><i style="--c:#e8a33c"></i>Mail</span>
-    <span class="gwf-app a4"><i style="--c:#4caf82"></i>Chats</span>
-    <span class="gwf-app a5"><i style="--c:#9b7fe8"></i>Files &amp; docs</span>
-    <span class="gwf-app a6"><i style="--c:#5b8def"></i>Calendar</span>
-    <div class="gwf-one">
-      <span class="gwf-win">
-        <span class="gwf-win-dots"><i style="background:#e85d4a"></i><i style="background:#e8a33c"></i><i style="background:#4caf82"></i></span>
-        <span>Garry</span>
-        <em>7 modules · 1 context</em>
-      </span>
-    </div>
-  </div>
-  <figcaption class="pui-fx-cap" data-gm-cap>6 separate tools — decisions stay trapped in tabs and have to be stitched together by hand</figcaption>
-</figure>
+<p>Internal team tools — trackers, email, chat, call recordings, calendars, and document trees — can be solid individually, yet <mark class="m-hl">context always leaks at the seams</mark>.</p>
+<p>A decision happens on a morning standup, the task sits in a tracker without backstory, the budget lives in a spreadsheet, and the deadline sits in a customer email. Reconstructing what is happening forces people to bounce across six tabs and stitch facts together manually.</p>
 
 <h2 id="visual">Visual system</h2>
-<p>The interface rests on a dark borderless shell where surfaces separate by tone rather than heavy lines. The entire palette collapses to a <mark class="m-hl">scale of seven shades</mark> — from the deep window canvas up to raised cards, drawers, and inline popovers.</p>
-<p>One typeface — <strong>Onest</strong> — with a tight size ramp and three text tones. <span class="m-ul">Solar Linear</span> icons with soft corners at 12, 14, and 16. Color is reserved strictly for meaning: tags, priorities, task statuses, and calendar layers. Everything else stays calm neutral gray.</p>
+<p>The shell runs on a dark borderless frame: surfaces separate by tonal elevation rather than lines. The entire surface palette is constrained to <mark class="m-hl">seven shades</mark>, from the deep window backdrop up to cards, drawers, and popovers.</p>
+<p>One typeface — <strong>Onest</strong> — and three text tones: primary, secondary, muted. <span class="m-ul">Solar Linear</span> icons in three sizes (12, 14, 16). Colour carries strict semantic meaning: priorities, task states, tags, and calendar layers. Everything else stays neutral grey.</p>
 
 <figure class="pui-fx" data-garry-palette>
   <div class="pui-fx-head">
-    <span class="pui-fx-title">Seven depth shades &amp; color discipline — click any shade</span>
-    <button class="pui-pill-btn on" type="button" data-sem-toggle aria-pressed="true">Semantic color: On</button>
+    <span class="pui-fx-title">Seven depth shades — click a shade</span>
+    <button class="pui-pill-btn on" type="button" data-sem-toggle>Semantic color: On</button>
   </div>
   <div class="gwf-shades">
-    <button class="gwf-shade" type="button" data-shade-idx="0" style="--sw:#0d0d0d"><i></i><code>#0d0d0d</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="1" style="--sw:#151515"><i></i><code>#151515</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="2" style="--sw:#171717"><i></i><code>#171717</code></button>
-    <button class="gwf-shade on" type="button" data-shade-idx="3" style="--sw:#1c1c1c"><i></i><code>#1c1c1c</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="4" style="--sw:#202020"><i></i><code>#202020</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="5" style="--sw:#262626"><i></i><code>#262626</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="6" style="--sw:#2e2e2e"><i></i><code>#2e2e2e</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="0"><i style="--sw:#0d0d0d"></i><code>#0d0d0d</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="1"><i style="--sw:#151515"></i><code>#151515</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="2"><i style="--sw:#171717"></i><code>#171717</code></button>
+    <button class="gwf-shade on" type="button" data-shade-idx="3"><i style="--sw:#1c1c1c"></i><code>#1c1c1c</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="4"><i style="--sw:#202020"></i><code>#202020</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="5"><i style="--sw:#262626"></i><code>#262626</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="6"><i style="--sw:#2e2e2e"></i><code>#2e2e2e</code></button>
   </div>
   <div class="gwf-pal-meta">
     <div class="gwf-pal-info">
-      <div class="gwf-pal-top"><b data-shade-role>Cards &amp; containers</b><code data-shade-hex>#1c1c1c</code></div>
-      <p data-shade-desc>Right-column cards on Home, Garry summary boxes, and nested containers.</p>
+      <div class="gwf-pal-top"><b data-shade-role></b><code data-shade-hex></code></div>
+      <p data-shade-desc></p>
     </div>
     <div class="gwf-sem-demo">
       <div class="gwf-sem-row"><span class="gwf-sem-dot"></span><span>GAR-142 · Send Dana the launch plan</span></div>
       <div class="gwf-sem-tags">
-        <span class="gwf-sem-pill" style="--c:#e85d4a"><i></i>Urgent</span>
-        <span class="gwf-sem-pill" style="--c:#5b8def"><i></i>launch</span>
-        <span class="gwf-sem-pill" style="--c:#9b7fe8"><i></i>in progress</span>
-        <span class="gwf-sem-pill" style="--c:#4caf82"><i></i>done</span>
+        <span class="gwf-sem-pill"><i style="--c:#e85d4a"></i>Urgent</span>
+        <span class="gwf-sem-pill"><i style="--c:#5b8def"></i>launch</span>
+        <span class="gwf-sem-pill"><i style="--c:#9b7fe8"></i>in progress</span>
       </div>
     </div>
   </div>
-  <figcaption class="pui-fx-cap">Toggle semantic color off on the right to see how five sparse markers carry all scanning of priority and state.</figcaption>
 </figure>
 
-<h2 id="architecture">Architecture: one shell across seven modules</h2>
-<p>The desktop shell stays predictable: a slim left rail switches sections, the adjacent sidebar reshapes for the active module, and the titlebar holds up to five closable tabs with full back/forward history.</p>
-<p><strong>Home</strong> breaks away from widget dashboards: it is built as a <span class="m-ul">two-column narrative</span> stacked vertically down the day. On the left, Garry explains what is happening and why it matters; on the right, each band surfaces the live objects for that chapter — emails, inline-checkable tasks, call recordings, files, and calendar milestones.</p>
+<h2 id="architecture">Shell architecture</h2>
+<p>All seven modules share one desktop shell: a narrow section rail on the left, a contextual sidebar that adapts to the active module, and a titlebar holding up to five closable tabs with back/forward navigation history.</p>
+<p><strong>Home</strong> replaces widget dashboards with a <span class="m-ul">two-column</span> narrative. Bands stack down the page in chronological order: calm narrative copy explaining each story on the left, live clickable objects on the right — emails, checkable tasks, recordings, and upcoming events.</p>
 
-<figure class="pui-fx" data-garry-modules>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Inside all seven modules — pick a section</span>
-  </div>
-  <div class="gwf-mod-tabs">
-    <button class="pui-pill-btn on" type="button" data-mod data-title="Home · two-column narrative of the day" data-sb="4 modes: Today, Garry brief, In focus, Saved + recent objects list." data-view="Stacked horizontal bands: calm narrative text on the left (01–04), live emails, tasks, call card, and milestones on the right." data-garry="Synthesizes the morning across calls, mail, chats, and calendar into one coherent story." data-links="Dana’s email|GAR-142|Morning standup|Q4 Launch Plan|Calendar">Home</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Files · three-level folder tree & live docs" data-sb="Expandable 3-level workspace tree (Q4 Launch → Launch & PR / Northpeak Pilot), recent docs, and quick note button." data-view="Breadcrumbs, interactive milestone checklists, Q4 Estimate.xlsx table (₽510k), and auto-saving personal notes." data-garry="Places a concise recap at the top of each document and links it to related tasks and mail." data-links="Q4 Launch Plan|Q4 Estimate.xlsx|Northpeak NDA|GAR-142">Files</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Mail · 10 folders without broadcast noise" data-sb="Inbox, Starred, Drafts, Sent, Scheduled, All Mail, Archive, Shared, Spam, and Trash." data-view="Important/Other tabs, stars, archive, trash, compose modal saving to Drafts/Sent, and attachments opening straight into Files." data-garry="Summarizes incoming mail and offers one-click buttons: Create task, Reply, Add to calendar." data-links="Dana’s email|Ravi’s email|Q4 Estimate.xlsx|GAR-142">Mail</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Chats · channels, DMs & right-hand threads" data-sb="Filters, channels (#launch, #design, #support, #northpeak-pilot), and direct messages with unread counters." data-view="Messages with embedded task/mail/doc cards, plus a right-side Thread pane with live replies." data-garry="Answers @Garry right inside channels with launch status and direct links to source artifacts." data-links="#launch|#support|Onboarding screens|GAR-139">Chats</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Tasks · projects & inline half-screen drawer" data-sb="My tasks, All tasks, Created by me, and an expandable Projects sub-tree (Q4 Launch, Platform, Offsite)." data-view="Priority-grouped table and half-screen drawer: list stays visible while all 8 metadata fields, title, description, and subtasks edit inline." data-garry="Stores source provenance (email or call timestamp) so any task links back to where it began." data-links="GAR-142|GAR-139|Dana’s email|Morning standup">Tasks</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Calendar · full-height week grid" data-sb="Interactive November 2026 mini-calendar and 4 toggleable calendar layers (Work, Q4 Launch, Northpeak, Team)." data-view="Full-height 09:00–20:00 grid with current-time indicator, crisp short-event rows, and an event drawer with comma-separated attendees." data-garry="Writes meeting prep notes and attaches relevant documents and tasks directly in the event drawer." data-links="Sync review 15:00|Design review|Legal NDA|Plan review">Calendar</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Calls · 3 recordings, transcript & summary" data-sb="Filters (All / Internal / External), 3 distinct call recordings, channels, and tags." data-view="Player with real speaker rosters and clean Transcript (with live search) and Summary tabs featuring timestamp jumps, tasks, files, and mentions." data-garry="Extracts per-call action items and creates selected tracker tasks in one click." data-links="Morning standup|Design review|Northpeak call">Calls</button>
-  </div>
-  <div class="gwf-mod-box">
-    <h4 data-mod-title></h4>
-    <div class="gwf-mod-grid">
-      <div class="gwf-mod-cell"><span>Sidebar</span><p data-mod-sb></p></div>
-      <div class="gwf-mod-cell"><span>Main view</span><p data-mod-view></p></div>
-      <div class="gwf-mod-cell"><span>Garry’s role</span><p data-mod-garry></p></div>
-    </div>
-    <div class="gwf-mod-links"><span>Linked objects:</span><span class="pui-layer-chips" data-mod-links></span></div>
-  </div>
-</figure>
+<table>
+  <thead>
+    <tr><th>Module</th><th>Layout &amp; interaction</th><th>Garry’s role</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Home</strong></td><td>Two-column narrative stream (story left, live objects right) plus 4 focused sidebar modes.</td><td>Synthesises the day from calls, mail, chats, and calendar without tab hopping.</td></tr>
+    <tr><td><strong>Files</strong></td><td>Three-level folder tree, breadcrumbs, checklists, spreadsheets, and auto-saved notes.</td><td>Surfaces a document summary alongside direct links to related mail and tasks.</td></tr>
+    <tr><td><strong>Mail</strong></td><td>Important/Other split, threaded replies, and attachments opening directly in Files.</td><td>Summarises incoming threads and offers one-click actions: create task, reply, schedule.</td></tr>
+    <tr><td><strong>Chats</strong></td><td>Channels and DMs with a half-screen thread drawer so the main stream stays visible.</td><td>Pulls commitments out of busy threads and links them to tracked tasks.</td></tr>
+    <tr><td><strong>Tasks</strong></td><td>List, project filters, and a half-screen drawer editing all 8 metadata fields inline.</td><td>Preserves provenance — linking every task back to its source email or call timestamp.</td></tr>
+    <tr><td><strong>Calendar</strong></td><td>Full-height weekly grid with layer toggles and a meeting drawer with compact attendees.</td><td>Prepares pre-meeting context with relevant docs and open tasks.</td></tr>
+    <tr><td><strong>Calls</strong></td><td>Player, searchable Transcript and Summary tabs, and a side panel of highlights.</td><td>Extracts timestamped action items and pushes selected ones to Tasks in one click.</td></tr>
+  </tbody>
+</table>
 
 <h2 id="garry">Garry as an action layer &amp; provenance</h2>
-<p>The core product bet behind Garry: <mark class="m-hl">an assistant should act as a layer over data, not a chat box in the corner</mark>. You never paste links or re-explain context — Garry already sees the open email, the call timestamp, and the active document.</p>
-<p>The second pillar is <strong>object provenance</strong>. Every task remembers the email or call timestamp that created it; every email links to its task and files; every meeting drawer pulls in the right doc. Click any step below to trace the Q4 launch chain.</p>
+<p>The core product bet: <mark class="m-hl">an assistant is not a separate chat box in the corner, but an action layer over live data</mark>. You never paste links or explain what you are looking at — Garry already knows which email is open, which timestamp is playing, and which file you are editing.</p>
+<p>The second pillar is <strong>provenance</strong>. In the prototype, the Q4 launch workday runs through five connected steps without dropping context:</p>
 
-<figure class="pui-fx" data-garry-chain>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Connected Q4 launch chain — pick any node</span>
-  </div>
-  <div class="gwf-chain-steps">
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Call · 0:21" data-title="Morning standup (9:48)" data-body="Timofey confirms the Northpeak sandbox by Thursday, Yulia moves the press release to November 18, and Valentina pushes the landing page to staging tonight." data-act="Garry action: “Create 3 tasks” linked to timestamps 0:21, 0:38, 0:52">1 · Call</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn on" type="button" data-chain-step data-badge="Task · Urgent" data-title="GAR-142 · Send Dana the launch plan" data-body="Opens in a half-screen drawer over the list. All 8 metadata fields, title, description, and 4 subtasks edit inline, while the provenance card jumps straight back to Dana’s email." data-act="Source link: “From email Q4 launch plan → Open”">2 · Task</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Mail · 14:24" data-title="Dana Whitfield’s email (Northpeak)" data-body="Dana needs three answers by Friday: announcement date, video intro budget (₽280k), and presenters. Garry writes a recap and links both attachments into Files." data-act="Quick buttons: “Create task” · “Reply: Confirmed” · “Add to calendar”">3 · Mail</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Files · Q4 Launch" data-title="Q4 Launch Plan & Q4 Estimate.xlsx" data-body="Attachments open directly inside the 3-level Files tree: toggle milestones and jot auto-saved notes in the plan, or verify the ₽510k line items in the estimate." data-act="In-doc links: direct jumps to GAR-142 and Dana’s email">4 · Files</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Calendar · Fri 11:00" data-title="Q4 launch plan review" data-body="Scheduled slot on the week grid with Dana, Yakov, and Timofey. The event drawer displays compact comma-separated attendees, Garry prep notes, and GAR-142." data-act="Inline RSVP: “Going” · “Maybe” · “Decline”">5 · Meeting</button>
-  </div>
-  <div class="gwf-chain-card">
-    <div class="gwf-chain-top"><b data-ch-title></b><span class="gwf-chain-badge" data-ch-badge></span></div>
-    <p data-ch-body></p>
-    <div class="gwf-chain-act" data-ch-act></div>
-  </div>
-</figure>
+<ol class="case-steps">
+  <li><b>Call · Morning standup (9:48)</b><span>The team aligns on three launch tracks; Garry breaks the recording into a transcript, summary, and three tasks anchored to timestamps 0:21, 0:38, and 0:52.</span></li>
+  <li><b>Mail · Dana Whitfield from Northpeak (14:24)</b><span>Dana asks for three confirmations before Friday’s review; Garry summarises the thread, links both attachments to Files, and surfaces quick actions.</span></li>
+  <li><b>Task · GAR-142 in the half-screen drawer</b><span>Opens over the task list; all 8 metadata fields and subtasks edit inline, while its source card jumps straight back to Dana’s email.</span></li>
+  <li><b>Files · Q4 Launch Plan &amp; Budget Q4.xlsx</b><span>Attachments open directly in the folder tree with interactive milestones, auto-saved notes, and backlinks to GAR-142 and Dana’s thread.</span></li>
+  <li><b>Calendar · Q4 Launch Plan Review (Fri 11:00)</b><span>The meeting drawer brings attendees, Garry’s prep notes, RSVP controls, and the GAR-142 link together in one place.</span></li>
+</ol>
 
-<p>Here is how Garry’s action layer behaves on a call: instead of stopping at a text recap, it turns agreements into checkable tasks with owners, deadlines, and timestamps ready to send to the tracker in one click.</p>
-
-<figure class="pui-fx" data-garry-extract>
-  <div class="pui-gate-bar">
-    <span class="pui-fx-title">Garry extracted tasks from “Morning standup”</span>
-    <span class="pui-gate-status" data-ex-status>3 of 3 selected</span>
-  </div>
-  <div class="gwf-ex-list">
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Grant Northpeak sandbox access</b><span>Timofey · by Thursday · timestamp 0:21</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Update press kit and move release to Nov 18</b><span>Yulia · today · timestamp 0:38</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Push final landing copy to staging</b><span>Valentina · tonight 19:00 · timestamp 0:52</span></span>
-    </button>
-  </div>
-  <div class="gwf-ex-foot">
-    <button class="gwf-ex-run" type="button" data-ex-run>Create 3 tasks</button>
-    <button class="pui-pill-btn" type="button" data-ex-reset hidden>Reset</button>
-  </div>
-  <figcaption class="pui-fx-cap">Uncheck any item and hit Create — this mirrors the exact one-click handoff from call summary to task tracker inside the prototype.</figcaption>
-</figure>
-
-<h2 id="screens">Screens &amp; connected flows</h2>
+<h2 id="screens">Screens</h2>
 <p>More key screens from the live prototype. Every object is cross-linked, so in the fullscreen version you can start on Home and walk through the whole day.</p>
 
 <figure class="case-fig">
   <img src="/img/garry/call_summary.jpg" alt="Garry Calls view with Transcript and Summary tabs, timestamped highlights, extracted tasks, and the Garry side panel" loading="lazy">
-  <figcaption><strong>Calls:</strong> three recordings in the sidebar, clean Transcript (with search) and Summary tabs beneath the player, plus Garry extracting tasks, files, and mentions.</figcaption>
+  <figcaption><strong>Calls:</strong> three recordings in the sidebar, Transcript (with search) and Summary tabs beneath the player, plus Garry extracting tasks, files, and mentions.</figcaption>
 </figure>
 
 <figure class="case-fig">
@@ -215,25 +139,26 @@
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/files_tree.jpg" alt="Garry Files section with 3-level folder tree, Q4 Launch Plan checklist, Garry recap, and auto-saved note" loading="lazy">
-  <figcaption><strong>Files:</strong> nested folder tree, breadcrumbs, interactive milestones, Q4 estimate table, Garry recap, and auto-saved personal notes.</figcaption>
+  <img src="/img/garry/files_tree.jpg" alt="Garry Files section with three-level folder tree, Q4 Launch Plan checklist, Garry summary, and auto-saved note" loading="lazy">
+  <figcaption><strong>Files:</strong> nested folder tree, breadcrumbs, interactive milestones, Q4 budget table, Garry summary, and auto-saved notes.</figcaption>
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/cal_week.jpg" alt="Full-height Garry week calendar with the Onboarding design review event drawer open" loading="lazy">
-  <figcaption><strong>Calendar:</strong> full-height week grid with layer toggles and an event drawer showing compact comma-separated attendees alongside Garry prep notes.</figcaption>
+  <img src="/img/garry/cal_week.jpg" alt="Full-height Garry Calendar weekly grid with the Onboarding Design Review event drawer open" loading="lazy">
+  <figcaption><strong>Calendar:</strong> full-height weekly grid with layer toggles and an event drawer showing compact inline attendees alongside Garry’s meeting prep.</figcaption>
 </figure>
 
-<h2 id="takeaways">What I took away</h2>
+<h2 id="takeaways">What I’d keep</h2>
 <ul class="case-cards tk plain">
-  <li><b>Home should narrate, not just count</b><span>A two-column narrative (“story left, live data right”) removes cognitive noise far better than a mosaic of eight disconnected dashboard widgets.</span></li>
-  <li><b>AI works best as buttons on context</b><span>“Create 3 tasks” with timestamps or “Add to calendar” saves real work — far more than an isolated chat box in the corner.</span></li>
-  <li><b>Provenance keeps context alive</b><span>When a task remembers its email and a meeting pulls in its doc, people stop wasting mornings reconstructing why a decision was made.</span></li>
-  <li><b>Half-screen drawers protect orientation</b><span>Inspecting a task, event, or thread over the active list delivers depth without losing your place in the workflow.</span></li>
+  <li><b>Home should narrate, not count</b><span>A two-column “story left, live data right” layout cuts cognitive noise far better than an eight-card KPI grid.</span></li>
+  <li><b>AI earns its place through actions</b><span>“Create 3 tasks” with timestamps or “Add to calendar” saves dozens of clicks compared to a generic chat box in the corner.</span></li>
+  <li><b>Context survives through provenance</b><span>When a task remembers its email and a meeting remembers its file and call, nobody has to reconstruct decision history by hand.</span></li>
+  <li><b>Half-screen drawers protect orientation</b><span>Inspecting a task, event, or thread on top of the current list gives depth without losing your place.</span></li>
 </ul>
 
-<p class="case-close">A workday should not fracture across ten disconnected windows: the morning narrative, call recording, task, document, thread, and calendar slot belong in one continuous chain.</p>
-<p class="case-note"><b>Implementation</b><span>Designed in Figma and built as a live prototype in plain HTML, CSS, and JS with zero frameworks or build tools. All seven sections, ⌘K search, tabs, inline editing, and RU/EN switching work in the browser.</span></p>
+<p class="case-close">A workday shouldn’t shatter across ten disconnected windows: the morning narrative, call recording, task, document, thread, and meeting belong in one living chain.</p>
+
+<div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a><a class="btn" href="https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Concepts?node-id=58-2" target="_blank" rel="noopener">Figma file</a></div>
 
   </div>
 </article></div></main>
@@ -244,7 +169,7 @@
     <div class="foot-r"><a class="lang" href="/garry" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/demos/garry/widgets.js?v=1" defer></script>
+<script src="/demos/garry/widgets.js?v=2" defer></script>
 <script src="/site.js?v=19"></script>
 </body>
 </html>

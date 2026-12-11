@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://antoshkin.tech/en/pulse-ui">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=88">
+  <link rel="stylesheet" href="/style.css?v=91">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
@@ -79,42 +79,11 @@
 <p>So a five-person core team wouldn’t drown in one-off requests, we split the system into three layers with a clear line between <strong>core</strong> and <strong>local blocks</strong>. Tokens define the language, core holds shared primitives, and product teams compose domain flows on top.</p>
 <p>To keep Figma and code aligned, we synced design releases with Storybook and introduced a regular <span class="m-ul">DS Check up</span> — no component lives in Figma unless it also exists in code.</p>
 
-<figure class="pui-fx" data-pui-layers>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Three layers of Pulse UI — click a layer</span>
-  </div>
-  <div class="pui-layers">
-    <button class="pui-layer" type="button" data-layer data-note="Foundations v1.0.0: 10 colour ramps (10–100), light/dark semantic tokens, 4 elevation levels, SB Sans Display/Text at WCAG 2.1 AA, 12-column grid, 4px spacing module.">
-      <span class="pui-layer-meta"><b>01 · Foundations</b><span>Tokens &amp; rules</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip dot" style="--c:#21a038">green-60</span>
-        <span class="pui-chip">4px grid</span>
-        <span class="pui-chip">SB Sans</span>
-        <span class="pui-chip">WCAG AA</span>
-      </span>
-    </button>
-    <button class="pui-layer on" type="button" data-layer data-note="Core library: universal primitives with one owner, one API, and full state specs — shipped in lockstep across Figma, Storybook, and Notion.">
-      <span class="pui-layer-meta"><b>02 · Core</b><span>Shared components</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip accent">Button</span>
-        <span class="pui-chip">Input</span>
-        <span class="pui-chip">Modal</span>
-        <span class="pui-chip">Tag</span>
-        <span class="pui-chip">Avatar</span>
-      </span>
-    </button>
-    <button class="pui-layer" type="button" data-layer data-note="Domain-specific patterns stay local to Pulse product teams, built from core primitives, and graduate to Core via contribution once reuse grows.">
-      <span class="pui-layer-meta"><b>03 · Services (65+)</b><span>Product layer</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip">HR Portal</span>
-        <span class="pui-chip">Calendar</span>
-        <span class="pui-chip">Analytics</span>
-        <span class="pui-chip">Learning</span>
-      </span>
-    </button>
-  </div>
-  <div class="pui-layer-note" data-layer-note></div>
-</figure>
+<ul class="feature-list">
+  <li><strong>01 · Foundations</strong><span>10 colour ramps (10–100), light/dark semantic tokens, 4 elevation levels, SB Sans Display/Text at WCAG 2.1 AA, 12-column grid, and a 4px spacing module.</span></li>
+  <li><strong>02 · Core</strong><span>Universal primitives (Button, Input, Modal, Tag, Avatar) with one owner, one API, and full state specs shipped in lockstep across Figma, Storybook, and Notion.</span></li>
+  <li><strong>03 · Services (65+)</strong><span>Domain-specific patterns stay local inside Pulse product teams, built from core primitives, and graduate to Core via contribution once reuse grows.</span></li>
+</ul>
 
 <h2 id="tokens">Tokens &amp; theming</h2>
 <p>When the business asked for light, dark, and multi-brand theming without rebuilding screens, we rebuilt colour from scratch. We separated the <strong>base palette</strong> (10 ramps on a <code>10–100</code> scale plus gradients) from <strong>semantic tokens</strong> like <code>--bg-surface</code> and <code>--accent-primary</code>.</p>
@@ -165,68 +134,15 @@
 <p>Two designers and two frontend engineers cannot satisfy 65+ services alone. We opened the backlog, launched a clear <strong>contribution process</strong> for product teams, and ran regular meetups so teams shaped the library instead of waiting in a queue.</p>
 <p>The second pillar was <strong>Design Gate</strong>: mandatory review of designs before engineering and built UI before release. Leadership found it so valuable that <mark class="m-hl">it grew into its own dedicated team</mark>.</p>
 
-<figure class="pui-fx" data-pui-gate>
-  <div class="pui-gate-bar">
-    <span class="pui-fx-title">Design Gate checklist · <span data-gate-count>3 / 4</span></span>
-    <span class="pui-gate-status" data-gate-badge>Needs fixes</span>
-  </div>
-  <div class="pui-gate-list">
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Semantic tokens</b><span>No hardcoded colours or spacing</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>All states &amp; responsive</b><span>Hover, focus, disabled, error, 1024–2560dp</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>WCAG 2.1 AA contrast</b><span>Verified in both light and dark themes</span></span>
-    </button>
-    <button class="pui-gate-item" type="button" data-gate-check aria-pressed="false">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Storybook parity</b><span>Props and API match production code</span></span>
-    </button>
-  </div>
-  <figcaption class="pui-fx-cap">Check the final item to pass Design Gate and clear the component for release.</figcaption>
-</figure>
+<ul class="feature-list">
+  <li><strong>Semantic tokens</strong><span>Zero hardcoded colours, typography, or spacing values.</span></li>
+  <li><strong>States &amp; breakpoints</strong><span>Complete hover, focus, disabled, error states across 1024–2560dp.</span></li>
+  <li><strong>WCAG 2.1 AA contrast</strong><span>Verified readability across both light and dark themes.</span></li>
+  <li><strong>Storybook parity</strong><span>Design specs, props, and API match production code.</span></li>
+</ul>
 
 <h2 id="impact">Impact</h2>
 <p>We tracked system health with three numbers: <span class="m-ul">Adoption</span> (share of screens built with the system), <span class="m-ul">CSI</span> (team satisfaction), and <span class="m-ul">Custom Usage</span> (share of custom solutions). Over 18 months Adoption reached <span class="m-ring">60%</span>, CSI hit <strong>81%</strong>, and custom UI dropped to <strong>15%</strong>.</p>
-<p>Try detaching a high-usage component below to see why a single core primitive like Button or Modal moves system metrics far more than a dozen rare widgets.</p>
-
-<figure class="pui-fx" data-pui-health>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Pulse UI health model · Q1 2024</span>
-    <div class="pui-tabs">
-      <button class="pui-pill-btn" type="button" data-hs-preset="before">Before rebuild</button>
-      <button class="pui-pill-btn on" type="button" data-hs-preset="after">Q1 2024 result</button>
-    </div>
-  </div>
-  <div class="pui-hs-top">
-    <div class="pui-hs-big"><b data-hs-adopt>60%</b><span>Adoption</span></div>
-    <div class="pui-hs-sub">
-      <span>CSI <strong data-hs-csi>81%</strong></span>
-      <span>Custom <strong data-hs-custom>15%</strong></span>
-    </div>
-  </div>
-  <div class="pui-hs-track"><div class="pui-hs-fill" data-hs-adopt-bar></div></div>
-  <div class="pui-hs-rows">
-    <div class="pui-hs-row" data-hs-item data-weight="18">
-      <div><b>Button &amp; Input</b><span>Core controls · used across 65+ services</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
-    </div>
-    <div class="pui-hs-row" data-hs-item data-weight="11">
-      <div><b>Modal &amp; Table</b><span>Complex patterns · previously most duplicated</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
-    </div>
-    <div class="pui-hs-row" data-hs-item data-weight="4">
-      <div><b>Rare widget</b><span>Used in only a couple of product flows</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
-    </div>
-  </div>
-  <figcaption class="pui-fx-cap">Illustrative model anchored to our real Q1 2024 metrics: detaching heavily used primitives drags Adoption and Custom Usage down fastest.</figcaption>
-</figure>
 
 <h2 id="takeaways">What I’d keep</h2>
 <ul class="case-cards tk plain">
@@ -247,7 +163,7 @@
     <div class="foot-r"><a class="lang" href="/pulse-ui" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/demos/pulse-ui/widgets.js?v=1" defer></script>
+<script src="/demos/pulse-ui/widgets.js?v=2" defer></script>
 <script src="/site.js?v=19"></script>
 </body>
 </html>

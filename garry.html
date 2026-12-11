@@ -19,11 +19,11 @@
   <link rel="canonical" href="https://antoshkin.tech/garry">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=90">
+  <link rel="stylesheet" href="/style.css?v=91">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">К содержимому</a>
-<header class="top"><a class="top-home" href="/" aria-label="Главная"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Главная</span></a><nav class="toc" aria-label="Разделы"><a href="#overview">Обзор</a><a href="#problem">Проблема</a><a href="#visual">Визуальная система</a><a href="#architecture">Архитектура</a><a href="#garry">Слой Garry и связи</a><a href="#screens">Экраны и кейсы</a><a href="#takeaways">Что я вынес</a></nav></header>
+<header class="top"><a class="top-home" href="/" aria-label="Главная"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Главная</span></a><nav class="toc" aria-label="Разделы"><a href="#overview">Обзор</a><a href="#problem">Проблема</a><a href="#visual">Визуальная система</a><a href="#architecture">Архитектура</a><a href="#garry">Слой Garry и связи</a><a href="#screens">Экраны</a><a href="#takeaways">Что я вынес</a></nav></header>
 <main id="main"><div class="col"><article class="art">
   <header class="art-top">
     <h1>Garry</h1>
@@ -37,167 +37,91 @@
 <div class="pcover pshot"><img src="/img/garry/cover.jpg" alt="Garry"></div>
 
 <h2 id="overview">Обзор</h2>
-<p class="case-lead"><strong>Garry</strong> — мой взгляд на то, каким должно быть единое рабочее окно команды, когда все инструменты знают друг о друге. Вместо статичной презентации из трёх экранов я собрал <span class="m-ring">живой прототип</span> целого рабочего дня — на одном сквозном датасете запуска Q4 и пилота Northpeak.</p>
-<p>Внутри работают <mark class="m-hl">семь полноценных модулей</mark> с настоящими состояниями, редактированием на месте, мультитабами в шапке окна, глобальным <code>⌘K</code>-поиском и живым переключением языка RU/EN. Из любой точки — письма, звонка, задачи, документа или встречи — можно шагнуть по ссылке в связанный объект и вернуться назад по истории.</p>
+<p class="case-lead"><strong>Garry</strong> — попытка собрать единое рабочее окно команды, в котором все инструменты разделяют один контекст. Вместо статичной презентации из пары экранов я сделал <span class="m-ring">живой прототип</span> целого рабочего дня на одном датасете запуска Q4 и пилота Northpeak.</p>
+<p>Внутри работают <mark class="m-hl">семь разделов</mark> с клиентскими состояниями, редактированием на месте, вкладками в шапке окна, глобальным <code>⌘K</code>-поиском и переключением языка RU/EN. Из любого письма, звонка, задачи, файла или встречи можно перейти к связанному объекту и вернуться назад по истории.</p>
 
 <div class="case-stat">
-  <div class="big"><b>7</b><span>связанных разделов в одном десктопном shell с общим контекстом</span></div>
+  <div class="big"><b>7</b><span>разделов в одном десктопном окне с общим графом связей</span></div>
   <dl class="rows">
-    <div><dt>Палитра поверхностей<small>тёмная borderless-система без тяжёлых рамок</small></dt><dd>7 оттенков</dd></div>
+    <div><dt>Палитра поверхностей<small>тёмная система без тяжёлых рамок</small></dt><dd>7 оттенков</dd></div>
     <div><dt>Оконная навигация<small>вкладки в шапке + история назад/вперёд</small></dt><dd>до 5 вкладок</dd></div>
     <div><dt>Глобальный поиск<small>задачи, почта, чаты, файлы, звонки, календарь</small></dt><dd>⌘K · 6 сущностей</dd></div>
-    <div><dt>Стек и локализация<small>без фреймворков и сборщиков</small></dt><dd>HTML/JS · RU / EN</dd></div>
+    <div><dt>Реализация<small>без фреймворков и сборщиков</small></dt><dd>HTML/JS · RU / EN</dd></div>
   </dl>
 </div>
-<p class="case-stat-note">Прототип работает прямо в браузере на живых клиентских состояниях — все клики, правки, чеклисты и ответы сохраняются в сессии.</p>
+<p class="case-stat-note">Прототип работает прямо в браузере: правки задач, ответы, заметки и чеклисты сохраняются в сессии.</p>
 
 <h2 id="problem">Проблема стыков</h2>
-<p>Я много смотрел на внутренние инструменты команд: трекеры, почту, мессенджеры, записи созвонов, календарь и рабочие папки. По отдельности они бывают отличными, но <mark class="m-hl">контекст всегда теряется на стыках</mark>.</p>
+<p>Внутренние инструменты команд — трекеры, почта, чаты, записи звонков, календарь и рабочие папки — по отдельности бывают удобными, но <mark class="m-hl">контекст всегда теряется на стыках</mark>.</p>
 <p>Договорённость прозвучала на утреннем звонке, задача лежит в трекере без предыстории, смета живёт в таблице, а причина дедлайна — в письме клиента. Чтобы понять, что происходит прямо сейчас, человек тратит утро на переключение между шестью вкладками и ручную склейку фактов.</p>
 
-<figure class="pui-fx" data-garry-merge>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Разрозненные инструменты vs одно окно Garry</span>
-    <button class="pui-pill-btn" type="button" data-gm-toggle>Собрать в Garry</button>
-  </div>
-  <div class="gwf-merge-stage" title="Нажмите, чтобы переключить">
-    <span class="gwf-app a1"><i style="--c:#5b8def"></i>Звонки</span>
-    <span class="gwf-app a2"><i style="--c:#e85d4a"></i>Трекер задач</span>
-    <span class="gwf-app a3"><i style="--c:#e8a33c"></i>Почта</span>
-    <span class="gwf-app a4"><i style="--c:#4caf82"></i>Чаты</span>
-    <span class="gwf-app a5"><i style="--c:#9b7fe8"></i>Файлы и доки</span>
-    <span class="gwf-app a6"><i style="--c:#5b8def"></i>Календарь</span>
-    <div class="gwf-one">
-      <span class="gwf-win">
-        <span class="gwf-win-dots"><i style="background:#e85d4a"></i><i style="background:#e8a33c"></i><i style="background:#4caf82"></i></span>
-        <span>Garry</span>
-        <em>7 разделов · 1 контекст</em>
-      </span>
-    </div>
-  </div>
-  <figcaption class="pui-fx-cap" data-gm-cap>6 разных инструментов — решения распадаются по вкладкам и склеиваются вручную</figcaption>
-</figure>
-
 <h2 id="visual">Визуальная система</h2>
-<p>Интерфейс держится на тёмном каркасе без тяжёлых рамок: поверхности отделяются тоном, а не линиями. Вся палитра сведена к <mark class="m-hl">шкале из семи оттенков</mark> — от глубокого фона окна до приподнятых карточек, дроверов и поповеров.</p>
-<p>Один шрифт — <strong>Onest</strong> — и короткая шкала размеров. Три тона текста: основной, второстепенный и приглушённый. Иконки <span class="m-ul">Solar Linear</span> с мягкими углами в трёх размерах: 12, 14 и 16. Цвет несёт смысл строго там, где это помогает считывать состояние: теги, приоритеты, статусы задач и слои календаря. Всё остальное остаётся нейтральным серым.</p>
+<p>Интерфейс держится на тёмном каркасе без тяжёлых рамок: поверхности отделяются тоном, а не линиями. Вся палитра сведена к <mark class="m-hl">шкале из семи оттенков</mark> — от глубокого фона окна до карточек, дроверов и поповеров.</p>
+<p>Один шрифт — <strong>Onest</strong> — и три тона текста: основной, второстепенный и приглушённый. Иконки <span class="m-ul">Solar Linear</span> в трёх размерах: 12, 14 и 16. Цвет используется строго там, где несёт смысл — приоритеты, статусы задач, теги и слои календаря. Всё остальное остаётся нейтральным серым.</p>
 
 <figure class="pui-fx" data-garry-palette>
   <div class="pui-fx-head">
-    <span class="pui-fx-title">Семь оттенков глубины и дисциплина цвета — нажмите на тон</span>
-    <button class="pui-pill-btn on" type="button" data-sem-toggle aria-pressed="true">Семантика цвета: Вкл</button>
+    <span class="pui-fx-title">Семь оттенков глубины — нажмите на тон</span>
+    <button class="pui-pill-btn on" type="button" data-sem-toggle>Семантика цвета: Вкл</button>
   </div>
   <div class="gwf-shades">
-    <button class="gwf-shade" type="button" data-shade-idx="0" style="--sw:#0d0d0d"><i></i><code>#0d0d0d</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="1" style="--sw:#151515"><i></i><code>#151515</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="2" style="--sw:#171717"><i></i><code>#171717</code></button>
-    <button class="gwf-shade on" type="button" data-shade-idx="3" style="--sw:#1c1c1c"><i></i><code>#1c1c1c</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="4" style="--sw:#202020"><i></i><code>#202020</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="5" style="--sw:#262626"><i></i><code>#262626</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="6" style="--sw:#2e2e2e"><i></i><code>#2e2e2e</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="0"><i style="--sw:#0d0d0d"></i><code>#0d0d0d</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="1"><i style="--sw:#151515"></i><code>#151515</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="2"><i style="--sw:#171717"></i><code>#171717</code></button>
+    <button class="gwf-shade on" type="button" data-shade-idx="3"><i style="--sw:#1c1c1c"></i><code>#1c1c1c</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="4"><i style="--sw:#202020"></i><code>#202020</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="5"><i style="--sw:#262626"></i><code>#262626</code></button>
+    <button class="gwf-shade" type="button" data-shade-idx="6"><i style="--sw:#2e2e2e"></i><code>#2e2e2e</code></button>
   </div>
   <div class="gwf-pal-meta">
     <div class="gwf-pal-info">
-      <div class="gwf-pal-top"><b data-shade-role>Карточки и блоки</b><code data-shade-hex>#1c1c1c</code></div>
-      <p data-shade-desc>Правые блоки нарративной Главной, карточки сводок Garry и вложенные панели.</p>
+      <div class="gwf-pal-top"><b data-shade-role></b><code data-shade-hex></code></div>
+      <p data-shade-desc></p>
     </div>
     <div class="gwf-sem-demo">
       <div class="gwf-sem-row"><span class="gwf-sem-dot"></span><span>GAR-142 · Отправить Дане план запуска</span></div>
       <div class="gwf-sem-tags">
-        <span class="gwf-sem-pill" style="--c:#e85d4a"><i></i>Срочный</span>
-        <span class="gwf-sem-pill" style="--c:#5b8def"><i></i>запуск</span>
-        <span class="gwf-sem-pill" style="--c:#9b7fe8"><i></i>в работе</span>
-        <span class="gwf-sem-pill" style="--c:#4caf82"><i></i>готово</span>
+        <span class="gwf-sem-pill"><i style="--c:#e85d4a"></i>Срочный</span>
+        <span class="gwf-sem-pill"><i style="--c:#5b8def"></i>запуск</span>
+        <span class="gwf-sem-pill"><i style="--c:#9b7fe8"></i>в работе</span>
       </div>
     </div>
   </div>
-  <figcaption class="pui-fx-cap">Отключите семантический цвет справа — сразу видно, как 5 точечных маркеров берут на себя всю навигацию по приоритетам и статусам.</figcaption>
 </figure>
 
-<h2 id="architecture">Архитектура: один shell на семь разделов</h2>
-<p>Оболочка не ломает привычную ментальную модель десктопного приложения: слева — узкий рейл разделов, рядом — контекстный сайдбар, который перестраивается под выбранный модуль, сверху — панель вкладок (до пяти открытых разделов) с историей переходов назад и вперёд.</p>
-<p>Особый фокус я сделал на <strong>Главной</strong>: вместо россыпи виджетов и счётчиков она собрана в виде <span class="m-ul">двухколоночного нарратива</span>. Блоки идут друг под другом по ходу дня: слева Garry спокойным текстом рассказывает, что происходит и почему это важно, а справа выводит живые объекты именно к этому блоку — письма, задачи с кликабельным статусом, файлы и встречи.</p>
+<h2 id="architecture">Архитектура оболочки</h2>
+<p>Все семь модулей живут в едином десктопном каркасе. Слева — узкий рельс разделов, рядом — контекстный сайдбар, который перестраивается под выбранный модуль, сверху — панель вкладок (до пяти открытых разделов) с историей переходов назад и вперёд.</p>
+<p>Особый фокус я сделал на <strong>Главной</strong>: вместо россыпи виджетов и счётчиков она собрана в виде <span class="m-ul">двухколоночного</span> нарратива. Блоки идут друг под другом по ходу дня: слева Garry спокойным текстом рассказывает, что происходит и почему это важно, а справа выводит живые объекты к этому сюжету — письма, задачи с кликабельным статусом, файлы и встречи.</p>
 
-<figure class="pui-fx" data-garry-modules>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Как устроен каждый из семи модулей — переключите раздел</span>
-  </div>
-  <div class="gwf-mod-tabs">
-    <button class="pui-pill-btn on" type="button" data-mod data-title="Главная · двухколоночный нарратив дня" data-sb="4 режима: Сегодня, Сводка Garry, На контроле, Закладки + список недавних объектов." data-view="Блоки друг под другом: слева связный рассказ о том, что происходит (01–04), справа — живые письма, задачи, запись стендапа и вехи недели." data-garry="Собирает единую картину утра из звонков, почты, чатов и календаря без переключения экранов." data-links="Письмо Даны|GAR-142|Утренний стендап|План запуска Q4|Календарь">Главная</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Файлы · трёхуровневое дерево и живые доки" data-sb="Раскрываемое дерево папок на 3 уровня («Запуск Q4 → Презентация и PR / Пилот Northpeak»), недавние документы и кнопка новой заметки." data-view="Хлебные крошки, интерактивные чеклисты этапов, таблица «Смета Q4.xlsx» на 510 000 ₽ и заметка с автосохранением." data-garry="Показывает краткую сводку прямо в шапке документа и связывает файл с задачами и письмами." data-links="План запуска Q4|Смета Q4.xlsx|NDA Northpeak|GAR-142">Файлы</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Почта · 10 папок без шума рассылок" data-sb="Входящие, Избранное, Черновики, Отправленные, Запланированные, Вся почта, Архив, Общие ящики, Спам, Корзина." data-view="Вкладки «Важные / Прочие», звёзды, архив, удаление, окно нового письма с сохранением в черновики и вложения, открывающиеся в Файлах." data-garry="Делает выжимку письма и предлагает действия кнопками: «Создать задачу», «Ответить», «В календарь»." data-links="Письмо Даны|Письмо Рави|Смета Q4.xlsx|GAR-142">Почта</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Чаты · каналы, личка и правый тред" data-sb="Фильтры, каналы (#запуск, #дизайн, #поддержка, #northpeak-пилот) и личные сообщения со счётчиками непрочитанных." data-view="Переписка с встроенными карточками задач, писем и документов, а по клику на сообщение открывается правый тред с живыми ответами." data-garry="Участвует прямо в канале по @Garry: собирает статус запуска и ссылки на нужные артефакты." data-links="#запуск|#поддержка|Экраны онбординга|GAR-139">Чаты</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Задачи · список, проекты и половинный дровер" data-sb="Мои, Все задачи, Созданные мной и раскрываемое поддерево Проектов (Запуск Q4, Платформа, Выезд) с фильтрацией." data-view="Таблица приоритетов и половинный дровер: список остаётся виден, а все 8 метаполей, заголовок, описание и подзадачи редактируются inline." data-garry="Помечает происхождение задачи (письмо или таймкод звонка) — в один клик можно вернуться к первоисточнику." data-links="GAR-142|GAR-139|Письмо Даны|Утренний стендап">Задачи</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Календарь · недельная сетка на всю высоту" data-sb="Интерактивный мини-календарь ноября 2026 и 4 включаемых слоя календарей (Рабочий, Запуск Q4, Northpeak, Команда)." data-view="Полновысотная сетка 09:00–20:00 с линией текущего времени, компактными короткими слотами и дровером встречи с участниками через запятую." data-garry="Пишет повестку и подготовку к каждой встрече и подкладывает связанные документы и задачи." data-links="Разбор синка 15:00|Дизайн-ревью|NDA юристы|Ревью плана">Календарь</button>
-    <button class="pui-pill-btn" type="button" data-mod data-title="Звонки · 3 созвона, транскрипт и саммари" data-sb="Фильтры (Все / Внутренние / Внешние), 3 разные записи созвонов, каналы и теги." data-view="Плеер с реальными спикерами и чистые вкладки «Транскрипт» (с живым поиском по репликам) и «Саммари» (таймкоды, задачи, файлы, упоминания)." data-garry="Извлекает договорённости по каждому звонку и одной кнопкой переносит выбранные пункты в трекер задач." data-links="Утренний стендап|Ревью дизайна|Звонок с Northpeak">Звонки</button>
-  </div>
-  <div class="gwf-mod-box">
-    <h4 data-mod-title></h4>
-    <div class="gwf-mod-grid">
-      <div class="gwf-mod-cell"><span>Сайдбар</span><p data-mod-sb></p></div>
-      <div class="gwf-mod-cell"><span>Основной экран</span><p data-mod-view></p></div>
-      <div class="gwf-mod-cell"><span>Роль Garry</span><p data-mod-garry></p></div>
-    </div>
-    <div class="gwf-mod-links"><span>Связанные объекты:</span><span class="pui-layer-chips" data-mod-links></span></div>
-  </div>
-</figure>
+<table>
+  <thead>
+    <tr><th>Раздел</th><th>Как устроен</th><th>Роль Garry</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Главная</strong></td><td>Двухколоночная лента дня: слева связный рассказ по сюжетам, справа живые объекты и 4 режима в сайдбаре.</td><td>Собирает картину дня из звонков, почты, чатов и календаря без переключения окон.</td></tr>
+    <tr><td><strong>Файлы</strong></td><td>Трёхуровневое дерево папок, хлебные крошки, чеклисты, таблицы и заметки с автосохранением.</td><td>Показывает сводку документа и прямые ссылки на связанные письма и задачи.</td></tr>
+    <tr><td><strong>Почта</strong></td><td>Разделение «Важные / Прочие», тред переписки и вложения, открывающиеся прямо в Файлах.</td><td>Делает выжимку письма и предлагает действия: создать задачу, ответить, поставить встречу.</td></tr>
+    <tr><td><strong>Чаты</strong></td><td>Каналы и личные сообщения с тредом в половинном дровере, чтобы не терять основной поток.</td><td>Вытаскивает договорённости из длинных обсуждений и связывает их с задачами.</td></tr>
+    <tr><td><strong>Задачи</strong></td><td>Список, проекты в сайдбаре и половинный дровер: 8 метаполей, описание и подзадачи правятся inline.</td><td>Хранит источник задачи — письмо или таймкод звонка, из которого она родилась.</td></tr>
+    <tr><td><strong>Календарь</strong></td><td>Полновысотная недельная сетка с фильтрами слоёв и дровером встречи с компактным списком участников.</td><td>Готовит повестку перед созвоном и подтягивает нужные документы и задачи.</td></tr>
+    <tr><td><strong>Звонки</strong></td><td>Плеер, поиск по транскрипту, вкладка «Саммари» и правая панель с итогами встречи.</td><td>Выделяет поручения с таймкодами и переносит выбранные в трекер одной кнопкой.</td></tr>
+  </tbody>
+</table>
 
 <h2 id="garry">Слой Garry и память об источнике</h2>
-<p>Главная продуктовая гипотеза Garry: <mark class="m-hl">ассистент — это не отдельный чат в углу, а слой действий поверх данных</mark>. Ему не нужно пересказывать контекст и копировать ссылки — он уже видит, какое письмо открыто, на какой минуте стоит запись звонка и какой документ вы читаете.</p>
-<p>Вторая опора — <strong>происхождение объектов (provenance)</strong>. Задача помнит письмо или таймкод звонка, из которого родилась; письмо знает, какую задачу по нему завели и какие файлы прикреплены; встреча в календаре подтягивает нужный документ. Нажмите на любой узел цепочки ниже, чтобы увидеть, как сохраняется контекст.</p>
+<p>Главная продуктовая гипотеза: <mark class="m-hl">ассистент — это не отдельный чат в углу, а слой действий поверх данных</mark>. Ему не нужно пересказывать контекст и копировать ссылки — он уже видит, какое письмо открыто, на какой минуте стоит запись звонка и какой документ вы читаете.</p>
+<p>Вторая опора — <strong>происхождение объектов (provenance)</strong>. В прототипе весь рабочий день запуска Q4 проходит через пять связанных узлов без потери контекста:</p>
 
-<figure class="pui-fx" data-garry-chain>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Сквозная цепочка запуска Q4 — выберите узел</span>
-  </div>
-  <div class="gwf-chain-steps">
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Звонок · 0:21" data-title="Утренний стендап (9:48)" data-body="Тимофей подтверждает готовность песочницы Northpeak к четвергу, Юлия переносит пресс-релиз на 18 ноября, Валентина выкладывает лендинг к 19:00." data-act="Действие Garry: «Создать 3 задачи» с привязкой к таймкодам 0:21, 0:38, 0:52">1 · Звонок</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn on" type="button" data-chain-step data-badge="Задача · Срочный" data-title="GAR-142 · Отправить Дане план запуска" data-body="Открывается в половинном дровере поверх списка. Все 8 метаполей, заголовок, описание и 4 подзадачи редактируются на месте, а карточка источника ведёт обратно в письмо Даны." data-act="Обратная ссылка: «Из письма План запуска Q4 → Открыть»">2 · Задача</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Почта · 14:24" data-title="Письмо Даны Уитфилд (Northpeak)" data-body="Дана просит до пятницы закрыть три вопроса: дату анонса, бюджет видеозаставки (280 тыс. ₽) и выступающих. Garry делает выжимку и привязывает оба вложения к Файлам." data-act="Быстрые кнопки: «Создать задачу» · «Ответить: Подтверждаю» · «В календарь»">3 · Письмо</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Файлы · Запуск Q4" data-title="План запуска Q4 и Смета Q4.xlsx" data-body="Вложения открываются прямо в трёхуровневом дереве Файлов: в плане можно отметить этапы чеклиста и дописать заметку, а в смете сверить 510 000 ₽ по статьям." data-act="Связи в документе: кнопки перехода в GAR-142 и письмо Даны">4 · Файлы</button>
-    <span class="gwf-chain-arr">→</span>
-    <button class="pui-pill-btn" type="button" data-chain-step data-badge="Календарь · Пт 11:00" data-title="Ревью плана запуска Q4" data-body="Слот на недельной сетке с Даной, Яковом и Тимофеем. В дровере встречи — компактный список участников через запятую, подготовка от Garry и ссылка на GAR-142." data-act="RSVP прямо в дровере: «Иду» · «Под вопросом» · «Не смогу»">5 · Встреча</button>
-  </div>
-  <div class="gwf-chain-card">
-    <div class="gwf-chain-top"><b data-ch-title></b><span class="gwf-chain-badge" data-ch-badge></span></div>
-    <p data-ch-body></p>
-    <div class="gwf-chain-act" data-ch-act></div>
-  </div>
-</figure>
+<ol class="case-steps">
+  <li><b>Звонок · Утренний стендап (9:48)</b><span>Команда сверяет три трека запуска; Garry разбирает запись на транскрипт, саммари и три задачи с привязкой к таймкодам 0:21, 0:38 и 0:52.</span></li>
+  <li><b>Письмо · Дана Уитфилд из Northpeak (14:24)</b><span>Приходит письмо с тремя вопросами до пятничного ревью; Garry делает выжимку, привязывает вложения к Файлам и предлагает быстрые действия.</span></li>
+  <li><b>Задача · GAR-142 в половинном дровере</b><span>Открывается поверх списка задач; все 8 метаполей и подзадачи правятся inline, а блок источника ведёт прямо обратно в письмо Даны.</span></li>
+  <li><b>Файлы · «План запуска Q4» и «Смета Q4.xlsx»</b><span>Вложения открываются в дереве Файлов с живыми чеклистами, заметкой с автосохранением и обратными ссылками на задачу и письмо.</span></li>
+  <li><b>Календарь · Ревью плана запуска Q4 (Пт 11:00)</b><span>В дровере встречи собраны участники, подготовка от Garry, RSVP и переход к GAR-142 — вся цепочка сходится в одной точке.</span></li>
+</ol>
 
-<p>Вот как в прототипе работает слой действий Garry на экране звонка: ассистент не ограничивается пересказом, а выделяет конкретные поручения с ответственными и сроками — можно снять лишний пункт и создать задачи одной кнопкой.</p>
-
-<figure class="pui-fx" data-garry-extract>
-  <div class="pui-gate-bar">
-    <span class="pui-fx-title">Garry распознал задачи из «Утреннего стендапа»</span>
-    <span class="pui-gate-status" data-ex-status>Выбрано 3 из 3</span>
-  </div>
-  <div class="gwf-ex-list">
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Выдать доступы к песочнице Northpeak</b><span>Тимофей · к четвергу · таймкод 0:21</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Обновить пресс-кит и перенести дату релиза на 18-е</b><span>Юлия · сегодня · таймкод 0:38</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-ex-item aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Выложить лендинг с финальным текстом на стейджинг</b><span>Валентина · сегодня 19:00 · таймкод 0:52</span></span>
-    </button>
-  </div>
-  <div class="gwf-ex-foot">
-    <button class="gwf-ex-run" type="button" data-ex-run>Создать 3 задачи</button>
-    <button class="pui-pill-btn" type="button" data-ex-reset hidden>Сбросить</button>
-  </div>
-  <figcaption class="pui-fx-cap">Попробуйте снять галочку с любого пункта и нажать кнопку — так же устроен живой перенос договорённостей в трекер внутри прототипа.</figcaption>
-</figure>
-
-<h2 id="screens">Экраны и сквозные сценарии</h2>
-<p>Ниже — остальные ключевые экраны живого прототипа. Все они связаны между собой, поэтому в полноэкранной версии можно зайти с Главной и пройти весь день целиком.</p>
+<h2 id="screens">Экраны</h2>
+<p>Остальные ключевые экраны живого прототипа. Все объекты связаны между собой, поэтому в полноэкранной версии можно начать с Главной и пройти весь день целиком.</p>
 
 <figure class="case-fig">
   <img src="/img/garry/call_summary.jpg" alt="Экран звонка в Garry: вкладки Транскрипт и Саммари, ключевые итоги с таймкодами, задачи из встречи и правая панель Garry" loading="lazy">
@@ -227,13 +151,14 @@
 <h2 id="takeaways">Что я вынес</h2>
 <ul class="case-cards tk plain">
   <li><b>Главная должна рассказывать, а не считать</b><span>Двухколоночный нарратив «слева смысл — справа живые данные» снимает когнитивный шум лучше, чем сетка из восьми карточек-виджетов.</span></li>
-  <li><b>ИИ полезен, когда предлагает действие</b><span>Кнопка «Создать 3 задачи» с таймкодами или «В календарь» экономит десятки кликов — в отличие от абстрактного чат-окна в углу экрана.</span></li>
+  <li><b>ИИ полезен, когда предлагает действие</b><span>Кнопка «Создать 3 задачи» с таймкодами или «В календарь» экономит десятки кликов — в отличие от отдельного чат-окна в углу экрана.</span></li>
   <li><b>Контекст держится на происхождении</b><span>Когда задача помнит письмо, а встреча — документ и звонок, человеку не приходится восстанавливать историю решения вручную.</span></li>
   <li><b>Половинные дроверы берегут ориентацию</b><span>Открытие задачи, встречи или треда поверх текущего списка даёт глубину без потери места в рабочем потоке.</span></li>
 </ul>
 
 <p class="case-close">Рабочий день не должен распадаться на десяток несвязанных окон: утренний нарратив, запись звонка, задача, документ, тред и встреча должны оставаться одной живой цепочкой.</p>
-<p class="case-note"><b>Реализация</b><span>Дизайн в Figma и живой прототип на чистых HTML, CSS и JS без фреймворков и сборщиков. Внутри работают все семь разделов, ⌘K-поиск, вкладки окна, редактирование и переключение RU/EN.</span></p>
+
+<div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/garry/" target="_blank" rel="noopener">Открыть интерактивный прототип</a><a class="btn" href="https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Concepts?node-id=58-2" target="_blank" rel="noopener">Макет в Figma</a></div>
 
   </div>
 </article></div></main>
@@ -244,7 +169,7 @@
     <div class="foot-r"><a class="lang" href="/en/garry" lang="en">English</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Сменить тему" data-tip="Сменить тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/demos/garry/widgets.js?v=1" defer></script>
+<script src="/demos/garry/widgets.js?v=2" defer></script>
 <script src="/site.js?v=19"></script>
 </body>
 </html>

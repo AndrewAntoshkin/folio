@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://antoshkin.tech/pulse-ui">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=88">
+  <link rel="stylesheet" href="/style.css?v=91">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">К содержимому</a>
@@ -79,42 +79,11 @@
 <p>Чтобы команда из пяти человек не утонула в точечных тикетах, мы разделили систему на три слоя с чёткой границей между <strong>ядром</strong> и <strong>локальными блоками</strong>. Токены задают язык, ядро держит общие примитивы, а продуктовые команды собирают сложные сценарии на их базе.</p>
 <p>Чтобы Figma и код больше не расходились, мы синхронизировали релизы макетов со Storybook и запустили регулярный <span class="m-ul">DS Check up</span> — в библиотеке дизайна больше не живут компоненты, которых ещё нет в разработке.</p>
 
-<figure class="pui-fx" data-pui-layers>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Три слоя Pulse UI — нажмите на слой</span>
-  </div>
-  <div class="pui-layers">
-    <button class="pui-layer" type="button" data-layer data-note="Токены и основы v1.0.0: 10 цветовых рядов (10–100), семантика light/dark, 4 уровня теней, SB Sans Display/Text по WCAG 2.1 AA, сетка 12 колонок и шаг 4px.">
-      <span class="pui-layer-meta"><b>01 · Основы</b><span>Токены и правила</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip dot" style="--c:#21a038">green-60</span>
-        <span class="pui-chip">4px grid</span>
-        <span class="pui-chip">SB Sans</span>
-        <span class="pui-chip">WCAG AA</span>
-      </span>
-    </button>
-    <button class="pui-layer on" type="button" data-layer data-note="Ядро библиотеки: универсальные примитивы с одним владельцем, единым API и полной спецификацией состояний — синхронно в Figma, Storybook и Notion.">
-      <span class="pui-layer-meta"><b>02 · Ядро (Core)</b><span>Общие компоненты</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip accent">Button</span>
-        <span class="pui-chip">Input</span>
-        <span class="pui-chip">Modal</span>
-        <span class="pui-chip">Tag</span>
-        <span class="pui-chip">Avatar</span>
-      </span>
-    </button>
-    <button class="pui-layer" type="button" data-layer data-note="Узкие продуктовые паттерны остаются локальными внутри команд «Пульса», но собираются из примитивов ядра и при росте переиспользования переезжают в Core через контрибьют.">
-      <span class="pui-layer-meta"><b>03 · Сервисы (65+)</b><span>Продуктовый слой</span></span>
-      <span class="pui-layer-chips">
-        <span class="pui-chip">HR-портал</span>
-        <span class="pui-chip">Календарь</span>
-        <span class="pui-chip">Аналитика</span>
-        <span class="pui-chip">Обучение</span>
-      </span>
-    </button>
-  </div>
-  <div class="pui-layer-note" data-layer-note></div>
-</figure>
+<ul class="feature-list">
+  <li><strong>01 · Основы</strong><span>10 цветовых рядов (10–100), семантика light/dark, 4 уровня теней, SB Sans Display/Text по WCAG 2.1 AA, 12-колоночная сетка и шаг 4px.</span></li>
+  <li><strong>02 · Ядро (Core)</strong><span>Универсальные примитивы (Button, Input, Modal, Tag, Avatar) с одним владельцем, единым API и полной спецификацией состояний в Figma, Storybook и Notion.</span></li>
+  <li><strong>03 · Сервисы (65+)</strong><span>Узкие продуктовые паттерны остаются локальными внутри команд «Пульса», собираются из примитивов ядра и при росте переиспользования переезжают в Core через контрибьют.</span></li>
+</ul>
 
 <h2 id="tokens">Токены и темизация</h2>
 <p>Когда бизнес поставил задачу поддерживать светлую, тёмную и брендовые темы без пересборки экранов, мы пересобрали цвет с нуля. Разделили <strong>базовую палитру</strong> (10 рядов в шкале <code>10–100</code> и градиенты) и <strong>семантические токены</strong> вроде <code>--bg-surface</code> и <code>--accent-primary</code>.</p>
@@ -165,68 +134,15 @@
 <p>Ядро из двух дизайнеров и двух фронтендеров физически не закроет запросы 65+ сервисов. Поэтому мы открыли бэклог, ввели прозрачный <strong>контрибьют</strong> от продуктовых команд и регулярные митапы — чтобы команды влияли на библиотеку, а не ждали в очереди.</p>
 <p>Вторая опора процесса — <strong>Design Gate</strong>: обязательная проверка макетов перед разработкой и вёрстки перед релизом. Со временем это направление оказалось настолько важным для руководства платформы, что <mark class="m-hl">выросло в отдельную команду</mark>.</p>
 
-<figure class="pui-fx" data-pui-gate>
-  <div class="pui-gate-bar">
-    <span class="pui-fx-title">Чек-лист Design Gate · <span data-gate-count>3 / 4</span></span>
-    <span class="pui-gate-status" data-gate-badge>На доработку</span>
-  </div>
-  <div class="pui-gate-list">
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Семантические токены</b><span>Без хардкода цветов и отступов</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Все состояния и адаптив</b><span>Hover, focus, disabled, error, 1024–2560dp</span></span>
-    </button>
-    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Контраст WCAG 2.1 AA</b><span>Проверка светлой и тёмной темы</span></span>
-    </button>
-    <button class="pui-gate-item" type="button" data-gate-check aria-pressed="false">
-      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
-      <span><b>Синхрон со Storybook</b><span>API и пропсы совпадают с кодом</span></span>
-    </button>
-  </div>
-  <figcaption class="pui-fx-cap">Отметьте последний пункт — компонент пройдёт Design Gate и получит статус к релизу.</figcaption>
-</figure>
+<ul class="feature-list">
+  <li><strong>Семантические токены</strong><span>Проверка отсутствия захардкоженных цветов, шрифтов и отступов.</span></li>
+  <li><strong>Состояния и адаптив</strong><span>Покрытие hover, focus, disabled, error и брейкпоинтов 1024–2560dp.</span></li>
+  <li><strong>Контраст WCAG 2.1 AA</strong><span>Обязательная проверка читаемости в светлой и тёмной темах.</span></li>
+  <li><strong>Синхрон со Storybook</strong><span>Соответствие пропсов и API макета реализации в коде.</span></li>
+</ul>
 
 <h2 id="impact">Результаты</h2>
 <p>Здоровье системы мы измеряли тремя метриками: <span class="m-ul">Adoption</span> (доля экранов на системе), <span class="m-ul">CSI</span> (удовлетворённость продуктовых команд) и <span class="m-ul">Custom Usage</span> (доля самодельных решений). За полтора года Adoption вырос до <span class="m-ring">60%</span>, CSI — до <strong>81%</strong>, а кастом снизился до <strong>15%</strong>.</p>
-<p>Попробуйте открепить популярный компонент ниже — видно, почему один часто используемый примитив вроде кнопки или модалки тянет метрики вниз сильнее, чем десяток редких блоков.</p>
-
-<figure class="pui-fx" data-pui-health>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Модель здоровья Pulse UI · Q1 2024</span>
-    <div class="pui-tabs">
-      <button class="pui-pill-btn" type="button" data-hs-preset="before">До пересборки</button>
-      <button class="pui-pill-btn on" type="button" data-hs-preset="after">Итог Q1 2024</button>
-    </div>
-  </div>
-  <div class="pui-hs-top">
-    <div class="pui-hs-big"><b data-hs-adopt>60%</b><span>Adoption</span></div>
-    <div class="pui-hs-sub">
-      <span>CSI <strong data-hs-csi>81%</strong></span>
-      <span>Custom <strong data-hs-custom>15%</strong></span>
-    </div>
-  </div>
-  <div class="pui-hs-track"><div class="pui-hs-fill" data-hs-adopt-bar></div></div>
-  <div class="pui-hs-rows">
-    <div class="pui-hs-row" data-hs-item data-weight="18">
-      <div><b>Button &amp; Input</b><span>Базовые контролы · используются в 65+ сервисах</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Открепить</button>
-    </div>
-    <div class="pui-hs-row" data-hs-item data-weight="11">
-      <div><b>Modal &amp; Table</b><span>Сложные паттерны · раньше чаще всего собирались кастомно</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Открепить</button>
-    </div>
-    <div class="pui-hs-row" data-hs-item data-weight="4">
-      <div><b>Редкий виджет</b><span>Используется в паре продуктовых сценариев</span></div>
-      <button class="pui-pill-btn" type="button" data-hs-btn>Открепить</button>
-    </div>
-  </div>
-  <figcaption class="pui-fx-cap">Иллюстративная модель на реальных целевых метриках Q1 2024: открепление массовых компонентов бьёт по Adoption и Custom Usage сильнее всего.</figcaption>
-</figure>
 
 <h2 id="takeaways">Что я вынес</h2>
 <ul class="case-cards tk plain">
@@ -247,7 +163,7 @@
     <div class="foot-r"><a class="lang" href="/en/pulse-ui" lang="en">English</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Сменить тему" data-tip="Сменить тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/demos/pulse-ui/widgets.js?v=1" defer></script>
+<script src="/demos/pulse-ui/widgets.js?v=2" defer></script>
 <script src="/site.js?v=19"></script>
 </body>
 </html>
