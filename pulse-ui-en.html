@@ -39,8 +39,8 @@
   <div class="prose">
 
 <h2 id="overview">Overview</h2>
-<p class="case-lead"><strong>Pulse UI</strong> (Impulse DS in early versions) powers Sber’s <a href="https://pulse-hcm.ru/" target="_blank" rel="noopener noreferrer">Pulse</a> HR platform — from promo pages to complex data tables, analytics dashboards, and calendars across <span class="m-ring">65+ services</span>.</p>
-<p>I led it as Design System Lead from 2021 to 2025 with a five-person core team: one product owner, two designers, and two frontend engineers. Over 18 months we <mark class="m-hl">rebuilt fragmented screens into one token system</mark>, opened product-team contributions, and launched <span class="m-ul">Design Gate</span>.</p>
+<p class="case-lead"><strong>Pulse UI</strong> (Impulse DS in early versions) powers Sber’s <a href="https://pulse-hcm.ru/" target="_blank" rel="noopener noreferrer">Pulse</a> HR platform — from promo pages to complex data tables, analytics dashboards, and calendars across 65+ services.</p>
+<p>I led it as Design System Lead from 2021 to 2025 with a five-person core team: one product owner, two designers, and two frontend engineers. Over 18 months we rebuilt fragmented screens into one token system, opened product-team contributions, and launched Design Gate.</p>
 
 <div class="case-stat">
   <div class="big"><b>60%</b><span>Adoption — share of interfaces built from system components</span></div>
@@ -53,7 +53,7 @@
 <p class="case-stat-note">Q1 2024 snapshot — results after 1.5 years of rebuilding the system.</p>
 
 <h2 id="problem">The problem</h2>
-<p>When I joined, a library already existed, yet teams treated it as <mark class="m-hl">an external restriction rather than an accelerator</mark>. Services copied buttons and modals locally, colours were hardcoded by hand, and Figma constantly drifted ahead of Storybook.</p>
+<p>When I joined, a library already existed, yet teams treated it as an external restriction rather than an accelerator. Services copied buttons and modals locally, colours were hardcoded by hand, and Figma constantly drifted ahead of Storybook.</p>
 <p>Without shared rules, every UI decision came down to personal taste — which breaks down fast once you scale past 50 product teams.</p>
 
 <figure class="pui-fx" data-pui-graveyard>
@@ -77,7 +77,7 @@
 
 <h2 id="structure">The structure</h2>
 <p>So a five-person core team wouldn’t drown in one-off requests, we split the system into three layers with a clear line between <strong>core</strong> and <strong>local blocks</strong>. Tokens define the language, core holds shared primitives, and product teams compose domain flows on top.</p>
-<p>To keep Figma and code aligned, we synced design releases with Storybook and introduced a regular <span class="m-ul">DS Check up</span> — no component lives in Figma unless it also exists in code.</p>
+<p>To keep Figma and code aligned, we synced design releases with Storybook and introduced a regular DS Check up — no component lives in Figma unless it also exists in code.</p>
 
 <ul class="feature-list">
   <li><strong>01 · Foundations</strong><span>10 colour ramps (10–100), light/dark semantic tokens, 4 elevation levels, SB Sans Display/Text at WCAG 2.1 AA, 12-column grid, and a 4px spacing module.</span></li>
@@ -87,7 +87,7 @@
 
 <h2 id="tokens">Tokens &amp; theming</h2>
 <p>When the business asked for light, dark, and multi-brand theming without rebuilding screens, we rebuilt colour from scratch. We separated the <strong>base palette</strong> (10 ramps on a <code>10–100</code> scale plus gradients) from <strong>semantic tokens</strong> like <code>--bg-surface</code> and <code>--accent-primary</code>.</p>
-<p>Switching a theme or brand now means swapping the semantic mapping rather than touching hundreds of screens. With a step-by-step migration guide and hands-on core support, <span class="m-ring">50+ teams</span> migrated to the new tokens <mark class="m-hl">in 4 months</mark>.</p>
+<p>Switching a theme or brand now means swapping the semantic mapping rather than touching hundreds of screens. With a step-by-step migration guide and hands-on core support, 50+ teams migrated to the new tokens in 4 months.</p>
 
 <figure class="pui-fx" data-pui-tokens>
   <div class="pui-fx-head">
@@ -132,7 +132,7 @@
 
 <h2 id="process">Contribution &amp; Design Gate</h2>
 <p>Two designers and two frontend engineers cannot satisfy 65+ services alone. We opened the backlog, launched a clear <strong>contribution process</strong> for product teams, and ran regular meetups so teams shaped the library instead of waiting in a queue.</p>
-<p>The second pillar was <strong>Design Gate</strong>: mandatory review of designs before engineering and built UI before release. Leadership found it so valuable that <mark class="m-hl">it grew into its own dedicated team</mark>.</p>
+<p>The second pillar was <strong>Design Gate</strong>: mandatory review of designs before engineering and built UI before release. Leadership found it so valuable that it grew into its own dedicated team.</p>
 
 <ul class="feature-list">
   <li><strong>Semantic tokens</strong><span>Zero hardcoded colours, typography, or spacing values.</span></li>
@@ -142,7 +142,7 @@
 </ul>
 
 <h2 id="impact">Impact</h2>
-<p>We tracked system health with three numbers: <span class="m-ul">Adoption</span> (share of screens built with the system), <span class="m-ul">CSI</span> (team satisfaction), and <span class="m-ul">Custom Usage</span> (share of custom solutions). Over 18 months Adoption reached <span class="m-ring">60%</span>, CSI hit <strong>81%</strong>, and custom UI dropped to <strong>15%</strong>.</p>
+<p>We tracked system health with three numbers: Adoption (share of screens built with the system), CSI (team satisfaction), and Custom Usage (share of custom solutions). Over 18 months Adoption reached 60%, CSI hit <strong>81%</strong>, and custom UI dropped to <strong>15%</strong>.</p>
 
 <h2 id="takeaways">What I’d keep</h2>
 <ul class="case-cards tk plain">

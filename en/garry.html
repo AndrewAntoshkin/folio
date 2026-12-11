@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Garry — Andrew Antoshkin</title>
-  <meta name="description" content="Garry — concept and clickable prototype of a unified team workspace: seven connected modules in one window, two-column narrative Home, calls with transcript & summary, tasks with provenance, nested files, mail, threaded chats, calendar, and Garry as an action layer.">
+  <meta name="description" content="Garry — concept and interactive prototype of a unified team workspace: narrative Home instead of widget dashboards, a shared context graph across calls, tasks, mail, chats, files, and calendar, and an assistant built as an action layer.">
   <meta property="og:title" content="Garry — Andrew Antoshkin">
-  <meta property="og:description" content="Seven connected modules in one window, a two-column narrative Home briefing, and an assistant that ties calls, tasks, mail, files, chats, and calendar into one chain.">
+  <meta property="og:description" content="Concept and interactive prototype of a unified team workspace: narrative Home, shared context across tools, and an assistant built as an action layer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/en/garry">
   <meta property="og:image" content="https://antoshkin.tech/img/peek/garry.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Garry — Andrew Antoshkin">
-  <meta name="twitter:description" content="Seven connected modules in one window, a two-column narrative Home briefing, and an assistant that ties calls, tasks, mail, files, chats, and calendar into one chain.">
+  <meta name="twitter:description" content="Concept and interactive prototype of a unified team workspace: narrative Home, shared context across tools, and an assistant built as an action layer.">
   <meta name="twitter:image" content="https://antoshkin.tech/img/peek/garry.jpg">
   <link rel="canonical" href="https://antoshkin.tech/en/garry">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -23,45 +23,55 @@
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#visual">Visual system</a><a href="#architecture">Architecture</a><a href="#garry">Garry &amp; provenance</a><a href="#screens">Screens</a><a href="#takeaways">Takeaways</a></nav></header>
+<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Idea</a><a href="#problem">Problem</a><a href="#logic">Product logic</a><a href="#visual">Visual system</a><a href="#screens">Flows</a><a href="#takeaways">Trade-offs</a></nav></header>
 <main id="main"><div class="col"><article class="art">
   <header class="art-top">
     <h1>Garry</h1>
   </header>
   <div class="art-intro">
-    <p>Concept and full interactive prototype of a team workspace in one window: a two-column narrative Home, seven linked modules, and an assistant connecting calls, tasks, mail, chats, files, and calendar.</p>
+    <p>Concept and interactive prototype of a unified team workspace: a narrative Home instead of widget dashboards, shared context across calls, tasks, mail, files, chats, and calendar, and an assistant built as an action layer.</p>
     <div class="actions" style="justify-content:flex-start"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a><a class="btn" href="https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Concepts?node-id=58-2" target="_blank" rel="noopener">Figma file</a></div>
   </div>
   <div class="case-id"><span class="case-who"><b>Concept &amp; prototype</b><span>Personal project</span></span><time>Figma · HTML · CSS · JS</time></div>
   <div class="prose">
 <div class="pcover pshot"><img src="/img/garry/cover.jpg" alt="Garry"></div>
 
-<h2 id="overview">Overview</h2>
-<p class="case-lead"><strong>Garry</strong> explores what a single team workspace feels like when every tool shares one memory. Instead of a static deck of three mockups, I built a <span class="m-ring">live prototype</span> of a full workday around one dataset: a Q4 launch and the Northpeak pilot.</p>
-<p>Inside live <mark class="m-hl">seven working modules</mark> with stateful interactions, inline editing, up to five window tabs, global <code>⌘K</code> search, and live RU/EN switching. From any email, call, task, file, or calendar slot you can jump straight to linked context and step back through history.</p>
+<h2 id="overview">Idea</h2>
+<p class="case-lead"><strong>Garry</strong> explores what a team workspace looks like when it is organised around connected threads of work rather than isolated apps.</p>
+<p>Teams don’t think in “mail over here, issue tracker over there, calls somewhere else.” Real work moves as one thread — a launch, a customer pilot, a release — across emails, calls, documents, and tasks. To test that model directly instead of pitching static slides, I built a clickable prototype of a full workday where all seven domains share one context graph.</p>
 
 <div class="case-stat">
-  <div class="big"><b>7</b><span>modules inside one desktop shell sharing one context graph</span></div>
+  <div class="big"><b>7</b><span>work domains inside one window backed by a shared context graph</span></div>
   <dl class="rows">
-    <div><dt>Surface palette<small>borderless dark system without heavy dividers</small></dt><dd>7 shades</dd></div>
-    <div><dt>Window chrome<small>closable titlebar tabs + back/forward history</small></dt><dd>up to 5 tabs</dd></div>
-    <div><dt>Global search<small>tasks, mail, chats, files, calls, calendar</small></dt><dd>⌘K · 6 entities</dd></div>
-    <div><dt>Implementation<small>zero frameworks or build step</small></dt><dd>HTML/JS · RU / EN</dd></div>
+    <div><dt>Entry point<small>daily narrative instead of widget counters</small></dt><dd>Home</dd></div>
+    <div><dt>Object links<small>calls, mail, tasks, files, meetings</small></dt><dd>Shared graph</dd></div>
+    <div><dt>Visual system<small>dark tonal hierarchy without border noise</small></dt><dd>7 shades</dd></div>
+    <div><dt>Format<small>interactive browser prototype</small></dt><dd>RU / EN</dd></div>
   </dl>
 </div>
-<p class="case-stat-note">Runs directly in the browser — task edits, checklists, replies, and notes persist across the session.</p>
+<p class="case-stat-note">Prototype on mock data — built to test cross-domain flow and the assistant’s role across a full workday.</p>
 
 <h2 id="problem">The seam problem</h2>
-<p>Internal team tools — trackers, email, chat, call recordings, calendars, and document trees — can be solid individually, yet <mark class="m-hl">context always leaks at the seams</mark>.</p>
-<p>A decision happens on a morning standup, the task sits in a tracker without backstory, the budget lives in a spreadsheet, and the deadline sits in a customer email. Reconstructing what is happening forces people to bounce across six tabs and stitch facts together manually.</p>
+<p>Individual team tools are often well designed on their own, yet each one sees only a slice of the picture. Meaning breaks down at the seams between them.</p>
+<p>A customer question arrives by email, gets discussed on a morning call, turns into a tracked task, and depends on a spreadsheet in a shared folder. None of those tools know why the task exists or what its deadline is tied to — so people spend the start of every day manually stitching facts back together across six tabs.</p>
+
+<h2 id="logic">Product logic</h2>
+<p>Garry is built around four core product decisions.</p>
+
+<ul class="feature-list">
+  <li><strong>Home narrates instead of counting</strong><span>Typical dashboards report volume — unread counts and overdue badges — leaving you to open six views to figure out what matters. Garry opens with a calm narrative of what changed and what needs a decision, paired directly with the underlying objects so you can act on the spot.</span></li>
+  <li><strong>Every decision keeps its provenance</strong><span>A task remembers the email or call that created it; a file knows which thread references it; a meeting pulls in the open questions around it. You stop reconstructing decision history through keyword search.</span></li>
+  <li><strong>The assistant is an action layer, not a chat box</strong><span>A standalone chatbot is just another tool you have to brief and paste links into. Embedded directly in the data layer, the assistant surfaces the next concrete step in place: turning call agreements into tasks, summarising a thread before you reply, or assembling prep before a meeting.</span></li>
+  <li><strong>Navigation protects flow</strong><span>Inspecting a task, thread, or event shouldn’t kick you out of what you were doing. Moving across domains preserves where you came from so context switches stay lightweight.</span></li>
+</ul>
 
 <h2 id="visual">Visual system</h2>
-<p>The shell runs on a dark borderless frame: surfaces separate by tonal elevation rather than lines. The entire surface palette is constrained to <mark class="m-hl">seven shades</mark>, from the deep window backdrop up to cards, drawers, and popovers.</p>
-<p>One typeface — <strong>Onest</strong> — and three text tones: primary, secondary, muted. <span class="m-ul">Solar Linear</span> icons in three sizes (12, 14, 16). Colour carries strict semantic meaning: priorities, task states, tags, and calendar layers. Everything else stays neutral grey.</p>
+<p>Putting seven domains into one window creates an obvious hazard: visual clutter from competing borders, chrome, and accents. The interface stays calm by separating hierarchy through seven subtle dark tonal steps instead of dividers.</p>
+<p>Typography uses one typeface (<strong>Onest</strong>) and three contrast levels. Colour is reserved strictly for meaning — priority, state, and category — never decoration, keeping dense work scannable.</p>
 
 <figure class="pui-fx" data-garry-palette>
   <div class="pui-fx-head">
-    <span class="pui-fx-title">Seven depth shades — click a shade</span>
+    <span class="pui-fx-title">Seven depth shades &amp; colour discipline</span>
     <button class="pui-pill-btn on" type="button" data-sem-toggle>Semantic color: On</button>
   </div>
   <div class="gwf-shades">
@@ -89,74 +99,43 @@
   </div>
 </figure>
 
-<h2 id="architecture">Shell architecture</h2>
-<p>All seven modules share one desktop shell: a narrow section rail on the left, a contextual sidebar that adapts to the active module, and a titlebar holding up to five closable tabs with back/forward navigation history.</p>
-<p><strong>Home</strong> replaces widget dashboards with a <span class="m-ul">two-column</span> narrative. Bands stack down the page in chronological order: calm narrative copy explaining each story on the left, live clickable objects on the right — emails, checkable tasks, recordings, and upcoming events.</p>
-
-<table>
-  <thead>
-    <tr><th>Module</th><th>Layout &amp; interaction</th><th>Garry’s role</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>Home</strong></td><td>Two-column narrative stream (story left, live objects right) plus 4 focused sidebar modes.</td><td>Synthesises the day from calls, mail, chats, and calendar without tab hopping.</td></tr>
-    <tr><td><strong>Files</strong></td><td>Three-level folder tree, breadcrumbs, checklists, spreadsheets, and auto-saved notes.</td><td>Surfaces a document summary alongside direct links to related mail and tasks.</td></tr>
-    <tr><td><strong>Mail</strong></td><td>Important/Other split, threaded replies, and attachments opening directly in Files.</td><td>Summarises incoming threads and offers one-click actions: create task, reply, schedule.</td></tr>
-    <tr><td><strong>Chats</strong></td><td>Channels and DMs with a half-screen thread drawer so the main stream stays visible.</td><td>Pulls commitments out of busy threads and links them to tracked tasks.</td></tr>
-    <tr><td><strong>Tasks</strong></td><td>List, project filters, and a half-screen drawer editing all 8 metadata fields inline.</td><td>Preserves provenance — linking every task back to its source email or call timestamp.</td></tr>
-    <tr><td><strong>Calendar</strong></td><td>Full-height weekly grid with layer toggles and a meeting drawer with compact attendees.</td><td>Prepares pre-meeting context with relevant docs and open tasks.</td></tr>
-    <tr><td><strong>Calls</strong></td><td>Player, searchable Transcript and Summary tabs, and a side panel of highlights.</td><td>Extracts timestamped action items and pushes selected ones to Tasks in one click.</td></tr>
-  </tbody>
-</table>
-
-<h2 id="garry">Garry as an action layer &amp; provenance</h2>
-<p>The core product bet: <mark class="m-hl">an assistant is not a separate chat box in the corner, but an action layer over live data</mark>. You never paste links or explain what you are looking at — Garry already knows which email is open, which timestamp is playing, and which file you are editing.</p>
-<p>The second pillar is <strong>provenance</strong>. In the prototype, the Q4 launch workday runs through five connected steps without dropping context:</p>
-
-<ol class="case-steps">
-  <li><b>Call · Morning standup (9:48)</b><span>The team aligns on three launch tracks; Garry breaks the recording into a transcript, summary, and three tasks anchored to timestamps 0:21, 0:38, and 0:52.</span></li>
-  <li><b>Mail · Dana Whitfield from Northpeak (14:24)</b><span>Dana asks for three confirmations before Friday’s review; Garry summarises the thread, links both attachments to Files, and surfaces quick actions.</span></li>
-  <li><b>Task · GAR-142 in the half-screen drawer</b><span>Opens over the task list; all 8 metadata fields and subtasks edit inline, while its source card jumps straight back to Dana’s email.</span></li>
-  <li><b>Files · Q4 Launch Plan &amp; Budget Q4.xlsx</b><span>Attachments open directly in the folder tree with interactive milestones, auto-saved notes, and backlinks to GAR-142 and Dana’s thread.</span></li>
-  <li><b>Calendar · Q4 Launch Plan Review (Fri 11:00)</b><span>The meeting drawer brings attendees, Garry’s prep notes, RSVP controls, and the GAR-142 link together in one place.</span></li>
-</ol>
-
-<h2 id="screens">Screens</h2>
-<p>More key screens from the live prototype. Every object is cross-linked, so in the fullscreen version you can start on Home and walk through the whole day.</p>
+<h2 id="screens">Flows in the prototype</h2>
+<p>How one launch story moves across the core domains without dropping context.</p>
 
 <figure class="case-fig">
-  <img src="/img/garry/call_summary.jpg" alt="Garry Calls view with Transcript and Summary tabs, timestamped highlights, extracted tasks, and the Garry side panel" loading="lazy">
-  <figcaption><strong>Calls:</strong> three recordings in the sidebar, Transcript (with search) and Summary tabs beneath the player, plus Garry extracting tasks, files, and mentions.</figcaption>
+  <img src="/img/garry/call_summary.jpg" alt="Garry Calls view with transcript, summary, and extracted action items" loading="lazy">
+  <figcaption><strong>Calls → decisions:</strong> a recording doesn’t die as an unwatched video — agreements immediately surface as structured outcomes and tasks anchored to the moment they were made.</figcaption>
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/tasks_drawer.jpg" alt="Garry task list with the half-screen drawer open on GAR-142 and inline editable metadata fields" loading="lazy">
-  <figcaption><strong>Tasks:</strong> the GAR-142 half-screen drawer keeps the list visible on the left, edits all 8 metadata fields via inline popovers, and links back to its source email.</figcaption>
+  <img src="/img/garry/tasks_drawer.jpg" alt="Garry Tasks view with context and link back to the source email" loading="lazy">
+  <figcaption><strong>Tasks with backstory:</strong> execution stays connected to intent — the originating email, call, and related files are right beside the work.</figcaption>
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/mail_open.jpg" alt="Dana’s email in Garry Mail with Garry’s summary, action buttons, and clickable attachments" loading="lazy">
-  <figcaption><strong>Mail:</strong> Garry’s summary with quick action buttons, Important/Other inbox split, and attachments opening directly in Files.</figcaption>
+  <img src="/img/garry/mail_open.jpg" alt="Garry Mail view with summary and contextual actions" loading="lazy">
+  <figcaption><strong>Mail as a point of action:</strong> instead of digging through a thread, you read the essence, inspect shared attachments, and turn the request into a task or meeting on the spot.</figcaption>
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/files_tree.jpg" alt="Garry Files section with three-level folder tree, Q4 Launch Plan checklist, Garry summary, and auto-saved note" loading="lazy">
-  <figcaption><strong>Files:</strong> nested folder tree, breadcrumbs, interactive milestones, Q4 budget table, Garry summary, and auto-saved notes.</figcaption>
+  <img src="/img/garry/files_tree.jpg" alt="Garry Files section connected to ongoing tasks and threads" loading="lazy">
+  <figcaption><strong>Files inside the workflow:</strong> docs and spreadsheets stay linked to active tasks and discussions rather than disappearing into dead folders.</figcaption>
 </figure>
 
 <figure class="case-fig">
-  <img src="/img/garry/cal_week.jpg" alt="Full-height Garry Calendar weekly grid with the Onboarding Design Review event drawer open" loading="lazy">
-  <figcaption><strong>Calendar:</strong> full-height weekly grid with layer toggles and an event drawer showing compact inline attendees alongside Garry’s meeting prep.</figcaption>
+  <img src="/img/garry/cal_week.jpg" alt="Garry Calendar view with meeting prep and linked context" loading="lazy">
+  <figcaption><strong>Calendar with prep:</strong> every scheduled meeting carries its discussion context, open tasks, and documents right alongside it.</figcaption>
 </figure>
 
-<h2 id="takeaways">What I’d keep</h2>
+<h2 id="takeaways">Trade-offs &amp; boundaries</h2>
 <ul class="case-cards tk plain">
-  <li><b>Home should narrate, not count</b><span>A two-column “story left, live data right” layout cuts cognitive noise far better than an eight-card KPI grid.</span></li>
-  <li><b>AI earns its place through actions</b><span>“Create 3 tasks” with timestamps or “Add to calendar” saves dozens of clicks compared to a generic chat box in the corner.</span></li>
-  <li><b>Context survives through provenance</b><span>When a task remembers its email and a meeting remembers its file and call, nobody has to reconstruct decision history by hand.</span></li>
-  <li><b>Half-screen drawers protect orientation</b><span>Inspecting a task, event, or thread on top of the current list gives depth without losing your place.</span></li>
+  <li><b>Narrative beats counters</b><span>A brief story explaining what needs a decision right now cuts far more cognitive load than any row of KPI widgets.</span></li>
+  <li><b>Provenance matters more than search</b><span>When links between objects are captured automatically, people rarely need to hunt for backstory by keyword.</span></li>
+  <li><b>AI works best when it stays quiet</b><span>The highest-leverage assistant moments aren’t chat conversations — they are timely actions placed directly inside the work.</span></li>
+  <li><b>Where the model gets hard</b><span>In production, the real constraints are cross-team permissions, notification overload, and keeping deep domain workflows from turning into a bloated super-app.</span></li>
 </ul>
 
-<p class="case-close">A workday shouldn’t shatter across ten disconnected windows: the morning narrative, call recording, task, document, thread, and meeting belong in one living chain.</p>
+<p class="case-close">The point of a unified workspace isn’t cramming seven apps into one tab — it’s refusing to break the thread between conversation, decision, and execution.</p>
 
 <div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a><a class="btn" href="https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Concepts?node-id=58-2" target="_blank" rel="noopener">Figma file</a></div>
 
