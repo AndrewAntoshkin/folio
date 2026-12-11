@@ -7,7 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "garry"
 DEMO_PATH = "/demos/garry/"
-FIGMA_URL = "https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry"
+FIGMA_URL = (
+    "https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry/Concepts?node-id=58-2"
+)
 
 GARRY = {
     "slug": SLUG,
@@ -28,7 +30,7 @@ def case_href(lang: str) -> str:
 
 
 def demo_href(lang: str) -> str:
-    """English demo UI reads ?lang=en; link back to the case at case_href(lang)."""
+    """EN case links add ?lang=en so the demo can point “back” to /en/garry; UI stays Russian."""
     return f"{DEMO_PATH}?lang=en" if lang == "en" else DEMO_PATH
 
 

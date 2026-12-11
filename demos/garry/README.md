@@ -7,4 +7,6 @@ Integrates with the playground case pages on the main site.
 | RU | `/garry` | `/demos/garry/` |
 | EN | `/en/garry` | `/demos/garry/?lang=en` |
 
-When `lang=en` is in the query string, keep the demo UI in English and link “about the concept” back to `/en/garry`. For Russian, use `/garry` without the query param.
+The prototype interface is **Russian** on all entry URLs. Use `?lang=en` only so the demo’s link back to the case page targets `/en/garry` instead of `/garry`.
+
+Figma board (concept): `https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry/Concepts?node-id=58-2`

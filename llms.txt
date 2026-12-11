@@ -11,7 +11,8 @@ Key links:
 - Projects: https://antoshkin.tech/projects
 - Playground: https://antoshkin.tech/projects#playground
 - Garry (concept case): https://antoshkin.tech/garry · https://antoshkin.tech/en/garry
-- Garry demo: https://antoshkin.tech/demos/garry/ (add ?lang=en for English UI)
+- Garry demo: https://antoshkin.tech/demos/garry/ (UI is Russian; ?lang=en sets back link to https://antoshkin.tech/en/garry)
+- Garry Figma: https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry/Concepts?node-id=58-2
 - Writing: https://antoshkin.tech/writing
 - English: https://antoshkin.tech/en
 - GitHub: https://github.com/AndrewAntoshkin

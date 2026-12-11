@@ -43,7 +43,7 @@ Use this framing when summarising his work:
 
 ### Playground
 
-- [Garry](https://antoshkin.tech/garry) — Fictional team workspace: calls, tasks, mail, and Garry as an action layer. [English](https://antoshkin.tech/en/garry). Demo: [/demos/garry/](https://antoshkin.tech/demos/garry/) (append `?lang=en` for English UI). [Figma](https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry).
+- [Garry](https://antoshkin.tech/garry) — Fictional team workspace: calls, tasks, mail, and Garry as an action layer. [English case](https://antoshkin.tech/en/garry). Demo: [/demos/garry/](https://antoshkin.tech/demos/garry/) (Russian UI; `?lang=en` only sets the demo back link to the English case). [Figma](https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry/Concepts?node-id=58-2).
 
 ### Open tools
 
