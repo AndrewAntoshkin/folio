@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ds-eval — Андрей Антошкин</title>
-  <meta name="description" content="Агент, который пишет интерфейс, часто рисует кнопку и цвет сам, хотя в дизайн-системе уже есть готовый компонент. ds-eval нужен, чтобы это поймать: одна задача, два ответа и проверка, взял ли ответ компонент системы. Ниже — один опубликованный прогон и то, каким его цифрам можно верить.">
+  <meta name="description" content="Две кнопки могут выглядеть одинаково, хотя только одна взята из дизайн-системы. На двух заранее подготовленных ответах я показываю, как это проверить по коду и где ошиблась сама проверка.">
   <meta property="og:title" content="ds-eval — Андрей Антошкин">
-  <meta property="og:description" content="Агент, который пишет интерфейс, часто рисует кнопку и цвет сам, хотя в дизайн-системе уже есть готовый компонент. ds-eval нужен, чтобы это поймать: одна задача, два ответа и проверка, взял ли ответ компонент системы. Ниже — один опубликованный прогон и то, каким его цифрам можно верить.">
+  <meta property="og:description" content="Две кнопки могут выглядеть одинаково, хотя только одна взята из дизайн-системы. На двух заранее подготовленных ответах я показываю, как это проверить по коду и где ошиблась сама проверка.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/ds-eval">
   <meta property="og:image" content="https://antoshkin.tech/og/ds-eval.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ds-eval — Андрей Антошкин">
-  <meta name="twitter:description" content="Агент, который пишет интерфейс, часто рисует кнопку и цвет сам, хотя в дизайн-системе уже есть готовый компонент. ds-eval нужен, чтобы это поймать: одна задача, два ответа и проверка, взял ли ответ компонент системы. Ниже — один опубликованный прогон и то, каким его цифрам можно верить.">
+  <meta name="twitter:description" content="Две кнопки могут выглядеть одинаково, хотя только одна взята из дизайн-системы. На двух заранее подготовленных ответах я показываю, как это проверить по коду и где ошиблась сама проверка.">
   <meta name="twitter:image" content="https://antoshkin.tech/og/ds-eval.jpg">
   <link rel="canonical" href="https://antoshkin.tech/ds-eval">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -29,10 +29,10 @@
     <a class="back" href="/projects">‹ Назад</a>
     <h1>ds-eval</h1>
   </header>
-  <div class="art-intro"><p>Как поймать ИИ-агента, который рисует кнопку сам, хотя в дизайн-системе уже есть готовый компонент.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-eval" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
+  <div class="art-intro"><p>Я сделал ds-eval, чтобы проверять по коду, взял ли агент кнопку из библиотеки или написал похожую сам.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-eval" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
   <div class="case-id"><span class="case-logo" style="background-image:url(/img/gen/ds-eval.jpg)"></span><span class="case-who"><b>ds-eval · бенчмарк, open source</b><span>Автор</span></span><time>GitHub</time></div>
   <div class="prose"><div class="pcover pshot"><img src="/img/peek/ds-eval.jpg" alt="ds-eval"></div><section id="about"><h2>Обзор</h2>
-<p class="case-lead">Агент, который пишет интерфейс, часто рисует кнопку и цвет сам, хотя в дизайн-системе уже есть компонент. ds-eval нужен, чтобы это поймать: одна задача, два ответа и проверка, взял ли ответ компонент системы.</p><div class="case-stat"><div class="big"><b class=long>100 → 10</b><span>ось DS на двух файлах: ответ с компонентом системы и ответ со своими контролами</span></div><dl class="rows"><div><dt>Кейсов в smoke-наборе</dt><dd>10</dd></div><div><dt>Стоимость прогона<small>заготовленные ответы</small></dt><dd>$0</dd></div><div><dt>Модельные судьи<small>в опубликованном прогоне</small></dt><dd>skipped</dd></div></dl></div><p class="case-stat-note">Значения текущего разбора импорта (Babel AST). Архивный прогон записан старой версией проверки: ниже видно, чем она ошибалась.</p><p>Ниже — один опубликованный прогон и то, каким его цифрам можно верить.</p>
+<p class="case-lead">В примере ниже два файла решают одну задачу: показывают кнопки Save, Cancel и Delete. В одном файле есть импорт Button, в другом — обычные HTML-кнопки. Я подготовил оба ответа заранее, чтобы проверить сам инструмент, а не сравнивать модели.</p><div class="case-stat"><div class="big"><b class=long>100 → 10</b><span>ось DS на двух файлах: ответ с компонентом системы и ответ со своими контролами</span></div><dl class="rows"><div><dt>Кейсов в smoke-наборе</dt><dd>10</dd></div><div><dt>Стоимость прогона<small>заготовленные ответы</small></dt><dd>$0</dd></div><div><dt>Модельные судьи<small>в опубликованном прогоне</small></dt><dd>skipped</dd></div></dl></div><p class="case-stat-note">Значения текущего разбора импорта (Babel AST). Архивный прогон записан старой версией проверки: ниже видно, чем она ошибалась.</p><p>Ниже — один опубликованный прогон и то, каким его цифрам можно верить.</p>
 </section>
 <section id="problem"><h2>Задача</h2>
 <p>Кейс <code>component-button-001</code> просит панель с Save, Cancel и Delete. Ответ, который знает систему, берёт компонент и его варианты:</p>
@@ -110,7 +110,7 @@ ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
 <p>Живые модели читают <code>ANTHROPIC_API_KEY</code> и <code>OPENAI_API_KEY</code> из окружения. Флаг <code>--runtime</code> включает браузер: сборку, Playwright и axe. Сам по себе он не запускает судей — им нужны живая модель и скриншот. Если флаг не передан, проверка не стартует: текущий раннер пишет функциональной оси 0 с пометкой <code>runtime: skipped</code>. Это отсутствие прогона, не результат. Если браузер стартовал и упал на сборке или странице, в записи остаётся ошибка исполнения, а ноль на функциональной оси уже без этой пометки. Подставленные 70 в опубликованном прогоне — третье состояние: браузер не запускался, и старый проверяльщик записал константу.</p>
 </section>
 <section id="takeaways"><h2>Что я вынес</h2>
-<ul class="case-cards tk plain"><li><b>Не запускалось — не измерение</b><span>Если проверка не стартовала, её результат нельзя показывать как оценку. Нули с пометкой skipped — не вердикт об экране.</span></li><li><b>Правило — коду, суждение — судье</b><span>Импорт, hex и нативный тег проверяются детерминированно: правило на одном файле отвечает одинаково, даже когда ошибается.</span></li><li><b>Ошибку не прячут</b><span>Архивный прогон оставлен в том виде, в каком он был записан до фикса, а исправление закреплено тестом.</span></li></ul><p class="case-close">Бенчмарк полезен ровно настолько, насколько ясно он говорит, чего не измерил.</p>
+<ul class="case-cards tk plain"><li><b>Пропущенные проверки</b><span>Если проверка не стартовала, её результат нельзя показывать как оценку. Нули с пометкой skipped — не вердикт об экране.</span></li><li><b>Что можно проверить по файлу</b><span>Импорт, hex и нативный тег проверяются детерминированно: правило на одном файле отвечает одинаково, даже когда ошибается.</span></li><li><b>Почему сохранён старый отчёт</b><span>Архивный прогон оставлен в том виде, в каком он был записан до фикса, а исправление закреплено тестом.</span></li></ul><p class="case-close">Этот пример показывает разницу между двумя файлами. Чтобы сравнить модели, понадобится отдельный запуск с их ответами.</p>
 </section>
 </div>
 </article></div></main>
