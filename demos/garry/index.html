@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garry — workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="win sb-open" id="win">
+  <header class="tb" id="tb"></header>
+  <div class="body">
+    <nav class="rail" id="rail"></nav>
+    <aside class="sb" id="sb"></aside>
+    <div class="stage" id="stage">
+      <main class="view" id="view"></main>
+      <div class="dim" id="dim" data-a="drawer-close"></div>
+      <section class="drawer" id="drawer"></section>
+    </div>
+    <aside class="gp" id="gp"><div class="gp-in" id="gpin"></div></aside>
+  </div>
+  <div class="pop-layer" id="poplayer"></div>
+  <div class="spot-wrap" id="spot" aria-hidden="true"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="modules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

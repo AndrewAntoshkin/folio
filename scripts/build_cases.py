@@ -57,7 +57,7 @@ def head(back, title, lede, actions, logo, who, role, when):
     return (
         f'<header class="art-top">\n    {back}\n    <h1>{title}</h1>\n  </header>\n'
         f'  <div class="art-intro"><p>{lede}</p>{actions}</div>\n'
-        f'  <div class="case-id"><span class="case-logo" style="background-image:url({logo})"></span>'
+        '  <div class="case-id">'
         f'<span class="case-who"><b>{who}</b><span>{role}</span></span><time>{when}</time></div>\n'
     )
 

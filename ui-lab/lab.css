@@ -20,12 +20,12 @@ body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 .lab-group { display: grid; gap: 4px; }
 .lab-label { margin: 0; padding: 9px 8px; font-size: 11px; line-height: 14px; letter-spacing: 0; color: var(--fg3); }
 .lab-item { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; border-radius: 12px; font-size: 13px; line-height: 13px; font-weight: 500; letter-spacing: 0; color: var(--fg2); transition: background 0.15s, color 0.15s; }
-.lab-ico { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg3); transition: color 0.15s; }
+.lab-ico { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--hover); color: var(--fg3); transition: color 0.15s, background 0.15s; }
 .lab-ico svg { width: 14px; height: 14px; }
 .lab-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lab-item:hover { color: var(--fg); }
 .lab-item:hover .lab-ico { color: var(--fg2); }
-.lab-item.is-on { background: var(--hover); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line), 0 1px 1px rgba(0, 0, 0, 0.1); }
+.lab-item.is-on { background: var(--hover); color: var(--fg); }
 .lab-item.is-on .lab-ico { color: var(--fg); background: var(--line); }
 .lab-item:focus-visible { outline-offset: -2px; }
 .lab-picker { display: none; }
@@ -39,21 +39,21 @@ body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 .lv-arrow:disabled { opacity: 0.35; cursor: default; }
 .lv-arrow:hover:not(:disabled) { background: var(--line); }
 .lv-head { display: grid; justify-items: start; gap: 12px; }
-.lv-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); }
+.lv-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--hover); color: var(--fg); }
 .lv-icon svg { width: 22px; height: 22px; }
-.lv-title { margin: 0; font-size: 36px; line-height: 42px; font-weight: 500; letter-spacing: -0.02em; }
-.lv-sub { margin: -2px 0 0; max-width: 640px; font-size: 14px; line-height: 22px; letter-spacing: 0; color: var(--fg2); }
+.lv-title { margin: 0; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.025em; }
+.lv-sub { margin: -2px 0 0; max-width: 640px; font-size: 14.5px; line-height: 22px; letter-spacing: 0; color: var(--fg2); }
 .lv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 21px; }
 .lv-how { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 32px; font-size: 13px; line-height: 18px; letter-spacing: 0; color: var(--fg3); }
 .lv-how-i { display: grid; flex: none; }
 .lv-actions { display: flex; gap: 8px; margin-left: auto; }
-.lv-btn { display: inline-flex; white-space: nowrap; justify-content: center; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 0; border-radius: 50px; background: var(--hover); color: var(--fg); font: inherit; font-size: 13px; line-height: 14px; font-weight: 500; letter-spacing: 0; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line), 0 1px 1px rgba(0, 0, 0, 0.1); transition: background 0.15s; }
+.lv-btn { display: inline-flex; white-space: nowrap; justify-content: center; align-items: center; gap: 8px; height: 32px; padding: 0 13px; border: 0; border-radius: 50px; background: var(--hover); color: var(--fg); font: inherit; font-size: 13px; line-height: 14px; font-weight: 500; letter-spacing: 0; cursor: pointer; transition: background 0.15s; }
 .lv-btn:hover { background: var(--line); }
 
 /* examples: one wide scene, or a hero and two smaller ones */
 .lv-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 16px 0 24px; }
 .lv-examples[hidden] { display: none; }
-.lv-card { overflow: hidden; height: 300px; border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--line); }
+.lv-card { overflow: hidden; height: 300px; border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--img-edge); }
 .lv-card iframe, .pg-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
 .lv-label { margin: 12px 0; font-size: 13px; line-height: 14px; font-weight: 500; letter-spacing: 0; color: var(--fg); }
 .lv-examples[hidden] + .lv-label { margin-top: 28px; }
@@ -65,10 +65,10 @@ body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 
 /* playground */
 .pg { --pgh: clamp(460px, 66vh, 640px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
-.pg-stage { position: relative; overflow: hidden; height: var(--pgh); border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--line); }
+.pg-stage { position: relative; overflow: hidden; height: var(--pgh); border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--img-edge); }
 .pg-play { position: absolute; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%); height: 32px; padding: 0 14px; border: 0; border-radius: 40px; background: var(--chip); color: var(--fg2); font: inherit; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .pg-play:hover { background: var(--chip-on); color: var(--fg); }
-.pg-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-height: 0; max-height: var(--pgh); overflow-y: auto; padding: 16px; border-radius: 16px; background: var(--panel-bg); box-shadow: 0 0 0 1px var(--line); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.pg-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-height: 0; max-height: var(--pgh); overflow-y: auto; padding: 16px; border-radius: 16px; background: var(--panel-bg); box-shadow: 0 0 0 1px var(--img-edge); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .pg-fields { display: grid; gap: 22px; width: 100%; }
 .pg-fields[hidden], .pg-none[hidden], .pg-reset[hidden] { display: none; }
 .pg-field { display: grid; gap: 10px; }
@@ -79,11 +79,11 @@ body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 .pg-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
 .pg-tab { height: 34px; padding: 0 13px; border: 0; border-radius: 36px; background: var(--chip); color: var(--fg3); font: inherit; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .pg-tab:hover { color: var(--fg); }
-.pg-tab.is-active { background: var(--chip-on); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line), 0 1px 1px rgba(0, 0, 0, 0.12); }
+.pg-tab.is-active { background: var(--chip-on); color: var(--fg); }
 .pg-reset { height: 30px; }
 
 .pg-vs { position: relative; display: block; height: 34px; border-radius: 10px; background: var(--chip); font-size: 13px; line-height: 14px; font-weight: 500; letter-spacing: 0; overflow: hidden; }
-.pg-vs::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); background: var(--chip-on); box-shadow: inset 0 0 0 1px var(--line); border-radius: 10px; pointer-events: none; }
+.pg-vs::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); background: var(--chip-on); border-radius: 10px; pointer-events: none; }
 .pg-vs input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .pg-vs-l, .pg-vs-v { position: absolute; top: 10px; z-index: 1; pointer-events: none; color: var(--fg); }
 .pg-vs-l { left: 12px; max-width: calc(100% - 76px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -99,7 +99,7 @@ body.lab-page .lb { width: min(1192px, calc(100% - 48px)); margin: 0 auto; }
 .pg-adv[open] summary { margin-bottom: -4px; }
 
 /* embed snippet */
-.lv-code { position: relative; margin-top: 12px; padding: 20px 56px 20px 20px; border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--line); }
+.lv-code { position: relative; margin-top: 12px; padding: 20px 56px 20px 20px; border-radius: 16px; background: var(--stage-bg); box-shadow: 0 0 0 1px var(--img-edge); }
 .lv-code-t { display: block; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 20px; letter-spacing: 0; white-space: pre; color: var(--fg2); scrollbar-width: none; }
 .lv-code-t::-webkit-scrollbar { display: none; }
 .lv-code-copy { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--fg3); cursor: pointer; transition: background 0.15s, color 0.15s; }
