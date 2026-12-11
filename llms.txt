@@ -9,6 +9,9 @@ Andrew Antoshkin is a Design Engineer and Product Designer focused on design sys
 Key links:
 - Profile: https://antoshkin.tech/llm.md
 - Projects: https://antoshkin.tech/projects
+- Playground: https://antoshkin.tech/projects#playground
+- Garry (concept case): https://antoshkin.tech/garry · https://antoshkin.tech/en/garry
+- Garry demo: https://antoshkin.tech/demos/garry/ (add ?lang=en for English UI)
 - Writing: https://antoshkin.tech/writing
 - English: https://antoshkin.tech/en
 - GitHub: https://github.com/AndrewAntoshkin

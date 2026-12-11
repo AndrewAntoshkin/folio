@@ -95,6 +95,7 @@ def main() -> None:
         raise SystemExit("Google Chrome not found; set $CHROME")
     OUT.mkdir(exist_ok=True)
     cards = {"home": home_card()} | {p["slug"]: project_card(p["slug"], p["name"]) for p in PROJECTS}
+    cards["garry"] = project_card("garry", "Garry")
     with tempfile.TemporaryDirectory() as tmp:
         for key, page in cards.items():
             render(page, OUT / f"{key}.jpg", chrome, Path(tmp))

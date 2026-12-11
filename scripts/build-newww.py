@@ -17,6 +17,7 @@ OG_DEFAULT = ("img/gen/hero.jpg", 1600, 900)
 OG_CARD_SIZE = (1200, 627)
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from garry_pages import GARRY, garry_page, load_doc as load_garry_doc  # noqa: E402
 from project_docs import load_doc  # noqa: E402
 from project_pages import PROJECTS  # noqa: E402
 
@@ -205,6 +206,11 @@ def cta_and_footer(lang: str, cta: bool = True) -> str:
 
 def og_for(stem: str) -> tuple[str, int, int]:
     """Home and project pages get their own card from og/ (built by scripts/build_og.py)."""
+    if stem == "garry":
+        path = ROOT / "og" / "garry.jpg"
+        if path.exists():
+            return (f"og/{stem}.jpg", *OG_CARD_SIZE)
+        return OG_DEFAULT
     if stem == "home" or any(p["slug"] == stem for p in PROJECTS):
         path = ROOT / "og" / f"{stem}.jpg"
         if not path.exists():
@@ -541,16 +547,7 @@ def utility_rows(lang: str, slugs: list[str]) -> str:
 
 
 def playground_card(lang: str) -> str:
-    concept = {
-        "slug": "garry",
-        "name": "Garry",
-        "kicker": ("Интерактивный концепт", "Interactive concept"),
-        "desc": (
-            "Со звонка — в задачи, из задачи — к исходному письму. Пройдите один рабочий день в прототипе Garry.",
-            "From a meeting to its action items, then back to the email behind a task. Try this short workflow in Garry.",
-        ),
-    }
-    return project_cards(lang, [(0, concept)])
+    return project_cards(lang, [(0, GARRY)])
 
 
 def skill_rows(lang: str) -> str:
@@ -1098,6 +1095,14 @@ def main() -> None:
         for p in PROJECTS:
             doc = load_doc(p["slug"], lang)
             write(p["slug"], f'{p["name"]} — {who}', "projects", project_page(p, lang), desc=doc["lead"] or p["desc"][i])
+        gdoc = load_garry_doc(lang)
+        write(
+            "garry",
+            f'{GARRY["name"]} — {who}',
+            "projects",
+            garry_page(lang),
+            desc=gdoc["lead"] or GARRY["desc"][i],
+        )
         for s in ORDER:
             a = article(s, lang)
             write(s, a["title"], "writing", article_page(s, lang), desc=a["tldr"])
