@@ -539,6 +539,20 @@ def utility_rows(lang: str, slugs: list[str]) -> str:
         )
     return f'<div class="journal">{"".join(rows)}</div>'
 
+
+def playground_card(lang: str) -> str:
+    concept = {
+        "slug": "garry",
+        "name": "Garry",
+        "kicker": ("Интерактивный концепт", "Interactive concept"),
+        "desc": (
+            "Со звонка — в задачи, из задачи — к исходному письму. Пройдите один рабочий день в прототипе Garry.",
+            "From a meeting to its action items, then back to the email behind a task. Try this short workflow in Garry.",
+        ),
+    }
+    return project_cards(lang, [(0, concept)])
+
+
 def skill_rows(lang: str) -> str:
     i = 2 if lang == "ru" else 1
     rows = []
@@ -677,6 +691,7 @@ def home(lang: str) -> str:
     <div class="hero-art" data-r style="--d:.6s"><div class="hero-frame" data-parallax><img src="/img/portrait.jpg" alt="{h1a.rstrip(',')}"></div></div>
   </header>
   <section class="stack">{sec_head(s_proj, len(PROJECTS), (name_for("projects", lang), s_all))}{project_cards(lang, top_projects)}</section>
+  <section class="stack">{sec_head("Playground", 1, (name_for("projects", lang) + "#playground", s_all))}{playground_card(lang)}</section>
   <section class="stack">{sec_head(s_how, len(steps))}<div class="cards2">{svc}</div></section>
   <div class="ticker" data-r aria-hidden="true"><div class="ticker-track">{tk}</div></div>
   <section class="stack">{sec_head(s_art, len(ORDER), (name_for("writing", lang), s_all))}{journal(lang, ORDER[:4])}</section>
@@ -707,6 +722,7 @@ def projects_page(lang: str) -> str:
         skills_note = ""
     tabs = [
         ("cases", h_case, len(FEATURED), "", project_cards(lang, projects_by(FEATURED))),
+        ("playground", "Playground", 1, "", playground_card(lang)),
         ("tools", h_work, len(WORKFLOW), note, project_cards(lang, projects_by(WORKFLOW), "workflow")),
         ("utilities", h_util, len(UTILITIES), util_note, utility_rows(lang, UTILITIES)),
         ("skills", h_skills, len(ALL_SKILLS), skills_note, skill_rows(lang)),
