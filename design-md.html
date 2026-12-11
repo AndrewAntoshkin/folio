@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DESIGN.md в 2026: как описать дизайн-систему для AI-агентов</title>
-  <meta name="description" content="DESIGN.md помогает передать AI-агенту визуальные правила и решения дизайн-системы, но не заменяет код, токены и документацию. Полезный формат строится слоями, ссылается на источники правды и проверяется автоматическими тестами.">
+  <meta name="description" content="Какие правила стоит записать в DESIGN.md, а для каких лучше дать ссылку на код. Разбираю это на примере токенов и готовых компонентов.">
   <meta property="og:title" content="DESIGN.md в 2026: как описать дизайн-систему для AI-агентов">
-  <meta property="og:description" content="DESIGN.md помогает передать AI-агенту визуальные правила и решения дизайн-системы, но не заменяет код, токены и документацию. Полезный формат строится слоями, ссылается на источники правды и проверяется автоматическими тестами.">
+  <meta property="og:description" content="Какие правила стоит записать в DESIGN.md, а для каких лучше дать ссылку на код. Разбираю это на примере токенов и готовых компонентов.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/design-md">
   <meta property="og:image" content="https://antoshkin.tech/img/gen/hero.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="900">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DESIGN.md в 2026: как описать дизайн-систему для AI-агентов">
-  <meta name="twitter:description" content="DESIGN.md помогает передать AI-агенту визуальные правила и решения дизайн-системы, но не заменяет код, токены и документацию. Полезный формат строится слоями, ссылается на источники правды и проверяется автоматическими тестами.">
+  <meta name="twitter:description" content="Какие правила стоит записать в DESIGN.md, а для каких лучше дать ссылку на код. Разбираю это на примере токенов и готовых компонентов.">
   <meta name="twitter:image" content="https://antoshkin.tech/img/gen/hero.jpg">
   <link rel="canonical" href="https://antoshkin.tech/design-md">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -30,22 +30,22 @@
     <h1 class="long">DESIGN.md в&nbsp;2026: как описать дизайн&#8209;систему для&nbsp;AI&#8209;агентов</h1>
     <div class="tags"><span class="tag">DESIGN.md</span><span class="tag">agent rules</span><span class="tag">DTCG</span></div>
   </header>
-  <div class="art-intro"><p>DESIGN.md помогает передать AI-агенту визуальные правила и решения дизайн-системы, но не заменяет код, токены и документацию. Полезный формат строится слоями, ссылается на источники правды и проверяется автоматическими тестами.</p><div class="art-meta"><span>21 августа 2026</span><i></i><span>7 мин</span></div></div>
-  <div class="prose"><div class="pcover "><div class="bg" style="background-image:url(/img/gen/design-md.jpg)"></div><span class="plogo">DESIGN.md в 2026</span></div><p><strong>Актуально на&nbsp;21&nbsp;августа 2026&nbsp;года.</strong> В&nbsp;апреле 2026 Google Labs опубликовала открытую спецификацию <code>DESIGN.md</code> для описания визуальной системы coding agents. Текущая версия CLI&nbsp;— 0.4.0 от&nbsp;27&nbsp;июля 2026, а&nbsp;сам формат всё ещё имеет статус <code>alpha</code>. Это формальная спецификация, но&nbsp;не&nbsp;W3C Standard и&nbsp;не&nbsp;универсально загружаемый файл инструкций.</p>
+  <div class="art-intro"><p>Какие правила стоит записать в DESIGN.md, а для каких лучше дать ссылку на код. Разбираю это на примере токенов и готовых компонентов.</p><div class="art-meta"><span>21 августа 2026</span><i></i><span>7 мин</span></div></div>
+  <div class="prose"><div class="pcover "><div class="bg" style="background-image:url(/img/gen/design-md.jpg)"></div><span class="plogo">DESIGN.md в 2026</span></div><p><strong>Актуально на&nbsp;21&nbsp;августа 2026&nbsp;года.</strong> В&nbsp;апреле 2026 Google Labs опубликовала открытую спецификацию <code>DESIGN.md</code> для описания визуальных правил проекта для агентов, которые пишут код. Текущая версия CLI&nbsp;— 0.4.0 от&nbsp;27&nbsp;июля 2026, а&nbsp;сам формат всё ещё имеет статус <code>alpha</code>. Это формальная спецификация, но&nbsp;не&nbsp;W3C Standard и&nbsp;не&nbsp;универсально загружаемый файл инструкций.</p>
 
 <h2>Проблема не&nbsp;в&nbsp;«памяти», а&nbsp;в&nbsp;источниках</h2>
 
-<p>Фраза «каждая AI-сессия начинается с&nbsp;нуля» уже неточна. Claude Code умеет загружать <code>CLAUDE.md</code> и&nbsp;вести auto memory; Cursor применяет project rules и&nbsp;<code>AGENTS.md</code>. Но память и&nbsp;инструкции остаются контекстом, а&nbsp;не&nbsp;enforced-конфигурацией.</p>
+<p>Фраза «каждая AI-сессия начинается с&nbsp;нуля» уже неточна. Claude Code умеет загружать <code>CLAUDE.md</code> и&nbsp;вести auto memory; Cursor применяет project rules и&nbsp;<code>AGENTS.md</code>. Но память и&nbsp;инструкции остаются контекстом, а&nbsp;не&nbsp;проверкой, которую нельзя пропустить.</p>
 
-<p>Главная проблема другая: агенту часто дают макет и&nbsp;репозиторий, но&nbsp;не&nbsp;объясняют, что является источником правды. Тогда он&nbsp;выбирает правдоподобный HEX, создаёт новый компонент вместо существующего или копирует значение из&nbsp;устаревшей документации.</p>
+<p>Главная проблема другая: агенту часто дают макет и&nbsp;репозиторий, но&nbsp;не&nbsp;объясняют, с каким файлом сверяться. Тогда он&nbsp;выбирает правдоподобный HEX, создаёт новый компонент вместо существующего или копирует значение из&nbsp;устаревшей документации.</p>
 
-<p>Задача agent-facing документации&nbsp;— не&nbsp;переписать всю дизайн-систему в&nbsp;Markdown, а&nbsp;дать короткую карту:</p>
+<p>Задача документации для агента&nbsp;— не&nbsp;переписать всю дизайн-систему в&nbsp;Markdown, а&nbsp;дать короткую карту:</p>
 
 <ul>
   <li>где лежат токены и&nbsp;как они собираются;</li>
   <li>какие компоненты разрешено использовать;</li>
   <li>где смотреть API, примеры и&nbsp;состояния;</li>
-  <li>что нельзя хардкодить;</li>
+  <li>какие значения нельзя задавать вручную;</li>
   <li>какие проверки подтверждают результат.</li>
 </ul>
 
