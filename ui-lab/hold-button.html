@@ -299,13 +299,28 @@ body{
     <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
   </button>
 </div>
+<script id="scene">
+(function () {
+  var id = new URLSearchParams(location.search).get('scene');
+  var S = {
+    send: { t: 'Hold to send', a: 'Hold to send', i: '<path d="M21 3 10.5 13.5"/><g class="lid"><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></g>' },
+    pay: { t: 'Hold to pay', a: 'Hold to pay', i: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><g class="lid"><path d="M3 10.5h18"/></g><path d="M7 15h3"/>' }
+  }[id];
+  if (!S) return;
+  document.querySelectorAll('.label').forEach(function (l) {
+    l.querySelector('svg').innerHTML = S.i;
+    l.childNodes.forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = '\n      ' + S.t + '\n    '; });
+  });
+  document.getElementById('hold').setAttribute('aria-label', S.a);
+})();
+</script>
 <script>
 // Tiny spring engine shared by every component.
 // Springs, sim-time timers (so slow-mo slows them too), one rAF loop, and token readers.
 window.Motion = (() => {
   // theme: shared by every page through localStorage, live-updated by the gallery
   const setTheme = t => { document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; };
-  try { setTheme(localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
+  try { setTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('ms-theme')); } catch { setTheme('dark'); }
   addEventListener('storage', e => { if (e.key === 'ms-theme') setTheme(e.newValue); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

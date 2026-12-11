@@ -203,7 +203,19 @@
     $('[data-like]').lastElementChild.textContent = '48';
   }
 
-  Kit.loop(reset, script);
+  const q = new URLSearchParams(location.search);
+  if (q.get('static') === '1') {
+    reset();
+    document.body.classList.remove('pre');
+    requestAnimationFrame(() => {
+      anchor(callouts[0], $('.agrid'), 'left');
+      callouts[0].classList.add('show');
+      anchor(callouts[1], $('#portfolio'), 'right');
+      callouts[1].classList.add('show');
+    });
+  } else {
+    Kit.loop(reset, script);
+  }
 })();
 </script>
 </body>

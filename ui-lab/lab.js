@@ -1,18 +1,21 @@
-/* UI Lab page: keeps the studies light and opens the study viewer.
-   - Each study is its own small page in an iframe. They mount when they come near the screen,
-     play by themselves while they are mostly visible (a few at a time, nearest the middle first),
-     and unmount again once they are far away.
-   - The viewer is one screen: the study large on the left, and on the right what it is, how to use it and its parameters (tuned live). */
+/* UI Lab page: a list of studies on the left, and on the right the chosen study:
+   - Examples: one to three live variants of the study, each tuned differently, side by side.
+   - Playground: one live copy with every setting as a slider, and a Play button that restarts it.
+   Every study is its own small page; a variant or a change of a setting only changes its address. */
 (function () {
   'use strict';
   var LANG = document.documentElement.lang === 'ru' ? 'ru' : 'en';
   var T = {
-    ru: { open: 'Открыть', close: 'Закрыть', what: 'Что это', how: 'Как пользоваться', set: 'Настройки', reset: 'Сбросить',
-          stiff: 'жёсткость', damp: 'затухание',
-          tip: 'Жёсткость задаёт скорость отклика, затухание: как долго пружина качается. После изменения пример перезапускается.' },
-    en: { open: 'Open', close: 'Close', what: 'What it is', how: 'How to use it', set: 'Settings', reset: 'Reset',
-          stiff: 'stiffness', damp: 'damping',
-          tip: 'Stiffness sets how fast it responds, damping sets how long it wobbles. The study restarts after a change.' }
+    ru: { prev: 'Предыдущий пример', next: 'Следующий пример', examples: 'Примеры', play: 'Playground', replay: 'Запустить', reset: 'Сбросить',
+          scene: 'Пример', feel: 'Отклик', feelHint: 'Одним движением меняет жёсткость и затухание всех пружин.',
+          feels: ['Мягко', 'Норма', 'Резко'], adv: 'Пружины по отдельности', stiff: 'Жёсткость', damp: 'Затухание',
+          none: 'У этого примера нет настроек, он играет сам. «Запустить» показывает его с начала.',
+          open: 'Открыть', link: 'Копировать ссылку', copied: 'Скопировано', copyCode: 'Скопировать код' },
+    en: { prev: 'Previous experiment', next: 'Next experiment', examples: 'Examples', play: 'Playground', replay: 'Play', reset: 'Reset',
+          scene: 'Example', feel: 'Feel', feelHint: 'Changes stiffness and damping of every spring at once.',
+          feels: ['Soft', 'Base', 'Snappy'], adv: 'Springs one by one', stiff: 'Stiffness', damp: 'Damping',
+          none: 'This one has no settings and plays by itself. Play shows it from the start.',
+          open: 'Open', link: 'Copy link', copied: 'Copied', copyCode: 'Copy code' }
   }[LANG];
 
   var sp = function (key, ru, en, def) { return { type: 'spring', key: key, label: { ru: ru, en: en }, def: def }; };
@@ -30,11 +33,6 @@
       en: { what: 'A pricing card. The monthly / yearly switch moves the highlight, the price rolls over and a bonus row opens below. The button shrinks to a circle with a spinner and comes back green.', how: 'Plays by itself. Click the switch or the button.' },
       settings: [sp('t.--spring-lead', 'Ведущий край подсветки', 'Leading edge of the highlight', [620, 36]), sp('t.--spring-trail', 'Отстающий край', 'Trailing edge', [190, 19]),
                  sp('t.--spring-pop', 'Всплеск галочки и плашки', 'Check and chip pop', [520, 16]), sp('t.--spring-soft', 'Раскрытие строки и кнопки', 'Row and button resize', [260, 24])]
-    },
-    'pull-cord': {
-      ru: { what: 'Торшер со шнуром. Если потянуть за бусину, шнур растягивается, а торшер качается. После щелчка свет включается кругом от лампочки и заливает комнату.', how: 'Потяните за бусину или просто нажмите на неё.' },
-      en: { what: 'A floor lamp with a pull cord. Pull the bead and the cord stretches while the lamp sways. After the click the light spreads from the bulb across the room.', how: 'Pull the bead, or just tap it.' },
-      settings: [nm('p.gravity', 'Тяжесть шнура', 'Cord weight', 2600, 800, 4000, 100), nm('p.click', 'Растяжение для щелчка', 'Stretch that clicks', 22, 8, 50, 1, 'px'), nm('p.max', 'Предел растяжения', 'Most it gives', 54, 30, 100, 1, 'px')]
     },
     'morph-tooltip': {
       ru: { what: 'Одна подсказка на всю панель. Она переезжает от иконки к иконке и меняет ширину под новую надпись.', how: 'Наведите курсор на иконки. Нажатие выбирает инструмент.' },
@@ -74,11 +72,6 @@
       settings: [sp('t.--dock-lead', 'Передний край', 'Leading edge', [640, 38]), sp('t.--dock-trail', 'Задний край', 'Trailing edge', [150, 16]), sp('t.--dock-open-w', 'Раскрытие: ширина', 'Opening: width', [340, 21]),
                  sp('t.--dock-open-h', 'Раскрытие: высота', 'Opening: height', [230, 21]), sp('t.--dock-close', 'Закрытие', 'Closing', [420, 30]), sp('t.--dock-pop', 'Всплеск иконки', 'Icon pop', [520, 16])]
     },
-    'parallax-ticket': {
-      ru: { what: 'Визитка из голографической фольги. Фольгу рисует шейдер: в покое она серебряная, под курсором переливается радугой. Карточка наклоняется за курсором, фольга и текст расходятся по глубине. Клик переворачивает её: спереди имя и роль, сзади коротко обо мне и местах работы.', how: 'Водите курсором. Нажмите, чтобы перевернуть.' },
-      en: { what: 'A business card in holographic foil. The foil is drawn by a shader: silver at rest, rainbow under the pointer. The card tilts toward the pointer and the foil and text move apart in depth. A click flips it: name and role on the front, a short note about me and where I have worked on the back.', how: 'Move the pointer. Click to flip.' },
-      settings: [nm('t.--ticket-tilt', 'Наклон', 'Tilt', 14, 0, 30, 1, '°'), nm('t.--ticket-depth', 'Глубина слоёв', 'Layer depth', 12, 0, 30, 1, 'px'), sp('t.--ticket-flip', 'Переворот', 'Flip', [170, 15]), sp('t.--ticket-heat', 'Разогрев фольги', 'Foil heat-up', [90, 15])]
-    },
     'glass-lens': {
       ru: { what: 'Лупа над листом. Внутри три копии листа с разным увеличением, поэтому края искривляются. Лупа немного отстаёт от курсора, а при нажатии увеличивает сильнее.', how: 'Водите курсором. Нажмите и держите для большего увеличения.' },
       en: { what: 'A magnifying lens over a sheet. Inside are three copies of the sheet at different zoom levels, so the edges bend. The lens trails the pointer slightly and zooms further when pressed.', how: 'Move the pointer. Press and hold to zoom in more.' },
@@ -88,21 +81,6 @@
       ru: { what: 'Список, который тянется вниз с сопротивлением. Из шапки вытягивается капля, за порогом она отрывается и становится спиннером. Потом сверху появляется новая строка.', how: 'Потяните список вниз. Клавиша R обновляет без жеста.' },
       en: { what: 'A list you pull down against resistance. A drop stretches out of the header, separates past the threshold and becomes the spinner. Then a new row appears at the top.', how: 'Pull the list down. The R key refreshes without the gesture.' },
       settings: [nm('t.--pull-threshold', 'Порог обновления', 'Refresh threshold', 88, 40, 150, 2, 'px'), sp('t.--pull-return', 'Возврат списка', 'List returning', [260, 18]), nm('t.--pull-hold-ms', 'Сколько крутится спиннер', 'How long it spins', 1300, 500, 3500, 100, 'ms')]
-    },
-    'word-roll': {
-      ru: { what: 'Последнее слово фразы уезжает вверх по буквам, а следующее въезжает снизу. Ширина под слово меняется на пружине.', how: 'Играет само. Клик или Enter переключает слово.' },
-      en: { what: 'The last word of a line rolls up letter by letter and the next one rolls in from below. The space for the word resizes on a spring.', how: 'Plays by itself. Click or Enter turns it now.' },
-      settings: [nm('p.hold', 'Пауза на слове', 'Pause on a word', 2.4, .8, 5, .1, 's'), sp('p.letter', 'Буквы', 'Letters', [420, 26]), sp('p.width', 'Ширина места', 'Slot width', [320, 30])]
-    },
-    'weight-wave': {
-      ru: { what: 'Толщина каждой буквы зависит от расстояния до курсора, поэтому по строке бежит волна жирности. Нужен вариативный шрифт с осью толщины.', how: 'Водите курсором вдоль строки.' },
-      en: { what: 'The weight of each letter depends on its distance from the pointer, so a wave of bold runs along the line. It needs a variable font with a weight axis.', how: 'Move the pointer along the line.' },
-      settings: [nm('p.light', 'Тонкое начертание', 'Light weight', 300, 100, 500, 10), nm('p.bold', 'Жирное начертание', 'Bold weight', 820, 500, 900, 10), nm('p.spread', 'Ширина волны', 'Width of the swell', .13, .05, .3, .01), sp('p.letter', 'Буквы', 'Letters', [260, 22]), sp('p.swell', 'Волна за курсором', 'Swell following', [150, 22])]
-    },
-    'goo-morph': {
-      ru: { what: 'Одно слово перетекает в другое. Обе версии размываются в разные стороны, пороговый фильтр склеивает их в одну форму. Когда слово стоит на месте, края у него чёткие.', how: 'Играет само. Клик по слову переключает его.' },
-      en: { what: 'One word turns into the next. Both versions blur in opposite directions and a threshold filter joins them into one shape. When the word is still, its edges are sharp.', how: 'Plays by itself. Click the word to melt now.' },
-      settings: [nm('p.melt', 'Длительность перетекания', 'Melt time', 1.05, .4, 2.5, .05, 's'), nm('p.hold', 'Пауза на слове', 'Pause on a word', 1.6, .5, 4, .1, 's'), nm('p.blur', 'Сила размытия', 'Blur strength', 8, 2, 16, 1, 'px')]
     },
     'scramble-text': {
       ru: { what: 'Буквы мерцают случайными символами и по очереди встают на место слева направо. Моноширинный шрифт не даёт строке прыгать.', how: 'Играет само. Наведите курсор на строку, чтобы расшифровать заново.' },
@@ -144,26 +122,6 @@
       en: { what: 'A search bar that opens into a command palette. The highlight moves between rows with a quick front edge and a lagging back edge. On close the palette shrinks back to the bar.', how: 'Click the bar or press ⌘K (Ctrl+K). Arrows move the highlight, Enter runs, Esc closes.' },
       settings: [sp('p.open', 'Раскрытие палитры', 'Palette opening', [300, 24]), sp('p.hl-lead', 'Передний край выделения', 'Leading edge of the highlight', [620, 36]), sp('p.hl-trail', 'Задний край', 'Trailing edge', [190, 19])]
     },
-    'otp-code': {
-      ru: { what: 'Шесть ячеек поверх одного настоящего поля ввода. Каждая цифра появляется с небольшим всплеском. Верный код красит ячейки в зелёный, неверный встряхивает ряд.', how: 'Играет само. Введите шесть цифр. Верный код в демо: 482916.' },
-      en: { what: 'Six boxes over a single real input. Each digit lands with a small pop. A correct code turns the boxes green, a wrong one shakes the row.', how: 'Plays by itself. Type six digits. The demo\u2019s correct code is 482916.' },
-      settings: [sp('p.pop', 'Всплеск цифры', 'Digit pop', [520, 15]), sp('p.shake', 'Встряска при ошибке', 'Error shake', [900, 14])]
-    },
-    'segmented-control': {
-      ru: { what: 'Один бегунок под четырьмя сегментами. У него два края на разных пружинах: передний спешит, задний отстаёт, поэтому бегунок растягивается и садится. Число над подписью досчитывает до нового значения.', how: 'Нажмите на сегмент или двигайтесь стрелками.' },
-      en: { what: 'One thumb under four segments. Its two edges run on different springs, the front one fast and the back one slow, so the thumb stretches and settles. The number counts up to the new value.', how: 'Click a segment or use the arrow keys.' },
-      settings: [sp('p.lead', 'Ведущий край', 'Leading edge', [620, 36]), sp('p.trail', 'Задний край', 'Trailing edge', [190, 19]), sp('p.count', 'Счётчик', 'Counter', [150, 20])]
-    },
-    'step-progress': {
-      ru: { what: 'Четыре шага на линии. Линия заполняется на пружине, пройденные шаги получают галочку, текущий немного увеличивается. На последнем шаге «Далее» превращается в «Сначала».', how: 'Играет само. Жмите «Далее» и «Назад» или переходите по кружкам.' },
-      en: { what: 'Four steps on a line. The line fills on a spring, completed steps get a check and the current one swells slightly. On the last step Next becomes Start over.', how: 'Plays by itself. Use Next and Back or jump with the circles.' },
-      settings: [sp('p.line', 'Заполнение линии', 'Line fill', [210, 24]), sp('p.pop', 'Всплеск галочки', 'Check pop', [520, 15])]
-    },
-    'stat-card': {
-      ru: { what: 'Карточка с суммой, изменением и графиком. При смене периода двенадцать точек линии идут к новой высоте, каждая на своей пружине, а число досчитывает до нового значения.', how: 'Играет само. Переключайте период и ведите курсором по графику.' },
-      en: { what: 'A card with a total, a change badge and a chart. When the range changes, the twelve points of the line move to their new heights, each on its own spring, and the number counts to its new value.', how: 'Plays by itself. Switch the range and move across the chart.' },
-      settings: [sp('p.ripple', 'Движение точек', 'Point motion', [210, 17]), sp('p.count', 'Счётчик', 'Counter', [160, 20])]
-    },
     'zip-confirm': {
       ru: { what: 'Подтверждение застёжкой-молнией. Зубцы за бегунком сцеплены, впереди раскрыты, и каждый на своей пружине, поэтому смыкаются волной. Дотянули до конца, и заказ оформлен. Отпустили раньше, и молния расстёгивается.', how: 'Играет само. Потяните бегунок вправо. С клавиатуры: стрелки, Home и End.' },
       en: { what: 'A confirmation built as a zipper. The teeth behind the tab are closed and those ahead are open, each on its own spring, so they close in a wave. Zip it all the way and the order goes through. Let go early and it opens again.', how: 'Plays by itself. Drag the tab to the right. Keys: arrows, Home and End.' },
@@ -173,11 +131,6 @@
       ru: { what: 'Стакан, где поверхность воды это ряд связанных пружин. Когда наливаете, середина прогибается, и волны бегут к стенкам и обратно. Уровень двигается вверх и вниз, а в стороны его можно расплескать. Отпустили, и он встаёт на ближайшие 250 мл.', how: 'Играет само. Нажмите «+ 250 мл» или потяните воду. Стрелки тоже работают.' },
       en: { what: 'A glass where the water surface is a row of connected springs. Pouring pushes the middle down and waves run to the walls and back. Drag up and down to set the level, sideways to slosh it. Let go and it settles on the nearest 250 ml.', how: 'Plays by itself. Press + 250 ml or drag the water. The arrow keys work too.' },
       settings: [sp('p.level', 'Уровень воды', 'Water level', [120, 15]), sp('p.sway', 'Качание у стенок', 'Sway at the walls', [38, 2.1]), nm('p.spread', 'Скорость волны', 'Wave speed', 1400, 400, 3000, 50)]
-    },
-    'detent-dial': {
-      ru: { what: 'Ручка с одиннадцатью щелчками на 270 градусах. Она идёт за пальцем, но её тянет к ближайшему делению, поэтому щелчок чувствуется. На каждом делении риска вырастает, ручку слегка толкает, число прокручивается.', how: 'Играет само. Крутите ручку по кругу. Стрелки, PageUp, PageDown, Home и End тоже работают.' },
-      en: { what: 'A knob with eleven notches over 270 degrees. It follows your finger but is pulled toward the nearest notch, so the click is noticeable. At each notch the tick swells, the knob gets a small nudge and the number rolls.', how: 'Plays by itself. Turn the knob around its centre. Arrows, PageUp, PageDown, Home and End work too.' },
-      settings: [sp('p.knob', 'Поворот ручки', 'Knob turning', [520, 30])]
     },
     'ripple-field': {
       ru: { what: 'Сетка точек на простой модели волн: каждая точка стремится к среднему своих соседей, поэтому касание запускает кольцо, а кольца пересекаются и затухают. Точки меняют размер, цвет и наклон, и поле похоже на воду сверху.', how: 'Играет само. Коснитесь поля или проведите по нему пальцем.' },
@@ -194,30 +147,15 @@
       en: { what: 'A weight ruler with a tick every 100 grams. While you drag, the tape follows your finger. Throw it and it keeps its speed, slows down smoothly and stops exactly on a tenth. Ticks are larger near the needle and smaller toward the edges. Past the end of the scale the tape stretches and comes back.', how: 'Plays by itself. Flick the tape sideways. Arrows move it by 0.1, Shift by a whole kilo, PageUp and PageDown by five.' },
       settings: [sp('p.settle', 'Остановка ленты', 'Tape settling', [120, 22]), nm('p.gap', 'Шаг рисок', 'Tick spacing', 10, 6, 18, 1, 'px'), nm('p.fisheye', 'Рост у стрелки', 'Growth near the needle', .55, 0, 1.2, .05)]
     },
-    'metronome-slide': {
-      ru: { what: 'Регулятор темпа в виде маятника. Он качается в том темпе, который показывает. Грузик выше, и темп медленнее, ниже, и быстрее, как у метронома. В конце хода загорается лампа с этой стороны. Грузик сидит на пружине, число идёт за ним.', how: 'Играет само. Двигайте грузик по стержню. Стрелки меняют темп, с Shift сразу на десять.' },
-      en: { what: 'A tempo control shaped like a pendulum. It swings at the tempo it shows. A higher weight means a slower beat and a lower one a faster beat, as on a metronome. At the end of each swing the lamp on that side lights up. The weight sits on a spring and the number follows it.', how: 'Plays by itself. Slide the weight along the rod. Arrow keys change the tempo, Shift makes it ten at a time.' },
-      settings: [sp('p.weight', 'Грузик', 'Weight', [220, 22]), nm('p.swing', 'Размах', 'Swing', 24, 8, 40, 1, '°'), nm('p.slow', 'Самый медленный', 'Slowest tempo', 40, 30, 80, 1), nm('p.fast', 'Самый быстрый', 'Fastest tempo', 208, 120, 240, 1)]
-    },
     'sign-pad': {
       ru: { what: 'Кнопка раскрывается в поле для подписи, а потом складывается в зелёную плашку с маленькой копией того, что вы нарисовали. Линия сглаживается и становится тоньше, если рука идёт быстрее. Пустую подпись отправить нельзя, карточка качнётся.', how: 'Играет само. Нажмите «Start signing», распишитесь и нажмите «Finish signing». Кнопка с карандашом возвращает к подписи, стрелка сверху очищает поле.' },
       en: { what: 'The button opens into a signing area, then folds into a green pill with a small copy of what you drew. The line is smoothed and gets thinner when your hand moves faster. An empty signature cannot be sent, the card shakes instead.', how: 'Plays by itself. Press Start signing, sign, then Finish signing. The pencil button takes you back, the arrow at the top clears the pad.' },
       settings: [sp('p.box', 'Раскрытие карточки', 'Card opening', [260, 24]), nm('p.ink', 'Толщина линии', 'Line weight', 3.2, 1.5, 6, .1, 'px')]
     },
-    'voice-memo': {
-      ru: { what: 'Диктофон, у которого лента едет под красной головкой. Через каждые несколько пикселей записанного времени на ленте появляется столбик. Свежий столбик красный и по мере отъезда белеет. Пауза останавливает ленту, таймер при этом медленно мигает. Голос синтетический: слоги случайной длины и паузы между ними. Кнопка «Record» при старте делится на «Стоп» и «Паузу», после сохранения снова склеивается.', how: 'Играет само. Нажмите «Record», потом паузу или квадрат, чтобы сохранить.' },
-      en: { what: 'A voice recorder where the tape runs under a red playhead. A bar is added to the tape every few pixels of recorded time. A new bar starts red and fades to white as it moves away. Pause stops the tape while the timer pulses slowly. The voice is synthetic: syllables of random length with short gaps. The Record button splits into Stop and Pause on start and joins back after saving.', how: 'Plays by itself. Press Record, then pause, or the square to save.' },
-      settings: [nm('p.speed', 'Скорость ленты', 'Tape speed', 42, 20, 80, 1, 'px/s'), sp('p.split', 'Деление кнопки', 'Button split', [320, 24])]
-    },
     'fm-tuner': {
       ru: { what: 'Карманное радио с маленьким слушателем. Шкалу можно бросить: она докатится и встанет на станцию, если та рядом, или на ближайшую десятую. Чем ближе стрелка к станции, тем сильнее сигнал. Без станции на экране шум, а человечек оглядывается. Поймали станцию, и он кивает в её темп, из наушников летят ноты. Рисунок 16×16 пикселей перерисовывается каждый кадр.', how: 'Играет само. Тяните шкалу, или жмите кнопки по краям, чтобы прыгнуть к соседней станции. Стрелки двигают на 0,1, PageUp и PageDown прыгают по станциям.' },
       en: { what: 'A pocket radio with a small listener. You can flick the scale: it coasts and stops on a station if one is near, or on the nearest tenth. The closer the needle is to a station, the stronger the signal. Without a station the screen shows static and the character looks around. Tune one in and he nods to its tempo while notes float from his headphones. The 16 by 16 pixel drawing is redrawn every frame.', how: 'Plays by itself. Drag the scale, or use the side buttons to jump to the next station. Arrows move by 0.1, PageUp and PageDown jump between stations.' },
       settings: [sp('p.settle', 'Остановка шкалы', 'Scale settling', [120, 22]), sp('p.sweep', 'Переход между станциями', 'Station sweep', [70, 16]), nm('p.gap', 'Шаг рисок', 'Tick spacing', 9, 6, 16, 1, 'px')]
-    },
-    'goo-split': {
-      ru: { what: 'Панель и пузырь это две обычные фигуры под одним фильтром: их размывают вместе и обрезают по прозрачности. Пока они рядом, размытия складываются, и получается одна форма с перешейком. Включили, и пузырь вытягивается из конца панели, перешеек тонеет и рвётся, панель сдвигается, чтобы пара осталась по центру. Выключили, и пузырь втягивается обратно.', how: 'Играет само. Нажимайте «On» и «Off». Кнопки на панели тоже нажимаются.' },
-      en: { what: 'The toolbar and the bubble are two plain shapes under one filter: they are blurred together and cut by alpha. While they are close the blurs add up and read as one shape with a neck. Switch it on and the bubble pulls out of the end of the toolbar, the neck thins and breaks, and the toolbar shifts so the pair stays centred. Switch it off and the bubble is drawn back in.', how: 'Plays by itself. Press On and Off. The toolbar buttons press too.' },
-      settings: [sp('p.split', 'Отрыв пузыря', 'Bubble split', [150, 13]), sp('p.slide', 'Сдвиг панели', 'Toolbar slide', [170, 20])]
     },
     'shape-filters': {
       ru: { what: 'Кнопки, у которых форма показывает состояние. Без нажатия кнопка круглая. Зажали, и углы стягиваются в скруглённый квадрат. Выбрали, и она остаётся квадратной, но мягче, поэтому выбор виден даже без цвета. Углами управляет отдельная пружина с небольшим перелётом. Кнопка Filter работает так же: пилюля, пока ничего не выбрано, и скруглённый прямоугольник, когда выбрано. Счётчик на ней ставится по текущему радиусу угла.', how: 'Играет само. Зажимайте и отпускайте кружки, затем нажмите Filter.' },
@@ -259,221 +197,325 @@
   // ---------------------------------------------------------------- helpers
   var V = (function () { var c = document.currentScript, m = c && c.src.match(/[?&]v=(\d+)/); return m ? m[1] : ''; })();
   var withV = function (u) { return V ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + V : u; };
-  var cells = [].slice.call(document.querySelectorAll('.lab-cell'));
-  var slugOf = function (cell) { return cell.querySelector('iframe').dataset.base.split('/').pop().replace('.html', ''); };
   var el = function (tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-  var modal = null;
 
-  // ---------------------------------------------------------------- mounting and playing
-  var MAX = innerWidth > 1100 ? 6 : 4;       // how many studies may play at once
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ratios = new Map(), hovered = null, queued = false;
+  var app = document.querySelector('.lab-app');
+  if (!app) return;
+  var listEl = app.querySelector('.lab-rail');
+  var view = app.querySelector('.lab-view');
+  var items = [].slice.call(listEl.querySelectorAll('.lab-item'));
+  var languageLink = document.querySelector('.lab-language');
+  var dock = el('button', 'lab-dock');
+  dock.type = 'button'; dock.setAttribute('aria-expanded', 'false'); dock.setAttribute('aria-controls', 'lab-rail');
+  listEl.id = 'lab-rail';
+  var dockIco = el('span', 'lab-ico'); var dockT = el('span', 'lab-dock-t');
+  dock.append(dockIco, dockT);
+  dock.insertAdjacentHTML('beforeend', '<svg class="lab-dock-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 15L12 9L5 15"/></svg>');
+  var scrim = el('div', 'lab-scrim');
+  document.body.append(scrim, dock);
+  var sheet = function (on) {
+    document.body.classList.toggle('lab-open', on);
+    dock.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { var cur = listEl.querySelector('.is-on'); if (cur) listEl.scrollTop = Math.max(0, cur.offsetTop - listEl.clientHeight / 2 + 20); }
+  };
+  dock.addEventListener('click', function () { sheet(!document.body.classList.contains('lab-open')); });
+  scrim.addEventListener('click', function () { sheet(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', function () { sheet(false); });
+  var ICON = {
+    prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 18L4 12L10 6"/></svg>',
+    next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg>',
+    open: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path stroke-linejoin="round" d="M13 11L22 2M22 7.34375V2H16.6562"/><path d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2"/></svg>',
+    copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z"/><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12.9L10.1429 16.5L18 7.5"/></svg>',
+    hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.20525 10.3494L8.19077 13.6919M8.20525 10.3494C8.20925 9.42643 7.36179 8.68193 6.31241 8.68653C5.26302 8.69114 4.40908 9.44311 4.40508 10.3661L4.38336 15.3798C4.36736 19.0718 7.75718 22.0498 11.9547 22.0313C16.1523 22.0129 19.568 19.005 19.584 15.3131L19.6166 7.79253C19.6206 6.86953 18.7732 6.12503 17.7238 6.12964C16.6744 6.13425 15.8204 6.88622 15.8164 7.80921M12.0054 10.3327L12.0271 5.31905C12.0311 4.39606 11.1837 3.65156 10.1343 3.65616C9.08491 3.66077 8.23097 4.41274 8.22697 5.33573L8.20525 10.3494M15.802 11.1517L15.8164 7.80921L15.8345 3.63114C15.8385 2.70815 14.9911 1.96365 13.9417 1.96825C12.8923 1.97286 12.0384 2.72483 12.0344 3.64782L12.0271 5.31905"/></svg>'
+  };
 
-  function frameOf(cell) { return cell.querySelector('iframe'); }
-  function post(cell, msg) { try { frameOf(cell).contentWindow.postMessage(msg, '*'); } catch (e) {} }
-  // Studies start one after another, 120 ms apart, so a fast scroll does not boot six pages in the same frame.
-  var queue = [], draining = false;
-  function drain() {
-    var cell = queue.shift();
-    if (!cell) { draining = false; return; }
-    var f = frameOf(cell);
-    if (f.dataset.mounted === '1' && f.dataset.pending === '1') {
-      f.dataset.pending = '';
-      f.src = withV(f.dataset.base + '?still=1');
-    }
-    setTimeout(drain, queue.length ? 120 : 0);
-  }
-  function mount(cell) {
-    var f = frameOf(cell);
-    if (f.dataset.mounted === '1') return;
-    f.dataset.mounted = '1'; f.dataset.booted = ''; f.dataset.pending = '1';
-    queue.push(cell);
-    if (!draining) { draining = true; drain(); }
-  }
-  function unmount(cell) {
-    var f = frameOf(cell);
-    if (f.dataset.mounted !== '1') return;
-    f.dataset.mounted = ''; f.dataset.booted = ''; f.dataset.pending = ''; cell._on = false;
-    var i = queue.indexOf(cell); if (i > -1) queue.splice(i, 1);
-    f.src = 'about:blank';
-  }
-  function apply() {
-    queued = false;
-    var mid = innerHeight / 2;
-    var want = [];
-    if (!modal && !document.hidden) {
-      want = cells.filter(function (c) { return c === hovered || (!reduce && (ratios.get(c) || 0) >= 0.5); });
-      want.sort(function (a, b) {
-        if (a === hovered) return -1;
-        if (b === hovered) return 1;
-        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-        return Math.abs(ra.top + ra.height / 2 - mid) - Math.abs(rb.top + rb.height / 2 - mid);
-      });
-      want = want.slice(0, MAX);
-    }
-    cells.forEach(function (c) {
-      var f = frameOf(c), on = want.indexOf(c) > -1;
-      if (f.dataset.booted !== '1' || c._on === on) return;
-      c._on = on;
-      post(c, on ? 'lab:play' : 'lab:stop');
+  // ---------------------------------------------------------------- examples
+  // Most studies are one scene. A few have real alternatives: another label, colour or icon, set by ?scene=.
+  var SCENES = {
+    'hold-button': [
+      { n: ['Удаление', 'Delete'] },
+      { id: 'send', n: ['Отправка', 'Send'], q: { 't.--red': '#8fb6ff' } },
+      { id: 'pay', n: ['Оплата', 'Pay'], q: { 't.--red': '#bfe8a8' } }
+    ],
+    'like-burst': [
+      { n: ['Звезда', 'Star'] },
+      { id: 'heart', n: ['Сердце', 'Heart'], q: { 't.--yellow': '#f2708a' } }
+    ],
+    'magnetic-button': [
+      { n: ['Заливка', 'Solid'] },
+      { id: 'ghost', n: ['Контур', 'Outline'] },
+      { id: 'blue', n: ['Цвет', 'Color'] }
+    ]
+  };
+  var DARK_ONLY = { 'distortion-wave': 1, 'thinking-orbs': 1, 'image-fx': 1 };
+  var NAME = function (o) { return o.n[LANG === 'ru' ? 0 : 1]; };
+
+  // ---------------------------------------------------------------- the view, built once
+  var arrows = el('div', 'lv-arrows');
+  var prevB = el('button', 'lv-arrow', ICON.prev); prevB.type = 'button'; prevB.setAttribute('aria-label', T.prev);
+  var nextB = el('button', 'lv-arrow', ICON.next); nextB.type = 'button'; nextB.setAttribute('aria-label', T.next);
+  arrows.append(prevB, nextB);
+
+  var head = el('header', 'lv-head');
+  var iconBox = el('span', 'lv-icon');
+  var h = el('h1', 'lv-title'); h.id = 'lv-title'; h.setAttribute('aria-live', 'polite');
+  var lead = el('p', 'lv-sub');
+  head.append(iconBox, h, lead);
+
+  var row = el('div', 'lv-row');
+  var how = el('p', 'lv-how');
+  how.appendChild(el('span', 'lv-how-i', ICON.hand)); var howText = el('span', 'lv-how-t'); how.appendChild(howText);
+  var actions = el('div', 'lv-actions');
+  var linkB = el('button', 'lv-btn'); linkB.type = 'button'; linkB.innerHTML = ICON.copy + '<span>' + T.link + '</span>';
+  actions.append(linkB);
+  row.append(how, actions);
+
+  var examples = el('div', 'lv-examples');
+  var pgHead = el('p', 'lv-label', T.play);
+  var pg = el('div', 'pg');
+  var pgStage = el('div', 'pg-stage');
+  var frame = document.createElement('iframe'); frame.setAttribute('aria-label', '');
+  var playB = el('button', 'pg-play', T.replay); playB.type = 'button';
+  pgStage.append(frame, playB);
+  var panel = el('div', 'pg-controls');
+  var controls = el('div', 'pg-fields');
+  var reset = el('button', 'pg-tab pg-reset', T.reset); reset.type = 'button'; reset.hidden = true;
+  var none = el('p', 'pg-none', T.none);
+  panel.append(controls, reset, none);
+  pg.append(pgStage, panel);
+  var snip = el('div', 'lv-code');
+  var code = el('code', 'lv-code-t');
+  var copyB = el('button', 'lv-code-copy', ICON.copy); copyB.type = 'button'; copyB.setAttribute('aria-label', T.copyCode);
+  snip.append(code, copyB);
+  view.append(arrows, head, row, examples, pgHead, pg, snip);
+
+  var flash = function (btn, html, back) {
+    btn.innerHTML = html; clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.innerHTML = back; }, 1400);
+  };
+  var toClipboard = function (text, done) {
+    var ok = function () { done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () {});
+    else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  };
+  linkB.addEventListener('click', function () {
+    toClipboard(location.origin + location.pathname + '#' + current, function () {
+      flash(linkB, ICON.check + '<span>' + T.copied + '</span>', ICON.copy + '<span>' + T.link + '</span>');
     });
-  }
-  function later() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
-
-  var near = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var c = e.target.closest('.lab-cell'); if (e.isIntersecting) mount(c); });
-  }, { rootMargin: '50% 0px' });
-  var far = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var c = e.target.closest('.lab-cell'); if (!e.isIntersecting) unmount(c); });
-  }, { rootMargin: '70% 0px' });
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { ratios.set(e.target.closest('.lab-cell'), e.isIntersecting ? e.intersectionRatio : 0); });
-    later();
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-
-  cells.forEach(function (cell) {
-    var f = frameOf(cell);
-    f.dataset.base = f.getAttribute('src').split('?')[0];
-    f.dataset.mounted = f.getAttribute('src') !== 'about:blank' ? '1' : '';
-    var stage = cell.querySelector('.lab-stage');
-    near.observe(stage); far.observe(stage); seen.observe(stage);
-    f.addEventListener('load', function () {
-      if (f.getAttribute('src') === 'about:blank') return;
-      f.dataset.booted = '1'; cell._on = false; later();
-    });
-    cell.addEventListener('pointerenter', function () { hovered = cell; later(); });
-    cell.addEventListener('pointerleave', function () { if (hovered === cell) hovered = null; later(); });
-    var open = function (e) { e.preventDefault(); openModal(cell); };
-    var b = cell.querySelector('.lab-open'); if (b) b.addEventListener('click', open);
-    var n = cell.querySelector('.lab-name'); if (n) n.addEventListener('click', open);
   });
-  addEventListener('scroll', later, { passive: true });
-  document.addEventListener('visibilitychange', later);
+  copyB.addEventListener('click', function () {
+    toClipboard(code.textContent, function () { flash(copyB, ICON.check, ICON.copy); });
+  });
 
-  // ---------------------------------------------------------------- the viewer
-  var lastFocus = null;
-  var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-
-  function openModal(cell) {
-    if (modal) return;
-    var slug = slugOf(cell), info = INFO[slug];
-    if (!info) return;
-    lastFocus = document.activeElement;
-    var title = (LANG === 'ru' ? 'Эксперимент ' : 'Experiment ') + (cell.querySelector('.lab-name') ? cell.querySelector('.lab-name').textContent : slug);
-    var values = {};                         // key -> current value (number, or [k, c] for springs)
-    info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
-
-    var root = el('div', 'lab-modal');
-    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'lm-title');
-
-    // left: the study, as large as the screen allows, centered by the study itself
-    var stage = el('div', 'lm-stage');
-    var frame = document.createElement('iframe'); frame.title = title;
-    stage.appendChild(frame);
-
-    // right: everything about it
-    var panel = el('aside', 'lm-panel');
-    var head = el('header', 'lm-head');
-    var h = el('h2'); h.id = 'lm-title'; h.textContent = title;
-    var close = el('button', 'lm-close', ICON_X); close.type = 'button'; close.setAttribute('aria-label', T.close);
-    head.appendChild(h); head.appendChild(close);
-
-    var body = el('div', 'lm-body');
-    var what = el('section', 'lm-sec'); what.appendChild(el('h3', '', T.what)); what.appendChild(el('p', '', info[LANG].what));
-    var how = el('section', 'lm-sec'); how.appendChild(el('h3', '', T.how)); how.appendChild(el('p', '', info[LANG].how));
-    var set = el('section', 'lm-sec lm-set');
-    var sh = el('div', 'lm-set-head'); sh.appendChild(el('h3', '', T.set));
-    var reset = el('button', 'lm-reset', T.reset); reset.type = 'button'; reset.hidden = true; sh.appendChild(reset);
-    set.appendChild(sh); set.appendChild(el('p', 'lm-tip', T.tip));
-    var list = el('div', 'lm-controls'); set.appendChild(list);
-    body.appendChild(what); body.appendChild(how); body.appendChild(set);
-    panel.appendChild(head); panel.appendChild(body);
-
-    root.appendChild(stage); root.appendChild(panel);
-
-    // the study was drawn for a card-sized box: grow it to fill the stage, never below 1:1
-    function fit() {
-      var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-      var s = Math.max(1, Math.min(1.6, w / 520, h / 480));
-      frame.style.width = (w / s) + 'px'; frame.style.height = (h / s) + 'px';
-      frame.style.transform = s === 1 ? '' : 'scale(' + s + ')';
-    }
-    var ro = new ResizeObserver(fit);
-
-    var timer = null;
-    function url() {
-      var q = new URLSearchParams();
-      info.settings.forEach(function (s) {
-        var v = values[s.key], d = s.def, same = s.type === 'spring' ? (v[0] === d[0] && v[1] === d[1]) : v === d;
-        if (!same) q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v));
-      });
-      var str = q.toString();
-      reset.hidden = !str;
-      return withV('/ui-lab/' + slug + '.html' + (str ? '?' + str : ''));
-    }
-    function reload() { frame.src = url(); }
-    function later2() { clearTimeout(timer); timer = setTimeout(reload, 280); }
-
-    var inputs = [];
-    info.settings.forEach(function (s) {
-      var row = el('section', 'lm-row');
-      var t = el('h4'); t.textContent = s.label[LANG]; row.appendChild(t);
-      function slider(label, min, max, step, get, put) {
-        var wrap = el('label', 'lm-s');
-        var cap = el('span', 'lm-cap'); cap.textContent = label;
-        var out = el('output', 'lm-out');
-        var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
-        r.setAttribute('aria-label', label ? s.label[LANG] + ', ' + label : s.label[LANG]);
-        var sync = function () { r.value = get(); out.textContent = get() + (s.unit ? ' ' + s.unit : ''); r.style.setProperty('--fill', ((get() - min) / (max - min) * 100) + '%'); };
-        r.addEventListener('input', function () { put(+r.value); sync(); later2(); });
-        wrap.appendChild(cap); wrap.appendChild(out); wrap.appendChild(r); row.appendChild(wrap);
-        sync(); inputs.push(sync);
-      }
-      if (s.type === 'spring') {
-        slider(T.stiff, 40, 1200, 10, function () { return values[s.key][0]; }, function (v) { values[s.key][0] = v; });
-        slider(T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
-      } else {
-        slider('', s.min, s.max, s.step, function () { return values[s.key]; }, function (v) { values[s.key] = v; });
-        row.classList.add('lm-row-one');
-      }
-      list.appendChild(row);
+  // ---------------------------------------------------------------- theme: the stages follow the site
+  var siteTheme = function () {
+    var t = document.documentElement.dataset.theme;
+    return t === 'light' || t === 'dark' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  };
+  var themeFor = function () { return DARK_ONLY[current] ? 'dark' : siteTheme(); };
+  function applyTheme() {
+    var t = themeFor();
+    view.dataset.stage = t;
+    [].slice.call(view.querySelectorAll('iframe')).forEach(function (f) {
+      try { f.contentWindow.postMessage({ type: 'motion:theme', theme: t }, '*'); } catch (e) {}
     });
-    reset.addEventListener('click', function () {
-      info.settings.forEach(function (s) { values[s.key] = s.def.slice ? s.def.slice() : s.def; });
-      inputs.forEach(function (f) { f(); });
-      clearTimeout(timer); reload();
-    });
-
-    function shut() {
-      clearTimeout(timer); ro.disconnect();
-      document.removeEventListener('keydown', onKey, true);
-      document.documentElement.classList.remove('lab-modal-open');
-      root.remove(); modal = null;
-      later();
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    }
-    function onKey(e) {
-      if (e.key === 'Escape') { e.preventDefault(); shut(); return; }
-      if (e.key !== 'Tab') return;
-      var f = [].slice.call(root.querySelectorAll('button:not([hidden]), a[href], input')).filter(function (n) { return n.offsetParent !== null; });
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    close.addEventListener('click', shut);
-    document.addEventListener('keydown', onKey, true);
-    // once you click inside the study the keyboard focus lives in the iframe: pass Escape up
-    frame.addEventListener('load', function () {
-      try { frame.contentWindow.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); shut(); } }); } catch (err) {}
-    });
-
-    modal = root;
-    document.documentElement.classList.add('lab-modal-open');
-    document.body.appendChild(root);
-    ro.observe(stage);
-    reload();
-    apply();                       // the cards behind go quiet
-    close.focus({ preventScroll: true });
   }
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+  // ---------------------------------------------------------------- values and addresses
+  var current = null, info = null, values = {}, scene = 0, inputs = [], timer = null, chips = [];
+  var copy = function (d) { return d.slice ? d.slice() : d; };
+  var same = function (s, v) { return s.type === 'spring' ? (v[0] === s.def[0] && v[1] === s.def[1]) : v === s.def; };
+  var round = function (n) { return Math.round(n * 1000) / 1000; };
+  var feelOf = function (d, mode) {
+    if (mode === 0) return [Math.round(d[0] * .55 / 5) * 5, Math.max(4, round(d[1] * .75))];
+    if (mode === 2) return [Math.round(d[0] * 1.7 / 5) * 5, round(d[1] * 1.3)];
+    return d.slice();
+  };
+  var scenes = function () { return SCENES[current] || [{ n: ['Основной', 'Default'] }]; };
+
+  function address(vals, sc) {
+    var q = new URLSearchParams(), changed = false;
+    info.settings.forEach(function (s) {
+      var v = vals[s.key];
+      if (!same(s, v)) { changed = true; q.set(s.key, s.type === 'spring' ? v[0] + ' ' + v[1] : String(v)); }
+    });
+    if (sc.id) q.set('scene', sc.id);
+    if (sc.q) Object.keys(sc.q).forEach(function (k) { q.set(k, sc.q[k]); });
+    q.set('theme', themeFor());
+    return { url: withV('/ui-lab/' + current + '.html?' + q.toString()), changed: changed };
+  }
+  function defaults() { var o = {}; info.settings.forEach(function (s) { o[s.key] = copy(s.def); }); return o; }
+
+  function buildExamples() {
+    examples.textContent = '';
+    var list = scenes();
+    var multi = list.length > 1;
+    examples.hidden = !multi;
+    if (!multi) return;
+    examples.dataset.n = list.length;
+    list.forEach(function (sc) {
+      var box = el('div', 'lv-card');
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.setAttribute('aria-label', h.textContent + ', ' + NAME(sc));
+      f.src = address(defaults(), sc).url;
+      box.appendChild(f);
+      examples.appendChild(box);
+    });
+  }
+
+  // ---------------------------------------------------------------- playground
+  function reload() {
+    var a = address(values, scenes()[scene]);
+    reset.hidden = !a.changed && scene === 0;
+    frame.src = a.url;
+    var u = new URL(a.url, location.origin);
+    u.searchParams.delete('v'); u.searchParams.delete('theme');
+    code.textContent = '<iframe src="' + u.href + '" width="480" height="360" loading="lazy" style="border:0;border-radius:16px"></iframe>';
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(reload, 280); }
+
+  function chipGroup(label, names, get, put, hint) {
+    var field = el('div', 'pg-field');
+    var t = el('span', 'pg-label'); t.textContent = label; field.appendChild(t);
+    var row = el('div', 'pg-tabs'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', label);
+    var btns = names.map(function (name, k) {
+      var b = el('button', 'pg-tab'); b.type = 'button'; b.textContent = name; b.setAttribute('role', 'radio');
+      b.addEventListener('click', function () { put(k); sync(); });
+      row.appendChild(b); return b;
+    });
+    function sync() { var on = get(); btns.forEach(function (b, k) { b.classList.toggle('is-active', k === on); b.setAttribute('aria-checked', k === on ? 'true' : 'false'); }); }
+    field.appendChild(row);
+    if (hint) { var p = el('p', 'pg-hint'); p.textContent = hint; field.appendChild(p); }
+    sync(); inputs.push(sync);
+    controls.appendChild(field);
+  }
+
+  function slider(host, s, label, min, max, step, get, put) {
+    var wrap = el('label', 'pg-vs');
+    var r = document.createElement('input'); r.type = 'range'; r.min = min; r.max = max; r.step = step;
+    var l = el('span', 'pg-vs-l'); l.textContent = label;
+    var o = el('output', 'pg-vs-v');
+    r.setAttribute('aria-label', s.label[LANG] + (s.type === 'spring' ? ', ' + label : ''));
+    var sync = function () {
+      var v = get(); r.value = v;
+      o.textContent = v + (s.unit ? ' ' + s.unit : '');
+      wrap.style.setProperty('--fill', ((v - min) / (max - min) * 100) + '%');
+    };
+    r.addEventListener('input', function () { put(+r.value); sync(); inputs.forEach(function (f) { if (f !== sync) f(); }); later(); });
+    wrap.append(r, l, o); host.appendChild(wrap);
+    sync(); inputs.push(sync);
+  }
+
+  function buildControls() {
+    controls.textContent = ''; inputs = [];
+    var springs = info.settings.filter(function (s) { return s.type === 'spring'; });
+    var nums = info.settings.filter(function (s) { return s.type !== 'spring'; });
+    var list = scenes();
+    if (list.length > 1) {
+      chipGroup(T.scene, list.map(NAME), function () { return scene; }, function (k) { scene = k; reload(); });
+    }
+    if (springs.length) {
+      chipGroup(T.feel, T.feels, function () {
+        for (var m = 0; m < 3; m++) {
+          if (springs.every(function (s) { var f = feelOf(s.def, m), v = values[s.key]; return v[0] === f[0] && v[1] === f[1]; })) return m === 1 ? 1 : m;
+        }
+        return -1;
+      }, function (m) {
+        springs.forEach(function (s) { values[s.key] = feelOf(s.def, m); });
+        inputs.forEach(function (f) { f(); });
+        clearTimeout(timer); reload();
+      }, T.feelHint);
+    }
+    nums.forEach(function (s) {
+      var field = el('div', 'pg-field');
+      slider(field, s, s.label[LANG], s.min, s.max, s.step, function () { return round(values[s.key]); }, function (v) { values[s.key] = v; });
+      controls.appendChild(field);
+    });
+    if (springs.length) {
+      var adv = el('details', 'pg-adv'); var sm = el('summary'); sm.textContent = T.adv; adv.appendChild(sm);
+      springs.forEach(function (s) {
+        var field = el('div', 'pg-field');
+        var t = el('span', 'pg-label'); t.textContent = s.label[LANG]; field.appendChild(t);
+        slider(field, s, T.stiff, 40, 1200, 10, function () { return values[s.key][0]; }, function (v) { values[s.key][0] = v; });
+        slider(field, s, T.damp, 4, 60, 1, function () { return values[s.key][1]; }, function (v) { values[s.key][1] = v; });
+        adv.appendChild(field);
+      });
+      controls.appendChild(adv);
+    }
+  }
+
+  reset.addEventListener('click', function () {
+    values = defaults(); scene = 0;
+    inputs.forEach(function (f) { f(); });
+    clearTimeout(timer); reload();
+  });
+  playB.addEventListener('click', function () { clearTimeout(timer); reload(); });
+
+  // ---------------------------------------------------------------- picking a study
+  function select(slug, opts) {
+    var i = -1;
+    items.forEach(function (a, k) { if (a.dataset.slug === slug) i = k; });
+    if (i < 0 || !INFO[slug]) { if (!current) select(items[0].dataset.slug, { quiet: true }); return; }
+    if (slug === current) return;
+    current = slug; info = INFO[slug]; scene = 0;
+    values = defaults();
+    dockIco.innerHTML = items[i].querySelector('.lab-ico').innerHTML;
+    dockT.textContent = items[i].querySelector('.lab-title').textContent;
+    sheet(false);
+    if (languageLink) languageLink.hash = slug;
+
+    items.forEach(function (a, k) {
+      var on = k === i;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    var a = items[i], name = a.querySelector('.lab-title').textContent;
+    iconBox.innerHTML = a.querySelector('.lab-ico').innerHTML;
+    h.textContent = name;
+    frame.setAttribute('aria-label', name + ', ' + T.play);
+    lead.textContent = info[LANG].what;
+    howText.textContent = info[LANG].how;
+    prevB.disabled = i === 0; nextB.disabled = i === items.length - 1;
+    var has = info.settings.length > 0 || scenes().length > 1;
+    controls.hidden = !has; none.hidden = has; reset.hidden = true;
+    panel.classList.toggle('is-empty', !has);
+    applyTheme();
+    buildExamples();
+    buildControls();
+    clearTimeout(timer); reload();
+
+    // keep the picked name in sight inside the list without moving the page
+    var box = listEl.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (listEl.scrollHeight > listEl.clientHeight + 1) {
+      if (r.top < box.top + 8) listEl.scrollTop += r.top - box.top - 8;
+      else if (r.bottom > box.bottom - 8) listEl.scrollTop += r.bottom - box.bottom + 8;
+    }
+    if (listEl.scrollWidth > listEl.clientWidth + 1) listEl.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+
+    if (!(opts && opts.quiet)) { if (window.scrollY > 0) window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + slug); } catch (e) {} }
+  }
+
+  items.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault(); select(a.dataset.slug);
+    });
+  });
+  function step(d) { var i = items.findIndex(function (a) { return a.dataset.slug === current; }); var n = items[i + d]; if (n) { select(n.dataset.slug); return n; } }
+  prevB.addEventListener('click', function () { step(-1); });
+  nextB.addEventListener('click', function () { step(1); });
+  listEl.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    var n = step(d); if (n) n.focus({ preventScroll: true });
+  });
+  addEventListener('hashchange', function () { select(location.hash.slice(1)); });
+
+  select(location.hash.slice(1) || items[0].dataset.slug, { quiet: true });
+  app.classList.add('is-ready');
 })();

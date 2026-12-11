@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="nojs">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,61 +18,36 @@
   <meta name="twitter:image" content="https://antoshkin.tech/og/intent-os.jpg">
   <link rel="canonical" href="https://antoshkin.tech/en/intent-os">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
-  <script>document.documentElement.classList.remove('nojs');try{if(sessionStorage.getItem('dock-seen'))document.documentElement.classList.add('dock-seen');else sessionStorage.setItem('dock-seen','1')}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=50">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css?v=88">
 </head>
-<body>
-
-<div class="dock"><nav aria-label="Navigation"><i aria-hidden="true"></i><a href="/en" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg></a><a href="/en/projects" aria-label="Projects" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 7V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z"/><path d="M4 13h16"/></svg></a><a href="/en/writing" aria-label="Writing"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 5.5 18.5 10 9 19.5H4.5V15L14 5.5Z"/><path d="m12 7.5 4.5 4.5"/></svg></a><a href="/en/approach" aria-label="Approach"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19.5c1.2-3 3.4-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg></a><a href="/en/collab" aria-label="Contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 7.5h16v10H4v-10Z"/><path d="m5 8 7 6 7-6"/></svg></a></nav><a class="lang" href="/intent-os" aria-label="Русский">Ru</a></div>
-<a class="float" href="https://t.me/andrewaitken" target="_blank" rel="noopener">Say hello<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<main><div class="col"><article class="art">
+<body class="has-art">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a></header>
+<main id="main"><div class="col"><article class="art">
   <header class="art-top">
-    <a class="back" href="/en/projects" data-r>‹ Back</a>
-    <h1 data-split>Intent OS</h1>
-    <div class="tags" data-r style="--d:.25s"><span class="tag">Operating System</span><span class="tag">Live Prototype</span></div>
+    <h1>Intent OS</h1>
   </header>
-  <div class="art-intro" data-r style="--d:.3s"><p>A prototype of an operating system with no apps or folders across desktop, phone, and car. You state what you intend to do, and the system assembles a workspace of modules and projects it to the screen and context.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="/demos/intent-os/?lang=en">Open live prototype</a></div></div>
-  <div class="prose"><div class="pcover "><div class="bg" style="background-image:url(/img/gen/intent-os.jpg)"></div><span class="plogo">Intent OS</span></div><section id="concept"><h2>An operating system that responds to intent</h2>
-<p><strong>Intent OS</strong> is an interactive prototype of an operating system with no apps or folders. Instead of remembering which program handles a task, you state what you intend to do, and the system assembles a workspace of the content and actions you need.</p>
-<p>Today a single task — say, arranging a trip — is scattered across mail, chat, calendar, airline sites, maps, and notes. Every jump between apps breaks focus. In Intent OS the task lives in one Space, and the interface adapts both to the task and to the device you are currently using.</p>
-<dl class="fact-list">
-<div class="fact-row"><dt>Format</dt><dd>Interactive prototype (single-file HTML / CSS / JS, zero build step)</dd></div>
-<div class="fact-row"><dt>Form factors</dt><dd>Desktop · Phone · Car cockpit (1600×800)</dd></div>
-<div class="fact-row"><dt>Themes &amp; languages</dt><dd>RU / EN across UI and data · Day / Night · 4 accents</dd></div>
-</dl>
-<ul class="feature-list">
-<li><strong>Spaces from intent</strong><span>“Plan a trip to Lisbon” assembles a Space with flights, stay, itinerary, and packing flows, plus a live plan progress strip in the header. The more specific the intent, the smaller the Space: “Remind me to call Mom when I get home” becomes a single module.</span></li>
-<li><strong>Flows and modules</strong><span>A flow is a horizontal chain of modules; move between flows with ↑ ↓. Each module is defined by an item, an action, and a condition, and generates its own interface: email, chat, calendar, a live map with pins and routes, music player, listings with photos, conditional alarm, weather, or product card.</span></li>
-<li><strong>Everything works on mock data</strong><span>Every control executes an action: books a flight, creates an event, sends a conditional email, forwards to a contact, plots a route, adjusts car climate and charging limits. Includes voice input with a live orb, selection-to-module, and an RU / EN switch for both UI and data.</span></li>
-<li><strong>An intent line on every module</strong><span>Command line, natural language, and interface hints in one field. As you type, the sentence is parsed into item, action, and condition: “remind me to pack when the flight is booked” rebuilds the module into a triggered reminder.</span></li>
-</ul>
-<figure class="case-fig">
+  <div class="art-intro"><p>A prototype of an operating system without apps and folders: you say what you need, and the system assembles a space for the screen and the context.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="/demos/intent-os/?lang=en">Open the interactive prototype</a></div></div>
+  <div class="case-id"><span class="case-who"><b>Concept & prototype</b><span>Personal project</span></span><time>HTML · CSS · JS</time></div>
+  <div class="prose"><div class="pcover pshot"><img src="/img/peek/intent-os.jpg" alt="Intent OS"></div><section id="concept"><h2>The idea</h2>
+<p class="case-lead">People shouldn’t have to remember which program solves a task. They state an intent, and the system assembles a workspace of the right content and actions around it.</p><p>Today one task, say arranging a trip, is <mark class="m-hl">smeared across email, messengers, calendars, airline sites, maps and notes</mark>. Every switch between apps breaks focus. In Intent OS the task lives in one space, and the interface adapts to it and to the device in hand.</p><div class="case-stat"><div class="big"><b>5</b><span>limits where the intent-first model meets real constraints</span></div><dl class="rows"><div><dt>Devices<small>desktop, phone, 1600×800 car</small></dt><dd>3</dd></div><div><dt>State and module registry<small>shared across devices</small></dt><dd>1</dd></div><div><dt>Themes × accents<small>day and night</small></dt><dd>2 × 4</dd></div><div><dt>Languages<small>interface and data</small></dt><dd>RU / EN</dd></div></dl></div><p class="case-stat-note">A prototype on mock data, not a production OS.</p><dl class="fact-list"><div class="fact-row"><dt>Format</dt><dd>Interactive prototype (HTML / CSS / JS, a single file, no bundler)</dd></div></dl><ul class="feature-list"><li><strong>A space from an intent</strong><span>The phrase “Plan a trip to Lisbon” assembles a space with flows for flights, lodging, route and packing, and a plan strip with progress appears in the header. <span class="m-ul">The more specific the intent, the more compact the space</span>: “Wake me at 7:30 if there’s no snow” becomes a single module.</span></li><li><strong>Flows and modules</strong><span>A flow is a horizontal chain of modules; ↑ ↓ move between flows. A module is described as subject, action and condition and generates its own interface: mail, chat, calendar, a live map with a route, a player, listings, a conditional alarm, weather, a product card.</span></li><li><strong>An intent line on every module</strong><span>Command line, natural language and interface hints in one field. As you type, the phrase is parsed into subject, action and condition: “remind me to pack when the flight is booked” turns the module into a reminder with a trigger.</span></li><li><strong>Everything runs on mock data</strong><span>Every button does something: books a flight, creates an event, sends a conditional email, builds a route, controls climate and charging in the car. There is voice input with a live sphere, text selection into a new module and an RU / EN switch.</span></li></ul><figure class="case-fig">
   <img src="/img/demos/intent-os-1.jpg" alt="Intent OS on Desktop: Lisbon trip Space with live Alfama map, stays flow, and plan progress strip" loading="lazy">
   <figcaption>The “Plan a trip to Lisbon” Space on Desktop: a live Alfama map is in focus, adjacent stay and itinerary modules recede into mist, and the top bar holds plan progress, collaborators, and the device switcher.</figcaption>
 </figure>
 </section>
-
-<section id="form-factors"><h2>One OS across three devices: Desktop, Phone, and Car</h2>
-<p>The core architectural test of Intent OS is whether the Space-and-module model survives beyond a desktop canvas without rewriting every flow. The prototype runs on one state model, one module registry, and a single <strong>View as</strong> switcher (keys <code>1</code> / <code>2</code> / <code>3</code>): the hardware frame morphs continuously without dropping state, and any module can be dragged onto another device for live Handoff.</p>
-<ul class="feature-list">
-<li><strong>Desktop — open spatial plane</strong><span>Modules open in full across horizontal flows with keyboard shortcuts, selection-to-module, a live-preview Space switcher, and system windows for settings and profile.</span></li>
-<li><strong>Phone — compact card stack and sheets</strong><span>The same Space projects into a vertical stack of glanceable cards with one-tap primary actions and a plan strip at the top. Full modules open in two-detent bottom sheets, Control Center (weather, Focus, brightness, volume) pulls down from the top, and Spaces swipe as live previews.</span></li>
-<li><strong>Car — flat 1600×800 cockpit</strong><span>Built around automotive ergonomics with zero shadows or visual noise: a left navigation rail with a spring-animated highlight, a driver-side column for turn-by-turn manoeuvres, speed, limit, ETA, and an active OS context card, a centre 2D/3D/fullscreen map, a right column for battery energy &amp; range, compact media, and hold-to-confirm vehicle actions (doors, trunk), plus a permanent climate dock along the bottom.</span></li>
-</ul>
-<figure class="case-fig">
+<section id="form-factors"><h2>One OS on three devices</h2>
+<p>The main test of the architecture: does the model of spaces and modules carry beyond the desktop <mark class="m-hl">without rewriting scenarios</mark>. The prototype has one state, one module registry and one <strong>View</strong> switch (keys <code>1</code> / <code>2</code> / <code>3</code>): the device frame morphs while keeping the open space, and any module can be dragged to another device through Handoff.</p><ul class="feature-list"><li><strong>Desktop: a free plane</strong><span>Modules are fully open in horizontal flows; shortcuts, text selection into a new module, the space switcher and system windows all work.</span></li><li><strong>Phone: stack and sheets</strong><span>The space rebuilds as a vertical stack of compact cards with the main action one tap away. Module detail opens in a two-detent sheet, the control centre pulls from the top, and spaces are flipped through as live previews.</span></li><li><strong>Car: a flat 1600×800 cockpit</strong><span>Built to automotive ergonomics, no shadows or noise: a navigation rail on the left, manoeuvres, speed, limit and ETA on the driver’s side, a full-screen map in the centre, charge and range, a player and hold-to-confirm quick actions on the right, and a permanent climate dock below.</span></li></ul><figure class="case-fig">
   <img src="/img/demos/intent-os-3.jpg" alt="Intent OS on Phone: Home screen with live signals, compact Space card stack, and dark Control Center" loading="lazy">
   <figcaption>Phone projection: Home with live signals and intent input, the Lisbon trip Space projected as a compact card stack with plan progress, and the pull-down Control Center in Night mode.</figcaption>
-</figure>
-<figure class="case-fig">
+</figure><figure class="case-fig">
   <img src="/img/demos/intent-os-4.jpg" alt="Intent OS in Car mode: dark 1600×800 cockpit with 3D map, driver navigation column, battery range, media player, and climate dock" loading="lazy">
   <figcaption>Car cockpit in Night mode: 3D perspective map with route, driver-side navigation and incoming OS context, energy and range (74% · 387 km), compact player, hold-to-confirm vehicle tiles, and permanent climate dock.</figcaption>
-</figure>
-<figure class="case-fig">
+</figure><figure class="case-fig">
   <img src="/img/demos/intent-os-5.jpg" alt="Intent OS in Car mode: Vehicle sheet in Day mode showing Energy tab, charging limit slider, consumption chart, and route to charger" loading="lazy">
   <figcaption>Vehicle panel in Day mode: battery state and charging limit slider, 60 km consumption history, one-tap routing to a fast charger, and tabs for Climate, Seats, Lights, Access, and Drive.</figcaption>
 </figure>
 </section>
-
 <section id="architecture"><h2>How interaction works</h2>
 <table>
   <thead>
@@ -89,61 +64,29 @@
     <tr><td><strong>Ctrl+Tab or Space title</strong></td><td>Open-Space switcher with live previews.</td></tr>
     <tr><td><strong>↑ on the home screen</strong></td><td>Timeline — a history of Spaces searchable by description: “the blue chart Leo sent” finds the right module.</td></tr>
   </tbody>
-</table>
-<p>Collaborators — services and people — are sandboxed: each sees only the modules it touches and can propose new ones on its own. A few seconds in, Weather suggests swapping days because of rain, and Calendar moves a meeting so it no longer overlaps the critique.</p>
-<figure class="case-fig">
+</table><p>Participants, services and people, work in a sandbox: each sees only the modules it touches and can propose a new one. A few seconds in, Weather suggests moving days because of rain, and Calendar shifts a meeting so it doesn’t clash with a critique. All of it arrives <span class="m-ul">as a proposal</span>, not as a rebuild without asking.</p><figure class="case-fig">
   <img src="/img/demos/intent-os-2.jpg" alt="Intent OS in Night mode: Lisbon trip Space overview with boarding pass preview, weekly price chart, rule toggles, and permissions" loading="lazy">
   <figcaption>Space overview in Night mode: structured mini-cards (flight boarding pass, weekly price chart, stays, weather) alongside flows, live rule switches, and collaborator permissions on the left.</figcaption>
 </figure>
 </section>
-
 <section id="visual"><h2>Visual language and system layer</h2>
-<p>The entire interface sits on a shared 8pt grid and token system that shifts density and surface treatment per context: soft depth and atmospheric focus on Desktop and Phone, and flat zero-shadow contrast in the Car cockpit for instant legibility while driving.</p>
-<ul class="feature-list">
-<li><strong>Focus over noise</strong><span>Only the module you are working in stays sharp; everything else recedes into a soft mist, so contrast appears only where a decision is being made.</span></li>
-<li><strong>A system layer that stays connected to the Space</strong><span>Control Center with weather, Focus, brightness, and volume, Notification Center, Profile with activity, System Settings (theme, accent, language, permissions), and voice dictation with an animated orb.</span></li>
-<li><strong>Spaces adapt to the screen</strong><span>The same Background Music Space lives as a compact module inside a Desktop flow and expands in Car mode into a full-width artwork shelf with genre filters and large touch targets.</span></li>
-<li><strong>Day and Night across every device</strong><span>All three form factors, maps, and system overlays switch cleanly between Day and Night themes with four accent colours.</span></li>
-</ul>
-<figure class="case-fig">
+<p>The interface sits on one 8-point grid with a shared token system that changes density and contrast with the context: soft depth and focus on desktop and phone, while in the car shadows and blur are switched off for instant legibility on the move.</p><ul class="feature-list"><li><strong>Focus instead of noise</strong><span>Only the module in work stays sharp; neighbouring cards fade into soft fog, so contrast appears where the person decides.</span></li><li><strong>A system layer that doesn’t break from the space</strong><span>Control centre with weather, focus, brightness and volume, a notification centre, a profile with activity, system settings and voice input.</span></li><li><strong>Spaces adapt to the screen shape</strong><span>“Background music” is a compact module in a flow on desktop and unfolds into a full-screen showcase with covers, genre filters and large touch targets in the car.</span></li><li><strong>Day and night on every device</strong><span>All three form factors, maps and system panels switch instantly between day and night with four accents.</span></li></ul><figure class="case-fig">
   <img src="/img/demos/intent-os-6.jpg" alt="Intent OS in Car mode: Background Music Space in Day mode with recent mixes, genre filters, and track artwork shelf" loading="lazy">
   <figcaption>The Background Music Space projected into Car mode: recent mixes, filterable frequent-tracks shelf, and the spring-highlighted left navigation rail.</figcaption>
 </figure>
 </section>
-
-<section id="limits"><h2>Where the pattern breaks and what I learned</h2>
-<p>Intent OS is a working interface prototype on mock data, not a shipping operating system. Testing multi-step scenarios across desktop, phone, and car exposed five places where a pure intent-driven UI hits hard limits:</p>
-<ul class="feature-list">
-<li><strong>Cold start and blank-input anxiety</strong><span>Stating a specific goal (“book the morning flight”) is fast; stating an exploratory one (“figure out September travel”) stalls at the prompt. Without spatial anchors or live signals on screen, an empty command line asks the user to do the system’s framing work up front.</span></li>
-<li><strong>Long chains lose spatial memory</strong><span>Up to 4–5 modules in a horizontal flow feel lighter than switching windows. Beyond ~8 modules across parallel flows, the mist that protects focus starts hiding state: people open the Overview (<code>O</code>) just to check whether an earlier card is still active or waiting on a condition.</span></li>
-<li><strong>Natural language is clumsy for fine-grained edits</strong><span>Parsing “remind me when the flight is booked” into <code>item + action + condition</code> works well on the first pass. Tweaking one threshold later (“make it two hours earlier, but only on weekdays”) is slower in prose than clicking a direct control — generated modules still need deterministic inspector affordances.</span></li>
-<li><strong>Proactive collaborators need a staging boundary</strong><span>When sandboxed services (<code>Weather</code>, <code>Calendar</code>) insert or reorder modules automatically, even helpful changes feel intrusive if they shift the active chain mid-thought. Autonomous updates have to land as a diff or a staged suggestion before they mutate the workspace.</span></li>
-<li><strong>In a car, muscle memory beats generative layout</strong><span>Projecting the OS into a cockpit made one constraint immediate: cabin climate, defrost, navigation, and battery state cannot live behind an intent prompt or shift coordinates on the fly. Primary controls need permanent spatial anchors, with intents and Spaces layered on top of that stable frame.</span></li>
-</ul>
-<div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/intent-os/?lang=en">Open prototype (Desktop) →</a><a class="btn dark" href="/demos/intent-os/?device=phone&amp;lang=en">Phone</a><a class="btn dark" href="/demos/intent-os/?device=car&amp;lang=en">Car</a></div>
+<section id="limits"><h2>Where the pattern breaks</h2>
+<p>Running multi-step scenarios on desktop, phone and in the cockpit showed <span class="m-ring">five limits</span> where the pure intent-first model meets real constraints.</p><ul class="case-cards one"><li><b>Cold start and the empty line</b><span>When the goal is narrow (“buy a morning ticket”) the line saves steps. For exploratory tasks an empty field forces you to articulate a structure that is easier to find by eye among already open artefacts.</span></li><li><b>Long chains lose spatial memory</b><span>Up to 4–5 modules in a flow are easier to hold than window switching. Past 8 cards the fog around the active module hides neighbours’ status and you have to step out to the overview (O).</span></li><li><b>Text loses to a direct control</b><span>Building a module from a phrase is easy. But tweaking one parameter (“two hours earlier and weekdays only”) takes longer in text than a click, so generated modules still need deterministic settings controls.</span></li><li><b>Service initiative needs a buffer</b><span>When sandboxes add or reorder modules themselves, even a helpful move feels like losing control. Autonomous changes should arrive as a proposed diff.</span></li><li><b>In the car, muscle memory beats generativity</b><span>Climate, heating, navigation and charge can’t hide behind an intent line. Core instruments live at fixed coordinates, and intents and spaces work on top of that frame.</span></li></ul><p class="case-close">The prototype doesn’t prove apps aren’t needed. It shows where the intent model works and where it needs a frame of direct controls.</p><div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/intent-os/?lang=en">Open the prototype (Desktop) →</a><a class="btn dark" href="/demos/intent-os/?device=phone&amp;lang=en">Phone</a><a class="btn dark" href="/demos/intent-os/?device=car&amp;lang=en">Car</a></div>
 </section>
 </div>
 </article></div></main>
-  <section class="cta" data-r>
-    <div class="cta-grid">
-      <div class="cta-card">
-        <div class="shader" aria-hidden="true"></div>
-        <div class="mid"><h2>Got a task?</h2></div>
-        <div class="bot"><p>Write to me. We’ll figure out where to start together.</p></div>
-      </div>
-      <form class="cta-form" data-subject="Collaboration">
-        <input name="name" required placeholder="Name" aria-label="Name" autocomplete="name">
-        <input name="email" type="email" required placeholder="Email" aria-label="Email" autocomplete="email">
-        <textarea name="question" required placeholder="A few words about the task" aria-label="A few words about the task"></textarea>
-        <button type="submit">Write</button>
-      </form>
-    </div>
-    </section>
-  <footer class="foot">
-    <div class="foot-in">
-      <p class="foot-mark">© 2026 <a href="/">antoshkin.tech</a></p>
-      <p class="foot-agent"><span>For agents</span><a class="foot-llm" href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a></p>
-    </div>
-  </footer>
-  <script src="/motion.js?v=4"></script>
-</body></html>
+<footer class="foot">
+  <div class="foot-top"><nav class="foot-nav" aria-label="Navigation"><a href="/en/projects">Projects</a><a href="/en/writing">Writing</a><a href="/en/approach">Approach</a><a href="/en/collab">Contact</a><a href="/en/ui-lab">UI Lab</a></nav><nav class="social" aria-label="Contacts"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav></div>
+  <div class="foot-bar">
+    <time data-clock></time>
+    <div class="foot-r"><a class="lang" href="/intent-os" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
+  </div>
+</footer>
+<script src="/site.js?v=19"></script>
+</body>
+</html>
