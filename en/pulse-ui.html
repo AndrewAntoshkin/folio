@@ -19,76 +19,235 @@
   <link rel="canonical" href="https://antoshkin.tech/en/pulse-ui">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=64">
+  <link rel="stylesheet" href="/style.css?v=88">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10"/><path d="M2.5 6.5H10a3.5 3.5 0 0 1 0 7H8"/></svg><span>Index</span></a></header>
+<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">The problem</a><a href="#structure">The structure</a><a href="#tokens">Tokens &amp; theming</a><a href="#process">Contribution &amp; Design Gate</a><a href="#impact">Impact</a><a href="#takeaways">What I’d keep</a></nav></header>
 <main id="main"><div class="col"><article class="art">
+  <div class="case-hero-media">
+    <iframe src="/demos/pulse-ui/pillars.html" title="Pulse UI: Figma, Storybook, and Notion"></iframe>
+  </div>
   <header class="art-top">
-    <a class="back" href="/en/projects">‹ Back</a>
     <h1>Pulse UI</h1>
   </header>
-  <div class="art-intro"><p>How the scattered screens of Sber’s Pulse HR platform became one design system that 65+ services run on.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://pulse-hcm.ru/" target="_blank" rel="noopener">Pulse platform</a></div></div>
-  <div class="case-id"><span class="case-logo" style="background-image:url(/img/gen/pulse-ui.jpg)"></span><span class="case-who"><b>Sber · Pulse HR platform</b><span>Design System Lead</span></span><time>2021 — 2025</time></div>
-  <div class="prose"><div class="pcover pshot"><img src="/img/peek/pulse-ui.jpg" alt="Pulse UI"></div><section id="about"><h2>Overview</h2>
-<p class="case-lead"><strong>Pulse UI</strong> (Impulse DS in its early versions) is the design system behind Sber’s <a href="https://pulse-hcm.ru/" target="_blank" rel="noopener noreferrer">Pulse</a> HR platform: from promo landings to tables, analytics dashboards and team calendars. It carries <span class="m-ring">65+ services</span>.</p><p>I led it as Design System Lead from 2021 to 2025. The core team was a product owner, two designers and two frontend engineers. In a year and a half we <mark class="m-hl">turned scattered screens into one token system</mark>: product teams add components to it themselves, and <span class="m-ul">Design Gate</span> checks the quality.</p><p>The key architectural idea is flexible theming. Semantic tokens and links between palette levels let the system change colour scheme, typography and corner radii without rebuilding product screens, for different brands and user preferences.</p><div class="case-stat"><div class="big"><b>60%</b><span>Adoption: share of interfaces built from system components</span></div><dl class="rows"><div><dt>CSI<small>Component Satisfaction Index</small></dt><dd>81%</dd></div><div><dt>Custom Usage<small>share of custom solutions</small></dt><dd>15%</dd></div><div><dt>Colour tokens<small>product teams migrated</small></dt><dd>50+ in 4 mo</dd></div></dl></div><p class="case-stat-note">Snapshot at Q1 2024, results over 1.5 years of work.</p><dl class="fact-list"><div class="fact-row"><dt>My contribution</dt><dd>Research · Strategy · Design · Development · Rollout · Support</dd></div><div class="fact-row"><dt>Team</dt><dd>Product owner · Designers (×2) · Frontend engineers (×2)</dd></div><div class="fact-row"><dt>Scale</dt><dd>65+ Pulse platform services · 50+ product teams</dd></div></dl><figure class="case-fig">
-  <iframe class="case-demo" src="/demos/pulse-ui/pillars.html" title="Pulse UI: Design, Code, and Documentation" loading="lazy" style="--ar:2743/1600"></iframe>
-  <figcaption>The three pillars of Pulse UI: design libraries in Figma, component code in Storybook, and guidelines and process docs in Notion.</figcaption>
-</figure><figure class="case-fig">
-  <img src="/img/pulse-ui/overview.jpg" alt="Pulse UI foundations overview: spacing scale, typography, components, and WCAG-checked color ramp" loading="lazy">
-  <figcaption>Core system layers: spacing scale (4–60 px), typography hierarchy, core components (buttons, spinners, avatars, chips, tags), and color ramps annotated with WCAG AAA/AA contrast ratios.</figcaption>
-</figure>
-</section>
-<section id="problems"><h2>What got in the way</h2>
-<p>When we started rebuilding the system, six bottlenecks had piled up around the library. The main one: <mark class="m-hl">teams saw the library as an outside constraint</mark>, not as a shared tool for moving faster. The rest slowed both us and the product teams.</p><ul class="case-cards "><li><b>Too many custom components</b><span>Teams built their own local buttons, modals and tables instead of reusing the shared library.</span></li><li><b>No production process</b><span>No clear stages of research, estimation, testing, review and demo before components shipped.</span></li><li><b>No long-term strategy</b><span>The system closed one-off tickets with no overall plan for business goals or future services.</span></li><li><b>Teams don’t see the value</b><span>Designers and engineers treated the system as a limit, not a way to work faster.</span></li><li><b>Missing components</b><span>No patterns for complex scenarios and no rule for what lives in the core and what stays local.</span></li><li><b>Figma and code drift apart</b><span>Component states and APIs differed, and mockups used things that weren’t in Storybook yet.</span></li></ul>
-</section>
-<section id="solutions"><h2>What we did</h2>
-<ol class="case-steps"><li><b>Library audit and cutting custom</b><span>We found duplicates, unused and outdated elements, then built a plan to replace custom solutions with system components step by step, to cut custom usage and raise Adoption.</span></li><li><b>Relaunching the production pipeline</b><span>We fixed the mandatory stages: research, estimation, testing, design and code review, regular demos for teams. To remove manual errors we automated component build and deploy.</span></li><li><b>Long-term strategy and an open backlog</b><span>We studied mature systems and matched them against the Pulse roadmap. Every product team <span class="m-ul">sees priorities and status of the components it needs</span> in an open backlog.</span></li><li><b>“Core vs local” and closing gaps</b><span>We split what was missing into universal primitives for the shared library and narrow product blocks that stay local. We found Figma-to-code mismatches and synced releases with Storybook so mockups don’t use components that aren’t built yet. A regular <span class="m-ul">DS Check up</span> keeps them in sync.</span></li><li><b>Training and engaging teams</b><span>A series of training meetings, hands-on sessions and meetups for designers and engineers across the platform: how the library works, what’s planned and the rules for building screens.</span></li></ol>
-</section>
-<section id="architecture"><h2>Tokens, foundations and specs</h2>
-<p>When the business asked for switchable colour themes, we had to rethink colour and semantics. We separated the base palette (10 colour ramps on a <code>10–100</code> scale plus gradients) from a layer of <strong>semantic tokens</strong> (<code>bg-primary</code>, <code>text-secondary</code>, interactive states, illustration tokens) for light and dark themes.</p><figure class="case-fig">
-  <img src="/img/pulse-ui/slide-8.jpg" alt="Pulse UI semantic tokens and base color palette across Light and Dark modes" loading="lazy">
-  <figcaption>Semantic token mapping and the 10-ramp base color palette (10–100 + gradients) across Light and Dark themes.</figcaption>
-</figure><p>We prepared a step-by-step migration plan for design and code. Teams with many screens had the hardest move; with close support, <span class="m-ring">more than 50 teams</span> moved to the new tokens <mark class="m-hl">in 4 months</mark>.</p><p>In parallel we formalised the base layers as version <code>1.0.0</code>, linked to Storybook and guidelines:</p><ul><li><strong>Shadows:</strong> four elevation levels (<code>small</code> for cards, <code>medium</code> for popovers, <code>large</code> for modals and offcanvas, <code>extraLarge</code> for drag &amp; drop), separate for light and dark;</li><li><strong>Typography:</strong> headings in <code>SB Sans Display</code> and text in <code>SB Sans Text</code>, meeting <strong>WCAG 2.1 AA</strong> contrast;</li><li><strong>Grid and spacing:</strong> 12 columns for <code>1024dp</code> to <code>2560dp</code> with and without the sidebar, and one rhythm on a <code>4px</code> module.</li></ul><figure class="case-fig">
-  <img src="/img/pulse-ui/slide-5.jpg" alt="Pulse UI v1.0.0 documentation for shadows (light and dark) and typography (SB Sans Display and SB Sans Text)" loading="lazy">
-  <figcaption>Foundations documentation (v1.0.0): light/dark elevation shadows and WCAG 2.1 AA typographic hierarchy in SB Sans Display &amp; SB Sans Text.</figcaption>
-</figure><figure class="case-fig">
-  <img src="/img/pulse-ui/slide-6.jpg" alt="Pulse UI v1.0.0 documentation for layout grids (1024dp–2560dp) and 4px spacing scale" loading="lazy">
-  <figcaption>Responsive layout grid specifications (with and without sidebar across 1024–2560dp) and the 4px spacing scale.</figcaption>
-</figure><p>Each complex component was documented so designers and engineers have no grey areas: from anatomy and “when to use / when not to” to responsive behaviour, header and footer variants, and scrolling.</p><figure class="case-fig">
-  <img src="/img/pulse-ui/slide-7.jpg" alt="Pulse UI Modal component specification: anatomy, desktop adaptivity, header/footer variants, and scroll behavior" loading="lazy">
-  <figcaption>Modal component specification (v1.0.0): anatomy, S–XL sizing, desktop responsive gutters (1024–1440px), header/footer configurations, and sticky header/footer scroll behavior.</figcaption>
-</figure>
-</section>
-<section id="initiatives"><h2>What else we shipped</h2>
-<ul class="feature-list"><li><strong>Contribution process for product teams</strong><span>A core team of two designers and two engineers can’t cover the requests of 65+ services. We described a transparent process: product teams propose and build components, fix bugs and make improvements in the shared library themselves.</span></li><li><strong>Design Gate quality control</strong><span>A mandatory check of mockups before development and of built screens before release. Over time it grew into a separate team, because it became a critical quality loop for the platform’s leadership.</span></li><li><strong>Applied documentation</strong><span>The component lifecycle from idea to deprecation, guides for building local components, migration instructions for semantic tokens and review rules.</span></li><li><strong>A different attitude to the system</strong><span>The open backlog, demos, training and contribution did their work: teams stopped seeing the system as an outside barrier and joined the discussion of architecture and the library’s growth.</span></li></ul>
-</section>
-<section id="metrics"><h2>Results</h2>
-<p>We tracked the health of the system with three numbers: <span class="m-ul">CSI</span> (Component Satisfaction Index, how satisfied teams are), <span class="m-ul">Adoption</span> (share of interfaces built on system components) and <span class="m-ul">Custom Usage</span> (share of custom solutions in products). Here is what stands behind them.</p><table>
-  <thead>
-    <tr><th>Metric / outcome</th><th>Result</th><th>How it was achieved</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>CSI (Component Satisfaction Index)</strong></td><td>81%</td><td>Regular platform meetups, structured feedback loops with product designers and engineers, and a predictable release pipeline.</td></tr>
-    <tr><td><strong>Adoption</strong></td><td>60%</td><td>Hands-on training sessions, clear Notion &amp; Storybook documentation, and active migration support from the core DS team.</td></tr>
-    <tr><td><strong>Custom Usage</strong></td><td>15%</td><td>Library gap closure, federated contribution from product squads, Design Gate reviews, and faster turnaround on component requests.</td></tr>
-    <tr><td><strong>Semantic token migration</strong></td><td>50+ teams in 4 mos.</td><td>Full semantic token architecture for Light/Dark theming, a step-by-step migration guide, and hands-on support across squads.</td></tr>
-  </tbody>
-</table>
-</section>
-<section id="takeaways"><h2>Takeaways</h2>
-<ul class="case-cards tk plain"><li><b>Adoption comes from the process</b><span>The open backlog, demos, training and contribution worked together: apart they are activities, together they are why teams stopped seeing the system as a barrier.</span></li><li><b>Split core and local explicitly</b><span>A rule for what goes into the shared library and what stays product-specific helps close the component gap without bloating the core.</span></li><li><b>Design and code ship together</b><span>Releasing Figma and Storybook in sync and a regular DS Check up are needed so mockups don’t use components that aren’t built yet.</span></li><li><b>Quality is its own loop</b><span>Design Gate grew into a separate team because checking mockups and built screens turned out to be critical for the platform’s leadership.</span></li></ul><p class="case-close">A system is measured not by the number of components but by how many interfaces teams build from them on their own.</p><p class="case-note"><b>Team</b><span>Core: a product owner, two designers and two frontend engineers. Pulse product teams contributed components through the contribution process.</span></p>
-</section>
+  <div class="art-intro">
+    <p>How scattered screens across Sber’s Pulse HR platform became one design system powering 65+ services.</p>
+    <div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://pulse-hcm.ru/" target="_blank" rel="noopener">Pulse platform</a></div>
+  </div>
+  <div class="case-id"><span class="case-ico"><img src="/assets/logos/sber-icon.svg" alt=""></span><span class="case-who"><b>Sber</b><span>Design System Lead</span></span><time>2021 — 2025</time></div>
+  <div class="prose">
+
+<h2 id="overview">Overview</h2>
+<p class="case-lead"><strong>Pulse UI</strong> (Impulse DS in early versions) powers Sber’s <a href="https://pulse-hcm.ru/" target="_blank" rel="noopener noreferrer">Pulse</a> HR platform — from promo pages to complex data tables, analytics dashboards, and calendars across <span class="m-ring">65+ services</span>.</p>
+<p>I led it as Design System Lead from 2021 to 2025 with a five-person core team: one product owner, two designers, and two frontend engineers. Over 18 months we <mark class="m-hl">rebuilt fragmented screens into one token system</mark>, opened product-team contributions, and launched <span class="m-ul">Design Gate</span>.</p>
+
+<div class="case-stat">
+  <div class="big"><b>60%</b><span>Adoption — share of interfaces built from system components</span></div>
+  <dl class="rows">
+    <div><dt>CSI<small>Component Satisfaction Index</small></dt><dd>81%</dd></div>
+    <div><dt>Custom Usage<small>share of custom solutions</small></dt><dd>15%</dd></div>
+    <div><dt>Colour tokens<small>product teams migrated</small></dt><dd>50+ in 4 mo</dd></div>
+  </dl>
 </div>
+<p class="case-stat-note">Q1 2024 snapshot — results after 1.5 years of rebuilding the system.</p>
+
+<h2 id="problem">The problem</h2>
+<p>When I joined, a library already existed, yet teams treated it as <mark class="m-hl">an external restriction rather than an accelerator</mark>. Services copied buttons and modals locally, colours were hardcoded by hand, and Figma constantly drifted ahead of Storybook.</p>
+<p>Without shared rules, every UI decision came down to personal taste — which breaks down fast once you scale past 50 product teams.</p>
+
+<figure class="pui-fx" data-pui-graveyard>
+  <div class="pui-fx-head">
+    <span class="pui-fx-title">One button before and after consolidation</span>
+    <button class="pui-pill-btn" type="button" data-gy-toggle>Merge into 1 Button</button>
+  </div>
+  <div class="pui-gy-stage" title="Click to toggle">
+    <span class="pui-gy-btn b1">Save</span>
+    <span class="pui-gy-btn b2">Save</span>
+    <span class="pui-gy-btn b3">Save</span>
+    <span class="pui-gy-btn b4">Save</span>
+    <span class="pui-gy-btn b5">Save</span>
+    <span class="pui-gy-btn b6">Save</span>
+    <div class="pui-gy-one">
+      <span class="pui-gy-canon"><i></i>Save</span>
+    </div>
+  </div>
+  <figcaption class="pui-fx-cap" data-gy-cap>6 local copies across services — different radii, greens, heights</figcaption>
+</figure>
+
+<h2 id="structure">The structure</h2>
+<p>So a five-person core team wouldn’t drown in one-off requests, we split the system into three layers with a clear line between <strong>core</strong> and <strong>local blocks</strong>. Tokens define the language, core holds shared primitives, and product teams compose domain flows on top.</p>
+<p>To keep Figma and code aligned, we synced design releases with Storybook and introduced a regular <span class="m-ul">DS Check up</span> — no component lives in Figma unless it also exists in code.</p>
+
+<figure class="pui-fx" data-pui-layers>
+  <div class="pui-fx-head">
+    <span class="pui-fx-title">Three layers of Pulse UI — click a layer</span>
+  </div>
+  <div class="pui-layers">
+    <button class="pui-layer" type="button" data-layer data-note="Foundations v1.0.0: 10 colour ramps (10–100), light/dark semantic tokens, 4 elevation levels, SB Sans Display/Text at WCAG 2.1 AA, 12-column grid, 4px spacing module.">
+      <span class="pui-layer-meta"><b>01 · Foundations</b><span>Tokens &amp; rules</span></span>
+      <span class="pui-layer-chips">
+        <span class="pui-chip dot" style="--c:#21a038">green-60</span>
+        <span class="pui-chip">4px grid</span>
+        <span class="pui-chip">SB Sans</span>
+        <span class="pui-chip">WCAG AA</span>
+      </span>
+    </button>
+    <button class="pui-layer on" type="button" data-layer data-note="Core library: universal primitives with one owner, one API, and full state specs — shipped in lockstep across Figma, Storybook, and Notion.">
+      <span class="pui-layer-meta"><b>02 · Core</b><span>Shared components</span></span>
+      <span class="pui-layer-chips">
+        <span class="pui-chip accent">Button</span>
+        <span class="pui-chip">Input</span>
+        <span class="pui-chip">Modal</span>
+        <span class="pui-chip">Tag</span>
+        <span class="pui-chip">Avatar</span>
+      </span>
+    </button>
+    <button class="pui-layer" type="button" data-layer data-note="Domain-specific patterns stay local to Pulse product teams, built from core primitives, and graduate to Core via contribution once reuse grows.">
+      <span class="pui-layer-meta"><b>03 · Services (65+)</b><span>Product layer</span></span>
+      <span class="pui-layer-chips">
+        <span class="pui-chip">HR Portal</span>
+        <span class="pui-chip">Calendar</span>
+        <span class="pui-chip">Analytics</span>
+        <span class="pui-chip">Learning</span>
+      </span>
+    </button>
+  </div>
+  <div class="pui-layer-note" data-layer-note></div>
+</figure>
+
+<h2 id="tokens">Tokens &amp; theming</h2>
+<p>When the business asked for light, dark, and multi-brand theming without rebuilding screens, we rebuilt colour from scratch. We separated the <strong>base palette</strong> (10 ramps on a <code>10–100</code> scale plus gradients) from <strong>semantic tokens</strong> like <code>--bg-surface</code> and <code>--accent-primary</code>.</p>
+<p>Switching a theme or brand now means swapping the semantic mapping rather than touching hundreds of screens. With a step-by-step migration guide and hands-on core support, <span class="m-ring">50+ teams</span> migrated to the new tokens <mark class="m-hl">in 4 months</mark>.</p>
+
+<figure class="pui-fx" data-pui-tokens>
+  <div class="pui-fx-head">
+    <span class="pui-fx-title">Live semantic tokens — switch a theme</span>
+    <div class="pui-tabs">
+      <button class="pui-pill-btn on" type="button" data-theme-id="pulseLight">Pulse Light</button>
+      <button class="pui-pill-btn" type="button" data-theme-id="pulseDark">Pulse Dark</button>
+      <button class="pui-pill-btn" type="button" data-theme-id="brandBlue">Brand B</button>
+      <button class="pui-pill-btn" type="button" data-theme-id="compact">Compact</button>
+    </div>
+  </div>
+  <div class="pui-tk-grid">
+    <div class="pui-tk-list" data-token-list></div>
+    <div class="pui-tk-card" data-token-card>
+      <div class="pui-tk-top">
+        <span class="pui-tk-av">AS</span>
+        <div class="pui-tk-person">
+          <b>Anna Smirnova</b>
+          <span>Time off · May 12–19</span>
+        </div>
+        <span class="pui-tk-badge">Pending</span>
+      </div>
+      <div class="pui-tk-meta">14 days remaining · Backup assigned</div>
+      <div class="pui-tk-actions">
+        <button class="pui-tk-primary" type="button">Approve</button>
+        <button class="pui-tk-sec" type="button">Comment</button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="pui-fx-cap">Token names inside the component never change — only how they resolve for the active theme.</figcaption>
+</figure>
+
+<figure class="case-fig">
+  <img src="/img/pulse-ui/slide-8.jpg" alt="Pulse UI semantic token architecture and base palette for light and dark themes" loading="lazy">
+  <figcaption>Pulse UI colour spec: semantic tokens paired with 10 base ramps (10–100) across light and dark themes.</figcaption>
+</figure>
+
+<figure class="case-fig">
+  <img src="/img/pulse-ui/slide-7.jpg" alt="Modal v1.0.0 specification: anatomy, desktop responsiveness, header/footer variants, and scroll behaviour" loading="lazy">
+  <figcaption>Modal v1.0.0 spec: anatomy, S–XL sizing, 1024–1440px desktop breakpoints, header/footer options, and scroll locking — leaving zero grey areas between design and code.</figcaption>
+</figure>
+
+<h2 id="process">Contribution &amp; Design Gate</h2>
+<p>Two designers and two frontend engineers cannot satisfy 65+ services alone. We opened the backlog, launched a clear <strong>contribution process</strong> for product teams, and ran regular meetups so teams shaped the library instead of waiting in a queue.</p>
+<p>The second pillar was <strong>Design Gate</strong>: mandatory review of designs before engineering and built UI before release. Leadership found it so valuable that <mark class="m-hl">it grew into its own dedicated team</mark>.</p>
+
+<figure class="pui-fx" data-pui-gate>
+  <div class="pui-gate-bar">
+    <span class="pui-fx-title">Design Gate checklist · <span data-gate-count>3 / 4</span></span>
+    <span class="pui-gate-status" data-gate-badge>Needs fixes</span>
+  </div>
+  <div class="pui-gate-list">
+    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
+      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
+      <span><b>Semantic tokens</b><span>No hardcoded colours or spacing</span></span>
+    </button>
+    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
+      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
+      <span><b>All states &amp; responsive</b><span>Hover, focus, disabled, error, 1024–2560dp</span></span>
+    </button>
+    <button class="pui-gate-item on" type="button" data-gate-check aria-pressed="true">
+      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
+      <span><b>WCAG 2.1 AA contrast</b><span>Verified in both light and dark themes</span></span>
+    </button>
+    <button class="pui-gate-item" type="button" data-gate-check aria-pressed="false">
+      <span class="pui-gate-box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg></span>
+      <span><b>Storybook parity</b><span>Props and API match production code</span></span>
+    </button>
+  </div>
+  <figcaption class="pui-fx-cap">Check the final item to pass Design Gate and clear the component for release.</figcaption>
+</figure>
+
+<h2 id="impact">Impact</h2>
+<p>We tracked system health with three numbers: <span class="m-ul">Adoption</span> (share of screens built with the system), <span class="m-ul">CSI</span> (team satisfaction), and <span class="m-ul">Custom Usage</span> (share of custom solutions). Over 18 months Adoption reached <span class="m-ring">60%</span>, CSI hit <strong>81%</strong>, and custom UI dropped to <strong>15%</strong>.</p>
+<p>Try detaching a high-usage component below to see why a single core primitive like Button or Modal moves system metrics far more than a dozen rare widgets.</p>
+
+<figure class="pui-fx" data-pui-health>
+  <div class="pui-fx-head">
+    <span class="pui-fx-title">Pulse UI health model · Q1 2024</span>
+    <div class="pui-tabs">
+      <button class="pui-pill-btn" type="button" data-hs-preset="before">Before rebuild</button>
+      <button class="pui-pill-btn on" type="button" data-hs-preset="after">Q1 2024 result</button>
+    </div>
+  </div>
+  <div class="pui-hs-top">
+    <div class="pui-hs-big"><b data-hs-adopt>60%</b><span>Adoption</span></div>
+    <div class="pui-hs-sub">
+      <span>CSI <strong data-hs-csi>81%</strong></span>
+      <span>Custom <strong data-hs-custom>15%</strong></span>
+    </div>
+  </div>
+  <div class="pui-hs-track"><div class="pui-hs-fill" data-hs-adopt-bar></div></div>
+  <div class="pui-hs-rows">
+    <div class="pui-hs-row" data-hs-item data-weight="18">
+      <div><b>Button &amp; Input</b><span>Core controls · used across 65+ services</span></div>
+      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
+    </div>
+    <div class="pui-hs-row" data-hs-item data-weight="11">
+      <div><b>Modal &amp; Table</b><span>Complex patterns · previously most duplicated</span></div>
+      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
+    </div>
+    <div class="pui-hs-row" data-hs-item data-weight="4">
+      <div><b>Rare widget</b><span>Used in only a couple of product flows</span></div>
+      <button class="pui-pill-btn" type="button" data-hs-btn>Detach</button>
+    </div>
+  </div>
+  <figcaption class="pui-fx-cap">Illustrative model anchored to our real Q1 2024 metrics: detaching heavily used primitives drags Adoption and Custom Usage down fastest.</figcaption>
+</figure>
+
+<h2 id="takeaways">What I’d keep</h2>
+<ul class="case-cards tk plain">
+  <li><b>Adoption comes from process</b><span>An open backlog, demos, training, and contribution worked together — turning the library from a barrier into a shared tool.</span></li>
+  <li><b>Draw a hard line between core and local</b><span>Clear criteria for what belongs in Core vs. a product team closes component gaps without bloating the library.</span></li>
+  <li><b>Ship design and code together</b><span>Syncing Figma with Storybook plus regular DS Check ups stops designers from using components that don’t exist in code yet.</span></li>
+  <li><b>Treat quality as its own track</b><span>Design Gate grew into a standalone team because systematic design &amp; UI review proved essential to platform leadership.</span></li>
+</ul>
+<p class="case-close">A design system isn’t judged by how many components it has — it’s judged by how much of the product teams build with them on their own.</p>
+<p class="case-note"><b>Team</b><span>Core: product owner, two designers, two frontend engineers. Product teams across Pulse contributed components through the contribution workflow.</span></p>
+
+  </div>
 </article></div></main>
 <footer class="foot">
-  <nav class="foot-nav" aria-label="Navigation"><a href="/en/projects">Projects</a><a href="/en/writing">Writing</a><a href="/en/approach">Approach</a><a href="/en/collab">Contact</a><a href="/en/ui-lab">UI Lab</a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/andrewaitken" target="_blank" rel="noopener">Telegram</a></nav>
+  <div class="foot-top"><nav class="foot-nav" aria-label="Navigation"><a href="/en/projects">Projects</a><a href="/en/writing">Writing</a><a href="/en/approach">Approach</a><a href="/en/collab">Contact</a><a href="/en/ui-lab">UI Lab</a></nav><nav class="social" aria-label="Contacts"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav></div>
   <div class="foot-bar">
     <time data-clock></time>
-    <div class="foot-r"><a class="lang" href="/pulse-ui" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button></div>
+    <div class="foot-r"><a class="lang" href="/pulse-ui" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/site.js?v=7"></script>
+<script src="/demos/pulse-ui/widgets.js?v=1" defer></script>
+<script src="/site.js?v=19"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 # Andrew Antoshkin / Андрей Антошкин
 
-> Design engineer and tool author. At Yandex HR Tech, Andrew leads design work on components, tokens and documentation; his experience entry lists “Product Designer — Design Systems”.
+> Design engineer and tool author. At Yandex HR Tech, Andrew leads design work on components, tokens and documentation.
 
 ## Start here
 
 - [Full profile](https://antoshkin.tech/llm.md): roles, chronology, personal contributions, team results, tools and contacts.
 - [Experience](https://antoshkin.tech/#experience): published roles and dates. [English portfolio](https://antoshkin.tech/en).
-- [Pulse UI metrics](https://antoshkin.tech/pulse-ui#metrics): Sber platform results. [ds-eval run](https://antoshkin.tech/ds-eval#record): archived benchmark fixtures.
+- [Pulse UI metrics](https://antoshkin.tech/pulse-ui#impact): Sber platform results. [ds-eval run](https://antoshkin.tech/ds-eval#record): archived benchmark fixtures.
 - [Projects](https://antoshkin.tech/projects), [writing](https://antoshkin.tech/writing) and [GitHub](https://github.com/AndrewAntoshkin).
 - [Contact page](https://antoshkin.tech/collab), [Telegram](https://t.me/andrewaitken) or [email](mailto:andrew.antoshkin@gmail.com).

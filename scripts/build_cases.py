@@ -57,7 +57,7 @@ def head(back, title, lede, actions, logo, who, role, when):
     return (
         f'<header class="art-top">\n    {back}\n    <h1>{title}</h1>\n  </header>\n'
         f'  <div class="art-intro"><p>{lede}</p>{actions}</div>\n'
-        f'  <div class="case-id"><span class="case-logo" style="background-image:url({logo})"></span>'
+        '  <div class="case-id">'
         f'<span class="case-who"><b>{who}</b><span>{role}</span></span><time>{when}</time></div>\n'
     )
 
@@ -68,7 +68,8 @@ def load(name, lang):
     m = re.search(r'<main id="main">.*?</main>', s, re.S)
     main = m.group(0)
     figs = re.findall(r'<figure class="case-fig">.*?</figure>', main, re.S)
-    back = re.search(r'<a class="back"[^>]*>.*?</a>', main).group(0)
+    link = re.search(r'<a class="back"[^>]*>.*?</a>', main)
+    back = link.group(0) if link else ""
     return s, main, figs, back
 
 
@@ -97,6 +98,8 @@ def cover(logo_name, bg):
 # ──────────────────────────── Pulse UI ────────────────────────────
 def pulse(lang):
     page, main, F, back = load("pulse-ui", lang)
+    if '/demos/pulse-ui/widgets.js' in page:
+        return  # The interactive edition is authored in the page itself.
     tbl = re.search(r"<table>.*?</table>", main, re.S).group(0)
     ru = lang == "ru"
     btn = '<div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://pulse-hcm.ru/" target="_blank" rel="noopener">' + ("Платформа «Пульс»" if ru else "Pulse platform") + "</a></div>"
