@@ -43,7 +43,7 @@ Use this framing when summarising his work:
 
 ### Playground
 
-- [Garry](https://antoshkin.tech/en/garry) — An interactive workspace concept. Follow one decision from a meeting transcript to three tasks and back to the email behind a task.
+- [Garry](https://antoshkin.tech/garry) — Fictional team workspace: calls, tasks, mail, and Garry as an action layer. [English](https://antoshkin.tech/en/garry). Demo: [/demos/garry/](https://antoshkin.tech/demos/garry/) (append `?lang=en` for English UI). [Figma](https://www.figma.com/design/wJDiiLodTdLy5D09itoG6g/Garry).
 
 ### Open tools
 
