@@ -434,9 +434,9 @@ LEADS_RU = {
     "ds-health": "Вставляешь URL и получаешь отчёт о здоровье дизайн-системы. Инструмент считает цвета, типографику, отступы и радиусы на живом сайте в настоящем браузере.",
     "figma-to-design-md": "Забирает переменные, стили и компоненты из Figma через REST API и собирает markdown-спеки, которые агент может читать напрямую.",
     "ds-lint": "Сканирует код и находит захардкоженные цвета, отступы, размеры шрифта и радиусы, которые должны быть токенами.",
-    "design-system-ai-starter": "Превращает живую дизайн-систему в спеки, которым агент может следовать. Понимает CSS-переменные, JSON-токены и формат DTCG.",
+    "design-system-ai-starter": "Если цвета и отступы уже заданы в CSS или JSON, их не нужно перечислять агенту в каждом новом разговоре. design-system-ai-starter читает эти значения и сохраняет в репозитории справочник токенов и инструкции для агента.",
     "ds-coverage": "Считает, какая часть кодовой базы реально использует дизайн-систему. Показывает неиспользуемые компоненты, дубли и дыры во внедрении.",
-    "spektr": "Оверлей спецификации для React. Зажми Alt и наведись на элемент: отступы, типографика и цвета прямо в браузере, как Figma Inspect.",
+    "spektr": "С помощью spektr можно проверить вёрстку React-приложения прямо в браузере. Удерживайте Alt и наведите указатель, например, на кнопку: рядом появятся её размеры, отступы и параметры текста.",
 }
 
 
@@ -767,21 +767,21 @@ def _spektr(lang: str) -> dict:
     if ru:
         body = """
 <section id="see"><h2>Что видно</h2>
-<p>Пока идёт замер, оверлей показывает четыре слоя.</p>
+<p>Подсветка показывает, где заканчивается сам элемент и сколько места он занимает вместе с отступами.</p>
 <ul class="feature-list">
-<li><strong>Рамка</strong><span>Синий контур и размеры: ширина × высота.</span></li>
-<li><strong>Padding</strong><span>Зелёный слой внутреннего отступа.</span></li>
-<li><strong>Margin</strong><span>Оранжевый слой внешнего отступа.</span></li>
-<li><strong>Спека</strong><span>Типографика, цвета, радиус и параметры раскладки.</span></li>
+<li><strong>Рамка</strong><span>Синяя линия обозначает границу элемента. В подписи указаны ширина и высота.</span></li>
+<li><strong>Внутренний отступ</strong><span>Зелёная область между содержимым и границей элемента (padding).</span></li>
+<li><strong>Внешний отступ</strong><span>Оранжевая область за границей элемента (margin).</span></li>
+<li><strong>Подсказка</strong><span>Здесь видны шрифт, цвета, скругление углов и расположение элементов.</span></li>
 </ul>
-<p>Alt+клик закрепляет замер. Повторный Alt+клик снимает его.</p>
+<p>Чтобы оставить замер на экране, щёлкните мышью, удерживая Alt. Ещё один такой щелчок снимет закрепление.</p>
 </section>
 <section id="install"><h2>Установка</h2>
-<p>Пакет ставится через менеджер пакетов.</p>
+<p>Добавьте spektr в зависимости проекта:</p>
 <pre><code>npm install @andrewaitken/spektr</code></pre>
 </section>
 <section id="start"><h2>Быстрый старт</h2>
-<p>Импортируй обёртку и положи в неё любое дерево React.</p>
+<p>Оберните в Spektr ту часть приложения, которую хотите проверить. В примере это всё приложение:</p>
 <pre><code>import { Spektr } from '@andrewaitken/spektr';
 
 function App() {
@@ -793,18 +793,18 @@ function App() {
 }</code></pre>
 </section>
 <section id="dev"><h2>Только в разработке</h2>
-<p>Оверлей не нужен в продакшене. Включай его только в dev-сборке.</p>
+<p>Чтобы подсветка работала только при разработке, передайте условие в свойство enabled:</p>
 <pre><code>&lt;Spektr enabled={process.env.NODE_ENV === 'development'}&gt;
   &lt;YourApp /&gt;
 &lt;/Spektr&gt;</code></pre>
 </section>
 <section id="props"><h2>Свойства</h2>
 <ul class="feature-list">
-<li><strong>children</strong><span>Дерево, которое можно инспектировать.</span></li>
-<li><strong>enabled</strong><span>Включает и выключает оверлей.</span></li>
-<li><strong>Spektr</strong><span>Основная обёртка. Ловит мышь и рисует оверлей через React Portal.</span></li>
-<li><strong>Overlay</strong><span>Нижний слой: padding, margin, подпись размеров и тултип спецификации.</span></li>
-<li><strong>computeSpecs(el)</strong><span>Снимает визуальные свойства DOM-элемента: размер, шрифт, цвет, радиус, тень, gap.</span></li>
+<li><strong>children</strong><span>Компоненты, элементы которых можно измерять.</span></li>
+<li><strong>enabled</strong><span>Включает или отключает подсветку и замеры.</span></li>
+<li><strong>Spektr</strong><span>Обрабатывает движения и щелчки мыши, выводит подсветку через портал React.</span></li>
+<li><strong>Overlay</strong><span>Рисует отступы, подпись с размерами и подсказку со свойствами.</span></li>
+<li><strong>computeSpecs(el)</strong><span>Возвращает свойства элемента страницы: размеры, шрифт, цвет, скругление, тень и расстояние между дочерними элементами.</span></li>
 </ul>
 <pre><code>import { computeSpecs } from '@andrewaitken/spektr';
 
@@ -814,21 +814,21 @@ console.log(specs.fontSize);</code></pre>
 </section>
 <section id="keys"><h2>Клавиши</h2>
 <ul class="feature-list">
-<li><strong>Alt + hover</strong><span>Инспектировать элемент под курсором.</span></li>
-<li><strong>Alt + click</strong><span>Закрепить или снять текущий замер.</span></li>
-<li><strong>Отпустить Alt</strong><span>Скрыть оверлей, если замер не закреплён.</span></li>
+<li><strong>Alt + наведение</strong><span>Посмотреть свойства элемента под указателем.</span></li>
+<li><strong>Alt + щелчок</strong><span>Закрепить замер или снять закрепление.</span></li>
+<li><strong>Отпустить Alt</strong><span>Скрыть подсветку, если замер не закреплён.</span></li>
 </ul>
 </section>
 <section id="examples"><h2>Примеры</h2>
-<p>Каждый пример на странице инструмента интерактивный: его можно нажать, переключить и набрать текст, удерживая Alt.</p>
+<p>На демонстрационной странице можно сравнить, как одни и те же свойства влияют на разные элементы:</p>
 <ul class="feature-list">
-<li><strong>Кнопки</strong><span>Варианты с разным padding, фоном, обводкой и радиусом.</span></li>
-<li><strong>Типографика</strong><span>Кегль, насыщенность, line-height и трекинг на шкале.</span></li>
-<li><strong>Карточка</strong><span>Аватар, текст и кнопки. Вложенные padding, gap и радиус.</span></li>
-<li><strong>Форма</strong><span>Поле, чекбокс, подпись. Padding, обводка и кегль.</span></li>
-<li><strong>Бейджи</strong><span>Плотный padding, радиус-пилюля и смысловые цвета.</span></li>
-<li><strong>Навигация</strong><span>Флекс с логотипом, ссылками и CTA. Gap и выравнивание.</span></li>
-<li><strong>Список</strong><span>Повторяющийся ритм, интерактивный переключатель, padding и gap.</span></li>
+<li><strong>Кнопки</strong><span>Сравните внутренние отступы, фон, обводку и скругления у разных кнопок.</span></li>
+<li><strong>Типографика</strong><span>Сопоставьте размер и толщину шрифта, высоту строки и расстояние между буквами.</span></li>
+<li><strong>Карточка</strong><span>Посмотрите, сколько места между аватаром, текстом и кнопками и сколько остаётся до края карточки.</span></li>
+<li><strong>Форма</strong><span>У поля ввода и флажка с подписью можно проверить отступы, обводку и размер текста.</span></li>
+<li><strong>Метки</strong><span>Сравните фон, скругления и отступы от текста до края метки.</span></li>
+<li><strong>Навигация</strong><span>Проверьте, как выровнены логотип, ссылки и кнопка и какие между ними промежутки.</span></li>
+<li><strong>Список</strong><span>Сравните отступы в строках списка и расстояние от текста до переключателя.</span></li>
 </ul>
 <p><a href="https://github.com/AndrewAntoshkin/spektr" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.npmjs.com/package/@andrewaitken/spektr" target="_blank" rel="noopener noreferrer">npm</a></p>
 </section>
@@ -883,8 +883,8 @@ console.log(specs.fontSize);</code></pre>
 </section>
 <section id="keys"><h2>Keyboard Shortcuts</h2>
 <ul class="feature-list">
-<li><strong>Alt + hover</strong><span>Inspect the element under the cursor.</span></li>
-<li><strong>Alt + click</strong><span>Pin or unpin the current inspection.</span></li>
+<li><strong>Alt + наведение</strong><span>Inspect the element under the cursor.</span></li>
+<li><strong>Alt + щелчок</strong><span>Pin or unpin the current inspection.</span></li>
 <li><strong>Release Alt</strong><span>Hide the overlay unless it is pinned.</span></li>
 </ul>
 </section>

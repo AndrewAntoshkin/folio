@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>design-system-ai-starter — Андрей Антошкин</title>
-  <meta name="description" content="Локальная спека дизайн-системы для AI-агентов.">
+  <meta name="description" content="Как собрать справочник токенов из CSS или JSON и подключить его к инструкциям для агента.">
   <meta property="og:title" content="design-system-ai-starter — Андрей Антошкин">
-  <meta property="og:description" content="Локальная спека дизайн-системы для AI-агентов.">
+  <meta property="og:description" content="Как собрать справочник токенов из CSS или JSON и подключить его к инструкциям для агента.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://antoshkin.tech/design-system-ai-starter">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -22,15 +22,15 @@
     <h1>design-system-ai-starter</h1>
     <div class="tags"><span class="tag">CLI</span></div>
   </header>
-  <div class="art-intro"><p>Превращает живую дизайн-систему в спеки, которым агент может следовать. Понимает CSS-переменные, JSON-токены и формат DTCG.</p></div>
+  <div class="art-intro"><p>Если цвета и отступы уже заданы в CSS или JSON, их не нужно перечислять агенту в каждом новом разговоре. design-system-ai-starter читает эти значения и сохраняет в репозитории справочник токенов и инструкции для агента.</p></div>
   <div class="prose"><section id="problem"><h2>Проблема</h2>
-<p>Агенты хорошо пишут реализацию и плохо держат цельность. Обычно они:</p>
-<ul class="feature-list"><li><strong>Выдумывают значения</strong><span>Ставят 12px вместо шага вашей шкалы или правдоподобный синий вместо семантического цвета ссылки</span></li><li><strong>Пропускают композицию</strong><span>Знают API компонента, но не знают, когда и как компоненты собирать вместе</span></li><li><strong>Теряют контекст</strong><span>Плывут между сессиями: каждый разговор начинается с нуля</span></li><li><strong>Что делает инструмент</strong><span>Кладёт в репозиторий устойчивый источник правды, который агент читает локально</span></li></ul></section>
+<p>Чтобы собрать экран по правилам проекта, агенту нужны не только имена компонентов:</p>
+<ul class="feature-list"><li><strong>Цвета и отступы</strong><span>У ссылки есть цвет для её роли, а у отступа — значение на шкале. Оба можно указать по имени токена.</span></li><li><strong>Сочетания компонентов</strong><span>Одного перечня свойств недостаточно: важно описать, когда использовать компонент и с чем его сочетать.</span></li><li><strong>Следующая задача</strong><span>Если правила остались в переписке, в новом разговоре их придётся объяснить снова.</span></li><li><strong>Файлы в репозитории</strong><span>Инструмент создаёт справочник токенов и шаблон, по которому команда может описать свои компоненты.</span></li></ul></section>
 <section id="install"><h2>Установка</h2>
-<p>Запускается через npx или ставится глобально.</p>
+<p>Для запуска через npx не нужна глобальная установка:</p>
 <pre><code>npx design-system-ai-starter init .</code></pre></section>
 <section id="quickstart"><h2>Быстрый старт</h2>
-<p>Три команды от пустого проекта до спеки, которую читает агент:</p>
+<p>В каталоге проекта создайте файлы инструкций, импортируйте токены из tokens.css и проверьте результат:</p>
 <pre><code># 1. Scaffold the structure
 npx design-system-ai-starter init .
 
@@ -41,19 +41,19 @@ npx design-system-ai-starter sync-tokens \
 # 3. Verify everything is in place
 npx design-system-ai-starter doctor .</code></pre></section>
 <section id="who"><h2>Кому это</h2>
-<ul class="feature-list"><li><strong>Команды дизайн-систем</strong><span>Уже есть токены или тема, которые агент должен соблюдать</span></li><li><strong>Фронтенд-команды с AI</strong><span>Cursor, Claude Code, Copilot — любой агент, который пишет интерфейс</span></li><li><strong>Продуктовые команды</strong><span>Хотят, чтобы AI перестал выдумывать цвета, отступы и поведение компонентов</span></li></ul></section>
+<ul class="feature-list"><li><strong>Команды дизайн-систем</strong><span>Используют существующие токены как основу для документации.</span></li><li><strong>Разработчики интерфейсов</strong><span>Подключают правила проекта к Cursor или Claude Code.</span></li><li><strong>Продуктовые команды</strong><span>Описывают, какие компоненты использовать на экране и как они должны себя вести.</span></li></ul></section>
 <section id="commands"><h2>Команды</h2>
 <h3>init</h3>
-<p>Раскладывает в существующем проекте структуру, которую читает агент.</p>
+<p>Создаёт инструкции для агентов, каталог справочников и шаблон описания компонента.</p>
 <pre><code>npx design-system-ai-starter init .</code></pre>
-<table><thead><tr><th>Файл</th><th>Назначение</th></tr></thead><tbody><tr><td>.cursor/rules/design-system.mdc</td><td>Правило агента Cursor</td></tr><tr><td>CLAUDE.design-system.md</td><td>Инструкция для Claude Code</td></tr><tr><td>AGENTS.design-system.md</td><td>Общая инструкция для агента</td></tr><tr><td>specs/foundations/*.md</td><td>Цвет, отступы, типографика, скругление, движение</td></tr><tr><td>specs/tokens/token-reference.md</td><td>Полный список токенов</td></tr><tr><td>specs/components/_template.md</td><td>Шаблон спеки компонента</td></tr></tbody></table>
+<table><thead><tr><th>Файл</th><th>Назначение</th></tr></thead><tbody><tr><td>.cursor/rules/design-system.mdc</td><td>Правило агента Cursor</td></tr><tr><td>CLAUDE.design-system.md</td><td>Инструкция для Claude Code</td></tr><tr><td>AGENTS.design-system.md</td><td>Общая инструкция для агента</td></tr><tr><td>specs/foundations/*.md</td><td>Цвета, отступы, шрифты, скругления и анимация</td></tr><tr><td>specs/tokens/token-reference.md</td><td>Полный список токенов</td></tr><tr><td>specs/components/_template.md</td><td>Шаблон описания компонента</td></tr></tbody></table>
 <h3>sync-tokens</h3>
-<p>Читает настоящий источник токенов и обновляет markdown-спеки.</p>
+<p>Читает CSS или JSON и обновляет таблицы токенов в файлах Markdown.</p>
 <pre><code>npx design-system-ai-starter sync-tokens \
   --input ./tokens.css --target .</code></pre>
 <table><thead><tr><th>Флаг</th><th>Описание</th></tr></thead><tbody><tr><td>--input &lt;file&gt;</td><td>Путь к CSS или JSON с токенами</td></tr><tr><td>--target &lt;dir&gt;</td><td>Папка проекта со specs/</td></tr></tbody></table>
 <h3>doctor</h3>
-<p>Проверяет, что все файлы для агента на месте и заполнены.</p>
+<p>Проверяет файлы инструкций и справочники. В примере команда нашла основные файлы, но предупредила, что токенов анимации нет, а для компонентов пока есть только шаблон.</p>
 <pre><code>npx design-system-ai-starter doctor .</code></pre>
 <pre><code>OK Cursor rule: .cursor/rules/design-system.mdc
 OK Claude guide: CLAUDE.design-system.md
@@ -67,9 +67,9 @@ WARN No component specs found beyond the template
 
 Doctor checks passed with 2 warning(s).</code></pre></section>
 <section id="inputs"><h2>Что принимает</h2>
-<table><thead><tr><th>Формат</th><th>Пример</th></tr></thead><tbody><tr><td>CSS-переменные</td><td>tokens.css с --color-primary: #3b82f6</td></tr><tr><td>DTCG JSON</td><td>{ "$value": "#3b82f6", "$type": "color" }</td></tr><tr><td>Свой JSON</td><td>{ "value": "#3b82f6", "type": "color" }</td></tr><tr><td>Массивы имя/значение</td><td>[{ "name": "primary", "value": "#3b82f6" }]</td></tr></tbody></table></section>
+<table><thead><tr><th>Формат</th><th>Пример</th></tr></thead><tbody><tr><td>CSS-переменные</td><td>tokens.css с --color-primary: #3b82f6</td></tr><tr><td>DTCG JSON</td><td>{ "$value": "#3b82f6", "$type": "color" }</td></tr><tr><td>JSON с полями value и type</td><td>{ "value": "#3b82f6", "type": "color" }</td></tr><tr><td>Массив пар «имя — значение»</td><td>[{ "name": "primary", "value": "#3b82f6" }]</td></tr></tbody></table></section>
 <section id="before-after"><h2>До и после</h2>
-<p>Токены уже есть. Инструмент добавляет слой, который агент умеет читать.</p>
+<p>До запуска в проекте есть файл tokens.css и код компонентов. После запуска рядом с ними появляются инструкции и справочники в каталоге specs/.</p>
 <h3>До</h3>
 <pre><code>app/
 styles/
@@ -113,7 +113,7 @@ _template.md ← fill per component</code></pre></section>
   --font-size-2xl: 2rem;
   --font-size-display: 3rem;
 }</code></pre>
-<p>Команда sync-tokens собирает markdown с таблицами, категориями и форматом для агента.</p></section>
+<p>Из этого файла sync-tokens соберёт три таблицы: пять цветов, шесть отступов и шесть размеров шрифта.</p></section>
 <section id="json-tokens"><h2>Пример JSON-токенов</h2>
 <p>Файл токенов в формате DTCG:</p>
 <pre><code>{
@@ -139,10 +139,10 @@ _template.md ← fill per component</code></pre></section>
   }
 }</code></pre></section>
 <section id="output"><h2>Структура файлов</h2>
-<p>Что лежит в каждом сгенерированном файле:</p>
-<table><thead><tr><th>Файл</th><th>Содержимое</th></tr></thead><tbody><tr><td>specs/foundations/color.md</td><td>Markdown-таблица цветовых токенов с именами и значениями</td></tr><tr><td>specs/foundations/spacing.md</td><td>Шкала отступов: имя токена и пиксели</td></tr><tr><td>specs/foundations/typography.md</td><td>Кегли, насыщенность, интерлиньяж</td></tr><tr><td>specs/foundations/radius.md</td><td>Токены скругления</td></tr><tr><td>specs/foundations/motion.md</td><td>Токены длительности и сглаживания</td></tr><tr><td>specs/tokens/token-reference.md</td><td>Плоский список всех токенов</td></tr><tr><td>.cursor/rules/design-system.mdc</td><td>Правило Cursor со ссылками на спеки</td></tr><tr><td>CLAUDE.design-system.md</td><td>Инструкция для Claude с путями к токенам</td></tr></tbody></table></section>
+<p>Где искать описание токена или инструкцию для конкретного агента:</p>
+<table><thead><tr><th>Файл</th><th>Содержимое</th></tr></thead><tbody><tr><td>specs/foundations/color.md</td><td>Markdown-таблица цветовых токенов с именами и значениями</td></tr><tr><td>specs/foundations/spacing.md</td><td>Имена токенов отступов и их значения</td></tr><tr><td>specs/foundations/typography.md</td><td>Размеры и толщина шрифта, высота строки</td></tr><tr><td>specs/foundations/radius.md</td><td>Токены скругления</td></tr><tr><td>specs/foundations/motion.md</td><td>Длительность анимации и функции плавности</td></tr><tr><td>specs/tokens/token-reference.md</td><td>Все токены в одном списке</td></tr><tr><td>.cursor/rules/design-system.mdc</td><td>Правило Cursor со ссылками на документацию</td></tr><tr><td>CLAUDE.design-system.md</td><td>Инструкция для Claude с путями к токенам</td></tr></tbody></table></section>
 <section id="pipeline"><h2>Цепочка</h2>
-<p>Вместе с <code>figma-to-design-md</code> это путь от Figma до агента:</p>
+<p>Если описание системы хранится в Figma, <code>figma-to-design-md</code> выгружает его в Markdown. Файлы инструкций указывают агенту, где искать документацию при работе с кодом:</p>
 <pre><code>Figma ──▶ figma-to-design-md ──▶ specs/
 │
 ▼

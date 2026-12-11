@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подход — Андрей Антошкин</title>
-  <meta name="description" content="От неопределённости к работающему продукту: сценарии, прототипы, токены и код.">
+  <meta name="description" content="Как я проектирую интерфейс: выбираю сценарий для прототипа, описываю компоненты и проверяю результат в браузере.">
   <meta property="og:title" content="Подход — Андрей Антошкин">
-  <meta property="og:description" content="От неопределённости к работающему продукту: сценарии, прототипы, токены и код.">
+  <meta property="og:description" content="Как я проектирую интерфейс: выбираю сценарий для прототипа, описываю компоненты и проверяю результат в браузере.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/approach">
   <meta property="og:image" content="https://antoshkin.tech/img/gen/hero.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="900">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Подход — Андрей Антошкин">
-  <meta name="twitter:description" content="От неопределённости к работающему продукту: сценарии, прототипы, токены и код.">
+  <meta name="twitter:description" content="Как я проектирую интерфейс: выбираю сценарий для прототипа, описываю компоненты и проверяю результат в браузере.">
   <meta name="twitter:image" content="https://antoshkin.tech/img/gen/hero.jpg">
   <link rel="canonical" href="https://antoshkin.tech/approach">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -26,13 +26,13 @@
 <header class="top"><a class="top-home" href="/" aria-label="Главная"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10"/><path d="M2.5 6.5H10a3.5 3.5 0 0 1 0 7H8"/></svg><span>Главная</span></a></header>
 <main id="main"><div class="col">
   <header class="page-head approach-top">
-    <h1>От неопределённости к работающему продукту.</h1>
-    <p class="sub">Беру задачу до того, как её можно отдать в разработку: разбираюсь в сценариях, собираю прототип в Figma или коде, описываю состояния и токены и довожу до продакшена.</p>
-    <p class="where">Сейчас применяю этот контур в дизайн-системе <b>Яндекс HR Tech</b> (ранее — в дизайн-системах <b>Сбера</b>).</p>
+    <h1>Как я проектирую интерфейс</h1>
+    <p class="sub">Начинаю с того, что человеку нужно сделать. На прототипе проверяю, как он пройдёт этот путь. Когда интерфейс уже свёрстан, возвращаюсь к тому же сценарию в браузере.</p>
+    <p class="where">Сейчас я работаю над дизайн-системой в <b>Яндекс HR Tech</b>. До этого в <b>Сбере</b> занимался Pulse UI для HR-платформы «Пульс».</p>
     <div class="actions"><a class="btn mint" href="https://t.me/andrewaitken" target="_blank" rel="noopener">Обсудить задачу</a></div>
   </header>
-  <section class="stack"><div class="sec-head"><h2>Как идёт работа</h2><sup>(4)</sup><span class="rule"></span></div><div class="layers"><div class="layer"><span class="layer-n">01</span><h3>Контекст</h3><p>Проблема, сценарии, ограничения и критерии, по которым поймём, что решение работает. Без этого макет только прячет неопределённость.</p></div><div class="layer"><span class="layer-n">02</span><h3>Прототип</h3><p>Не весь продукт целиком, а те сценарии, где решение может сломаться. Собираю в Figma или сразу в коде — смотря что быстрее покажет узкие места.</p></div><div class="layer"><span class="layer-n">03</span><h3>Правила</h3><p>Состояния, компоненты, токены. Одна спецификация для дизайнера, разработчика и агента, чтобы каждый не собирал свою версию.</p></div><div class="layer"><span class="layer-n">04</span><h3>Реализация</h3><p>Макет — не конец работы. Остаюсь на вёрстке, проверках в браузере и настройке правил, чтобы система не расползалась дальше.</p></div></div></section>
-  <section class="stack"><div class="sec-head"><h2>С агентом</h2><span class="rule"></span></div><div class="prose essay"><p>Агент делает черновую работу по шагам: ищет, что уже есть в системе, собирает первый вариант и прогоняет проверки. Я ставлю задачу, задаю ограничения и принимаю результат на каждом шаге.</p><p>Один длинный промпт на всю задачу не работает: в нём модель сама пишет код и сама себя хвалит. Поэтому сборка, линтер и проверки отделены от генерации.</p><p>Продуктовое решение, компромиссы по срокам и всё, что уходит в продакшен от моего имени, остаются за мной.</p><p class="hold"><b>Хороший процесс не обещает, что модель не ошибётся.</b> Он делает ошибку заметной до того, как она попадёт в код.</p><p class="more">Подробнее — в статье <a href="/ai-changes-processes">про то, как AI меняет процессы</a>.</p></div></section>
+  <section class="stack"><div class="sec-head"><h2>Как идёт работа</h2><sup>(4)</sup><span class="rule"></span></div><div class="layers"><div class="layer"><span class="layer-n">01</span><h3>Контекст</h3><p>Уточняю, кто будет пользоваться интерфейсом, какие есть ограничения и по чему мы поймём, что задача решена.</p></div><div class="layer"><span class="layer-n">02</span><h3>Прототип</h3><p>Выбираю часть сценария, в которой пока не уверен. Собираю её в Figma или в коде, чтобы проверить решение до того, как рисовать остальные экраны.</p></div><div class="layer"><span class="layer-n">03</span><h3>Правила</h3><p>Записываю, какой компонент взять, какие у него состояния и какие токены задают его цвет и отступы. Этим описанием пользуются и дизайнер, и разработчик, и агент.</p></div><div class="layer"><span class="layer-n">04</span><h3>Реализация</h3><p>Сверяю вёрстку с макетом и проверяю поведение компонентов в браузере. Если нужно уточнить правило, меняю и описание.</p></div></div></section>
+  <section class="stack"><div class="sec-head"><h2>Что я поручаю агенту</h2><span class="rule"></span></div><div class="prose essay"><p>Я описываю задачу и ограничения. Сначала прошу агента найти в библиотеке подходящие компоненты, а уже из них собрать первый вариант экрана.</p><p>Проверка кода — отдельный шаг: агент запускает сборку и линтер. Так видно, собирается ли проект и какие правила нарушены.</p><p>Даже если сборка прошла, на экране может оказаться новая кнопка вместо готовой кнопки из библиотеки. Поэтому я смотрю и на сам интерфейс, и на то, из чего он собран.</p><p class="hold"><b>Что выпускать, решаю я.</b> Если сценарий ещё не работает, возвращаюсь к прототипу или коду.</p><p class="more">Об этом я написал в статье <a href="/ai-changes-processes">о работе с агентами</a>.</p></div></section>
 </div></main>
 <footer class="foot">
   <nav class="foot-nav" aria-label="Навигация"><a href="/projects">Проекты</a><a href="/writing">Статьи</a><a href="/approach">Подход</a><a href="/collab">Связь</a><a href="/ui-lab">UI Lab</a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/andrewaitken" target="_blank" rel="noopener">Telegram</a></nav>
