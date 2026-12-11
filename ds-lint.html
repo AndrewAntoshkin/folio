@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ds-lint — Андрей Антошкин</title>
-  <meta name="description" content="Даже когда в проекте есть токены, в код всё равно попадают случайные цвета, отступы и размеры шрифта. ds-lint находит их и, если рядом лежит файл токенов, подсказывает, чем заменить.">
+  <meta name="description" content="После правки экрана в коде может остаться новый оттенок синего, хотя в палитре уже есть нужный цвет. Я написал ds-lint, чтобы находить такие значения до того, как они разойдутся по другим экранам.">
   <meta property="og:title" content="ds-lint — Андрей Антошкин">
-  <meta property="og:description" content="Даже когда в проекте есть токены, в код всё равно попадают случайные цвета, отступы и размеры шрифта. ds-lint находит их и, если рядом лежит файл токенов, подсказывает, чем заменить.">
+  <meta property="og:description" content="После правки экрана в коде может остаться новый оттенок синего, хотя в палитре уже есть нужный цвет. Я написал ds-lint, чтобы находить такие значения до того, как они разойдутся по другим экранам.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/ds-lint">
   <meta property="og:image" content="https://antoshkin.tech/og/ds-lint.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ds-lint — Андрей Антошкин">
-  <meta name="twitter:description" content="Даже когда в проекте есть токены, в код всё равно попадают случайные цвета, отступы и размеры шрифта. ds-lint находит их и, если рядом лежит файл токенов, подсказывает, чем заменить.">
+  <meta name="twitter:description" content="После правки экрана в коде может остаться новый оттенок синего, хотя в палитре уже есть нужный цвет. Я написал ds-lint, чтобы находить такие значения до того, как они разойдутся по другим экранам.">
   <meta name="twitter:image" content="https://antoshkin.tech/og/ds-lint.jpg">
   <link rel="canonical" href="https://antoshkin.tech/ds-lint">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -30,9 +30,9 @@
     <h1>ds-lint</h1>
     <div class="tags"><span class="tag">Сканер</span><span class="tag">open source</span></div>
   </header>
-  <div class="art-intro"><p>Даже когда в проекте есть токены, в код всё равно попадают случайные цвета, отступы и размеры шрифта. ds-lint находит их и, если рядом лежит файл токенов, подсказывает, чем заменить.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-lint" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
-  <div class="prose"><div class="pcover pshot"><img src="/img/peek/ds-lint.jpg" alt="ds-lint"></div><section id="problem"><h2>Зачем</h2>
-<p>Даже когда в проекте есть <code>tokens.css</code>, в компоненты всё равно пролезают случайные <code>#3b82f6</code> и <code>padding: 13px</code> — особенно после быстрой правки или генерации кода агентом. Если передать ds-lint файл токенов, он не просто укажет строку, а сразу подскажет подходящую переменную.</p></section>
+  <div class="art-intro"><p>После правки экрана в коде может остаться новый оттенок синего, хотя в палитре уже есть нужный цвет. Я написал ds-lint, чтобы находить такие значения до того, как они разойдутся по другим экранам.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-lint" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
+  <div class="prose"><div class="pcover pshot"><img src="/img/peek/ds-lint.jpg" alt="ds-lint"></div><section id="problem"><h2>От строки кода до токена</h2>
+<p>Сканер покажет строку с <code>#3b82f6</code> или <code>padding: 13px</code>. Если передать ему ещё и файл токенов, в отчёте появится подходящая переменная. Остаётся проверить, подходит ли она по смыслу.</p></section>
 <section id="install"><h2>Установка</h2>
 <pre><code># Run directly (no install)
 npx @andrewaitken/ds-lint src/

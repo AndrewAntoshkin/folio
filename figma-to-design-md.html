@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>figma-to-design-md — Андрей Антошкин</title>
-  <meta name="description" content="Агенту нужна спецификация рядом с кодом, а не ссылка на макет, который он не откроет. Инструмент читает файл Figma и записывает в markdown переменные, компоненты и то, что в файле есть, а в описании ещё нет.">
+  <meta name="description" content="Когда дизайнер меняет переменную или компонент в Figma, описание рядом с кодом легко пропустить. Я сделал команду, которая читает файл Figma и записывает содержимое библиотеки в Markdown. Эти файлы можно проверить вместе с изменениями в коде.">
   <meta property="og:title" content="figma-to-design-md — Андрей Антошкин">
-  <meta property="og:description" content="Агенту нужна спецификация рядом с кодом, а не ссылка на макет, который он не откроет. Инструмент читает файл Figma и записывает в markdown переменные, компоненты и то, что в файле есть, а в описании ещё нет.">
+  <meta property="og:description" content="Когда дизайнер меняет переменную или компонент в Figma, описание рядом с кодом легко пропустить. Я сделал команду, которая читает файл Figma и записывает содержимое библиотеки в Markdown. Эти файлы можно проверить вместе с изменениями в коде.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/figma-to-design-md">
   <meta property="og:image" content="https://antoshkin.tech/og/figma-to-design-md.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="figma-to-design-md — Андрей Антошкин">
-  <meta name="twitter:description" content="Агенту нужна спецификация рядом с кодом, а не ссылка на макет, который он не откроет. Инструмент читает файл Figma и записывает в markdown переменные, компоненты и то, что в файле есть, а в описании ещё нет.">
+  <meta name="twitter:description" content="Когда дизайнер меняет переменную или компонент в Figma, описание рядом с кодом легко пропустить. Я сделал команду, которая читает файл Figma и записывает содержимое библиотеки в Markdown. Эти файлы можно проверить вместе с изменениями в коде.">
   <meta name="twitter:image" content="https://antoshkin.tech/og/figma-to-design-md.jpg">
   <link rel="canonical" href="https://antoshkin.tech/figma-to-design-md">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -30,8 +30,9 @@
     <h1>figma-to-design-md</h1>
     <div class="tags"><span class="tag">CLI</span><span class="tag">open source</span></div>
   </header>
-  <div class="art-intro"><p>Агенту нужна спецификация рядом с кодом, а не ссылка на макет, который он не откроет. Инструмент читает файл Figma и записывает в markdown переменные, компоненты и то, что в файле есть, а в описании ещё нет.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/figma-to-design-md" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
-  <div class="prose"><div class="pcover pshot"><img src="/img/peek/figma-to-design-md.jpg" alt="figma-to-design-md"></div><section id="how"><h2>Как устроено</h2>
+  <div class="art-intro"><p>Когда дизайнер меняет переменную или компонент в Figma, описание рядом с кодом легко пропустить. Я сделал команду, которая читает файл Figma и записывает содержимое библиотеки в Markdown. Эти файлы можно проверить вместе с изменениями в коде.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/figma-to-design-md" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
+  <div class="prose"><div class="pcover pshot"><img src="/img/peek/figma-to-design-md.jpg" alt="figma-to-design-md"></div><section id="how"><h2>Какие файлы получаются</h2>
+<p>У цветов, шрифтов и отступов будут отдельные страницы. Для компонентов появятся описания, а в <code>gaps.md</code> — список пробелов, которые стоит проверить вручную.</p>
 <pre><code>Файл Figma ──▶ figma-to-design-md ──▶ specs/
 ├── design-system.md
 ├── foundations/
