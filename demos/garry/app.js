@@ -1,7 +1,13 @@
 (() => {
 'use strict';
 const Q = new URLSearchParams(location.search);
-let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+/* Language: Russian by default (never follows the browser language). Order: ?lang= → saved choice → ru. */
+const LANG_KEY = 'garry.lang';
+const saveLang = v => { try { localStorage.setItem(LANG_KEY, v); } catch (e) {} };
+const readLang = () => { try { const v = localStorage.getItem(LANG_KEY); return v === 'en' || v === 'ru' ? v : null; } catch (e) { return null; } };
+const qLang = Q.get('lang');
+let lang = qLang === 'en' || qLang === 'ru' ? qLang : (readLang() || 'ru');
+if (qLang === 'en' || qLang === 'ru') saveLang(lang);
 document.documentElement.lang = lang;
 const t = (ru, en) => lang === 'en' ? en : ru;
 const T = x => Array.isArray(x) ? (lang === 'en' ? x[1] : x[0]) : x;
@@ -2203,7 +2209,7 @@ document.addEventListener('click', e => {
     case 'cmpx': S.compose.files = (S.compose.files || []).filter(id => id !== d); renderOverlay(); break;
     case 'setopt': {
       const [k, v] = (d || '').split(':');
-      if (k === 'lang') { lang = v; document.documentElement.lang = lang; render(); toast(lang === 'en' ? 'Language switched to English' : 'Язык переключён на русский'); }
+      if (k === 'lang') { lang = v === 'en' ? 'en' : 'ru'; saveLang(lang); document.documentElement.lang = lang; render(); toast(lang === 'en' ? 'Language switched to English' : 'Язык переключён на русский'); }
       else if (k === 'density') { S.settings.density = v; render(); }
       else if (k === 'auto') { S.settings.auto = (v === 'on' || v === '1'); render(); }
       break;
