@@ -13,6 +13,8 @@ const t = (ru, en) => lang === 'en' ? en : ru;
 const T = x => Array.isArray(x) ? (lang === 'en' ? x[1] : x[0]) : x;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
+/* tooltip attributes (tip.js): the label, optional keycaps ("⌘ K"), and the same label as aria-label */
+const tipA = (ru, en, kbd) => { const s = esc(t(ru, en)); return `data-tip="${s}"${kbd ? ` data-tip-kbd="${kbd}"` : ''} aria-label="${s}"`; };
 
 /* ---------- icons ---------- */
 const P = {
@@ -84,7 +86,7 @@ const PEOPLE = {
   chaitanya:['Чайтанья','Chaitanya','av-chaitanya'], sam:['Сэм Окафор','Sam Okafor','av-sam'],
 };
 const pn = id => T(PEOPLE[id]);
-const av = (id, s = 20) => `<img class="av s${s}" src="assets/${PEOPLE[id][2]}.jpg" alt="" loading="lazy">`;
+const av = (id, s = 20) => `<img class="av s${s}" src="assets/${PEOPLE[id][2]}.jpg" alt="" loading="lazy" data-tip="${esc(pn(id))}">`;
 const mono = (txt, s = 28, sq = false) => `<span class="mono${sq ? ' sq' : ''}" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .4)}px">${esc(txt)}</span>`;
 
 const TAGS = {
@@ -437,7 +439,7 @@ if (MOD.ensureState) MOD.ensureState(S);
 const isMobileish = () => window.innerWidth <= 1020;
 const curCall = () => (MOD.CALLS_LIST && MOD.CALLS_LIST.find(c => c.id === S.callId)) || (MOD.CALLS_LIST && MOD.CALLS_LIST[0]) || { id:'standup', title:['Утренний стендап','Morning standup'], date:['3 ноября 2026','November 3, 2026'], time:'9:48', dur:1080, durLabel:['18 мин','18 min'], speakers:['timofey','yulia','valentina'], summary:[], tasks:CALL_TASKS, utt:UTT };
 function agentBtn() {
-  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" aria-label="Agent"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
+  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" ${tipA('Спросить Agent','Ask Agent')}><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
 }
 const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn, bmBtn }, extra || {});
 /* editor.js (Files menu + page editor) pulls the live helpers through this factory */
@@ -509,16 +511,16 @@ function renderTb() {
   const tabHtml = S.tabs.map(s => {
     const [lbl, icn] = tabMeta(s);
     const on = s === S.section;
-    return `<div class="tab ${on ? '' : 'off'}" data-a="sec" data-d="${s}">${ic(icn, 14)}<span>${esc(lbl)}</span>${S.tabs.length > 1 ? `<button class="tx" data-a="tabx" data-d="${s}" aria-label="close tab">${ic('x', 11)}</button>` : ''}</div>`;
+    return `<div class="tab ${on ? '' : 'off'}" data-a="sec" data-d="${s}">${ic(icn, 14)}<span>${esc(lbl)}</span>${S.tabs.length > 1 ? `<button class="tx" data-a="tabx" data-d="${s}" ${tipA('Закрыть вкладку','Close tab')}>${ic('x', 11)}</button>` : ''}</div>`;
   }).join('');
   $('#tb').innerHTML = `
     <img class="brand" src="logo.png" alt="garry">
-    <button class="ib sm" data-a="back" ${hi === 0 ? 'disabled' : ''} aria-label="back">${ic('chl', 14)}</button>
-    <button class="ib sm" data-a="fwd" ${hi >= hist.length - 1 ? 'disabled' : ''} aria-label="forward">${ic('chr', 14)}</button>
+    <button class="ib sm" data-a="back" ${hi === 0 ? 'disabled' : ''} ${tipA('Назад','Back')}>${ic('chl', 14)}</button>
+    <button class="ib sm" data-a="fwd" ${hi >= hist.length - 1 ? 'disabled' : ''} ${tipA('Вперёд','Forward')}>${ic('chr', 14)}</button>
     <div class="tabs">${tabHtml}</div>
-    <button class="ib sm" data-a="spot" aria-label="new tab" title="${esc(t('Открыть или найти (⌘K)','Open or search (⌘K)'))}">${ic('plus', 14)}</button>
+    <button class="ib sm" data-a="spot" ${tipA('Открыть или найти','Open or search','⌘ K')}>${ic('plus', 14)}</button>
     <div class="sp"></div>
-    <button class="me ${S.profileOpen ? 'on' : ''}" data-a="profile" aria-label="${esc(t('Профиль','Profile'))}" title="${esc(pn('yakov'))}">${av('yakov', 26)}</button>`;
+    <button class="me ${S.profileOpen ? 'on' : ''}" data-a="profile" aria-label="${esc(t('Профиль','Profile'))}" data-tip="${esc(t('Профиль','Profile') + ': ' + pn('yakov'))}" data-tip-pos="bottom">${av('yakov', 26)}</button>`;
 }
 function renderProfile() {
   const win = $('#win');
@@ -531,7 +533,7 @@ function renderProfile() {
     const dept = (abbr, color, name, count, a, d) => `<button class="prof-dept" data-a="${a}" data-d="${d}"><span class="ab" style="--c:${color}">${abbr}</span><span class="nm">${name}</span><span class="ct">${count}</span>${ic('chr', 13)}</button>`;
     const act = (icon, label, a, d) => `<button class="prof-act" data-a="${a}" data-d="${d}" title="${esc(label)}" aria-label="${esc(label)}">${ic(icon, 17)}</button>`;
     el.innerHTML = `
-      <div class="prof-h"><span>${t('Профиль','Profile')}</span><button class="ib sm" data-a="profile-close" aria-label="${esc(t('Закрыть','Close'))}">${ic('x', 14)}</button></div>
+      <div class="prof-h"><span>${t('Профиль','Profile')}</span><button class="ib sm" data-a="profile-close" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
       <div class="prof-body" data-sc="prof">
         <div class="prof-hero">
           <span class="ph">${av('yakov', 72)}<i>${ic('check', 10, 'stroke-width="3"')}</i></span>
@@ -563,21 +565,21 @@ function renderProfile() {
   win.classList.toggle('prof-open', !!S.profileOpen);
 }
 function renderRail() {
-  const it = (icn, sec, label, badge) => `<button class="ri ${sec && S.section === sec ? 'on' : ''}" data-a="sec" data-d="${sec}" title="${esc(label)}">${ic(icn, 17)}${badge ? `<span class="bd">${badge}</span>` : ''}</button>`;
+  const it = (icn, sec, label, badge, tipTxt) => `<button class="ri ${sec && S.section === sec ? 'on' : ''}" data-a="sec" data-d="${sec}" data-tip="${esc(tipTxt || label)}" aria-label="${esc(tipTxt || label)}">${ic(icn, 17)}${badge ? `<span class="bd">${badge}</span>` : ''}</button>`;
   const chatUnread = S.chats.reduce((n, c) => n + (c.un || 0), 0);
   $('#rail').innerHTML =
-    `<button class="ri ${S.overlay === 'quick' ? 'on' : ''}" data-a="ov" data-d="quick" title="${esc(t('Создать','Create'))}">${ic('plus', 17)}</button>` +
-    `<button class="ri ${S.spotOpen ? 'on' : ''}" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 17)}</button>` +
+    `<button class="ri ${S.overlay === 'quick' ? 'on' : ''}" data-a="ov" data-d="quick" ${tipA('Создать','Create')}>${ic('plus', 17)}</button>` +
+    `<button class="ri ${S.spotOpen ? 'on' : ''}" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 17)}</button>` +
     it('home', 'home', t('Главная','Home')) +
     it('folder', 'files', t('Файлы','Files')) +
     it('mail', 'mail', t('Почта','Mail')) +
-    it('chat', 'chat', t('Чаты','Chats'), chatUnread || 0) +
-    it('tasks', 'tasks', t('Задачи','Tasks'), S.badge || 0) +
+    it('chat', 'chat', t('Чаты','Chats'), chatUnread || 0, chatUnread ? t('Чаты · непрочитанных: ' + chatUnread, 'Chats · ' + chatUnread + ' unread') : '') +
+    it('tasks', 'tasks', t('Задачи','Tasks'), S.badge || 0, S.badge ? t('Задачи · новых: ' + S.badge, 'Tasks · ' + S.badge + ' new') : '') +
     it('cal', 'cal', t('Календарь','Calendar')) +
     it('phone', 'calls', t('Звонки','Calls')) +
     `<div class="gap"></div>` +
-    `<button class="ri ${S.overlay === 'downloads' ? 'on' : ''}" data-a="ov" data-d="downloads" title="${esc(t('Загрузки','Downloads'))}">${ic('download', 17)}</button>` +
-    `<button class="ri ${S.overlay === 'settings' ? 'on' : ''}" data-a="ov" data-d="settings" title="${esc(t('Настройки','Settings'))}">${ic('settings', 17)}</button>`;
+    `<button class="ri ${S.overlay === 'downloads' ? 'on' : ''}" data-a="ov" data-d="downloads" ${tipA('Загрузки','Downloads')}>${ic('download', 17)}</button>` +
+    `<button class="ri ${S.overlay === 'settings' ? 'on' : ''}" data-a="ov" data-d="settings" ${tipA('Настройки','Settings')}>${ic('settings', 17)}</button>`;
 }
 
 /* ---------- sidebar ---------- */
@@ -595,11 +597,11 @@ function sbCreate() {
 }
 function sbHead(title) {
   const q = S.sbQ || '';
-  return `<div class="sb-h"><b>${title}</b><button class="ib sm ${S.sbFind ? 'on' : ''}" data-a="sbfind" title="${esc(t('Поиск','Search'))}">${ic('search', 14)}</button></div>` +
+  return `<div class="sb-h"><b>${title}</b><button class="ib sm ${S.sbFind ? 'on' : ''}" data-a="sbfind" ${tipA('Поиск в разделе','Search in section', S.section === 'files' ? '/' : '')}>${ic('search', 14)}</button></div>` +
     (S.sbFind ? `<div class="sb-find">${ic('search', 14)}<input id="sbq" data-in="sbq" value="${esc(q)}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="sbclear" ${q ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : '') +
     sbCreate();
 }
-const sbItem = (icn, label, key, on, act, cnt) => `<button class="si ${on ? 'on' : ''}" data-a="${act}" data-d="${key}">${ic(icn, 14)}<span>${label}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button>`;
+const sbItem = (icn, label, key, on, act, cnt, cntTip) => `<button class="si ${on ? 'on' : ''}" data-a="${act}" data-d="${key}">${ic(icn, 14)}<span>${label}</span>${cnt != null ? `<span class="cnt"${cntTip ? ` data-tip="${esc(cntTip)}"` : ''}>${cnt}</span>` : ''}</button>`;
 function renderSb() {
   let h = '';
   if (S.section === 'home') {
@@ -608,8 +610,8 @@ function renderSb() {
     const savedCnt = homeSaved().length;
     h = sbHead(t('Главная','Home')) +
       sbItem('home', t('Сегодня','Today'), 'today', f === 'today', 'hf') +
-      sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', focusCnt || null) +
-      sbItem('star', t('Избранное','Favorites'), 'saved', f === 'saved', 'hf', savedCnt || null) +
+      sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', focusCnt || null, t('Задач на контроле: ' + focusCnt, 'Tasks in focus: ' + focusCnt)) +
+      sbItem('star', t('Избранное','Favorites'), 'saved', f === 'saved', 'hf', savedCnt || null, t('В избранном: ' + savedCnt, 'Favorites: ' + savedCnt)) +
       `<div class="sl">${t('Недавние','Recent')}</div>` +
       `<button class="si" data-a="srccall" data-d="14">${ic('phone', 14)}<span>${t('Утренний стендап','Morning standup')}</span></button>` +
       `<button class="si" data-a="opentask" data-d="t1">${ic('tasks', 14)}<span>GAR-142</span></button>` +
@@ -626,22 +628,22 @@ function renderSb() {
     const ur = S.chats.reduce((n, c) => n + (c.un || 0), 0);
     const inCh = S.chatView === 'chan';
     h = sbHead(t('Чаты','Chats')) +
-      sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatView === 'unread', 'chf', ur || null) +
+      sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatView === 'unread', 'chf', ur || null, t('Непрочитанных сообщений: ' + ur, 'Unread messages: ' + ur)) +
       sbItem('chat', t('Все треды','All threads'), 'threads', S.chatView === 'threads', 'chf') +
-      `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
-      chs.map(c => sbItem('hash', T(c.name), c.id, inCh && S.chatId === c.id, 'chatopen', c.un || null)).join('') +
-      `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
-      dms.map(c => `<button class="si ${inCh && S.chatId === c.id ? 'on' : ''}" data-a="chatopen" data-d="${c.id}"><span class="dm-dot ${c.status === 'away' ? 'away' : ''}">${av(c.p, 18)}<i></i></span><span>${esc(pn(c.p))}</span>${c.un ? `<span class="cnt">${c.un}</span>` : ''}</button>`).join('');
+      `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="newchat" ${tipA('Создать канал','New channel')}>${ic('plus', 12)}</button></div>` +
+      chs.map(c => sbItem('hash', T(c.name), c.id, inCh && S.chatId === c.id, 'chatopen', c.un || null, t('Непрочитанных: ' + c.un, 'Unread: ' + c.un))).join('') +
+      `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="newchat" ${tipA('Начать личный чат','New direct message')}>${ic('plus', 12)}</button></div>` +
+      dms.map(c => `<button class="si ${inCh && S.chatId === c.id ? 'on' : ''}" data-a="chatopen" data-d="${c.id}"><span class="dm-dot ${c.status === 'away' ? 'away' : ''}">${av(c.p, 18).replace(/data-tip="([^"]*)"/, (m, n) => `data-tip="${n} · ${c.status === 'away' ? t('нет на месте', 'away') : t('в сети', 'online')}"`)}<i></i></span><span>${esc(pn(c.p))}</span>${c.un ? `<span class="cnt" data-tip="${esc(t('Непрочитанных: ' + c.un, 'Unread: ' + c.un))}">${c.un}</span>` : ''}</button>`).join('');
   } else if (S.section === 'calls') {
     const f = S.callFilter;
     const calls = MOD.CALLS_LIST || [];
     h = sbHead(t('Звонки','Calls')) +
-      sbItem('phone', t('Все','All'), 'all', f === 'all', 'cf', calls.length || null) +
+      sbItem('phone', t('Все','All'), 'all', f === 'all', 'cf', calls.length || null, t('Записей: ' + calls.length, 'Recordings: ' + calls.length)) +
       sbItem('phone', t('Внутренние','Internal'), 'int', f === 'int', 'cf') +
       sbItem('globe', t('Внешние','External'), 'ext', f === 'ext', 'cf') +
       `<div class="sl">${t('Записи','Recordings')}</div>` +
       calls.filter(c => f === 'all' || (f === 'ext' ? c.id === 'client' : c.id !== 'client')).map(c =>
-        `<button class="si ${S.callId === c.id ? 'on' : ''}" data-a="callpick" data-d="${c.id}">${ic('phone', 14)}<span>${esc(T(c.title))}</span><span class="cnt">${esc(T(c.durLabel))}</span></button>`
+        `<button class="si ${S.callId === c.id ? 'on' : ''}" data-a="callpick" data-d="${c.id}">${ic('phone', 14)}<span>${esc(T(c.title))}</span><span class="cnt" data-tip="${esc(t('Длительность записи','Recording length'))}">${esc(T(c.durLabel))}</span></button>`
       ).join('') +
       `<div class="sl">${t('Каналы','Channels')}</div>` +
       `<button class="si" data-a="chatopen" data-d="design">${ic('hash', 14)}<span>${t('дизайн','design')}</span></button>` +
@@ -653,12 +655,12 @@ function renderSb() {
     const projCounts = k => S.tasks.filter(x => x.proj === k && x.st !== 'done').length;
     h = sbHead(t('Задачи','Tasks')) +
       sbItem('tasks', t('Мои','Mine'), 'mine', !S.projFilter && f === 'mine', 'tf') +
-      sbItem('list', t('Все задачи','All tasks'), 'all', !S.projFilter && f === 'all', 'tf', S.tasks.filter(x => x.st !== 'done').length) +
+      sbItem('list', t('Все задачи','All tasks'), 'all', !S.projFilter && f === 'all', 'tf', S.tasks.filter(x => x.st !== 'done').length, t('Открытых задач: ' + S.tasks.filter(x => x.st !== 'done').length, 'Open tasks: ' + S.tasks.filter(x => x.st !== 'done').length)) +
       sbItem('draft', t('Созданные мной','Created by me'), 'created', !S.projFilter && f === 'created', 'tf') +
-      `<div class="sl">${t('Проекты','Projects')}<button class="ib" data-a="ptoggle">${ic(S.projOpen ? 'chd' : 'chr', 12)}</button></div>` +
+      `<div class="sl">${t('Проекты','Projects')}<button class="ib" data-a="ptoggle" ${tipA(S.projOpen ? 'Свернуть проекты' : 'Показать проекты', S.projOpen ? 'Hide projects' : 'Show projects')} aria-expanded="${!!S.projOpen}">${ic(S.projOpen ? 'chd' : 'chr', 12)}</button></div>` +
       sbItem('stack', t('Все проекты','All projects'), 'pall', !S.projFilter && f === 'pall', 'tf') +
       (S.projOpen ? `<div class="sb-proj-sub">${Object.entries(PROJ).map(([k, nm]) =>
-        `<button class="si ${S.projFilter === k ? 'on' : ''}" data-a="pfilter" data-d="${k}">${ic('box', 13)}<span>${esc(T(nm))}</span><span class="cnt">${projCounts(k)}</span></button>`
+        `<button class="si ${S.projFilter === k ? 'on' : ''}" data-a="pfilter" data-d="${k}">${ic('box', 13)}<span>${esc(T(nm))}</span><span class="cnt" data-tip="${esc(t('Открытых задач: ' + projCounts(k), 'Open tasks: ' + projCounts(k)))}">${projCounts(k)}</span></button>`
       ).join('')}</div>` : '') +
       `<div class="sl">${t('Связанные документы','Linked docs')}</div>` +
       `<button class="si" data-a="fdoc" data-d="d-plan">${ic('doc', 14)}<span>${t('План запуска Q4','Q4 Launch Plan')}</span></button>` +
@@ -671,18 +673,18 @@ function renderSb() {
     const archN = Object.values(S.archived).filter(Boolean).length;
     const trN = Object.values(S.trashed).filter(Boolean).length;
     h = sbHead(t('Почта','Mail')) +
-      sbItem('inbox', t('Входящие','Inbox'), 'inbox', f === 'inbox', 'mf', ur || null) +
-      sbItem('star', t('Избранное','Starred'), 'star', f === 'star', 'mf', starN || null) +
-      sbItem('draft', t('Черновики','Drafts'), 'drafts', f === 'drafts', 'mf', S.drafts.length || null) +
-      sbItem('send', t('Отправленные','Sent'), 'sent', f === 'sent', 'mf', sentN || null) +
-      sbItem('clock', t('Запланированные','Scheduled'), 'sched', f === 'sched', 'mf', 1) +
+      sbItem('inbox', t('Входящие','Inbox'), 'inbox', f === 'inbox', 'mf', ur || null, t('Непрочитанных: ' + ur, 'Unread: ' + ur)) +
+      sbItem('star', t('Избранное','Starred'), 'star', f === 'star', 'mf', starN || null, t('С отметкой: ' + starN, 'Starred: ' + starN)) +
+      sbItem('draft', t('Черновики','Drafts'), 'drafts', f === 'drafts', 'mf', S.drafts.length || null, t('Черновиков: ' + S.drafts.length, 'Drafts: ' + S.drafts.length)) +
+      sbItem('send', t('Отправленные','Sent'), 'sent', f === 'sent', 'mf', sentN || null, t('Отправлено: ' + sentN, 'Sent: ' + sentN)) +
+      sbItem('clock', t('Запланированные','Scheduled'), 'sched', f === 'sched', 'mf', 1, t('Запланировано: 1', 'Scheduled: 1')) +
       `<div class="sl">${t('Библиотека','Library')}</div>` +
       sbItem('lib', t('Вся почта','All mail'), 'all', f === 'all', 'mf') +
-      sbItem('archive', t('Архив','Archive'), 'arch', f === 'arch', 'mf', archN || null) +
-      sbItem('users', t('Общие ящики','Shared inboxes'), 'shared', f === 'shared', 'mf', 2) +
+      sbItem('archive', t('Архив','Archive'), 'arch', f === 'arch', 'mf', archN || null, t('В архиве: ' + archN, 'Archived: ' + archN)) +
+      sbItem('users', t('Общие ящики','Shared inboxes'), 'shared', f === 'shared', 'mf', 2, t('Общих ящиков: 2', 'Shared inboxes: 2')) +
       sbItem('ban', t('Спам','Spam'), 'spam', f === 'spam', 'mf') +
-      sbItem('trash', t('Корзина','Trash'), 'trash', f === 'trash', 'mf', trN || null) +
-      `<div class="grow"></div><button class="acc" data-a="ov" data-d="settings"><span class="st"><img class="av s20" src="assets/av-acc1.jpg" alt=""><img class="av s20" src="assets/av-yakov.jpg" alt=""></span><span>${t('Аккаунты','Accounts')}</span><span class="sp"></span>${ic('chd', 12)}</button>`;
+      sbItem('trash', t('Корзина','Trash'), 'trash', f === 'trash', 'mf', trN || null, t('В корзине: ' + trN, 'In trash: ' + trN)) +
+      `<div class="grow"></div><button class="acc" data-a="ov" data-d="settings"><span class="st"><img class="av s20" src="assets/av-acc1.jpg" alt="" data-tip="${esc(t('Общий ящик','Shared inbox'))}"><img class="av s20" src="assets/av-yakov.jpg" alt="" data-tip="yakov@northpeak.com"></span><span>${t('Аккаунты','Accounts')}</span><span class="sp"></span>${ic('chd', 12)}</button>`;
   }
   $('#sb').innerHTML = h;
   filterSb();
@@ -847,24 +849,24 @@ function renderCalls() {
   return `
   <div class="topbar"><div class="crumb"><span>${t('Звонки','Calls')}</span>${ic('chr', 12)}<b>${esc(T(c.title))}</b></div>
     ${bmBtn('call', c.id, 'ib', 15)}
-    <button class="ib" data-a="ov" data-d="downloads" title="${esc(t('Загрузки','Downloads'))}">${ic('download', 15)}</button>
-    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" title="${esc(t('Скопировать ссылку','Copy link'))}">${ic('copy', 15)}</button>
+    <button class="ib" data-a="ov" data-d="downloads" ${tipA('Загрузки','Downloads')}>${ic('download', 15)}</button>
+    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" ${tipA('Скопировать ссылку','Copy link')}>${ic('copy', 15)}</button>
     ${agentBtn()}</div>
   <div class="scroll" data-sc="call"><div class="callwrap">
     <h1 class="h1">${esc(T(c.title))}</h1>
     <div class="meta">${esc(T(c.date))}<s>·</s>${esc(c.time)}<s>·</s>${esc(T(c.durLabel))}<s>·</s>${c.speakers.length} ${t(c.speakers.length === 1 ? 'спикер' : 'спикера', 'speakers')}</div>
     <div class="video"><img src="assets/call-cover.jpg" alt=""><div class="parts">${parts}</div>
-      <div class="vc"><button class="pp" id="pp" data-a="play">${S.playing ? pauseIc(12) : playIc(12)}</button><span id="tcur">${fmt(S.cur)}</span><div class="track" id="track" data-a="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><span>${fmt(c.dur)}</span></div></div>
+      <div class="vc"><button class="pp" id="pp" data-a="play" ${tipA(S.playing ? 'Пауза' : 'Воспроизвести', S.playing ? 'Pause' : 'Play')}>${S.playing ? pauseIc(12) : playIc(12)}</button><span id="tcur">${fmt(S.cur)}</span><div class="track" id="track" data-a="track" role="slider" aria-label="${esc(t('Перемотка','Seek'))}" data-tip="${esc(t('Перемотать','Seek'))}"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><span>${fmt(c.dur)}</span></div></div>
     <div class="th">
       <div class="call-tabs" role="tablist">
         <button class="ctab ${!isSum ? 'on' : ''}" role="tab" aria-selected="${!isSum}" data-a="ctab" data-d="transcript">${t('Транскрипт','Transcript')}</button>
         <button class="ctab ${isSum ? 'on' : ''}" role="tab" aria-selected="${isSum}" data-a="ctab" data-d="summary">${t('Саммари','Summary')}</button>
       </div>
       <span class="sp"></span>
-      ${!isSum ? `<button class="ib sm ${S.trSearchOpen ? 'on' : ''}" data-a="trfind" title="${esc(t('Поиск по транскрипту','Search transcript'))}">${ic('search', 14)}</button>` : ''}
-      <button class="ib sm" data-a="ov" data-d="downloads" title="${esc(t('Скачать запись и конспект','Download recording & notes'))}">${ic('download', 14)}</button>
+      ${!isSum ? `<button class="ib sm ${S.trSearchOpen ? 'on' : ''}" data-a="trfind" ${tipA('Поиск по транскрипту','Search transcript')}>${ic('search', 14)}</button>` : ''}
+      <button class="ib sm" data-a="ov" data-d="downloads" ${tipA('Скачать запись и конспект','Download recording and notes')}>${ic('download', 14)}</button>
     </div>
-    ${!isSum && S.trSearchOpen ? `<div class="tr-search">${ic('search', 14)}<input id="trsearch" data-in="trsearch" value="${esc(S.trSearch)}" placeholder="${esc(t('Найти реплику или спикера...','Filter transcript or speaker...'))}" autocomplete="off">${S.trSearch ? `<button class="ib sm" data-a="trclear">${ic('x', 12)}</button>` : ''}</div>` : ''}
+    ${!isSum && S.trSearchOpen ? `<div class="tr-search">${ic('search', 14)}<input id="trsearch" data-in="trsearch" value="${esc(S.trSearch)}" placeholder="${esc(t('Найти реплику или спикера...','Filter transcript or speaker...'))}" autocomplete="off">${S.trSearch ? `<button class="ib sm" data-a="trclear" ${tipA('Очистить','Clear')}>${ic('x', 12)}</button>` : ''}</div>` : ''}
     ${isSum ? renderCallSummary(c) : `<div id="tr">${tr}</div>`}
   </div></div>`;
 }
@@ -876,7 +878,7 @@ function updatePlayer() {
   let act = -1; c.utt.forEach((u, i) => { if (u.ts <= S.cur) act = i; });
   document.querySelectorAll('.ut').forEach((el, i) => el.classList.toggle('act', i === act));
   document.querySelectorAll('.part').forEach(el => el.classList.toggle('sp-on', act >= 0 && c.utt[act].p === el.dataset.p));
-  const pp = $('#pp'); if (pp) pp.innerHTML = S.playing ? pauseIc(12) : playIc(12);
+  const pp = $('#pp'); if (pp) { pp.innerHTML = S.playing ? pauseIc(12) : playIc(12); const pl = S.playing ? t('Пауза','Pause') : t('Воспроизвести','Play'); pp.setAttribute('data-tip', pl); pp.setAttribute('aria-label', pl); }
 }
 let timer = null;
 function setPlay(on) {
@@ -980,10 +982,10 @@ function renderGp() {
     ${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`;
   }
   $('#gpin').innerHTML = `
-    <div class="gp-h"><b>Agent</b><button class="ib sm" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 14)}</button><button class="ib sm" data-a="garry" aria-label="close">${ic('x', 14)}</button></div>
-    <div class="gp-ctx">${t('Контекст','Context')}<span class="chip">${esc(ctxChip())}</span></div>
+    <div class="gp-h"><b>Agent</b><button class="ib sm" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 14)}</button><button class="ib sm" data-a="garry" ${tipA('Закрыть','Close')}>${ic('x', 14)}</button></div>
+    <div class="gp-ctx">${t('Контекст','Context')}<span class="chip" data-tip="${esc(ctxChip())}">${esc(ctxChip())}</span></div>
     <div class="gp-body" data-sc="gp" id="gpbody">${body}${chat.map(msgHtml).join('')}</div>
-    <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+    <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill" data-tip="${esc(call ? t('Транскрипт','Transcript') : ctxChip())}">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 }
 function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
@@ -1019,7 +1021,8 @@ function filtered() {
   return S.tasks.filter(x => f === 'mine' ? x.as.includes('yakov') : f === 'created' || f === 'pcreated' ? x.by === 'yakov' : f === 'pmine' ? x.proj !== 'trip' : true);
 }
 const byProject = () => !S.projFilter && ['pmine','pall','pcreated'].includes(S.taskFilter);
-const prioIc = p => p === 'urgent' ? `<span class="pr u">!</span>` : `<span class="pr"><svg width="14" height="14" viewBox="0 0 14 14">${[0,1,2].map(i => `<rect x="${1 + i * 4.5}" y="${[8,5,2][i]}" width="3" height="${[4,7,10][i]}" rx="1" fill="${(p === 'high' ? 3 : p === 'med' ? 2 : 1) > i ? '#c9c9c9' : '#444'}"/>`).join('')}</svg></span>`;
+const prioIc = (p, tp) => p === 'urgent' ? `<span class="pr u"${tp ? ` data-tip="${esc(t('Приоритет: ','Priority: ') + prioName(p))}"` : ''}>!</span>` : `<span class="pr"${tp ? ` data-tip="${esc(t('Приоритет: ','Priority: ') + prioName(p))}"` : ''}><svg width="14" height="14" viewBox="0 0 14 14">${[0,1,2].map(i => `<rect x="${1 + i * 4.5}" y="${[8,5,2][i]}" width="3" height="${[4,7,10][i]}" rx="1" fill="${(p === 'high' ? 3 : p === 'med' ? 2 : 1) > i ? '#c9c9c9' : '#444'}"/>`).join('')}</svg></span>`;
+const stTip = x => t(stName(x.st) + ' · ' + (x.st === 'done' ? 'вернуть в работу' : 'отметить выполненной'), stName(x.st) + ' · ' + (x.st === 'done' ? 'reopen' : 'mark as done'));
 const stIc = s => `<span class="stc ${s}">${s === 'done' ? ic('check', 11, 'stroke-width="2.6"') : s === 'prog' ? `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="#f59e0b" stroke-width="1.5"/><path d="M8 4a4 4 0 0 1 0 8z" fill="#f59e0b"/></svg>` : ''}</span>`;
 function assigneesCell(x) {
   if (x.as.length > 1) return `<span class="c"><span class="cnt2">${x.as.length}</span>${t(x.as.length + ' исполнителя', x.as.length + ' assignees')}</span>`;
@@ -1092,7 +1095,7 @@ function rowHtml(x) {
   const done = x.st === 'done'; const urgentDue = x.day === 4 && !done;
   const tg = x.tags.length <= 2 ? x.tags.map(tag).join('') : tag(x.tags[0]) + `<span class="tag more">${t('+' + (x.tags.length - 1) + ' тега', '+' + (x.tags.length - 1) + ' tags')}</span>`;
   return `<div class="row ${done ? 'done' : ''} ${S.drawer === x.id ? 'sel' : ''} ${S.fresh.has(x.id) ? 'fresh' : ''}" data-a="open" data-d="${x.id}">
-    <div class="c1">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}" style="display:grid">${stIc(x.st)}</button><span class="nm">${esc(T(x.n))}</span>${bmBtn('task', x.id, 'bmk in', 14)}<span class="tg">${tg}</span></div>
+    <div class="c1">${prioIc(x.prio, 1)}<button class="stc-w" data-a="tstat" data-d="${x.id}" style="display:grid" data-tip="${esc(stTip(x))}" aria-label="${esc(stTip(x))}">${stIc(x.st)}</button><span class="nm">${esc(T(x.n))}</span>${bmBtn('task', x.id, 'bmk in', 14)}<span class="tg">${tg}</span></div>
     <span class="c dd ${urgentDue ? 'warn' : ''}">${ic('cal', 13)}${dueLabel(x.day, done)}${urgentDue ? ic('chd', 11) : ''}</span>
     <span class="c pj" data-a="pfilter" data-d="${x.proj}">${ic('box', 13)}${T(PROJ[x.proj])}</span>
     ${assigneesCell(x)}
@@ -1103,7 +1106,7 @@ function cardHtml(x) {
   const urgentDue = x.day === 4 && !done;
   const tg = x.tags.slice(0, 2).map(tag).join('');
   return `<div class="tcard ${done ? 'done' : ''} ${S.drawer === x.id ? 'sel' : ''} ${S.fresh.has(x.id) ? 'fresh' : ''}" data-a="open" data-d="${x.id}">
-    <div class="tcard-top">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</button><span class="k">${esc(x.key)}</span>${bmBtn('task', x.id, 'bmk in', 14)}</div>
+    <div class="tcard-top">${prioIc(x.prio, 1)}<button class="stc-w" data-a="tstat" data-d="${x.id}" data-tip="${esc(stTip(x))}" aria-label="${esc(stTip(x))}">${stIc(x.st)}</button><span class="k">${esc(x.key)}</span>${bmBtn('task', x.id, 'bmk in', 14)}</div>
     <div class="nm">${esc(T(x.n))}</div>
     <div class="tg">${tg}</div>
     <div class="tcard-f"><span class="dd ${urgentDue ? 'warn' : ''}">${ic('cal', 13)}${dueLabel(x.day, done)}</span><span class="pj">${ic('box', 13)}<span>${esc(T(PROJ[x.proj]))}</span></span><span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span></div>
@@ -1137,12 +1140,12 @@ function renderTasks() {
   return `
   <div class="th-bar"><b>${title}</b>
     ${S.projFilter ? `<button class="btn" data-a="tf" data-d="all" style="height:26px">${ic('x', 12)}${t('Сбросить проект','All projects')}</button>` : ''}
-    <button class="ib ${cards ? '' : 'on'}" data-a="tview" data-d="list" title="${esc(t('Список','List'))}">${ic('list', 15)}</button>
-    <button class="ib ${cards ? 'on' : ''}" data-a="tview" data-d="cards" title="${esc(t('Карточки','Cards'))}">${ic('stack', 15)}</button>
-    <button class="ib ${S.taskFind ? 'on' : ''}" data-a="taskfind" title="${esc(t('Поиск','Search'))}">${ic('search', 15)}</button>
+    <button class="ib ${cards ? '' : 'on'}" data-a="tview" data-d="list" ${tipA('Список','List')} aria-pressed="${!cards}">${ic('list', 15)}</button>
+    <button class="ib ${cards ? 'on' : ''}" data-a="tview" data-d="cards" ${tipA('Карточки','Cards')} aria-pressed="${!!cards}">${ic('stack', 15)}</button>
+    <button class="ib ${S.taskFind ? 'on' : ''}" data-a="taskfind" ${tipA('Поиск в задачах','Search tasks')}>${ic('search', 15)}</button>
     ${agentBtn()}</div>
   ${S.taskFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="taskq" data-in="taskq" value="${esc(S.taskQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="taskclear" ${S.taskQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
-  <div class="cols">${col('name', t('Название','Name'))}${col('due', t('Срок','Due'))}${col('proj', t('Проект','Project'))}${col('as', t('Исполнители','Assignees'))}${col('upd', t('Обновлено','Updated'), 'end')}<span>${ic('user', 14)}</span></div>
+  <div class="cols">${col('name', t('Название','Name'))}${col('due', t('Срок','Due'))}${col('proj', t('Проект','Project'))}${col('as', t('Исполнители','Assignees'))}${col('upd', t('Обновлено','Updated'), 'end')}<span data-tip="${esc(t('Исполнитель','Assignee'))}">${ic('user', 14)}</span></div>
   <div class="scroll" data-sc="tasks" style="padding-bottom:70px">${body}${add}</div>`;
 }
 
@@ -1218,7 +1221,7 @@ function renderDrawer() {
   const updRaw = T(x.upd), updTxt = esc(/^\d/.test(updRaw) ? t('сегодня, ', 'today, ') + updRaw : updRaw);
   el.innerHTML = `
     <div class="dr-h"><div class="crumb" style="cursor:pointer" data-a="pfilter" data-d="${x.proj}">${ic('box', 14)}<span>${T(PROJ[x.proj])}</span>${ic('chr', 11)}<span>${x.key}</span></div>
-      <button class="ib sm ${x.watch ? 'on' : ''}" data-a="twatch" data-d="${x.id}" title="${esc(x.watch ? t('Убрать с контроля','Remove from focus') : t('Поставить на контроль','Add to focus'))}" aria-pressed="${!!x.watch}">${ic('eye', 14)}</button><button class="ib sm" data-a="dnav" data-d="-1">${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1">${ic('chd', 14)}</button>${bmBtn('task', x.id)}<button class="ib sm" data-a="copylink" data-d="${x.key}">${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" aria-label="close">${ic('x', 14)}</button></div>
+      <button class="ib sm ${x.watch ? 'on' : ''}" data-a="twatch" data-d="${x.id}" title="${esc(x.watch ? t('Убрать с контроля','Remove from focus') : t('Поставить на контроль','Add to focus'))}" aria-pressed="${!!x.watch}">${ic('eye', 14)}</button><button class="ib sm" data-a="dnav" data-d="-1" ${tipA('Предыдущая задача','Previous task')}>${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1" ${tipA('Следующая задача','Next task')}>${ic('chd', 14)}</button>${bmBtn('task', x.id)}<button class="ib sm" data-a="copylink" data-d="${x.key}" ${tipA('Скопировать ссылку','Copy link')}>${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
     <div class="dr-body tk-dr" data-sc="drawer">
       <input class="dr-title-in" data-in="drtitle" value="${esc(T(x.n))}" aria-label="${esc(t('Название задачи','Task title'))}">
       <div class="mg mg-col">
@@ -1241,14 +1244,14 @@ function renderDrawer() {
       ${subs}${subAdd}
       <div class="sec-t">${t('Активность','Activity')}</div>${acts.join('') || `<div class="act sys">${t('Здесь появятся комментарии и изменения','Comments and changes will appear here')}</div>`}
     </div>
-    <div class="dr-f"><div class="cin"><input id="cmt" data-in="cmt" placeholder="${t('Написать комментарий...','Write a comment...')}" autocomplete="off"><button class="send" data-a="cmt" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+    <div class="dr-f"><div class="cin"><input id="cmt" data-in="cmt" placeholder="${t('Написать комментарий...','Write a comment...')}" autocomplete="off"><button class="send" data-a="cmt" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
   pkDecorate();
 }
 
 /* ---------- mail ---------- */
 function mailList() {
   const star = id => id
-    ? `<button class="mstar ${S.starred[id] ? 'on' : ''}" data-a="mstar" data-d="${id}" title="${esc(t('В избранное','Star'))}">${ic('star', 14)}</button>`
+    ? `<button class="mstar ${S.starred[id] ? 'on' : ''}" data-a="mstar" data-d="${id}" ${tipA(S.starred[id] ? 'Убрать из избранного' : 'В избранное', S.starred[id] ? 'Unstar' : 'Star')} aria-pressed="${!!S.starred[id]}">${ic('star', 14)}</button>`
     : `<span class="mstar">${ic('star', 14)}</span>`;
   const who = (ava, name) => `<span class="fr">${ava}<span>${name}</span></span>`;
   if (S.mailFolder === 'sent') {
@@ -1280,7 +1283,7 @@ function mailList() {
   if (!items.length) return `<div class="empty">${t('Здесь пока пусто','Nothing here yet')}</div>`;
   return items.map(m => {
     const tg = m.tags.map(tag).join('') + (m.more ? `<span class="tag more">${t('+' + m.more + ' тег', '+' + m.more + ' tag')}</span>` : '');
-    return `<div class="mrow ${m.un ? 'un' : ''} ${S.mailOpen === m.id ? 'sel' : ''}" data-a="mopen" data-d="${m.id}"><span class="ud"></span>${star(m.id)}${who(mavatar(m, 20), mfrom(m))}<span class="tx"><span class="sj">${esc(T(m.subj))}</span><span class="pv">${esc(T(m.prev))}</span></span><span class="tg-w"><span class="tgs">${tg}</span></span><span class="tm">${T(m.time)}</span></div>`;
+    return `<div class="mrow ${m.un ? 'un' : ''} ${S.mailOpen === m.id ? 'sel' : ''}" data-a="mopen" data-d="${m.id}"><span class="ud"${m.un ? ` data-tip="${esc(t('Непрочитанное','Unread'))}"` : ''}></span>${star(m.id)}${who(mavatar(m, 20), mfrom(m))}<span class="tx"><span class="sj">${esc(T(m.subj))}</span><span class="pv">${esc(T(m.prev))}</span></span><span class="tg-w"><span class="tgs">${tg}</span></span><span class="tm">${T(m.time)}</span></div>`;
   }).join('');
 }
 const DRAFT_FILES = {
@@ -1298,7 +1301,7 @@ function draftDetail(dr) {
   return `
   <div class="mdt">
     <span class="sp" style="flex:1"></span>
-    <button class="ib sm" data-a="mclose" aria-label="close">${ic('x', 14)}</button>
+    <button class="ib sm" data-a="mclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button>
   </div>
   <div class="mdb" data-sc="mdb"><div class="in">
     <h2 class="mh1">${esc(subj)}</h2>
@@ -1325,13 +1328,13 @@ function mailDetail() {
   const email = dana ? 'dana@northpeak.com' : m.name ? '' : `${m.p}@northpeak.com`;
   return `
   <div class="mdt">
-    <button class="ib sm" data-a="march" data-d="${m.id}" title="${esc(t('В архив','Archive'))}">${ic('archive', 14)}</button>
-    <button class="ib sm" data-a="mtrash" data-d="${m.id}" title="${esc(t('В корзину','Trash'))}">${ic('trash', 14)}</button>
-    <button class="ib sm ${starred ? 'on' : ''}" data-a="mstar" data-d="${m.id}" title="${esc(t('В избранное','Star'))}" style="${starred ? 'color:var(--amb)' : ''}">${ic('star', 14)}</button>
+    <button class="ib sm" data-a="march" data-d="${m.id}" ${tipA('В архив','Archive')}>${ic('archive', 14)}</button>
+    <button class="ib sm" data-a="mtrash" data-d="${m.id}" ${tipA('В корзину','Move to trash')}>${ic('trash', 14)}</button>
+    <button class="ib sm ${starred ? 'on' : ''}" data-a="mstar" data-d="${m.id}" ${tipA(starred ? 'Убрать из избранного' : 'В избранное', starred ? 'Unstar' : 'Star')} aria-pressed="${starred}" style="${starred ? 'color:var(--amb)' : ''}">${ic('star', 14)}</button>
     <span class="sp" style="flex:1"></span>
     <button class="btn" data-a="replyfocus">${ic('reply', 14)}${t('Ответить','Reply')}</button>
     <button class="btn" data-a="ov" data-d="compose">${ic('fwd', 14)}${t('Переслать','Forward')}</button>
-    <button class="ib sm" data-a="mclose" aria-label="close">${ic('x', 14)}</button>
+    <button class="ib sm" data-a="mclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button>
   </div>
   <div class="mdb" data-sc="mdb"><div class="in">
     <h2 class="mh1">${esc(T(m.subj))}</h2>
@@ -1346,7 +1349,7 @@ function mailDetail() {
     ${dana ? `<div class="atts"><div class="att" data-a="fdoc" data-d="d-plan"><span class="ic">${ic('doc', 16)}</span><div><b>${t('План запуска Q4.pdf','Q4 launch plan.pdf')}</b><span>${t('Открыть в Файлах · 1,2 МБ','Open in Files · 1.2 MB')}</span></div></div><div class="att" data-a="fdoc" data-d="d-budget"><span class="ic">${ic('xls', 16)}</span><div><b>${t('Смета Q4.xlsx','Q4 estimate.xlsx')}</b><span>${t('Открыть в Файлах · 84 КБ','Open in Files · 84 KB')}</span></div></div></div>` : ''}
     ${rp.length ? `<div class="thread">${rp.map(r => `<div class="bub"><div class="m">${av('yakov', 18)}<b>${t('Вы','You')}</b><span>${t('только что','just now')}</span></div><p>${esc(r.text)}</p></div>`).join('')}</div>` : ''}
   </div></div>
-  <div class="mdf"><div class="cin"><input id="rep" data-in="reply" placeholder="${dana ? t('Ответить Дане...','Reply to Dana...') : t('Ответить ' + mfrom(m) + '...', 'Reply to ' + mfrom(m) + '...')}" autocomplete="off"><button class="ib sm" data-a="mconfirm" title="${esc(t('Подставить быстрый ответ','Insert quick reply'))}">${ic('spark', 14)}</button><button class="send" data-a="reply" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+  <div class="mdf"><div class="cin"><input id="rep" data-in="reply" placeholder="${dana ? t('Ответить Дане...','Reply to Dana...') : t('Ответить ' + mfrom(m) + '...', 'Reply to ' + mfrom(m) + '...')}" autocomplete="off"><button class="ib sm" data-a="mconfirm" ${tipA('Подставить быстрый ответ','Insert quick reply')}>${ic('spark', 14)}</button><button class="send" data-a="reply" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 }
 function renderMail() {
   const folderTitles = { inbox:t('Входящие','Inbox'), star:t('Избранное','Starred'), drafts:t('Черновики','Drafts'), sent:t('Отправленные','Sent'), sched:t('Запланированные','Scheduled'), all:t('Вся почта','All mail'), arch:t('Архив','Archive'), shared:t('Общий доступ','Shared'), spam:t('Спам','Spam'), trash:t('Корзина','Trash') };
@@ -1356,7 +1359,7 @@ function renderMail() {
       ? `<div class="seg"><button class="${S.mailTab === 'imp' ? 'on' : ''}" data-a="mtab" data-d="imp">${t('Важные','Important')}</button><button class="${S.mailTab === 'oth' ? 'on' : ''}" data-a="mtab" data-d="oth">${t('Прочие','Other')}</button></div>`
       : `<b style="font-size:15px;font-weight:600;padding-left:4px">${folderTitles[S.mailFolder] || ''}</b>`}
     <span style="flex:1"></span>
-    <button class="ib ${S.mailFind ? 'on' : ''}" data-a="mailfind" title="${esc(t('Поиск','Search'))}">${ic('search', 15)}</button>
+    <button class="ib ${S.mailFind ? 'on' : ''}" data-a="mailfind" ${tipA('Поиск в письмах','Search mail')}>${ic('search', 15)}</button>
     ${agentBtn()}</div>
   ${S.mailFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="mailq" data-in="mailq" value="${esc(S.mailQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="mailclear" ${S.mailQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
   <div class="mail-main"><div class="mlist"><div class="scroll" data-sc="mlist" style="padding-bottom:70px">${mailList()}</div></div><div class="mdet" id="mdet">${mailDetail()}</div></div>`;
@@ -1522,14 +1525,14 @@ function bmBtn(type, id, cls, size, withLabel) {
   const on = bmHas(type, id), k = type + '|' + id;
   const lab = bmLabel(on);
   const onL = t('В избранном', 'Favorited'), offL = t('В избранное', 'Favorite');
-  return `<button class="${cls || 'ib sm'} bmk ${on ? 'on' : ''}" data-a="bm" data-d="${esc(k)}" data-bm="${esc(k)}" aria-pressed="${on}" title="${esc(lab)}" aria-label="${esc(lab)}">${ic('star', size || 14)}${withLabel ? `<span class="bm-l" data-on="${esc(onL)}" data-off="${esc(offL)}">${on ? onL : offL}</span>` : ''}</button>`;
+  return `<button class="${cls || 'ib sm'} bmk ${on ? 'on' : ''}" data-a="bm" data-d="${esc(k)}" data-bm="${esc(k)}" aria-pressed="${on}" data-tip="${esc(lab)}" data-tip-kbd="B" aria-label="${esc(lab)}">${ic('star', size || 14)}${withLabel ? `<span class="bm-l" data-on="${esc(onL)}" data-off="${esc(offL)}">${on ? onL : offL}</span>` : ''}</button>`;
 }
 function bmSync(type) {
   const act = document.activeElement, fk = act && act.dataset ? act.dataset.bm : null;
   document.querySelectorAll('[data-bm]').forEach(el => {
     const k = el.dataset.bm, i = k.indexOf('|'), on = bmHas(k.slice(0, i), k.slice(i + 1));
     el.classList.toggle('on', on); el.setAttribute('aria-pressed', String(on));
-    if (!el.hasAttribute('data-bmx')) { const lab = bmLabel(on); el.title = lab; el.setAttribute('aria-label', lab); }
+    if (!el.hasAttribute('data-bmx')) { const lab = bmLabel(on); el.setAttribute('data-tip', lab); el.setAttribute('aria-label', lab); }
     el.querySelectorAll('.bm-l').forEach(l => { l.textContent = on ? l.dataset.on : l.dataset.off; });
   });
   renderSb();
@@ -1810,7 +1813,7 @@ function renderHome() {
   const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Избранное','Favorites') }[hf];
   const taskRow = x => `
     <div class="hrow" data-a="opentask" data-d="${x.id}">
-      <span class="hrow-st" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</span>
+      <span class="hrow-st" data-a="tstat" data-d="${x.id}" role="button" data-tip="${esc(stTip(x))}" aria-label="${esc(stTip(x))}">${stIc(x.st)}</span>
       <div class="ht"><b>${esc(T(x.n))}</b><span>${x.key} · ${T(PROJ[x.proj])}</span></div>
       <span class="hm ${x.day <= 4 && x.st !== 'done' ? 'soon' : ''}">${x.st === 'done' ? dueLabel(x.day, true) : homeDue(x, true)}</span>
     </div>`;
@@ -2026,9 +2029,9 @@ function thRowHtml(th, q) {
   const cntLbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
   const where = `<span class="thr-where">${c.type === 'ch' ? ic('hash', 12) : av(c.p, 16)}<span>${hlTxt(c.type === 'ch' ? T(c.name) : pn(c.p), ql)}</span></span>`;
   return `<div class="thr ${th.unread ? 'un' : ''} ${S.thOpen === th.key ? 'sel' : ''} ${S.thCur === th.key ? 'cur' : ''}" role="button" tabindex="0" data-a="thvopen" data-d="${th.key}" data-k="${th.key}">
-    <span class="thr-ud" aria-hidden="true"></span>
+    <span class="thr-ud" aria-hidden="true"${th.unread ? ` data-tip="${esc(t('Непрочитанный тред','Unread thread'))}"` : ''}></span>
     <div class="thr-main">
-      <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" title="${esc(t('В избранном', 'Favorited'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
+      <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
       <div class="thr-root">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
       <div class="thr-reps">${prev.map(r => `<div class="thr-rep">${avx(r.p, 18)}<b>${hlTxt(who(r), ql)}</b><span class="tm">${esc(shortWhen(atOf(r, m)))}</span><span class="tx">${hlTxt(T(r.text), ql)}</span></div>`).join('')}</div>
       ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
@@ -2036,8 +2039,8 @@ function thRowHtml(th, q) {
     </div>
     <div class="thr-acts">
       ${bmBtn('thr', th.key)}
-      ${th.unread ? `<button class="ib sm" data-a="thvread" data-d="${th.key}" title="${esc(t('Отметить прочитанным','Mark as read'))}" aria-label="${esc(t('Отметить прочитанным','Mark as read'))}">${ic('check', 14)}</button>` : ''}
-      <button class="ib sm" data-a="thvchan" data-d="${th.key}" title="${esc(t('Открыть в канале','Open in channel'))}" aria-label="${esc(t('Открыть в канале','Open in channel'))}">${ic('arrow', 14)}</button>
+      ${th.unread ? `<button class="ib sm" data-a="thvread" data-d="${th.key}" ${tipA('Отметить прочитанным','Mark as read','E')}>${ic('check', 14)}</button>` : ''}
+      <button class="ib sm" data-a="thvchan" data-d="${th.key}" ${tipA('Открыть в канале','Open in channel')}>${ic('arrow', 14)}</button>
     </div>
   </div>`;
 }
@@ -2071,11 +2074,11 @@ function thDetailHtml(th) {
   const msg = (x, s, root) => `<div class="cmsg"><span class="cav">${avx(x.p, s)}</span><div class="cbod"><div class="ch"><b>${esc(who(x))}</b><span>${esc(whenLbl(atOf(x, root)))}</span></div><p>${esc(T(x.text))}</p>${x === m ? chatObj(m.obj) : ''}</div></div>`;
   return `<aside class="thv-det" id="thdet">${thResHtml()}
     <div class="thd-head">
-      <button class="ib sm thd-back" data-a="thvclose" aria-label="${esc(t('Назад к тредам','Back to threads'))}">${ic('chl', 14)}</button>
+      <button class="ib sm thd-back" data-a="thvclose" ${tipA('Назад к тредам','Back to threads')}>${ic('chl', 14)}</button>
       <b>${chIcon(c, 14)}<span>${esc(c.type === 'ch' ? T(c.name) : pn(c.p))}</span></b><span class="thd-n">${lbl}</span><span class="sp"></span>
       ${bmBtn('thr', th.key)}
       <button class="btn" data-a="thvchan" data-d="${th.key}">${ic('arrow', 13)}${t('Открыть в канале','Open in channel')}</button>
-      <button class="ib sm thd-x" data-a="thvclose" aria-label="${esc(t('Закрыть','Close'))}">${ic('x', 14)}</button>
+      <button class="ib sm thd-x" data-a="thvclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button>
     </div>
     <div class="thd-msgs" id="thvmsgs">
       ${th.agent ? `<div class="thd-ag">${ic('spark', 13)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
@@ -2085,7 +2088,7 @@ function thDetailHtml(th) {
     </div>
     <div class="thd-foot"><div class="cin">
       <input id="thvin" data-in="thvreply" placeholder="${esc(t('Ответить в тред...','Reply in thread...'))}" autocomplete="off">
-      <button class="send" data-a="thvsend" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button>
+      <button class="send" data-a="thvsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
     </div></div>
   </aside>`;
 }
@@ -2172,10 +2175,10 @@ function renderUnreadView() {
   const msgLbl = n => t(`${n} ${hplural(n, 'сообщение', 'сообщения', 'сообщений')}`, `${n} ${n === 1 ? 'message' : 'messages'}`);
   const body = gs.length ? gs.map(g => `
     <section class="ug">
-      <div class="ug-h">${chIcon(g.c, 14)}<b>${esc(chLabel(g.c).replace(/^#/, ''))}</b><span class="cnt">${g.items.length}</span><span class="sp"></span>
+      <div class="ug-h">${chIcon(g.c, 14)}<b>${esc(chLabel(g.c).replace(/^#/, ''))}</b><span class="cnt" data-tip="${esc(t('Непрочитанных: ' + g.items.length, 'Unread: ' + g.items.length))}">${g.items.length}</span><span class="sp"></span>
         <button class="btn" data-a="ugread" data-d="${g.c.id}">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button></div>
       ${g.items.map(it => `<div class="ui" role="button" tabindex="0" data-a="unopen" data-d="${it.c.id}:${it.idx}:${it.rep}">
-        <span class="thr-ud" aria-hidden="true"></span>${avx(it.x.p, 26)}
+        <span class="thr-ud" aria-hidden="true" data-tip="${esc(t('Непрочитанное','Unread'))}"></span>${avx(it.x.p, 26)}
         <div class="b"><div class="h"><b>${esc(who(it.x))}</b><span>${esc(whenLbl(it.at))}</span></div>
           <p>${esc(T(it.x.text))}</p>
           ${it.rep >= 0 ? `<div class="ctx">${ic('chat', 12)}<span>${t('В треде','In thread')}: «${esc(snip(T(it.m.text), 60))}»</span></div>` : ''}</div>
@@ -2217,7 +2220,7 @@ function renderChats() {
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
   const threadHtml = thMsg ? `
     <div class="chat-thread">${thResHtml()}
-      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" aria-label="close">${ic('x', 14)}</button></div>
+      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
@@ -2234,7 +2237,7 @@ function renderChats() {
       <div class="ct-foot">
         <div class="cin">
           <input id="thin" data-in="threadreply" placeholder="${t('Ответить в тред...','Reply in thread...')}" autocomplete="off">
-          <button class="send" data-a="thsend" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button>
+          <button class="send" data-a="thsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
         </div>
       </div>
     </div>` : '';
@@ -2244,7 +2247,7 @@ function renderChats() {
       <b>${ch.type === 'ch' ? ic('hash', 15) : av(ch.p, 22)}<span>${esc(ch.type === 'ch' ? T(ch.name) : pn(ch.p))}</span></b>
       <span class="ch-meta">${esc(sub)}</span>
       <span class="sp"></span>
-      <button class="ib" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 15)}</button>
+      <button class="ib" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 15)}</button>
       ${agentBtn()}
     </div>
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
@@ -2261,7 +2264,7 @@ function renderChats() {
             <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl}" data-mi="${idx}">
               ${ava}
               <div class="cbod">
-                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" title="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span></div>
+                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span></div>
                 <p>${esc(T(m.text))}</p>
                 ${renderObj(m.obj)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
@@ -2276,8 +2279,8 @@ function renderChats() {
         <div class="chat-foot">
           <div class="cin">
             <input id="chatin" data-in="chatmsg" placeholder="${t(`Написать в ${title} (или @Agent)...`, `Message ${title} (or @Agent)...`)}" autocomplete="off">
-            <button class="ib sm" data-a="chatgarry" title="${esc(t('Спросить Agent в чате','Ask Agent in chat'))}">${ic('spark', 14)}</button>
-            <button class="send" data-a="chatsend" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button>
+            <button class="ib sm" data-a="chatgarry" ${tipA('Спросить Agent в чате','Ask Agent in chat')}>${ic('spark', 14)}</button>
+            <button class="send" data-a="chatsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
           </div>
         </div>
       </div>
@@ -2387,6 +2390,13 @@ function spotItems() {
   /* an object result opens over the current view; ↑/↓ in the drawer walk the results */
   const out = items.slice(0, 14), keys = out.filter(i => i.pk && !i.pkTs).map(i => pkKey(i.pk[0], i.pk[1]));
   out.forEach(i => { if (i.pk) i.run = () => { S.spotOpen = false; viewObj(i.pk[0], i.pk[1], { ts:i.pkTs, scope:keys.length > 1 ? keys : null }); }; });
+  /* quick action: the tour. On top when the query asks for it, otherwise the last row (never the preselected one) */
+  if (tab === 'all' && window.GARRY_TOUR) {
+    const act = { grp:t('Быстрые действия','Quick actions'), icn:'spark', title:t('Показать тур','Show the tour'), sub:t('Короткий обзор разделов Garry','A short walkthrough of Garry'), meta:'',
+      run:() => { openSpot(false); setTimeout(() => window.GARRY_TOUR.start(), 80); } };
+    const hit = /тур|tour|онбординг|onboard|обзор|помощь|help/i.test(q);
+    if (hit) out.unshift(act); else if (!q) out.push(act);
+  }
   return out;
 }
 function renderSpot() {
@@ -2547,7 +2557,7 @@ function pkDecorate() {
   h.querySelectorAll('[data-pkx]').forEach(n => n.remove());
   const sc = S.pkScope, si = sc ? sc.indexOf(pkKey(c.type, c.id)) : -1, away = S.section !== PK_HOME[c.type];
   if (away || si >= 0) h.querySelectorAll('[data-a="dnav"]').forEach(n => n.remove());
-  const btn = (a, d, icn, label, dis) => `<button class="ib sm" data-pkx data-a="${a}"${d != null ? ` data-d="${d}"` : ''} title="${esc(label)}" aria-label="${esc(label)}"${dis ? ' disabled' : ''}>${ic(icn, 14)}</button>`;
+  const btn = (a, d, icn, label, dis) => `<button class="ib sm" data-pkx data-a="${a}"${d != null ? ` data-d="${d}"` : ''} data-tip="${esc(label)}" aria-label="${esc(label)}"${dis ? ' disabled' : ''}>${ic(icn, 14)}</button>`;
   const put = (html, before) => { const w = document.createElement('div'); w.innerHTML = html; [...w.children].forEach(n => h.insertBefore(n, before)); };
   const close = h.querySelector('[data-a="drawer-close"]');
   if (si >= 0 && sc.length > 1) put(btn('pknav', -1, 'chu', t('Предыдущий', 'Previous'), si <= 0) + btn('pknav', 1, 'chd', t('Следующий', 'Next'), si >= sc.length - 1), h.querySelector('.bmk') || close);
@@ -2557,10 +2567,10 @@ function pkDecorate() {
 function pkRefresh() { renderPeek(); pkDecorate(); }
 
 /* ---- drawer content: mail · file · call · chat ---- */
-const pkHead = (icn, a, b, star) => `<div class="dr-h"><div class="crumb">${ic(icn, 14)}<span>${a}</span>${b ? ic('chr', 11) + '<span>' + b + '</span>' : ''}</div><span style="flex:1"></span>${star || ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>`;
+const pkHead = (icn, a, b, star) => `<div class="dr-h"><div class="crumb">${ic(icn, 14)}<span>${a}</span>${b ? ic('chr', 11) + '<span>' + b + '</span>' : ''}</div><span style="flex:1"></span>${star || ''}<button class="ib sm" data-a="drawer-close" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>`;
 const pkRow = (icn, k, v) => `<div class="mr ro"><span class="k">${ic(icn, 14)}${k}</span><span class="v">${v}</span></div>`;
 const pkVt = s => `<span class="vt">${esc(s)}</span>`;
-const pkFoot = (inId, ph, kind) => `<div class="dr-f"><div class="cin"><input id="pkin" data-in="${kind}" placeholder="${esc(ph)}" autocomplete="off" aria-label="${esc(ph)}"><button class="send" data-a="pksend" aria-label="${esc(t('Отправить', 'Send'))}">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+const pkFoot = (inId, ph, kind) => `<div class="dr-f"><div class="cin"><input id="pkin" data-in="${kind}" placeholder="${esc(ph)}" autocomplete="off" aria-label="${esc(ph)}"><button class="send" data-a="pksend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 function renderPeek() {
   const el = $('#drawer'), p = S.peek; if (!el || !p) return;
   const html = p.type === 'mail' ? pkMailHtml(p) : p.type === 'doc' ? pkDocHtml(p) : p.type === 'call' ? pkCallHtml(p) : pkChatHtml(p);
@@ -3017,6 +3027,7 @@ document.addEventListener('click', e => {
     }
     /* spotlight, home, chats & threads */
     case 'spot': openSpot(!S.spotOpen); break;
+    case 'tour': S.overlay = null; renderOverlay(); renderRail(); setTimeout(() => { if (window.GARRY_TOUR) window.GARRY_TOUR.start(); }, 60); break;
     case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); break;
     case 'spotpick': { const it = spotItems()[+d]; if (it) it.run(); break; }
     /* bookmarks */
@@ -3511,6 +3522,24 @@ function setThreadW(px, save) {
     anchor = el; el.setAttribute('aria-expanded', 'true'); fill(); place();
   }).observe(view, { childList:true });
 })();
+
+/* ---------- product tour bridge (tour.js) ---------- */
+window.GARRY_APP = {
+  ic, toast,
+  section: () => S.section,
+  /* same as a click on the rail icon */
+  go: s => { S.profileOpen = false; S.spotOpen = false; sec(s); },
+  busy: () => !!(S.overlay || S.spotOpen || S.profileOpen),
+  settle: () => { S.overlay = null; S.spotOpen = false; S.profileOpen = false; render(); },
+  snapshot: () => ({ snap:snap(), hist:hist.slice(), hi, tabs:S.tabs.slice(), badge:S.badge, sbOpen:S.sbOpen, open:S.openFolders ? Object.assign({}, S.openFolders) : null }),
+  restore: st => {
+    hist = st.hist.slice(); hi = st.hi; apply(st.snap);
+    S.tabs = st.tabs.slice(); S.badge = st.badge; S.sbOpen = st.sbOpen;
+    if (st.open && S.openFolders) { Object.keys(S.openFolders).forEach(k => { delete S.openFolders[k]; }); Object.assign(S.openFolders, st.open); }
+    S.overlay = null; S.spotOpen = false; S.profileOpen = false;
+    render();
+  },
+};
 
 S._m = isMobileish();
 
