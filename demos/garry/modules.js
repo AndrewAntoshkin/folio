@@ -246,6 +246,20 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-empty .ico{width:42px;height:42px;border-radius:12px;background:var(--s3);display:grid;place-items:center;margin-bottom:4px}
 .fx-empty b{color:var(--t1);font-weight:500;font-size:14px}
 .fx-empty .bt{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.fx-wrap>.fx-sec:first-child{margin-top:6px}
+.fx-tabsbar{margin:26px 0 14px;overflow-x:auto;scrollbar-width:none}.fx-tabsbar::-webkit-scrollbar{display:none}
+.fx-tabs{background:var(--s3)}
+.fx-tabs .ctab{white-space:nowrap}
+.fx-tabs .ctab:focus-visible,.fx-chip:focus-visible,.fx-btn:focus-visible,.fx-seg button:focus-visible,.fx-col:focus-visible,.fx-ab:focus-visible,.fx-mi:focus-visible,.fx-link-btn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.fx-panel:focus{outline:none}
+.fx-panel .fx-tools{padding:0 0 12px}
+.fx-chipset{display:flex;flex-wrap:wrap;gap:6px}
+.fx-cnt{margin-left:auto;font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-chips{align-items:center;margin-bottom:10px}
+.fx-col.static{pointer-events:none}
+.fx-row .l1 .fx-ab.fx-pin{width:22px;height:22px;margin:-2px 0}
+.fx-out{opacity:0;transform:scale(.985);transition:opacity .17s ease,transform .17s ease;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fx-out{transition:none}}
 .fx-row:focus-visible,.fx-gcard:focus-visible,.fx-fcard:focus-visible,.fx-rcard:focus-visible,.fx-fav:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @container (max-width:900px){
   .fx-head,.fx-row{grid-template-columns:minmax(0,1fr) 112px 112px 122px}
@@ -397,11 +411,12 @@ function ensureState(S) {
   _S = S;
   if (S.fileId === undefined) S.fileId = null;
   if (S.folderId === undefined) S.folderId = null;
-  if (S.fq === undefined) S.fq = '';
-  if (!S.fview) S.fview = 'list';
-  if (!S.fsort) S.fsort = { k:'upd', dir:-1 };
-  if (!S.ffilter) S.ffilter = 'all';
+  /* Files root has three tabs (files · folders · favorites); search, filter, sort and view live per tab. «folder» is the state of an open folder. */
+  if (!S.ftab) S.ftab = 'files';
+  if (!S.fz) S.fz = {};
+  [['files', 'upd'], ['folders', 'upd'], ['favs', 'added'], ['folder', 'upd']].forEach(([k, s]) => { if (!S.fz[k]) S.fz[k] = { q:'', f:'all', view:'list', sort:{ k:s, dir:-1 } }; });
   if (!S.fstar) S.fstar = { 'd-plan':true, 'd-budget':true, 'd-onb':true };
+  if (!S.fstarAt) { S.fstarAt = { 'd-plan':1, 'd-budget':2, 'd-onb':3 }; S.fstarSeq = 3; }
   if (S.fmenu === undefined) S.fmenu = null;
   FSTATE = S;
   if (!S.openFolders) { S.openFolders = {}; walk(FILES_TREE, n => { if (n.type === 'folder') S.openFolders[n.id] = !!n.open; }); }
@@ -660,7 +675,12 @@ function crumbs(S, h) {
 /* =====================================================================
    1b. FILES BROWSER (root + folders): search, sort, view toggle, filters
    ===================================================================== */
-const FX_SORT = { name:bi('По названию', 'By name'), upd:bi('По дате изменения', 'By date modified'), owner:bi('По владельцу', 'By owner'), type:bi('По типу', 'By type'), size:bi('По размеру', 'By size'), folder:bi('По папке', 'By folder') };
+const FX_SORT = { name:bi('По названию', 'By name'), upd:bi('По дате изменения', 'By date modified'), owner:bi('По владельцу', 'By owner'), type:bi('По типу', 'By type'), size:bi('По размеру', 'By size'), folder:bi('По папке', 'By folder'), count:bi('По числу файлов', 'By file count'), added:bi('По дате добавления', 'By date added') };
+const FX_TABS = ['files', 'folders', 'favs'];
+const FX_SORTS = { files:['name', 'upd', 'owner', 'type', 'size'], folder:['name', 'upd', 'owner', 'type', 'size'], folders:['name', 'upd', 'count'], favs:['name', 'upd', 'added'] };
+const fxTab = S => FX_TABS.includes(S.ftab) ? S.ftab : 'files';
+/* state of the page being shown: an open folder, or the active root tab */
+const fzOf = S => S.fz[S.folderId ? 'folder' : fxTab(S)];
 const FX_KIND = { doc:bi('Документ', 'Document'), xls:bi('Таблица', 'Spreadsheet') };
 const FX_LINK = { task:['tasks', 'opentask', 'задача task'], mail:['mail', 'mopen', 'письмо email mail'], call:['phone', 'srccall', 'звонок call'], event:['cal', 'calev', 'встреча event'] };
 const FX_TAGC = { q4:'#4c8df6', launch:'#4c8df6', finance:'#f59e0b', press:'#f59e0b', partners:'#94a3b8', dev:'#14b8a6', contracts:'#ec4899', clients:'#22c55e', design:'#8b5cf6', product:'#f59e0b', team:'#94a3b8' };
@@ -702,11 +722,13 @@ function fxDocHay(r, h) {
   return [T(n.name), pn(n.owner), T(FX_KIND[n.kind] || ''), (n.tags || []).map(k => T(FTAGS[k] || k)).join(' '), r.p ? T(r.p.name) : '', n.link ? T(n.link.l) + ' ' + FX_LINK[n.link.k][2] : ''].join(' ').toLowerCase();
 }
 function fxFolderHay(r, h) { return [h.T(r.n.name), r.st.owners.map(o => h.pn(o)).join(' ')].join(' ').toLowerCase(); }
-function fxCmp(h) {
-  const { S, T, pn, lang } = h, { k, dir } = S.fsort, loc = lang === 'en' ? 'en' : 'ru';
+function fxCmp(h, Z) {
+  const { S, T, pn, lang } = h, { k, dir } = Z.sort, loc = lang === 'en' ? 'en' : 'ru';
   const key = r => {
     const isF = r.n.type === 'folder';
     switch (k) {
+      case 'count': return isF ? r.st.count : 0;
+      case 'added': return S.fstarAt[r.n.id] || 0;
       case 'upd': return r.ts;
       case 'size': return r.kb;
       case 'owner': return isF ? (r.st.owners[0] ? pn(r.st.owners[0]) : '') : pn(r.n.owner);
@@ -749,11 +771,14 @@ function fxMenu(n, X) {
 function fxActs(n, X, full) {
   const { h, S } = X, { t, ic, esc } = h, on = !!S.fstar[n.id];
   return `${full ? `<button class="fx-ab fx-open" data-a="fdoc" data-d="${n.id}" title="${esc(t('Открыть', 'Open'))}" aria-label="${esc(t('Открыть', 'Open'))}">${ic('arrow', 14)}</button>` : ''}
-    <button class="fx-ab fx-st ${on ? 'on' : ''}" data-a="fstar" data-d="${n.id}" title="${esc(on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'))}" aria-label="${esc(t('Избранное', 'Favorite'))}">${ic('star', 14)}</button>
+    ${X.favs ? '' : `<button class="fx-ab fx-st ${on ? 'on' : ''}" data-a="fstar" data-d="${n.id}" title="${esc(on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'))}" aria-label="${esc(t('Избранное', 'Favorite'))}">${ic('star', 14)}</button>`}
     ${full ? `<button class="fx-ab fx-cp" data-a="fcopy" data-d="${n.id}" title="${esc(t('Копировать ссылку', 'Copy link'))}" aria-label="${esc(t('Копировать ссылку', 'Copy link'))}">${ic('link', 14)}</button>` : ''}
     <span class="fx-mw"><button class="fx-ab ${S.fmenu === 'm:' + n.id ? 'on' : ''}" data-a="fmore" data-d="${n.id}" title="${esc(t('Ещё', 'More'))}" aria-label="${esc(t('Ещё', 'More'))}">${ic('dots', 14)}</button>${S.fmenu === 'm:' + n.id ? fxMenu(n, X) : ''}</span>`;
 }
-const fxPin = (n, X) => X.S.fstar[n.id] ? `<span class="fx-pin" title="${X.h.esc(X.h.t('В избранном', 'Favorite'))}">${X.h.ic('star', 11)}</span>` : '';
+const fxPin = (n, X) => !X.S.fstar[n.id] ? '' : X.favs
+  /* in the favorites tab the pin is the star toggle itself */
+  ? `<button class="fx-ab fx-st on fx-pin" data-a="fstar" data-d="${n.id}" title="${X.h.esc(X.h.t('Убрать из избранного', 'Remove from favorites'))}" aria-label="${X.h.esc(X.h.t('Убрать из избранного', 'Remove from favorites'))}">${X.h.ic('star', 14)}</button>`
+  : `<span class="fx-pin" title="${X.h.esc(X.h.t('В избранном', 'Favorite'))}">${X.h.ic('star', 11)}</span>`;
 function fxDocRow(r, X) {
   const { h, S, toks } = X, { T, ic, av, pn, esc } = h, n = r.n, hl = s => fxHl(s, toks, esc);
   return `<div class="fx-row ${S.fmenu === 'm:' + n.id ? 'mo' : ''}" data-a="fdoc" data-d="${n.id}" tabindex="0">
@@ -809,16 +834,108 @@ function fxFavCard(r, X) {
 function fxEmpty(icn, title, text, btns, h) {
   return `<div class="fx-empty"><span class="ico">${h.ic(icn, 20)}</span><b>${title}</b>${text ? `<span>${text}</span>` : ''}${btns ? `<div class="bt">${btns}</div>` : ''}</div>`;
 }
+/* ---- Files root: «Недавние» row, then tabs Файлы · Папки · Избранное, each with its own toolbar ---- */
+const FX_PREDF = { all:() => true, mine:r => r.st.owners.includes(FX_ME), shared:r => r.st.owners.length > 1, recent:r => FNOW - r.ts <= 24 * 3600 * 1000 };
+const FX_CHIPS = {
+  files:[['all', 'Все', 'All'], ['doc', 'Документы', 'Documents'], ['xls', 'Таблицы', 'Spreadsheets'], ['mine', 'Мои', 'Mine'], ['recent', 'Недавние', 'Recent']],
+  folders:[['all', 'Все', 'All'], ['mine', 'Мои', 'Mine'], ['shared', 'Общие', 'Shared'], ['recent', 'Недавно изменены', 'Recently updated']],
+  favs:[['all', 'Все', 'All'], ['doc', 'Документы', 'Documents'], ['xls', 'Таблицы', 'Spreadsheets']],
+};
+const FX_TABDEF = [['files', 'Файлы', 'Files', 'doc'], ['folders', 'Папки', 'Folders', 'folder'], ['favs', 'Избранное', 'Favorites', 'star']];
+const fxSec = (title, n, right) => `<div class="fx-sec"><b>${title}</b>${n != null ? `<em>${n}</em>` : ''}<span class="sp"></span>${right || ''}</div>`;
+const fxCol = Z => (k, label) => { const on = Z.sort.k === k; return `<button class="fx-col ${on ? 'on' : ''}" data-a="fcol" data-d="${k}">${label}${on ? `<i>${Z.sort.dir > 0 ? '↑' : '↓'}</i>` : ''}</button>`; };
+/* items of a tab: all (no search), base (after its own search), preds (filters) */
+function fxTabData(h, tab, M) {
+  const { S } = h, Z = S.fz[tab], toks = fxTokens(Z.q), ok = hay => toks.every(tk => hay.includes(tk));
+  let all, base, preds = FX_PRED;
+  if (tab === 'folders') {
+    preds = FX_PREDF;
+    all = M.direct.map(n => M.folders.find(r => r.n.id === n.id)).filter(Boolean);
+    base = toks.length ? M.folders.filter(r => ok(fxFolderHay(r, h))) : all;
+  } else {
+    all = tab === 'favs' ? M.docs.filter(r => S.fstar[r.n.id]) : M.docs;
+    base = toks.length ? all.filter(r => ok(fxDocHay(r, h))) : all;
+  }
+  return { Z, toks, all, base, preds, chips:FX_CHIPS[tab] };
+}
+function fxTabsHtml(h) {
+  const { S, t, ic } = h, cur = fxTab(S), M = fxModel(h);
+  return FX_TABDEF.map(([k, ru, en, icn]) => { const on = k === cur;
+    return `<button class="ctab ${on ? 'on' : ''}" role="tab" id="ftab-${k}" aria-selected="${on}" aria-controls="fpanel" tabindex="${on ? 0 : -1}" data-a="ftab" data-d="${k}">${ic(icn, 13)}<span>${t(ru, en)}</span><em>${fxTabData(h, k, M).base.length}</em></button>`;
+  }).join('');
+}
+function fxRecentHtml(h) {
+  const { S, t } = h, M = fxModel(h), X = { h, S, M, toks:[] };
+  const rec = M.all.slice().sort((a, b) => b.ts - a.ts).slice(0, 4);
+  return rec.length ? fxSec(t('Недавние', 'Recent'), null) + `<div class="fx-rec">${rec.map(r => fxRecentCard(r, X)).join('')}</div>` : '';
+}
+/* Toolbar of the page being shown (root tab or open folder): search · sort · list/grid. */
+function fxToolsHtml(h) {
+  const { S, t, T, esc, ic } = h, Z = fzOf(S), tab = S.folderId ? 'folder' : fxTab(S), srt = Z.sort, list = Z.view !== 'grid';
+  const sortLabel = T(FX_SORT[srt.k] || FX_SORT.name);
+  const menu = S.fmenu === 'sort' ? `<div class="fx-menu" role="menu">
+      <div class="fx-mh">${t('Сортировка', 'Sort by')}</div>
+      ${FX_SORTS[tab].map(k => `<button class="fx-mi ${srt.k === k ? 'on' : ''}" role="menuitemradio" aria-checked="${srt.k === k}" data-a="fsort" data-d="${k}"><span>${T(FX_SORT[k])}</span>${srt.k === k ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>`).join('')}
+      <div class="fx-sep"></div>
+      <button class="fx-mi ${srt.dir > 0 ? 'on' : ''}" role="menuitemradio" aria-checked="${srt.dir > 0}" data-a="fsortdir" data-d="1">${ic('chu', 14)}<span>${t('По возрастанию', 'Ascending')}</span>${srt.dir > 0 ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>
+      <button class="fx-mi ${srt.dir < 0 ? 'on' : ''}" role="menuitemradio" aria-checked="${srt.dir < 0}" data-a="fsortdir" data-d="-1">${ic('chd', 14)}<span>${t('По убыванию', 'Descending')}</span>${srt.dir < 0 ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>
+    </div>` : '';
+  const found = S.folderId ? findNode(S, S.folderId) : null, fname = found ? T(found.node.name) : '';
+  const ph = tab === 'folder' ? t('Поиск в «' + fname + '»', 'Search in “' + fname + '”')
+    : tab === 'folders' ? t('Искать папки', 'Search folders') : tab === 'favs' ? t('Искать в избранном', 'Search favorites') : t('Искать файлы', 'Search files');
+  return `<div class="fx-tools">
+    <label class="fx-search">${ic('search', 14)}<input id="fq" data-in="fq" value="${esc(Z.q)}" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-label="${esc(ph)}"><kbd ${Z.q ? 'hidden' : ''}>/</kbd><button class="ib sm fx-x" data-a="fclear" ${Z.q ? '' : 'hidden'} aria-label="${esc(t('Очистить поиск', 'Clear search'))}">${ic('x', 12)}</button></label>
+    <span class="sp"></span>
+    <span class="fx-mw"><button class="fx-btn ${S.fmenu === 'sort' ? 'on' : ''}" data-a="fsortmenu" aria-haspopup="menu" aria-expanded="${S.fmenu === 'sort'}" title="${esc(t('Сортировка', 'Sort'))}">${ic('sort', 14)}<span class="lb">${esc(sortLabel)}</span><span class="dr">${srt.dir > 0 ? '↑' : '↓'}</span></button>${menu}</span>
+    <div class="fx-seg" role="group" aria-label="${esc(t('Вид', 'View'))}"><button class="${list ? 'on' : ''}" aria-pressed="${list}" data-a="fview" data-d="list" title="${esc(t('Список', 'List'))}" aria-label="${esc(t('Список', 'List'))}">${ic('list', 15)}</button><button class="${list ? '' : 'on'}" aria-pressed="${!list}" data-a="fview" data-d="grid" title="${esc(t('Сетка', 'Grid'))}" aria-label="${esc(t('Сетка', 'Grid'))}">${ic('stack', 15)}</button></div>
+  </div>`;
+}
+/* Everything under the active tab's toolbar. */
+function fxRootBody(h) {
+  const { S, t, esc, ic } = h, tab = fxTab(S), M = fxModel(h), D = fxTabData(h, tab, M), { Z, toks, base, preds } = D;
+  const searching = toks.length > 0, flt = preds[Z.f] ? Z.f : 'all', list = Z.view !== 'grid';
+  const X = { h, S, M, toks, Z, favs:tab === 'favs' };
+  const items = base.filter(preds[flt]).sort(fxCmp(h, Z));
+  const cnt = n => tab === 'folders' ? t(ruCount(n, 'папка', 'папки', 'папок'), n === 1 ? '1 folder' : n + ' folders')
+    : tab === 'favs' ? t(n + ' в избранном', n === 1 ? '1 favorite' : n + ' favorites') : fxCount(n, h);
+  if (!D.all.length) {
+    if (tab === 'favs') return fxEmpty('star', t('Пока ничего в избранном', 'Nothing in favorites yet'), t('Нажмите звёздочку у файла в списке или среди недавних, и он появится здесь.', 'Click the star on a file in the list or in recent files and it shows up here.'), `<button class="btn" data-a="ftab" data-d="files">${t('Перейти к файлам', 'Go to files')}</button>`, h);
+    const newBtns = `<button class="btn pri" data-a="fcreate" aria-haspopup="menu">${ic('plus', 13)}${t('Создать', 'Create')}</button>`;
+    return tab === 'folders'
+      ? fxEmpty('folder', t('Папок пока нет', 'No folders yet'), t('Создайте папку, чтобы разложить файлы по темам.', 'Create a folder to group files by topic.'), newBtns, h)
+      : fxEmpty('folder', t('Здесь пока пусто', 'Nothing here yet'), t('Создайте файл или загрузите его с компьютера.', 'Create a file or upload one from your computer.'), newBtns, h);
+  }
+  const counts = {}; Object.keys(preds).forEach(k => { counts[k] = base.filter(preds[k]).length; });
+  let out = `<div class="fx-chips"><div class="fx-chipset" role="group" aria-label="${esc(t('Фильтры', 'Filters'))}">${D.chips.map(([k, ru, en]) => `<button class="fx-chip ${flt === k ? 'on' : ''}" aria-pressed="${flt === k}" data-a="ffilter" data-d="${k}">${t(ru, en)}<em>${counts[k]}</em></button>`).join('')}</div><span class="fx-cnt" aria-live="polite">${cnt(items.length)}</span></div>`;
+  if (!base.length) {
+    const where = tab === 'folders' ? t('среди папок', 'among folders') : tab === 'favs' ? t('в избранном', 'in favorites') : t('среди файлов', 'among files');
+    return out + fxEmpty('search', t('Ничего не найдено', 'Nothing found'), t('По запросу «' + esc(Z.q.trim()) + '» ничего нет ' + where + '. Проверьте написание или попробуйте другое слово.', 'Nothing matches “' + esc(Z.q.trim()) + '” ' + where + '. Check the spelling or try another word.'), `<button class="btn" data-a="fclear">${t('Сбросить поиск', 'Clear search')}</button>`, h);
+  }
+  if (!items.length) return out + fxEmpty('doc', t('В этом фильтре пусто', 'Nothing in this filter'), '', `<button class="btn" data-a="ffilter" data-d="all">${t('Показать все', 'Show all')}</button>`, h);
+  const col = fxCol(Z);
+  if (tab === 'folders') {
+    out += list
+      ? `<div class="fx-table"><div class="fx-head"><span class="c-n">${col('name', t('Название', 'Name'))}</span><span class="c-o"><span class="fx-col static">${t('Участники', 'Members')}</span></span><span class="c-f">${col('count', t('Файлов', 'Files'))}</span><span class="c-u">${col('upd', t('Изменена', 'Modified'))}</span><span class="c-s">${col('size', t('Размер', 'Size'))}</span></div>${items.map(r => fxFolderRow(r, X)).join('')}</div>`
+      : `<div class="fx-folders">${items.map(r => fxFolderCard(r, X)).join('')}</div>`;
+  } else {
+    out += list
+      ? `<div class="fx-table"><div class="fx-head"><span class="c-n">${col('name', t('Название', 'Name'))}</span><span class="c-o">${col('owner', t('Владелец', 'Owner'))}</span><span class="c-f">${col('folder', t('Папка', 'Folder'))}</span><span class="c-u">${col('upd', t('Изменён', 'Modified'))}</span><span class="c-s">${col('size', t('Размер', 'Size'))}</span></div>${items.map(r => fxDocRow(r, X)).join('')}</div>`
+      : `<div class="fx-grid">${items.map(r => fxDocCard(r, X)).join('')}</div>`;
+  }
+  return out;
+}
 /* Everything under the toolbar. Re-rendered on each keystroke without touching the search input. */
-function filesBody(h) {
-  const { S, t, T, esc, ic } = h;
-  const M = fxModel(h), toks = fxTokens(S.fq), searching = toks.length > 0;
-  const X = { h, S, M, toks };
-  const cmp = fxCmp(h), list = S.fview !== 'grid';
+function filesBody(h) { return fxModel(h).folder ? fxFolderBody(h) : fxRootBody(h); }
+/* Body of an open folder (search, filters and sort inside the folder). */
+function fxFolderBody(h) {
+  const { S, t, T, esc, ic } = h, Z = S.fz.folder;
+  const M = fxModel(h), toks = fxTokens(Z.q), searching = toks.length > 0;
+  const X = { h, S, M, toks, Z };
+  const cmp = fxCmp(h, Z), list = Z.view !== 'grid';
   const qdocs = searching ? M.docs.filter(r => { const hay = fxDocHay(r, h); return toks.every(tk => hay.includes(tk)); }) : M.docs;
   const qfolders = searching ? M.folders.filter(r => { const hay = fxFolderHay(r, h); return toks.every(tk => hay.includes(tk)); }) : M.direct.map(n => M.folders.find(r => r.n.id === n.id)).filter(Boolean);
   const counts = {}; Object.keys(FX_PRED).forEach(k => { counts[k] = qdocs.filter(FX_PRED[k]).length; });
-  const flt = FX_PRED[S.ffilter] ? S.ffilter : 'all';
+  const flt = FX_PRED[Z.f] ? Z.f : 'all';
   const fdocs = qdocs.filter(FX_PRED[flt]).sort(cmp);
   const sfolders = qfolders.slice().sort(cmp);
   const sec = (title, n, right) => `<div class="fx-sec"><b>${title}</b>${n != null ? `<em>${n}</em>` : ''}<span class="sp"></span>${right || ''}</div>`;
@@ -827,23 +944,15 @@ function filesBody(h) {
   let out = '';
 
   if (!searching && !M.docs.length && !qfolders.length) {
-    return M.folder
-      ? fxEmpty('folder', t('Папка пуста', 'This folder is empty'), t('Создайте файл или вложенную папку, либо загрузите файл с компьютера.', 'Create a file or a subfolder, or upload a file from your computer.'), newBtns, h)
-      : fxEmpty('folder', t('Здесь пока пусто', 'Nothing here yet'), t('Создайте файл или папку, либо загрузите файл с компьютера.', 'Create a file or a folder, or upload a file from your computer.'), newBtns, h);
+    return fxEmpty('folder', t('Папка пуста', 'This folder is empty'), t('Создайте файл или вложенную папку, либо загрузите файл с компьютера.', 'Create a file or a subfolder, or upload a file from your computer.'), newBtns, h);
   }
   if (searching && !qdocs.length && !qfolders.length) {
-    return fxEmpty('search', t('Ничего не найдено', 'Nothing found'), t('По запросу «' + esc(S.fq.trim()) + '» нет файлов и папок. Проверьте написание или поищите по владельцу или тегу.', 'No files or folders match “' + esc(S.fq.trim()) + '”. Check the spelling or try an owner or tag.'), resetBtns, h);
+    return fxEmpty('search', t('Ничего не найдено', 'Nothing found'), t('По запросу «' + esc(Z.q.trim()) + '» нет файлов и папок. Проверьте написание или поищите по владельцу или тегу.', 'No files or folders match “' + esc(Z.q.trim()) + '”. Check the spelling or try an owner or tag.'), resetBtns, h);
   }
 
   if (!searching) {
-    const folderScope = !!M.folder;
-    if (!folderScope) {
-      const rec = M.all.slice().sort((a, b) => b.ts - a.ts).slice(0, 4);
-      if (rec.length) out += sec(t('Недавние', 'Recent'), null) + `<div class="fx-rec">${rec.map(r => fxRecentCard(r, X)).join('')}</div>`;
-    }
     const fav = M.docs.filter(r => S.fstar[r.n.id]).sort((a, b) => T(a.n.name).localeCompare(T(b.n.name), h.lang === 'en' ? 'en' : 'ru'));
     if (fav.length) out += sec(t('Избранное', 'Favorites'), fav.length) + `<div class="fx-favs">${fav.map(r => fxFavCard(r, X)).join('')}</div>`;
-    else if (!folderScope) out += sec(t('Избранное', 'Favorites'), null) + `<div class="fx-hint">${ic('star', 14)}<span>${t('Отметьте файл звёздочкой, и он появится здесь.', 'Star a file and it will show up here.')}</span></div>`;
   } else {
     const total = qdocs.length + qfolders.length;
     out += sec(t('Результаты', 'Results'), total, `<button class="fx-link-btn" data-a="fclear">${ic('x', 12)}${t('Очистить поиск', 'Clear search')}</button>`);
@@ -856,10 +965,10 @@ function filesBody(h) {
       : `<div class="fx-folders">${sfolders.map(r => fxFolderCard(r, X)).join('')}</div>`;
   }
 
-  const col = (k, label) => { const on = S.fsort.k === k; return `<button class="fx-col ${on ? 'on' : ''}" data-a="fcol" data-d="${k}">${label}${on ? `<i>${S.fsort.dir > 0 ? '↑' : '↓'}</i>` : ''}</button>`; };
+  const col = fxCol(Z);
   const chips = [['all', 'Все', 'All'], ['doc', 'Документы', 'Documents'], ['xls', 'Таблицы', 'Spreadsheets'], ['mine', 'Мои', 'Mine'], ['recent', 'Недавние', 'Recent']];
   if (qdocs.length || M.docs.length) {
-    out += sec(searching || M.folder ? t('Файлы', 'Files') : t('Все файлы', 'All files'), fdocs.length);
+    out += sec(t('Файлы', 'Files'), fdocs.length);
     out += `<div class="fx-chips">${chips.map(([k, ru, en]) => `<button class="fx-chip ${flt === k ? 'on' : ''}" data-a="ffilter" data-d="${k}">${t(ru, en)}<em>${counts[k]}</em></button>`).join('')}</div>`;
     if (!fdocs.length) {
       out += fxEmpty('doc', t('В этом фильтре пусто', 'Nothing in this filter'), '', `<button class="btn" data-a="ffilter" data-d="all">${t('Показать все', 'Show all')}</button>`, h);
@@ -874,9 +983,10 @@ function filesBody(h) {
 /* Live search: swap only #fres, keep the input focused. */
 function filesSearch(ctx, value) {
   const h = H(ctx); ensureState(h.S);
-  h.S.fq = value;
+  fzOf(h.S).q = value;
   const el = document.getElementById('fres');
   if (el) el.innerHTML = filesBody(h);
+  const tb = document.getElementById('ftabs'); if (tb && !h.S.folderId) tb.innerHTML = fxTabsHtml(h);   /* tab counts follow each tab's own search */
   const x = document.querySelector('.fx-x'); if (x) x.hidden = !value;
   const k = document.querySelector('.fx-search kbd'); if (k) k.hidden = !!value;
 }
@@ -889,17 +999,23 @@ function focusFilesSearch() {
 function filesAction(c, a, d, el) {
   const h = H(c), { S, t, T } = h; ensureState(S);
   const { render, toast } = c;
-  const defDir = k => (k === 'upd' ? -1 : 1);
+  const defDir = k => (k === 'upd' || k === 'added' || k === 'count' ? -1 : 1);
+  const Z = fzOf(S);   /* search · filter · sort · view of the page being shown (root tab or open folder) */
   switch (a) {
     case 'fsortmenu': S.fmenu = S.fmenu === 'sort' ? null : 'sort'; render(); break;
-    case 'fsort': if (S.fsort.k !== d) S.fsort = { k:d, dir:defDir(d) }; S.fmenu = null; render(); break;
-    case 'fsortdir': S.fsort = { k:S.fsort.k, dir:+d }; S.fmenu = null; render(); break;
-    case 'fcol': S.fsort = S.fsort.k === d ? { k:d, dir:-S.fsort.dir } : { k:d, dir:defDir(d) }; render(); break;
-    case 'fview': S.fview = d === 'grid' ? 'grid' : 'list'; S.fmenu = null; render(); break;
-    case 'ffilter': S.ffilter = d; render(); break;
+    case 'fsort': if (Z.sort.k !== d) Z.sort = { k:d, dir:defDir(d) }; S.fmenu = null; render(); break;
+    case 'fsortdir': Z.sort = { k:Z.sort.k, dir:+d }; S.fmenu = null; render(); break;
+    case 'fcol': Z.sort = Z.sort.k === d ? { k:d, dir:-Z.sort.dir } : { k:d, dir:defDir(d) }; render(); break;
+    case 'fview': Z.view = d === 'grid' ? 'grid' : 'list'; S.fmenu = null; render(); break;
+    case 'ffilter': Z.f = d; render(); break;
     case 'fstar': {
-      S.fstar[d] = !S.fstar[d]; S.fmenu = null; render();
-      toast(S.fstar[d] ? t('Добавлено в избранное', 'Added to favorites') : t('Убрано из избранного', 'Removed from favorites'));
+      const was = !!S.fstar[d], onFavs = was && !S.folderId && !S.fileId && fxTab(S) === 'favs';
+      S.fstar[d] = !was; S.fmenu = null;
+      if (was) { S.fundo = { id:d, at:S.fstarAt[d] }; delete S.fstarAt[d]; } else S.fstarAt[d] = ++S.fstarSeq;
+      const done = () => { render(); toast(was ? t('Убрано из избранного', 'Removed from favorites') : t('Добавлено в избранное', 'Added to favorites'), was ? { a:'fundo', d, label:t('Вернуть', 'Undo') } : null); };
+      /* in the favorites tab the row fades out first, then the list closes the gap */
+      const row = onFavs && el && el.closest ? el.closest('.fx-row,.fx-gcard') : null;
+      if (row) { row.classList.add('fx-out'); setTimeout(done, 180); } else done();
       break;
     }
     case 'fcopy': {
@@ -949,8 +1065,14 @@ function filesAction(c, a, d, el) {
       toast(t('Папка создана: ' + T(f.node.name), 'Folder created: ' + T(f.node.name)));
       break;
     }
-    case 'fclear': S.fq = ''; render(); { const i = document.getElementById('fq'); if (i) i.focus(); } break;
-    case 'freset': S.fq = ''; S.ffilter = 'all'; render(); break;
+    case 'fclear': Z.q = ''; render(); { const i = document.getElementById('fq'); if (i) i.focus(); } break;
+    case 'freset': Z.q = ''; Z.f = 'all'; render(); break;
+    case 'ftab': if (FX_TABS.includes(d)) { S.ftab = d; S.fmenu = null; render(); } break;
+    case 'fundo': {
+      const u = S.fundo; if (!u || u.id !== d) break;
+      S.fstar[d] = true; S.fstarAt[d] = u.at || ++S.fstarSeq; S.fundo = null; render();
+      break;
+    }
   }
 }
 (function bindFilesKeys() {
@@ -969,6 +1091,15 @@ function filesAction(c, a, d, el) {
         e.preventDefault(); e.stopImmediatePropagation();
         if (tg.value) { tg.value = ''; tg.dispatchEvent(new Event('input', { bubbles:true })); } else tg.blur();
       }
+      return;
+    }
+    if (tg && tg.matches && tg.matches('.fx-tabs [role="tab"]') && /^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) {
+      /* roving tabindex: arrows move between tabs and activate them */
+      e.preventDefault();
+      const i = FX_TABS.indexOf(fxTab(S)), n = FX_TABS.length;
+      const j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+      const next = document.getElementById('ftab-' + FX_TABS[j]);
+      if (next) { next.click(); const f = document.getElementById('ftab-' + FX_TABS[j]); if (f) f.focus(); }
       return;
     }
     const typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
@@ -1003,26 +1134,12 @@ function renderFilesView(ctx) {
   }
   /* ---- folder / root browser ---- */
   const scopeKey = S.folderId || 'root';
-  if (S.fscope !== scopeKey) { S.fscope = scopeKey; S.fq = ''; S.fmenu = null; S.ffilter = 'all'; }
+  /* an open folder starts with a clean search and filter; the root tabs keep their own state while you browse folders */
+  if (S.fscope !== scopeKey) { S.fscope = scopeKey; S.fmenu = null; if (S.folderId) { S.fz.folder.q = ''; S.fz.folder.f = 'all'; } }
   const M = fxModel(h);
   const folder = M.folder;
   const fname = folder ? T(folder.name) : '';
-  const list = S.fview !== 'grid';
-  const srt = S.fsort, sortLabel = T(FX_SORT[srt.k] || FX_SORT.name);
-  const menu = S.fmenu === 'sort' ? `<div class="fx-menu">
-      <div class="fx-mh">${t('Сортировка', 'Sort by')}</div>
-      ${['name', 'upd', 'owner', 'type'].map(k => `<button class="fx-mi ${srt.k === k ? 'on' : ''}" data-a="fsort" data-d="${k}"><span>${T(FX_SORT[k])}</span>${srt.k === k ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>`).join('')}
-      <div class="fx-sep"></div>
-      <button class="fx-mi ${srt.dir > 0 ? 'on' : ''}" data-a="fsortdir" data-d="1">${ic('chu', 14)}<span>${t('По возрастанию', 'Ascending')}</span>${srt.dir > 0 ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>
-      <button class="fx-mi ${srt.dir < 0 ? 'on' : ''}" data-a="fsortdir" data-d="-1">${ic('chd', 14)}<span>${t('По убыванию', 'Descending')}</span>${srt.dir < 0 ? `<span class="ck">${ic('check', 13)}</span>` : ''}</button>
-    </div>` : '';
-  const ph = folder ? t('Поиск в «' + fname + '»', 'Search in “' + fname + '”') : t('Найти файл, папку или владельца', 'Find a file, folder or owner');
-  const tools = `<div class="fx-tools">
-    <label class="fx-search">${ic('search', 14)}<input id="fq" data-in="fq" value="${esc(S.fq)}" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-label="${esc(t('Поиск по файлам', 'Search files'))}"><kbd ${S.fq ? 'hidden' : ''}>/</kbd><button class="ib sm fx-x" data-a="fclear" ${S.fq ? '' : 'hidden'} aria-label="${esc(t('Очистить', 'Clear'))}">${ic('x', 12)}</button></label>
-    <span class="sp"></span>
-    <span class="fx-mw"><button class="fx-btn ${S.fmenu === 'sort' ? 'on' : ''}" data-a="fsortmenu" title="${esc(t('Сортировка', 'Sort'))}">${ic('sort', 14)}<span class="lb">${esc(sortLabel)}</span><span class="dr">${srt.dir > 0 ? '↑' : '↓'}</span></button>${menu}</span>
-    <div class="fx-seg"><button class="${list ? 'on' : ''}" data-a="fview" data-d="list" title="${esc(t('Список', 'List'))}" aria-label="${esc(t('Список', 'List'))}">${ic('list', 15)}</button><button class="${list ? '' : 'on'}" data-a="fview" data-d="grid" title="${esc(t('Сетка', 'Grid'))}" aria-label="${esc(t('Сетка', 'Grid'))}">${ic('stack', 15)}</button></div>
-  </div>`;
+  const tools = fxToolsHtml(h);
   const fst = folder ? fstat(folder) : null;
   const pageRename = folder && S.frename === folder.id && S.sbOpen === false;
   const head = folder ? `${pageRename ? `<h1 class="gm-h1"><input id="frn" class="gm-rn gm-h1" data-d="${folder.id}" value="${esc(fname)}" maxlength="80" autocomplete="off" spellcheck="false" aria-label="${esc(t('Название папки', 'Folder name'))}"></h1>` : `<h1 class="gm-h1">${esc(fname)}</h1>`}
@@ -1031,8 +1148,12 @@ function renderFilesView(ctx) {
   <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
     <button class="btn pri fx-tb" data-a="fcreate" aria-haspopup="menu" title="${esc(t('Создать', 'Create'))}">${ic('plus', 13)}<span>${t('Создать', 'Create')}</span></button>
     ${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
-  ${tools}
-  <div class="scroll" data-sc="files"><div class="fx-wrap">${head}<div id="fres">${filesBody(h)}</div></div></div>`;
+  ${folder ? `${tools}
+  <div class="scroll" data-sc="files"><div class="fx-wrap">${head}<div id="fres">${filesBody(h)}</div></div></div>` : `
+  <div class="scroll" data-sc="files"><div class="fx-wrap">${fxRecentHtml(h)}
+    <div class="fx-tabsbar"><div class="call-tabs fx-tabs" id="ftabs" role="tablist" aria-label="${esc(t('Разделы файлов', 'File views'))}">${fxTabsHtml(h)}</div></div>
+    <div class="fx-panel" id="fpanel" role="tabpanel" aria-labelledby="ftab-${fxTab(S)}" tabindex="-1">${tools}<div id="fres">${filesBody(h)}</div></div>
+  </div></div>`}`;
 }
 
 /* =====================================================================

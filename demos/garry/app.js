@@ -2152,7 +2152,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'fcheck': S.docChecks[d] = !S.docChecks[d]; render(); break;
-    case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset': case 'fcreate': case 'fnewfolder':
+    case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset': case 'fcreate': case 'fnewfolder': case 'ftab': case 'fundo':
       if (MOD.filesAction) MOD.filesAction(modCtx({ render, renderOverlay, toast, nav, ask }), a, d, el); break;
     /* calendar */
     case 'calday': nav({ section:'cal', calDay:+d }); break;
