@@ -7,7 +7,7 @@
 
 /* ---------- ctx helpers (fall back to sane defaults when app.js omits them) ---------- */
 const H = ctx => {
-  const lang = ctx.lang || (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru');
+  const lang = ctx.lang || (document.documentElement.lang === 'en' ? 'en' : 'ru');
   const t = ctx.t || ((ru, en) => lang === 'en' ? en : ru);
   const T = ctx.T || (x => Array.isArray(x) ? (lang === 'en' ? x[1] : x[0]) : x);
   const esc = ctx.esc || (s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])));
@@ -1100,7 +1100,7 @@ const allEvents = S => EVENTS0.concat(S.userEvents || []);
 { const m = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('now') || ''); if (m) NOW.h = +m[1] + m[2] / 60; }   // ?now=14:52 shifts the demo clock (testing)
 const JOIN_BEFORE = 10;   // minutes before start when «Подключиться» becomes active
 let _S = null;            // last app state seen by ensureState / renderers (lets eventById work without S)
-const LG = () => new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru';
+const LG = () => document.documentElement.lang === 'en' ? 'en' : 'ru';   // app.js owns the language and mirrors it on <html lang>
 const Lx = x => Array.isArray(x) ? x[LG() === 'en' ? 1 : 0] : x;
 const Lt = (ru, en) => LG() === 'en' ? en : ru;
 const nowMin = () => NOW.d * 1440 + Math.round(NOW.h * 60);
