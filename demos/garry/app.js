@@ -918,7 +918,10 @@ function renderGp() {
       : S.section === 'tasks'
       ? t('Я вижу ваши задачи и их источники. Спросите про сроки, приоритеты или связанные письма.','I can see your tasks and where they came from. Ask about deadlines, priorities or related emails.')
       : t('Я вижу ваш рабочий контекст: звонки, задачи, почту и документы. Спросите про сроки или приоритеты.','I can see your workspace across calls, tasks, mail and docs. Ask about deadlines or priorities.');
-    body = `<div class="card"><div class="card-h">${ic('spark', 14)}${t('Чем помочь?','How can I help?')}</div><div class="desc" style="font-size:12.5px;color:var(--t2);line-height:1.5">${helpTxt}</div></div>
+    const fileOpen = S.section === 'files' && S.fileId && MOD.docRecap && MOD.findNode && MOD.findNode(S, S.fileId);
+    body = (fileOpen
+      ? `<div class="gp-brief"><div class="brief-by"><b>Agent</b><span>${t('кратко по файлу','file recap')}</span></div><div class="msg-g" style="font-size:13px;line-height:1.7">${esc(T(MOD.docRecap(S.fileId)))}</div></div>`
+      : `<div class="card"><div class="card-h">${ic('spark', 14)}${t('Чем помочь?','How can I help?')}</div><div class="desc" style="font-size:12.5px;color:var(--t2);line-height:1.5">${helpTxt}</div></div>`) + `
     ${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`;
   }
   $('#gpin').innerHTML = `
