@@ -58,6 +58,7 @@ const P = {
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
   build:'<rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20v-3h4v3"/>',
   arrow:'<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
+  arrowur:'<path d="M7 17L17 7M9 7h8v8"/>',
   copy:'<rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/>',
   lib:'<path d="M5 4h4v16H5zM11 4h4v16h-4zM17.5 5.5l3 .8-3.5 13.7-3-.8z"/>',
   list:'<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
@@ -443,12 +444,16 @@ const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, s
 if (MOD.ED_init) MOD.ED_init(() => modCtx({ render, renderOverlay, toast, nav, ask, renderSb, renderTb, renderGp }));
 
 /* history */
-const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView]);
-const apply = j => { [S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView] = JSON.parse(j); };
+const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView, S.peek || null]);
+const apply = j => { [S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView, S.peek] = JSON.parse(j); S.peek = S.peek || null; S.pkStack = []; S.pkScope = null; };
 let hist = [snap()], hi = 0;
 function nav(patch) {
   const prevSec = S.section;
   S.profileOpen = false;
+  /* an in-place drawer belongs to the view it was opened over: moving anywhere else closes it (the patch can set it explicitly) */
+  const moved = ['section', 'mailFolder', 'mailOpen', 'chatId', 'chatView', 'folderId', 'fileId', 'callId', 'projFilter', 'taskFilter'].some(k => k in patch);
+  if (moved && !('peek' in patch)) { S.peek = null; S.pkStack = []; S.pkScope = null; }
+  if (patch.section && patch.section !== prevSec) ['drawer', 'calEvent'].forEach(k => { if (!(k in patch)) S[k] = null; });
   Object.assign(S, patch);
   if (S.section === 'chat') ensureChatView();
   if (S.section !== prevSec) { S.sbFind = false; S.sbQ = ''; S.mailFind = false; S.mailQ = ''; S.taskFind = false; S.taskQ = ''; }
@@ -604,7 +609,7 @@ function renderSb() {
     h = sbHead(t('Главная','Home')) +
       sbItem('home', t('Сегодня','Today'), 'today', f === 'today', 'hf') +
       sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', focusCnt || null) +
-      sbItem('star', t('Закладки','Saved'), 'saved', f === 'saved', 'hf', savedCnt || null) +
+      sbItem('star', t('Избранное','Favorites'), 'saved', f === 'saved', 'hf', savedCnt || null) +
       `<div class="sl">${t('Недавние','Recent')}</div>` +
       `<button class="si" data-a="srccall" data-d="14">${ic('phone', 14)}<span>${t('Утренний стендап','Morning standup')}</span></button>` +
       `<button class="si" data-a="opentask" data-d="t1">${ic('tasks', 14)}<span>GAR-142</span></button>` +
@@ -1237,6 +1242,7 @@ function renderDrawer() {
       <div class="sec-t">${t('Активность','Activity')}</div>${acts.join('') || `<div class="act sys">${t('Здесь появятся комментарии и изменения','Comments and changes will appear here')}</div>`}
     </div>
     <div class="dr-f"><div class="cin"><input id="cmt" data-in="cmt" placeholder="${t('Написать комментарий...','Write a comment...')}" autocomplete="off"><button class="send" data-a="cmt" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+  pkDecorate();
 }
 
 /* ---------- mail ---------- */
@@ -1303,12 +1309,13 @@ function draftDetail(dr) {
     ${atts}
   </div></div>`;
 }
+const mailBodyText = m => m.id === 'dana' ? T(DANA_BODY) : (t('Привет!\n\n', 'Hi!\n\n') + T(m.prev) + t('\n\nДайте знать, если нужно что-то уточнить.\n\n', '\n\nLet me know if you need anything clarified.\n\n') + mfrom(m).split(' ')[0]);
 function mailDetail() {
   const dr = (S.drafts || []).find(x => x.id === S.mailOpen);
   if (dr) return draftDetail(dr);
   const m = MAILS.find(x => x.id === S.mailOpen); if (!m) return '';
   const dana = m.id === 'dana';
-  const body = dana ? T(DANA_BODY) : (t('Привет!\n\n', 'Hi!\n\n') + T(m.prev) + t('\n\nДайте знать, если нужно что-то уточнить.\n\n', '\n\nLet me know if you need anything clarified.\n\n') + mfrom(m).split(' ')[0]);
+  const body = mailBodyText(m);
   const summary = dana ? t('Дана просит до пятницы выбрать дату анонса, утвердить бюджет на видеозаставку и определить выступающих. План и смета — во вложении.','Dana asks you to pick the announcement date, approve the video intro budget and decide on presenters by Friday. The plan and estimate are attached.') : T(m.prev) + '.';
   const hasTask = S.tasks.some(x => x.src && x.src.type === 'mail' && x.src.id === m.id);
   const ev = S.events.includes(m.id);
@@ -1387,7 +1394,7 @@ function briefHtml() {
           `Separately, at 15:00, the ${mn('calev','ev-sync','calendar sync review')} with ${who('ravi','mopen','ravi')} and ${who('chaitanya','calev','ev-sync')}. The slot sits right before the window where you can still answer Dana today and keep the question off Friday. In ${mn('chatopen','launch','#' + t('launch','launch'))} Valentina already said the landing copy is final.`
         )}</p>
         <p class="nx-lead">${t('Что я бы сделал дальше — нажмите, и я открою нужное:','What I’d do next — click and I’ll open it:')}</p>
-        <div class="nx-list">
+        <div class="nx-list" data-pkscope>
         ${act('1', t('Ответить Дане сегодня','Reply to Dana today'), t('18 ноября, 280 тыс. ₽, спикеры — после ответа Валентины.','Nov 18, ₽280k, presenters — after Valentina replies.'), 'mopen','dana')}
         ${act('2', t('Закрыть два пункта NDA','Close the two NDA clauses'), t('п. 7.2 и п. 9.1. Без них песочницу в четверг не сдать.','Clauses 7.2 and 9.1. Without them Thursday’s sandbox slips.'), 'fdoc','d-nda')}
         ${act('3', t('Держать синк отдельно от запуска','Keep the sync review separate'), t('15:00 с Рави и Чайтаньей: разбираем логи синка.','15:00 with Ravi and Chaitanya: reviewing the sync logs.'), 'calev','ev-sync')}
@@ -1414,11 +1421,11 @@ const homeUnread = () => MAILS.filter(m => m.un && m.tab === 'imp' && !S.archive
 /* «На контроле»: active tasks that need attention today — urgent, overdue or due by tomorrow, blocked by someone else, or pinned with the eye in the task card. Sidebar badge and page share this list. */
 const onFocus = x => x.st !== 'done' && (!!x.watch || x.prio === 'urgent' || x.day <= HOME_DAY + 1 || !!taskBlocker(x));
 const homeFocus = () => S.tasks.filter(onFocus).sort((a, b) => (a.prio === 'urgent' ? 0 : 1) - (b.prio === 'urgent' ? 0 : 1) || a.day - b.day);
-/* «Закладки»: starred mail (the Starred folder) + favorite files (the Favorites tab in Files). */
+/* Home «Избранное»: starred mail (the Starred folder) + favorite files (the Favorites tab in Files). */
 const starredMails = () => MAILS.filter(m => !!S.starred[m.id] && !S.trashed[m.id]);
 const savedDocs = () => (MOD.favDocs ? MOD.favDocs(S) : []);
 
-/* ---------- «Закладки»: one model ----------
+/* ---------- Home «Избранное» (internal key: bm): one model ----------
    S.bm = ordered list of { type, id, at }. Types: task · mail · doc (file) · msg (chat message) · thr (thread) · ev (calendar event) · call · link.
    `at` is the prototype clock in minutes (day*1440 + minute) and shares the counter S.fstarSeq with the Files module.
    The Mail star (S.starred) and the Files star (S.fstar / S.fstarAt) are proxies over S.bm, so Mail, Files, the sidebar badge and the page read one source. */
@@ -1509,12 +1516,12 @@ function bmRow(b) {
 const bmItems = () => S.bm.map(bmRow).filter(Boolean);
 const bmGroupOf = type => BM_GROUPS.find(g => g.types.includes(type));
 const homeSaved = () => bmItems();
-const bmLabel = on => on ? t('Убрать из закладок', 'Remove from saved') : t('Добавить в закладки', 'Add to saved');
+const bmLabel = on => on ? t('Убрать из избранного', 'Remove from favorites') : t('Добавить в избранное', 'Add to favorites');
 /* quiet star button; every [data-bm] on screen is kept in sync by bmSync() */
 function bmBtn(type, id, cls, size, withLabel) {
   const on = bmHas(type, id), k = type + '|' + id;
   const lab = bmLabel(on);
-  const onL = t('Сохранено', 'Saved'), offL = t('Сохранить', 'Save');
+  const onL = t('В избранном', 'Favorited'), offL = t('В избранное', 'Favorite');
   return `<button class="${cls || 'ib sm'} bmk ${on ? 'on' : ''}" data-a="bm" data-d="${esc(k)}" data-bm="${esc(k)}" aria-pressed="${on}" title="${esc(lab)}" aria-label="${esc(lab)}">${ic('star', size || 14)}${withLabel ? `<span class="bm-l" data-on="${esc(onL)}" data-off="${esc(offL)}">${on ? onL : offL}</span>` : ''}</button>`;
 }
 function bmSync(type) {
@@ -1537,7 +1544,7 @@ function bmToggle(type, id, o) {
   const entry = was ? bmDel(type, id) : bmAdd(type, id, o.extra);
   S.bmLast = { was, entry };
   bmSync(type);
-  if (!o.quiet) toast(was ? t('Убрано из закладок', 'Removed from saved') : t('Добавлено в закладки', 'Added to saved'), { a:'bmundo', label:t('Отменить', 'Undo') });
+  if (!o.quiet) toast(was ? t('Убрано из избранного', 'Removed from favorites') : t('Добавлено в избранное', 'Added to favorites'), { a:'bmundo', label:t('Отменить', 'Undo') });
 }
 function bmUndo() {
   const u = S.bmLast; if (!u || !u.entry) return;
@@ -1546,20 +1553,14 @@ function bmUndo() {
   bmSync(u.entry.type);
   $('#toast').classList.remove('show');
 }
-function bmOpen(key) {
-  const i = key.indexOf('|'), type = key.slice(0, i), id = key.slice(i + 1);
-  const ci = id.lastIndexOf(':');
-  if (type === 'task') nav({ section:'tasks', drawer:id, taskFilter:'all', projFilter:null, calEvent:null, garryOpen:false });
-  else if (type === 'mail') openMail(id);
-  else if (type === 'doc') openDoc(id);
-  else if (type === 'msg') openAt(id.slice(0, ci), +id.slice(ci + 1), false);
-  else if (type === 'thr') openAt(id.slice(0, ci), +id.slice(ci + 1), true);
-  else if (type === 'ev') openEvent(id);
-  else if (type === 'call') { S.trSearch = ''; S.trSearchOpen = false; openCall(id); }
-  else if (type === 'link') window.open(/^https?:/i.test(id) ? id : 'https://' + id, '_blank', 'noopener,noreferrer');
+function bmOpen(key, scope) {
+  const [type, id] = pkSplit(key);
+  if (type === 'link') window.open(/^https?:/i.test(id) ? id : 'https://' + id, '_blank', 'noopener,noreferrer');
+  else viewObj(type, id, { peek:true, scope });
 }
 /* the object under focus or open in the current view (for the B shortcut) */
 function bmCurrent() {
+  const pc = pkCur(); if (pc && pc.type !== 'chan') return [pc.type, pc.id];   /* the open drawer is what you are looking at */
   const a = document.activeElement, row = a && a.closest ? a.closest('.row[data-d],.tcard[data-d],.mrow[data-d],.thr[data-k],.cmsg[data-mi]') : null;
   if (row) {
     if (row.matches('.row,.tcard')) return ['task', row.dataset.d];
@@ -1567,8 +1568,6 @@ function bmCurrent() {
     if (row.matches('.thr')) return ['thr', row.dataset.k];
     if (row.matches('.cmsg')) return ['msg', S.chatId + ':' + row.dataset.mi];
   }
-  if (S.section === 'tasks' && S.drawer) return ['task', S.drawer];
-  if (S.section === 'cal' && S.calEvent) return ['ev', S.calEvent];
   if (S.section === 'mail' && S.mailOpen && MAILS.some(m => m.id === S.mailOpen)) return ['mail', S.mailOpen];
   if (S.section === 'files' && S.fileId) { const f = MOD.findNode && MOD.findNode(S, S.fileId); return f && f.node.type !== 'folder' ? ['doc', S.fileId] : null; }
   if (S.section === 'calls') return ['call', curCall().id];
@@ -1591,28 +1590,29 @@ function bmListHtml() {
 }
 function bmPageHtml() {
   const all = bmItems(), n = all.length, ft = bmTypeOk(), q = S.bmQ || '';
-  const title = t(`${n} ${hplural(n, 'закладка', 'закладки', 'закладок')}`, `${n} saved ${n === 1 ? 'item' : 'items'}`);
-  const hint = t('Нажми на закладку у задачи, письма, файла, сообщения или встречи — они соберутся здесь', 'Tap the bookmark on a task, email, file, message or meeting — they collect here');
-  const sub = n ? t('Закладка у задачи, письма, файла, сообщения, встречи или звонка собирает их здесь. Клавиша B сохраняет открытый объект.', 'A bookmark on a task, email, file, message, meeting or call collects it here. The B key saves the open object.') : hint;
+  const title = t(`${n} в избранном`, `${n} ${n === 1 ? 'favorite' : 'favorites'}`);
+  const hint = t('Нажмите на звезду у задачи, письма, файла, сообщения или встречи — они соберутся здесь.', 'Click the star on a task, email, file, message or meeting and it collects here.');
+  const sub = n ? t('Здесь собраны избранные задачи, письма, файлы, сообщения, встречи и звонки. Клавиша B добавляет открытый объект.', 'Favorite tasks, emails, files, messages, meetings and calls are collected here. The B key adds the open object.') : hint;
   const add = `<button class="btn pri" data-a="bmpick" aria-haspopup="dialog">${ic('plus', 14)}${t('Добавить', 'Add')}</button>`;
   const chip = (k, label, c) => `<button class="${ft === k ? 'on' : ''}" aria-pressed="${ft === k}" data-a="bmtype" data-d="${k}">${label}<em>${c}</em></button>`;
   const chips = chip('all', t('Все', 'All'), n) + BM_GROUPS.map(g => { const c = all.filter(o => g.types.includes(o.type)).length; return c ? chip(g.k, t(g.ru, g.en), c) : ''; }).join('');
   const sortBtn = (k, l) => `<button class="${(S.bmSort || 'recent') === k ? 'on' : ''}" aria-pressed="${(S.bmSort || 'recent') === k}" data-a="bmsort" data-d="${k}">${l}</button>`;
   const tools = `<div class="bm-tools">
-      <label class="thv-find bm-find">${ic('search', 14)}<input id="bmq" data-in="bmq" value="${esc(q)}" placeholder="${esc(t('Искать в закладках', 'Search saved'))}" aria-label="${esc(t('Искать в закладках', 'Search saved'))}" autocomplete="off"><button class="ib sm" data-a="bmqclear" ${q ? '' : 'hidden'} aria-label="${esc(t('Очистить', 'Clear'))}">${ic('x', 12)}</button></label>
+      <label class="thv-find bm-find">${ic('search', 14)}<input id="bmq" data-in="bmq" value="${esc(q)}" placeholder="${esc(t('Искать в избранном', 'Search favorites'))}" aria-label="${esc(t('Искать в избранном', 'Search favorites'))}" autocomplete="off"><button class="ib sm" data-a="bmqclear" ${q ? '' : 'hidden'} aria-label="${esc(t('Очистить', 'Clear'))}">${ic('x', 12)}</button></label>
       <div class="seg bm-chips" role="group" aria-label="${esc(t('Тип', 'Type'))}">${chips}</div>
       <div class="seg bm-sort" role="group" aria-label="${esc(t('Сортировка', 'Sort'))}">${sortBtn('recent', t('Недавно добавленные', 'Recently added'))}${sortBtn('name', t('По названию', 'By name'))}</div>
     </div>`;
-  const empty = `<div class="thv-empty big bm-empty">${ic('star', 26)}<b>${t('Закладок пока нет', 'Nothing saved yet')}</b><span>${t('Сохраняй важное одним нажатием и возвращайся к нему отсюда', 'Save what matters in one tap and come back to it from here')}</span></div>`;
+  const empty = `<div class="thv-empty big bm-empty">${ic('star', 26)}<b>${t('В избранном пока пусто', 'No favorites yet')}</b><span>${t('Добавляйте важное одним нажатием и возвращайтесь к нему отсюда', 'Add what matters in one tap and come back to it from here')}</span></div>`;
   return `
       <div class="home-head">
         <div>
-          <div class="home-kicker"><i></i><span>${t('Закладки', 'Saved')}</span></div>
+          <div class="home-kicker"><i></i><span>${t('Избранное', 'Favorites')}</span></div>
           <h1>${title}</h1>
         </div>
-        <div class="bm-side"><div class="sub">${sub}</div><div class="bm-acts">${add}</div></div>
+        <p class="hh-sub">${sub}</p>
+        <div class="bm-acts">${add}</div>
       </div>
-      ${n ? tools + `<div class="bm-list" id="bmlist">${bmListHtml()}</div>` : empty}`;
+      ${n ? tools + `<div class="bm-list" id="bmlist" data-pkscope>${bmListHtml()}</div>` : empty}`;
 }
 function bmRefreshPage() {
   const root = $('#bmroot'); if (!root) return;
@@ -1653,15 +1653,15 @@ function bmPickListHtml() {
     const g = bmGroupOf(o.type);
     if (g.k !== last) { last = g.k; h += `<div class="spot-grp" role="presentation">${esc(t(g.ru, g.en))}</div>`; }
     const on = bmHas(o.type, o.id);
-    h += `<button class="spot-item bmp-row ${on ? 'on' : ''}" data-a="bm" data-d="${esc(o.key)}" data-bm="${esc(o.key)}" data-bmx aria-pressed="${on}"><span class="sic">${ic(o.icon, 14)}</span><span class="stxt"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></span><span class="bmp-st">${ic('star', 14)}<span class="bm-l" data-on="${esc(t('В закладках', 'Saved'))}" data-off="${esc(t('Добавить', 'Add'))}">${on ? t('В закладках', 'Saved') : t('Добавить', 'Add')}</span></span></button>`;
+    h += `<button class="spot-item bmp-row ${on ? 'on' : ''}" data-a="bm" data-d="${esc(o.key)}" data-bm="${esc(o.key)}" data-bmx aria-pressed="${on}"><span class="sic">${ic(o.icon, 14)}</span><span class="stxt"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></span><span class="bmp-st">${ic('star', 14)}<span class="bm-l" data-on="${esc(t('В избранном', 'Favorited'))}" data-off="${esc(t('Добавить', 'Add'))}">${on ? t('В избранном', 'Favorited') : t('Добавить', 'Add')}</span></span></button>`;
   });
   return h;
 }
 function bmPickerHtml() {
   const ft = S.bmPType || 'all';
   const chips = [['all', t('Все', 'All')]].concat(BM_GROUPS.filter(g => g.k !== 'link').map(g => [g.k, t(g.ru, g.en)])).map(([k, l]) => `<button class="${ft === k ? 'on' : ''}" aria-pressed="${ft === k}" data-a="bmptype" data-d="${k}">${l}</button>`).join('');
-  return `<div class="gm-ov" data-a="ovclose"><div class="gm-modal bmp" role="dialog" aria-modal="true" aria-label="${esc(t('Добавить в закладки', 'Add to saved'))}">
-    <div class="gm-mh">${ic('star', 16)}${t('Добавить в закладки', 'Add to saved')}<span class="sp"></span><button class="ib sm" data-a="ovclose" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
+  return `<div class="gm-ov" data-a="ovclose"><div class="gm-modal bmp" role="dialog" aria-modal="true" aria-label="${esc(t('Добавить в избранное', 'Add to favorites'))}">
+    <div class="gm-mh">${ic('star', 16)}${t('Добавить в избранное', 'Add to favorites')}<span class="sp"></span><button class="ib sm" data-a="ovclose" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
     <div class="bmp-in">${ic('search', 16)}<input id="bmpq" data-in="bmpq" value="${esc(S.bmPQ || '')}" placeholder="${esc(t('Найти задачу, письмо, файл, чат, встречу или звонок', 'Find a task, email, file, chat, meeting or call'))}" aria-label="${esc(t('Поиск по всем объектам', 'Search all objects'))}" autocomplete="off"></div>
     <div class="spot-tabs bmp-tabs" id="bmpchips" role="group" aria-label="${esc(t('Тип', 'Type'))}">${chips}</div>
     <div class="spot-list bmp-list" id="bmplist">${bmPickListHtml()}</div>
@@ -1767,7 +1767,7 @@ function homePopHtml(kind) {
   if (kind === 'urgent') {
     const list = homeUrgent();
     return head('tasks', t('Срочные задачи', 'Urgent tasks'), list.length)
-      + `<div class="hpop-l">${list.length ? list.map(x => `<button class="hpop-it" data-a="opentask" data-d="${x.id}">
+      + `<div class="hpop-l" data-pkscope>${list.length ? list.map(x => `<button class="hpop-it" data-a="opentask" data-d="${x.id}">
           ${homeStack(x.as, 24, 2)}
           <span class="hpop-tx"><span class="hpop-r"><b>${esc(T(x.n))}</b><em class="${x.day <= HOME_DAY + 1 ? 'soon' : ''}">${homeDue(x, true)}</em></span>
           <span class="hpop-s">${ic('spark', 11)}<span>${esc(taskInsight(x))}</span></span></span></button>`).join('') : empty(t('Срочных задач нет.', 'No urgent tasks.'))}</div>`
@@ -1776,7 +1776,7 @@ function homePopHtml(kind) {
   if (kind === 'unread') {
     const list = homeUnread();
     return head('mail', t('Важные непрочитанные', 'Unread important'), list.length)
-      + `<div class="hpop-l">${list.length ? list.map(m => `<button class="hpop-it" data-a="mopen" data-d="${m.id}">
+      + `<div class="hpop-l" data-pkscope>${list.length ? list.map(m => `<button class="hpop-it" data-a="mopen" data-d="${m.id}">
           <span class="hpop-av">${mavatar(m, 28)}</span>
           <span class="hpop-tx"><span class="hpop-r"><b>${esc(mfrom(m))}</b><em>${esc(mailClock(m))}</em></span>
           <span class="hpop-m">${esc(T(m.subj))}</span><span class="hpop-s"><span>${esc(T(m.prev))}</span></span></span></button>`).join('') : empty(t('Все важные письма прочитаны.', 'All important mail is read.'))}</div>`
@@ -1807,7 +1807,7 @@ function renderHome() {
   const danaReplied = !!(S.replies.dana && S.replies.dana.length);
   const danaAgo = mDana && hmin(mDana.time) !== null ? Math.max(0, HOME_NOW - hmin(mDana.time)) : 1;
   const hf = S.homeFilter || 'today';
-  const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Закладки','Saved') }[hf];
+  const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Избранное','Favorites') }[hf];
   const taskRow = x => `
     <div class="hrow" data-a="opentask" data-d="${x.id}">
       <span class="hrow-st" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</span>
@@ -1829,7 +1829,7 @@ function renderHome() {
           <div class="home-kicker"><i></i><span>${t(`На контроле · из ${activeN} ${hplural(activeN, 'активной задачи', 'активных задач', 'активных задач')}`, `In focus · of ${activeN} active ${activeN === 1 ? 'task' : 'tasks'}`)}</span></div>
           <h1>${t(`${fn} ${hplural(fn, 'задача', 'задачи', 'задач')} на контроле`, `${fn} ${fn === 1 ? 'task' : 'tasks'} in focus`)}</h1>
         </div>
-        <div class="sub">${t('Закрывайте задачи прямо здесь или открывайте карточку, не покидая списка.','Check off tasks right here or open a card without leaving the list.')}</div>
+        <p class="hh-sub">${t('Закрывайте задачи прямо здесь или открывайте карточку, не покидая списка.','Check off tasks right here or open a card without leaving the list.')}</p>
       </div>
       <div class="home-stack">
         <section class="hband">
@@ -1839,7 +1839,7 @@ function renderHome() {
             <p>${introTop} ${introRule}${introRest} ${t('Нажмите на иконку статуса, чтобы отметить готовность, или на строку, чтобы открыть карточку.', 'Tap a status circle to mark a task done, or click a row to open its card.')}</p>
             <div class="hb-acts"><button class="btn" data-a="sec" data-d="tasks">${t('Открыть все задачи','Open all tasks')} →</button></div>
           </div>
-          <div class="hb-info">
+          <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t('На контроле','In focus')}</b><span>${fn}</span></div>
             ${fn ? fl.map(taskRow).join('') : `<div class="hcell-e">${t('Всё спокойно: срочного и горящего нет.', 'All calm: nothing urgent or due soon.')}</div>`}
           </div>
@@ -1886,7 +1886,7 @@ function renderHome() {
               <button class="btn" data-a="opentask" data-d="t1">${ic('tasks', 13)}${t('Задача GAR-142','Task GAR-142')}</button>
             </div>
           </div>
-          <div class="hb-info">
+          <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t('Связанная цепочка · Запуск Q4','Connected chain · Q4 Launch')}</b><span>${t('письмо · задача · 2 файла','email · task · 2 files')}</span></div>
             ${mDana ? `<div class="hrow" data-a="mopen" data-d="dana">${mavatar(mDana, 26)}<div class="ht"><b>${esc(T(mDana.subj))}</b><span>${esc(mfrom(mDana))} — ${esc(T(mDana.prev))}</span></div><span class="hm">${esc(mailClock(mDana))}</span></div>` : ''}
             ${t1 ? taskRow(t1) : ''}
@@ -1907,7 +1907,7 @@ function renderHome() {
               <button class="btn" data-a="srccall" data-d="14">${ic('phone', 13)}${t('Транскрипт','Transcript')}</button>
             </div>
           </div>
-          <div class="hb-info">
+          <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t('Запись и задачи в фокусе','Recording & focus tasks')}</b><span>${t('4 спикера','4 speakers')}</span></div>
             <div class="hb-call-mini" data-a="callsum" data-d="standup">
               <span class="play"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3.2 2.2v7.6L9.8 6z"/></svg></span>
@@ -1928,7 +1928,7 @@ function renderHome() {
               <button class="btn" data-a="fdoc" data-d="d-nda">${ic('doc', 13)}${t('Документ NDA','NDA doc')}</button>
             </div>
           </div>
-          <div class="hb-info">
+          <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t('События и сигналы','Live signals')}</b><span>${sigRows.length}</span></div>
             ${sigRows.join('')}
           </div>
@@ -1943,7 +1943,7 @@ function renderHome() {
               <button class="btn" data-a="sec" data-d="cal">${ic('cal', 13)}${t('Открыть календарь','Open calendar')} →</button>
             </div>
           </div>
-          <div class="hb-info">
+          <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t(`Расписание · ${weekRange}`,`Schedule · ${weekRangeEn}`)}</b><span>${weekEvs.length} ${t(hplural(weekEvs.length, 'встреча', 'встречи', 'встреч'), weekEvs.length === 1 ? 'meeting' : 'meetings')}</span></div>
             ${weekEvs.map(evRow).join('')}
           </div>
@@ -2028,7 +2028,7 @@ function thRowHtml(th, q) {
   return `<div class="thr ${th.unread ? 'un' : ''} ${S.thOpen === th.key ? 'sel' : ''} ${S.thCur === th.key ? 'cur' : ''}" role="button" tabindex="0" data-a="thvopen" data-d="${th.key}" data-k="${th.key}">
     <span class="thr-ud" aria-hidden="true"></span>
     <div class="thr-main">
-      <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" title="${esc(t('В закладках', 'Saved'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
+      <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" title="${esc(t('В избранном', 'Favorited'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
       <div class="thr-root">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
       <div class="thr-reps">${prev.map(r => `<div class="thr-rep">${avx(r.p, 18)}<b>${hlTxt(who(r), ql)}</b><span class="tm">${esc(shortWhen(atOf(r, m)))}</span><span class="tx">${hlTxt(T(r.text), ql)}</span></div>`).join('')}</div>
       ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
@@ -2261,7 +2261,7 @@ function renderChats() {
             <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl}" data-mi="${idx}">
               ${ava}
               <div class="cbod">
-                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" title="${esc(t('В закладках', 'Saved'))}">${ic('star', 11)}</span></div>
+                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" title="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span></div>
                 <p>${esc(T(m.text))}</p>
                 ${renderObj(m.obj)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
@@ -2319,7 +2319,7 @@ function spotItems() {
     S.tasks.forEach(x => {
       const title = T(x.n), sub = `${x.key} · ${T(PROJ[x.proj])} · ${dueLabel(x.day, x.st === 'done')}`;
       if (!q || (title + ' ' + sub + ' ' + x.tags.join(' ')).toLowerCase().includes(q)) {
-        items.push({ grp:t('Задачи','Tasks'), icn:'tasks', title, sub, meta:x.key, bm:['task', x.id], run:() => { S.spotOpen = false; nav({ section:'tasks', drawer:x.id, taskFilter:'all', projFilter:null, garryOpen:false }); } });
+        items.push({ grp:t('Задачи','Tasks'), icn:'tasks', title, sub, meta:x.key, bm:['task', x.id], pk:['task', x.id] });
       }
     });
   }
@@ -2329,7 +2329,7 @@ function spotItems() {
       else {
         const title = T(n.name), sub = path.join(' / ');
         if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-          items.push({ grp:t('Файлы','Files'), icn:n.kind === 'sheet' ? 'xls' : 'doc', title, sub, meta:T(n.upd || ['','']), bm:['doc', n.id], run:() => { S.spotOpen = false; openDoc(n.id); } });
+          items.push({ grp:t('Файлы','Files'), icn:n.kind === 'sheet' ? 'xls' : 'doc', title, sub, meta:T(n.upd || ['','']), bm:['doc', n.id], pk:['doc', n.id] });
         }
       }
     });
@@ -2339,7 +2339,7 @@ function spotItems() {
     MOD.EVENTS0.concat(S.userEvents || []).forEach(ev => {
       const title = T(ev.title), sub = `${t(ev.d + ' нояб.', 'Nov ' + ev.d)} · ${T(ev.agenda || ['',''])}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:t(ev.d + ' нояб.', 'Nov ' + ev.d), bm:['ev', ev.id], run:() => { S.spotOpen = false; openEvent(ev.id); } });
+        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:t(ev.d + ' нояб.', 'Nov ' + ev.d), bm:['ev', ev.id], pk:['ev', ev.id] });
       }
     });
   }
@@ -2347,7 +2347,7 @@ function spotItems() {
     MAILS.filter(m => m.tab === 'imp').forEach(m => {
       const title = T(m.subj), sub = `${mfrom(m)} — ${T(m.prev)}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Почта','Mail'), icn:'mail', title, sub, meta:typeof m.time === 'string' ? m.time : T(m.time), bm:['mail', m.id], run:() => { S.spotOpen = false; openMail(m.id); } });
+        items.push({ grp:t('Почта','Mail'), icn:'mail', title, sub, meta:typeof m.time === 'string' ? m.time : T(m.time), bm:['mail', m.id], pk:['mail', m.id] });
       }
     });
   }
@@ -2357,7 +2357,7 @@ function spotItems() {
       const last = c.msgs[c.msgs.length - 1];
       const sub = last ? T(last.text) : '';
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Чаты','Chats'), icn:c.type === 'ch' ? 'hash' : 'chat', title, sub, meta:last ? last.time : '', run:() => { S.spotOpen = false; openChat(c.id); } });
+        items.push({ grp:t('Чаты','Chats'), icn:c.type === 'ch' ? 'hash' : 'chat', title, sub, meta:last ? last.time : '', pk:['chan', c.id] });
       }
     });
   }
@@ -2365,13 +2365,13 @@ function spotItems() {
     (MOD.CALLS_LIST || []).forEach(c => {
       const title = T(c.title), sub = `${T(c.date)} · ${T(c.durLabel)} · ${t('Транскрипт и итоги','Transcript & summary')}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Звонки','Calls'), icn:'phone', title, sub, meta:c.time, bm:['call', c.id], run:() => { S.spotOpen = false; openCall(c.id); } });
+        items.push({ grp:t('Звонки','Calls'), icn:'phone', title, sub, meta:c.time, bm:['call', c.id], pk:['call', c.id] });
       }
     });
     UTT.forEach(u => {
       const txt = T(u.text);
       if (q && (txt + ' ' + pn(u.p)).toLowerCase().includes(q)) {
-        items.push({ grp:t('Звонки и транскрипт','Calls & transcript'), icn:'phone', title:`${pn(u.p)} · ${fmt(u.ts)}`, sub:txt, meta:fmt(u.ts), run:() => { S.spotOpen = false; nav({ section:'calls', callId:'standup', drawer:null, mailOpen:null }); seek(u.ts); } });
+        items.push({ grp:t('Звонки и транскрипт','Calls & transcript'), icn:'phone', title:`${pn(u.p)} · ${fmt(u.ts)}`, sub:txt, meta:fmt(u.ts), pk:['call', 'standup'], pkTs:u.ts });
       }
     });
   }
@@ -2384,7 +2384,10 @@ function spotItems() {
       run:() => { const qv = S.spotQ.trim(); S.spotOpen = false; nav({ garryOpen:true }); ask(qv); }
     });
   }
-  return items.slice(0, 14);
+  /* an object result opens over the current view; ↑/↓ in the drawer walk the results */
+  const out = items.slice(0, 14), keys = out.filter(i => i.pk && !i.pkTs).map(i => pkKey(i.pk[0], i.pk[1]));
+  out.forEach(i => { if (i.pk) i.run = () => { S.spotOpen = false; viewObj(i.pk[0], i.pk[1], { ts:i.pkTs, scope:keys.length > 1 ? keys : null }); }; });
+  return out;
 }
 function renderSpot() {
   const wrap = $('#spot'); if (!wrap) return;
@@ -2411,7 +2414,7 @@ function renderSpot() {
       <div class="spot-list" id="spotlist">${listHtml}</div>
       <div class="spot-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> ${t('навигация','navigate')}</span>
-        <span><kbd>↵</kbd> ${t('открыть','open')} · <kbd>⌘B</kbd> ${t('в закладки','save')} · <kbd>⌘K</kbd> ${t('поиск','search')}</span>
+        <span><kbd>↵</kbd> ${t('открыть','open')} · <kbd>⌘B</kbd> ${t('в избранное','favorite')} · <kbd>⌘K</kbd> ${t('поиск','search')}</span>
       </div>
     </div>`;
   const inp = $('#spotin');
@@ -2447,6 +2450,225 @@ function openCall(id) {
   nav({ section:'calls', callId:id, cur:0, drawer:null, mailOpen:null, calEvent:null, garryOpen:S.settings.auto !== false, overlay:null });
 }
 
+/* ---------- in-place drawers ----------
+   An object opened away from its home section shows in the shared drawer over the current view:
+   S.drawer (task) · S.calEvent (meeting) · S.peek { type, id, ts?, sum? } (mail · doc · call · msg · thr · chan).
+   The section, scroll, selection and tab stay as they are; «Открыть в разделе» is the only jump.
+   S.pkScope = keys of the list the drawer was opened from (↑/↓ walk it) · S.pkStack = drawers underneath (the back arrow). */
+const PK_HOME = { task:'tasks', ev:'cal', mail:'mail', doc:'files', call:'calls', msg:'chat', thr:'chat', chan:'chat' };
+const PK_ACT = { opentask:'task', calev:'ev', mopen:'mail', fdoc:'doc', chatopen:'chan', srccall:'call', callsum:'call' };
+const pkKey = (type, id) => type + '|' + id;
+const pkSplit = k => { const i = k.indexOf('|'); return [k.slice(0, i), k.slice(i + 1)]; };
+const pkEvent = id => (MOD.EVENTS0 || []).concat(S.userEvents || []).find(e => e.id === id) || null;
+function pkChatRef(id) { const i = id.lastIndexOf(':'); const c = S.chats.find(x => x.id === id.slice(0, i)); const idx = +id.slice(i + 1), m = c && c.msgs[idx]; return c && m ? { c, m, idx } : null; }
+function pkOk(type, id) {
+  if (type === 'task') return !!taskById(id);
+  if (type === 'ev') return !!pkEvent(id);
+  if (type === 'mail') return MAILS.some(m => m.id === id);
+  if (type === 'doc') { const f = MOD.findNode && MOD.findNode(S, id); return !!(f && f.node.type !== 'folder'); }
+  if (type === 'call') return !!(MOD.CALLS_LIST || []).some(c => c.id === id);
+  if (type === 'msg' || type === 'thr') return !!pkChatRef(id);
+  if (type === 'chan') return S.chats.some(c => c.id === id);
+  return false;
+}
+const pkCur = () => S.drawer ? { type:'task', id:S.drawer } : S.calEvent ? { type:'ev', id:S.calEvent } : S.peek ? { type:S.peek.type, id:S.peek.id, ts:S.peek.ts, sum:S.peek.sum } : null;
+function pkSet(c) {
+  S.drawer = null; S.calEvent = null; S.peek = null;
+  if (c.type === 'task') S.drawer = c.id;
+  else if (c.type === 'ev') S.calEvent = c.id;
+  else S.peek = { type:c.type, id:c.id, ts:c.ts == null ? null : c.ts, sum:!!c.sum };
+  S.pkScope = c.scope || null; S.drPop = null; S.addingSub = false; S._pkFresh = true;
+}
+/* key of the object a clickable element opens (null when it opens none) */
+function pkKeyOf(n) {
+  const a = n.dataset.a, d = n.dataset.d;
+  if (a === 'bmopen') return d;
+  if (!PK_ACT[a]) return null;
+  return pkKey(PK_ACT[a], PK_ACT[a] === 'call' && a === 'srccall' ? 'standup' : d);
+}
+/* the list a click came from: every object-opening element inside the nearest [data-pkscope] box */
+function pkScopeOf(el) {
+  const box = el.closest('[data-pkscope]'); if (!box) return null;
+  const keys = [];
+  box.querySelectorAll('[data-a]').forEach(n => { const k = pkKeyOf(n); if (!k) return; const [ty, id] = pkSplit(k); if (!keys.includes(k) && pkOk(ty, id)) keys.push(k); });
+  return keys.length > 1 ? keys : null;
+}
+/* open an object: over the current view when it lives elsewhere, in its own section when we are already there */
+function viewObj(type, id, o) {
+  o = o || {};
+  if (!o.peek && S.section === PK_HOME[type]) { pkGo(type, id, o); return; }
+  if (!pkOk(type, id)) { pkGo(type, id, o); return; }
+  const prev = pkCur();
+  if (!prev) S.pkStack = [];
+  else if (!(prev.type === type && prev.id === id) && !o.replace) S.pkStack = (S.pkStack || []).concat([Object.assign({}, prev, { scope:S.pkScope })]).slice(-8);
+  if (type === 'mail') { const m = MAILS.find(x => x.id === id); if (m) m.un = false; }
+  else if (type === 'msg' || type === 'thr' || type === 'chan') {
+    if (type === 'chan') { const c = S.chats.find(x => x.id === id); if (c) c.msgs.forEach(readThread); }
+    else { const r = pkChatRef(id); if (r) { if (type === 'thr') readThread(r.m); else delete r.m.nw; } }
+    recount();
+  }
+  S.spotOpen = false; S.overlay = null;
+  pkSet({ type, id, ts:o.ts, sum:o.sum, scope:o.scope });
+  nav({});
+}
+/* the section's own way to show the object (also the target of «Открыть в разделе») */
+function pkGo(type, id, o) {
+  o = o || {};
+  if (type === 'task') nav({ section:'tasks', drawer:id, taskFilter:'all', projFilter:null, calEvent:null, garryOpen:false });
+  else if (type === 'ev') openEvent(id);
+  else if (type === 'mail') openMail(id);
+  else if (type === 'doc') openDoc(id);
+  else if (type === 'call') {
+    S.trSearch = ''; S.trSearchOpen = false;
+    if (o.ts != null) { nav({ section:'calls', callId:id, drawer:null, calEvent:null, garryOpen:true }); seek(+o.ts); }
+    else if (o.sum) { S.callTab = 'summary'; nav({ section:'calls', callId:id, drawer:null, mailOpen:null, calEvent:null }); }
+    else openCall(id);
+  } else if (type === 'msg' || type === 'thr') { const r = pkChatRef(id); if (r) openAt(r.c.id, r.idx, type === 'thr'); }
+  else if (type === 'chan') openChat(id);
+}
+function pkClose() { S.pkStack = []; S.pkScope = null; S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null, peek:null }); }
+function pkBack() { const p = (S.pkStack || []).pop(); if (!p) return; pkSet(p); nav({}); }
+function pkNav(dir) {
+  const c = pkCur(), sc = S.pkScope; if (!c || !sc) return;
+  let j = sc.indexOf(pkKey(c.type, c.id)) + dir;
+  while (sc[j] && !pkOk(...pkSplit(sc[j]))) j += dir;
+  if (!sc[j]) return;
+  const [type, id] = pkSplit(sc[j]);
+  viewObj(type, id, { peek:true, replace:true, scope:sc });
+}
+function pkOpenSection() {
+  const c = pkCur(); if (!c) return;
+  S.pkStack = []; S.pkScope = null;
+  pkGo(c.type, c.id, { ts:c.ts, sum:c.sum });
+}
+/* header extras shared by every drawer: back, ↑/↓ over the source list, «Открыть в разделе» */
+function pkDecorate() {
+  const h = document.querySelector('#drawer .dr-h'), c = pkCur(); if (!h || !c) return;
+  h.querySelectorAll('[data-pkx]').forEach(n => n.remove());
+  const sc = S.pkScope, si = sc ? sc.indexOf(pkKey(c.type, c.id)) : -1, away = S.section !== PK_HOME[c.type];
+  if (away || si >= 0) h.querySelectorAll('[data-a="dnav"]').forEach(n => n.remove());
+  const btn = (a, d, icn, label, dis) => `<button class="ib sm" data-pkx data-a="${a}"${d != null ? ` data-d="${d}"` : ''} title="${esc(label)}" aria-label="${esc(label)}"${dis ? ' disabled' : ''}>${ic(icn, 14)}</button>`;
+  const put = (html, before) => { const w = document.createElement('div'); w.innerHTML = html; [...w.children].forEach(n => h.insertBefore(n, before)); };
+  const close = h.querySelector('[data-a="drawer-close"]');
+  if (si >= 0 && sc.length > 1) put(btn('pknav', -1, 'chu', t('Предыдущий', 'Previous'), si <= 0) + btn('pknav', 1, 'chd', t('Следующий', 'Next'), si >= sc.length - 1), h.querySelector('.bmk') || close);
+  if (away) put(btn('pksec', null, 'arrowur', t('Открыть в разделе', 'Open in section')), close);
+  if ((S.pkStack || []).length) put(btn('pkback', null, 'chl', t('Назад', 'Back')), h.firstChild);
+}
+function pkRefresh() { renderPeek(); pkDecorate(); }
+
+/* ---- drawer content: mail · file · call · chat ---- */
+const pkHead = (icn, a, b, star) => `<div class="dr-h"><div class="crumb">${ic(icn, 14)}<span>${a}</span>${b ? ic('chr', 11) + '<span>' + b + '</span>' : ''}</div><span style="flex:1"></span>${star || ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>`;
+const pkRow = (icn, k, v) => `<div class="mr ro"><span class="k">${ic(icn, 14)}${k}</span><span class="v">${v}</span></div>`;
+const pkVt = s => `<span class="vt">${esc(s)}</span>`;
+const pkFoot = (inId, ph, kind) => `<div class="dr-f"><div class="cin"><input id="pkin" data-in="${kind}" placeholder="${esc(ph)}" autocomplete="off" aria-label="${esc(ph)}"><button class="send" data-a="pksend" aria-label="${esc(t('Отправить', 'Send'))}">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+function renderPeek() {
+  const el = $('#drawer'), p = S.peek; if (!el || !p) return;
+  const html = p.type === 'mail' ? pkMailHtml(p) : p.type === 'doc' ? pkDocHtml(p) : p.type === 'call' ? pkCallHtml(p) : pkChatHtml(p);
+  if (!html) { S.peek = null; el.innerHTML = ''; return; }
+  el.innerHTML = html;
+}
+function pkMailHtml(p) {
+  const m = MAILS.find(x => x.id === p.id); if (!m) return '';
+  const dana = m.id === 'dana', rp = S.replies[m.id] || [];
+  const when = typeof m.time === 'string' ? t('Сегодня, ', 'Today, ') + m.time : T(m.time);
+  const atts = dana ? `<div class="atts"><div class="att" data-a="fdoc" data-d="d-plan"><span class="ic">${ic('doc', 16)}</span><div><b>${t('План запуска Q4.pdf', 'Q4 launch plan.pdf')}</b><span>${t('1,2 МБ', '1.2 MB')}</span></div></div><div class="att" data-a="fdoc" data-d="d-budget"><span class="ic">${ic('xls', 16)}</span><div><b>${t('Смета Q4.xlsx', 'Q4 estimate.xlsx')}</b><span>${t('84 КБ', '84 KB')}</span></div></div></div>` : '';
+  return `${pkHead('mail', t('Почта', 'Mail'), esc(mfrom(m)), bmBtn('mail', m.id))}
+    <div class="dr-body tk-dr pk-dr" data-sc="drawer">
+      <h2 class="dr-title">${esc(T(m.subj))}</h2>
+      ${(m.tags || []).length ? `<div class="mtg pk-tags">${m.tags.map(tag).join('')}</div>` : ''}
+      <div class="mg mg-col">
+        ${pkRow('user', t('От', 'From'), `${mavatar(m, 18)}${pkVt(mfrom(m))}`)}
+        ${pkRow('users', t('Кому', 'To'), pkVt(dana ? t('мне, Тимофей, Валентина', 'me, Timofey, Valentina') : t('мне', 'me')))}
+        ${pkRow('clock', t('Получено', 'Received'), pkVt(when))}
+      </div>
+      <div class="sec-t">${t('Письмо', 'Message')}</div>
+      <div class="body-t">${esc(mailBodyText(m))}</div>
+      ${atts}
+      ${rp.length ? `<div class="sec-t">${t('Ваши ответы', 'Your replies')}<span>${rp.length}</span></div><div class="thread pk-thread">${rp.map(r => `<div class="bub"><div class="m">${av('yakov', 18)}<b>${t('Вы', 'You')}</b><span>${t('только что', 'just now')}</span></div><p>${esc(r.text)}</p></div>`).join('')}</div>` : ''}
+    </div>
+    ${pkFoot('', dana ? t('Ответить Дане…', 'Reply to Dana…') : t('Ответить ' + mfrom(m) + '…', 'Reply to ' + mfrom(m) + '…'), 'pkin')}`;
+}
+function pkDocHtml(p) {
+  const f = MOD.findNode && MOD.findNode(S, p.id); if (!f || f.node.type === 'folder') return '';
+  const d = f.node, parent = f.parent, ED = window.GARRY_ED;
+  const stat = d.user ? t('Черновик', 'Draft') : d.id === 'd-nda' ? t('На согласовании', 'In review') : t('Актуально', 'Current');
+  return `${pkHead(d.kind === 'xls' || d.kind === 'sheet' ? 'xls' : 'doc', t('Файлы', 'Files'), parent ? esc(T(parent.name)) : '', bmBtn('doc', d.id))}
+    <div class="dr-body tk-dr pk-dr" data-sc="drawer">
+      <h2 class="dr-title">${esc(T(d.name)) || t('Без названия', 'Untitled')}</h2>
+      <div class="mg mg-col">
+        ${pkRow('user', t('Владелец', 'Owner'), `${av(d.owner, 18)}${pkVt(pn(d.owner))}`)}
+        ${pkRow('timer', t('Статус', 'Status'), pkVt(stat))}
+        ${pkRow('clock', t('Обновлено', 'Updated'), pkVt(T(d.upd)))}
+        ${pkRow('folder', t('Папка', 'Folder'), pkVt(parent ? T(parent.name) : t('Файлы', 'Files')))}
+      </div>
+      <div class="pk-doc">${ED && ED.readHtml ? ED.readHtml(modCtx(), d) : ''}</div>
+    </div>
+    <div class="dr-f pk-f"><button class="btn pri" data-a="pksec">${t('Открыть', 'Open')}</button></div>`;
+}
+function pkCallHtml(p) {
+  const c = (MOD.CALLS_LIST || []).find(x => x.id === p.id); if (!c) return '';
+  const utt = c.utt || [];
+  const frag = p.ts != null && utt.length ? (utt.filter(u => u.ts <= p.ts).pop() || utt[0]) : null;
+  const sum = (c.summary || []).map(x => typeof x === 'object' && !Array.isArray(x) ? x : { text:x });
+  const tasks = c.tasks || [], files = c.files || [];
+  return `${pkHead('phone', t('Звонки', 'Calls'), esc(T(c.title)), bmBtn('call', c.id))}
+    <div class="dr-body tk-dr pk-dr" data-sc="drawer">
+      <h2 class="dr-title">${esc(T(c.title))}</h2>
+      <div class="mg mg-col">
+        ${pkRow('cal', t('Дата', 'Date'), pkVt(T(c.date) + ' · ' + c.time))}
+        ${pkRow('timer', t('Длительность', 'Duration'), pkVt(T(c.durLabel)))}
+        ${pkRow('users', t('Участники', 'Participants'), `<span class="stack">${(c.speakers || []).slice(0, 4).map(s => av(s, 18)).join('')}</span>${pkVt((c.speakers || []).map(pn).join(', '))}`)}
+      </div>
+      <div class="prov pk-rec" data-a="pksec"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Запись', 'Recording')} · ${esc(T(c.durLabel))}</b><span>${t('Транскрипт и саммари', 'Transcript and summary')}</span></div><span class="btn">${t('Открыть', 'Open')}${ic('arrow', 13)}</span></div>
+      ${frag ? `<div class="sec-t">${t('Фрагмент записи', 'Recording moment')}<span>${fmt(frag.ts)}</span></div><div class="pk-li">${av(frag.p, 22)}<div><b>${esc(pn(frag.p))}</b><br>${esc(T(frag.text))}</div></div>` : ''}
+      ${sum.length ? `<div class="sec-t">${t('Саммари', 'Summary')}</div>${sum.map(x => `<div class="pk-li">${x.ts != null ? `<span class="tm">${fmt(x.ts)}</span>` : ''}<div>${esc(T(x.text))}</div></div>`).join('')}` : ''}
+      ${tasks.length ? `<div class="sec-t">${t('Задачи из звонка', 'Tasks from the call')}<span>${tasks.length}</span></div>${tasks.map(x => `<div class="pk-li">${av(x.p, 18)}<div><b>${esc(T(x.n))}</b><br><span class="mut">${esc(pn(x.p))} · ${esc(T(x.due))}</span></div></div>`).join('')}` : ''}
+      ${files.length ? `<div class="sec-t">${t('Файлы', 'Files')}<span>${files.length}</span></div><div class="pk-files">${files.map(x => `<button class="btn" data-a="fdoc" data-d="${esc(x.id)}">${ic(x.icon || 'doc', 13)}${esc(T(x.label))}</button>`).join('')}</div>` : ''}
+    </div>
+    <div class="dr-f pk-f"><button class="btn pri" data-a="pksec">${t('Открыть запись', 'Open recording')}</button></div>`;
+}
+function pkMsgHtml(x, hl) {
+  const g = x.p === 'garry';
+  return `<div class="cmsg ${g ? 'is-garry' : ''} ${hl ? 'hl' : ''}">${g ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(x.p, 26)}<div class="cbod"><div class="ch"><b>${g ? 'Agent' : esc(pn(x.p))}</b><span>${esc(x.time)}</span></div><p>${esc(T(x.text))}</p>${x.obj ? chatObj(x.obj) : ''}</div></div>`;
+}
+function pkChatHtml(p) {
+  const isChan = p.type === 'chan', r = isChan ? null : pkChatRef(p.id), c = isChan ? S.chats.find(x => x.id === p.id) : r && r.c;
+  if (!c) return '';
+  const label = chLabel(c), ico = c.type === 'ch' ? 'hash' : 'chat';
+  let rows, list, foot;
+  if (isChan) {
+    const last = c.msgs[c.msgs.length - 1];
+    rows = pkRow(ico, t('Чат', 'Chat'), pkVt(label)) + (c.type === 'ch' && c.desc ? pkRow('draft', t('Описание', 'About'), pkVt(T(c.desc))) : '') + (last ? pkRow('clock', t('Последнее', 'Latest'), pkVt(whenLbl(atOf(last)))) : '');
+    list = `<div class="sec-t">${t('Последние сообщения', 'Latest messages')}</div>` + (c.msgs.slice(-6).map(x => pkMsgHtml(x, false)).join('') || `<div class="act sys">${t('Сообщений пока нет', 'No messages yet')}</div>`);
+    foot = pkFoot('', t('Написать в ' + label + '…', 'Message ' + label + '…'), 'pkin');
+  } else {
+    const m = r.m, reps = m.replies || [], n = reps.length;
+    rows = pkRow(ico, c.type === 'ch' ? t('Канал', 'Channel') : t('Чат', 'Chat'), pkVt(label)) + pkRow('user', t('Автор', 'Author'), `${m.p === 'garry' ? '' : av(m.p, 18)}${pkVt(who(m))}`) + pkRow('clock', t('Отправлено', 'Sent'), pkVt(whenLbl(atOf(m)))) + (n ? pkRow('chat', t('Тред', 'Thread'), pkVt(t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`))) : '');
+    const ctx = p.type === 'thr' ? [m] : c.msgs.slice(Math.max(0, r.idx - 2), r.idx + 3);
+    list = `<div class="sec-t">${p.type === 'thr' ? t('Тред', 'Thread') : t('В контексте', 'In context')}</div>` + ctx.map(x => pkMsgHtml(x, x === m && p.type !== 'thr')).join('')
+      + (n ? `<div class="sec-t">${p.type === 'thr' ? t('Ответы', 'Replies') : t('Тред', 'Thread')}<span>${n}</span></div>${reps.map(x => pkMsgHtml(x, false)).join('')}` : '');
+    foot = pkFoot('', t('Ответить в треде…', 'Reply in thread…'), 'pkin');
+  }
+  const star = isChan ? '' : bmBtn(p.type === 'thr' ? 'thr' : 'msg', p.id);
+  return `${pkHead(ico, t('Чаты', 'Chats'), esc(label), star)}
+    <div class="dr-body tk-dr pk-dr" data-sc="drawer">
+      <h2 class="dr-title">${esc(label)}</h2>
+      <div class="mg mg-col">${rows}</div>
+      ${list}
+    </div>
+    ${foot}`;
+}
+/* reply from the drawer: mail → reply, message or thread → thread reply, channel → new message */
+function pkSend(v) {
+  v = (v || '').trim(); const p = S.peek; if (!v || !p) return;
+  if (p.type === 'mail') { (S.replies[p.id] = S.replies[p.id] || []).push({ text:v }); toast(t('Ответ отправлен', 'Reply sent')); }
+  else if (p.type === 'chan') { const c = S.chats.find(x => x.id === p.id); if (!c) return; const at = nextAt(); c.msgs.push({ p:'yakov', time:hhmm(at), at, text:[v, v] }); }
+  else { const r = pkChatRef(p.id); if (!r) return; const at = nextAt(); (r.m.replies = r.m.replies || []).push({ p:'yakov', time:hhmm(at), at, text:[v, v] }); }
+  pkRefresh(); renderRail();
+  const b = $('#drawer .dr-body'); if (b) b.scrollTop = b.scrollHeight;
+  const i = $('#pkin'); if (i) i.focus();
+}
+
 /* ---------- overlays ---------- */
 function renderOverlay() {
   const el = $('#poplayer'); if (!el) return;
@@ -2469,11 +2691,12 @@ let lastSec = null;
 function render() {
   if (S.section === 'chat') ensureChatView();
   const sc = lastSec === S.section ? saveScroll() : {};
+  if (S._pkFresh) { delete sc.drawer; S._pkFresh = false; }
   const win = $('#win');
   win.classList.toggle('gp-open', S.garryOpen);
   win.classList.toggle('sb-open', S.sbOpen);
   win.classList.toggle('compact', S.settings && S.settings.density === 'compact');
-  const hasDrawer = (S.drawer && S.section === 'tasks') || (S.calEvent && S.section === 'cal');
+  const hasDrawer = !!(S.drawer || S.calEvent || S.peek);
   const stage = $('#stage');
   stage.className = 'stage sec-' + S.section + (hasDrawer ? ' dr' : '') + (S.mailOpen && S.section === 'mail' ? ' mo' : '');
   renderTb(); renderRail(); renderSb();
@@ -2485,8 +2708,10 @@ function render() {
     S.section === 'calls' ? renderCalls() :
     S.section === 'tasks' ? renderTasks() :
     renderMail();
-  if (S.drawer && S.section === 'tasks') renderDrawer();
-  else if (S.calEvent && S.section === 'cal' && MOD.renderEventDrawer) MOD.renderEventDrawer(modCtx({ el:$('#drawer') }));
+  if (S.drawer) renderDrawer();
+  else if (S.calEvent && MOD.renderEventDrawer) MOD.renderEventDrawer(modCtx({ el:$('#drawer') }));
+  else if (S.peek) renderPeek();
+  pkDecorate();
   document.querySelectorAll('#view .hrow[data-a]').forEach(r => { r.tabIndex = 0; r.setAttribute('role', 'button'); });
   renderGp(); renderSpot(); renderOverlay(); renderProfile();
   if (S.section === 'calls') updatePlayer();
@@ -2560,7 +2785,7 @@ function sendComment(v) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, d = el.dataset.d;
-  const keepAgent = S.garryOpen && !!el.closest('#gp') && ['mopen','opentask','fdoc','calev','chatopen','callsum'].includes(a);
+  const keepAgent = S.garryOpen && !!el.closest('#gp') && ['mopen','opentask','fdoc','calev','chatopen','callsum','srccall','srcmail'].includes(a);
   switch (a) {
     case 'back': go(-1); break;
     case 'fwd': go(1); break;
@@ -2624,7 +2849,11 @@ document.addEventListener('click', e => {
     case 'tstat': { e.stopPropagation(); const x = taskById(d); x.st = x.st === 'done' ? 'todo' : 'done'; S.fresh.delete(d); render(); if (x.st === 'done') toast(t('Готово: ' + T(x.n), 'Done: ' + T(x.n))); break; }
     case 'twatch': { e.stopPropagation(); const x = taskById(d); if (!x) break; x.watch = !x.watch; render(); toast(x.watch ? t('Задача на контроле: ' + x.key, 'In focus: ' + x.key) : t('Снято с контроля: ' + x.key, 'Removed from focus: ' + x.key)); break; }
     case 'open': S.addingSub = false; S.drPop = null; nav({ drawer:d, garryOpen:false }); break;
-    case 'drawer-close': S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null }); break;
+    case 'drawer-close': pkClose(); break;
+    case 'pknav': pkNav(+d); break;
+    case 'pkback': pkBack(); break;
+    case 'pksec': pkOpenSection(); break;
+    case 'pksend': { const i = $('#pkin'); if (i) pkSend(i.value); break; }
     case 'dnav': { S.drPop = null; const l = visibleTasks(); const i = l.findIndex(x => x.id === S.drawer) + (+d); if (l[i]) nav({ drawer:l[i].id }); break; }
     case 'dpick': { const sc = $('.dr-body'), top = sc ? sc.scrollTop : 0; S.drPop = S.drPop === d ? null : d; renderDrawer(); const nb = $('.dr-body'); if (nb) nb.scrollTop = top; const pp = $('.dr-pop'); if (pp) pp.scrollIntoView({ block:'nearest' }); break; }
     case 'dmore': {
@@ -2664,12 +2893,12 @@ document.addEventListener('click', e => {
     case 'cmt': { const i = $('#cmt'); const v = i.value; sendComment(v); break; }
     case 'addtask': S.adding = true; if (S.taskFilter !== 'all' && !S.projFilter) S.taskFilter = 'all'; render(); break;
     case 'copylink': toast(t(`Ссылка на ${d} скопирована`, `Link to ${d} copied`)); break;
-    case 'srcmail': openMail('dana'); break;
-    case 'srccall': nav({ section:'calls', callId:'standup', drawer:null, calEvent:null, garryOpen:true }); seek(+d || 21); break;
-    case 'opentask': nav({ section:'tasks', drawer:d, taskFilter:'all', projFilter:null, calEvent:null, garryOpen:false }); break;
+    case 'srcmail': viewObj('mail', 'dana'); break;
+    case 'srccall': viewObj('call', 'standup', { ts:+d || 21 }); break;
+    case 'opentask': viewObj('task', d, { scope:pkScopeOf(el) }); break;
     case 'mtab': nav({ mailTab:d, mailOpen:null }); break;
     case 'mf': nav({ section:'mail', mailFolder:d, mailOpen:null, drawer:null, calEvent:null }); break;
-    case 'mopen': openMail(d); break;
+    case 'mopen': viewObj('mail', d, { scope:pkScopeOf(el) }); break;
     case 'mclose': nav({ mailOpen:null }); break;
     case 'mstar': S.starred[d] = !S.starred[d]; render(); toast(S.starred[d] ? t('Добавлено в избранное','Starred') : t('Убрано из избранного','Unstarred')); break;
     case 'march': S.archived[d] = !S.archived[d]; if (S.archived[d]) S.mailOpen = null; render(); toast(S.archived[d] ? t('Перенесено в архив','Moved to archive') : t('Возвращено во входящие','Restored to inbox')); break;
@@ -2682,7 +2911,7 @@ document.addEventListener('click', e => {
     /* files */
     case 'ftoggle': e.stopPropagation(); S.openFolders[d] = !S.openFolders[d]; renderSb(); break;
     case 'fopen': if (MOD.pathTo) MOD.pathTo(S, d).forEach(n => { if (n.type === 'folder') S.openFolders[n.id] = true; }); else S.openFolders[d] = true; nav({ section:'files', folderId:d, fileId:null, drawer:null, calEvent:null, overlay:null }); break;
-    case 'fdoc': openDoc(d); break;
+    case 'fdoc': viewObj('doc', d, { scope:pkScopeOf(el) }); break;
     case 'fhome': if (S.openFolders) Object.keys(S.openFolders).forEach(k => { S.openFolders[k] = false; }); nav({ section:'files', folderId:null, fileId:null }); break;
     case 'fback': nav({ section:'files', fileId:null }); break;
     case 'fnew': {
@@ -2701,7 +2930,7 @@ document.addEventListener('click', e => {
     /* calendar */
     case 'calday': nav({ section:'cal', calDay:+d }); break;
     case 'callayer': S.calLayers[d] = !S.calLayers[d]; render(); break;
-    case 'calev': openEvent(d); break;
+    case 'calev': viewObj('ev', d, { scope:pkScopeOf(el) }); break;
     case 'newchat': {
       const n = S.chats.filter(c => String(c.id).startsWith('ch-new')).length + 1;
       const id = 'ch-new' + n;
@@ -2742,7 +2971,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'rsvp': if (S.calEvent) { S.rsvp[S.calEvent] = d; render(); const rb = document.querySelector('.gm-rsvp [data-d="' + d + '"]'); if (rb) rb.focus(); toast(d === 'yes' ? t('Ответ: иду','RSVP: Going') : d === 'maybe' ? t('Ответ: под вопросом','RSVP: Maybe') : t('Ответ: не смогу','RSVP: Declined')); } break;
-    case 'evjoin': { e.stopPropagation(); const ji = MOD.joinInfo && MOD.joinInfo(d, S); if (ji && ji.canJoin && ji.url) window.open(ji.url, '_blank', 'noopener,noreferrer'); else openEvent(d); break; }
+    case 'evjoin': { e.stopPropagation(); const ji = MOD.joinInfo && MOD.joinInfo(d, S); if (ji && ji.canJoin && ji.url) window.open(ji.url, '_blank', 'noopener,noreferrer'); else viewObj('ev', d); break; }
     case 'evcopy': { const [ck, cid] = (d || '').split(':'); const c = MOD.copyField && MOD.copyField(S, cid || S.calEvent, ck); if (c) { copyText(c.text); toast(t(c.ru, c.en)); } break; }
     /* overlays & settings & compose */
     case 'ov': S.overlay = S.overlay === d ? null : d; renderOverlay(); renderRail(); break;
@@ -2793,14 +3022,14 @@ document.addEventListener('click', e => {
     /* bookmarks */
     case 'bm': { const i = (d || '').indexOf('|'); bmToggle(d.slice(0, i), d.slice(i + 1), { quiet:S.overlay === 'bmpick' || S.spotOpen }); break; }
     case 'bmundo': bmUndo(); break;
-    case 'bmopen': bmOpen(d); break;
+    case 'bmopen': bmOpen(d, pkScopeOf(el)); break;
     case 'bmpick': S.overlay = 'bmpick'; S.bmPQ = ''; S.bmPType = 'all'; renderOverlay(); renderRail(); break;
     case 'bmptype': S.bmPType = d; { const L = $('#bmplist'); if (L) L.innerHTML = bmPickListHtml(); const C = $('#bmpchips'); if (C) C.querySelectorAll('button').forEach(b => { const on = b.dataset.d === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); const i = $('#bmpq'); if (i) i.focus(); } break;
     case 'bmtype': S.bmType = d; bmRefreshPage(); break;
     case 'bmsort': S.bmSort = d === 'name' ? 'name' : 'recent'; bmRefreshPage(); break;
     case 'bmqclear': S.bmQ = ''; bmRefreshPage(); { const i = $('#bmq'); if (i) i.focus(); } break;
     case 'bmreset': S.bmQ = ''; S.bmType = 'all'; bmRefreshPage(); break;
-    case 'hf': S.homeFilter = d; render(); break;
+    case 'hf': S.homeFilter = d; S.drawer = null; S.calEvent = null; S.peek = null; S.pkStack = []; S.pkScope = null; render(); break;
     case 'chf': S.chatThread = null; nav({ section:'chat', chatView:d }); break;
     case 'thvopen': if (e.target.closest('.thr-acts')) break; thvOpen(d, e.detail > 0); break;
     case 'thvclose': S.thOpen = null; render(); break;
@@ -2813,13 +3042,13 @@ document.addEventListener('click', e => {
     case 'unopen': { const [cid, idx, rep] = d.split(':'); openAt(cid, +idx, +rep >= 0); break; }
     case 'ugread': markGroupRead(d); break;
     case 'undoread': (S.undoRead || []).forEach(x => { x.nw = true; }); S.undoRead = null; recount(); if (S.section === 'chat' && S.chatView === 'threads') thRefresh(); else render(); $('#toast').classList.remove('show'); break;
-    case 'chatopen': openChat(d); break;
+    case 'chatopen': viewObj('chan', d, { scope:pkScopeOf(el) }); break;
     case 'chatsend': { const i = $('#chatin'); if (i) sendChatMsg(i.value); break; }
     case 'chatgarry': { const i = $('#chatin'); if (i) { i.value = '@Agent '; i.focus(); } break; }
     case 'thopen': { const tc = S.chats.find(c => c.id === S.chatId), tm = tc && tc.msgs[+d]; if (tm) { readThread(tm); recount(); } } S.chatThread = { chatId:S.chatId, idx:+d }; render(); setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0); break;
     case 'thclose': S.chatThread = null; render(); break;
     case 'thsend': { const i = $('#thin'); if (i) sendThreadMsg(i.value); break; }
-    case 'callsum': S.callTab = 'summary'; nav({ section:'calls', callId:d || 'standup', drawer:null, mailOpen:null, calEvent:null }); break;
+    case 'callsum': viewObj('call', d || 'standup', { sum:true }); break;
   }
   if (keepAgent && !S.garryOpen) { S.garryOpen = true; render(); }
 });
@@ -2881,6 +3110,7 @@ document.addEventListener('keydown', e => {
     else if (k === 'newsub') { v.trim() && taskById(S.drawer).sub.push({ n:[v.trim(), v.trim()], d:['сегодня','today'], p:'yakov', done:false }); S.addingSub = false; render(); }
     else if (k === 'cmt') sendComment(v);
     else if (k === 'reply') sendReply(v);
+    else if (k === 'pkin') pkSend(v);
   } else if (e.key === 'Escape' && e.target && (e.target.id === 'sbq' || e.target.id === 'mailq' || e.target.id === 'taskq')) {
     if (e.target.id === 'mailq') { S.mailFind = false; S.mailQ = ''; }
     else if (e.target.id === 'taskq') { S.taskFind = false; S.taskQ = ''; }
@@ -2891,8 +3121,8 @@ document.addEventListener('keydown', e => {
     else if (S.overlay) { S.overlay = null; renderOverlay(); renderRail(); }
     else if (S.drPop) { S.drPop = null; renderDrawer(); }
     else if (S.adding) { S.adding = false; render(); }
+    else if (S.drawer || S.calEvent || S.peek) pkClose();
     else if (S.chatThread) { S.chatThread = null; render(); }
-    else if (S.drawer || S.calEvent) nav({ drawer:null, calEvent:null });
     else if (S.mailOpen) nav({ mailOpen:null });
   }
 });
