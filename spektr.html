@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>spektr — Андрей Антошкин</title>
-  <meta name="description" content="Проверка отступов, типографики и цветов на живой странице.">
+  <meta name="description" content="Отступы, типографика и цвета элементов на живой странице.">
   <meta property="og:title" content="spektr — Андрей Антошкин">
-  <meta property="og:description" content="Проверка отступов, типографики и цветов на живой странице.">
+  <meta property="og:description" content="Отступы, типографика и цвета элементов на живой странице.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://antoshkin.tech/spektr">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -21,24 +21,24 @@
     <h1>spektr</h1>
     <div class="tags"><span class="tag">Оверлей</span></div>
   </header>
-  <div class="art-intro"><p>Оверлей спецификации для React. Зажми Alt и наведись на элемент: отступы, типографика и цвета прямо в браузере, как Figma Inspect.</p></div>
+  <div class="art-intro"><p>Оверлей спецификации для React. Зажми Alt и наведи курсор на элемент: браузер покажет отступы, типографику и цвета, как Figma Inspect.</p></div>
   <div class="prose">
 <section id="see"><h2>Что видно</h2>
-<p>Пока идёт замер, оверлей показывает четыре слоя.</p>
+<p>Оверлей показывает четыре слоя.</p>
 <ul class="feature-list">
 <li><strong>Рамка</strong><span>Синий контур и размеры: ширина × высота.</span></li>
 <li><strong>Padding</strong><span>Зелёный слой внутреннего отступа.</span></li>
 <li><strong>Margin</strong><span>Оранжевый слой внешнего отступа.</span></li>
-<li><strong>Спека</strong><span>Типографика, цвета, радиус и параметры раскладки.</span></li>
+<li><strong>Спека</strong><span>Типографика, цвета, радиус, раскладка.</span></li>
 </ul>
 <p>Alt+клик закрепляет замер. Повторный Alt+клик снимает его.</p>
 </section>
 <section id="install"><h2>Установка</h2>
-<p>Пакет ставится через менеджер пакетов.</p>
+<p>Установи пакет:</p>
 <pre><code>npm install @andrewaitken/spektr</code></pre>
 </section>
 <section id="start"><h2>Быстрый старт</h2>
-<p>Импортируй обёртку и положи в неё любое дерево React.</p>
+<p>Оберни в <code>Spektr</code> любое дерево React:</p>
 <pre><code>import { Spektr } from '@andrewaitken/spektr';
 
 function App() {
@@ -50,18 +50,18 @@ function App() {
 }</code></pre>
 </section>
 <section id="dev"><h2>Только в разработке</h2>
-<p>Оверлей не нужен в продакшене. Включай его только в dev-сборке.</p>
+<p>В продакшене оверлей не нужен. Включай его только в dev-сборке:</p>
 <pre><code>&lt;Spektr enabled={process.env.NODE_ENV === 'development'}&gt;
   &lt;YourApp /&gt;
 &lt;/Spektr&gt;</code></pre>
 </section>
 <section id="props"><h2>Свойства</h2>
 <ul class="feature-list">
-<li><strong>children</strong><span>Дерево, которое можно инспектировать.</span></li>
+<li><strong>children</strong><span>Дерево для инспекции.</span></li>
 <li><strong>enabled</strong><span>Включает и выключает оверлей.</span></li>
-<li><strong>Spektr</strong><span>Основная обёртка. Ловит мышь и рисует оверлей через React Portal.</span></li>
+<li><strong>Spektr</strong><span>Обёртка. Ловит мышь и рисует оверлей через React Portal.</span></li>
 <li><strong>Overlay</strong><span>Нижний слой: padding, margin, подпись размеров и тултип спецификации.</span></li>
-<li><strong>computeSpecs(el)</strong><span>Снимает визуальные свойства DOM-элемента: размер, шрифт, цвет, радиус, тень, gap.</span></li>
+<li><strong>computeSpecs(el)</strong><span>Читает визуальные свойства DOM-элемента: размер, шрифт, цвет, радиус, тень, gap.</span></li>
 </ul>
 <pre><code>import { computeSpecs } from '@andrewaitken/spektr';
 
@@ -71,13 +71,13 @@ console.log(specs.fontSize);</code></pre>
 </section>
 <section id="keys"><h2>Клавиши</h2>
 <ul class="feature-list">
-<li><strong>Alt + hover</strong><span>Инспектировать элемент под курсором.</span></li>
+<li><strong>Alt + hover</strong><span>Показать замер элемента под курсором.</span></li>
 <li><strong>Alt + click</strong><span>Закрепить или снять текущий замер.</span></li>
 <li><strong>Отпустить Alt</strong><span>Скрыть оверлей, если замер не закреплён.</span></li>
 </ul>
 </section>
 <section id="examples"><h2>Примеры</h2>
-<p>Каждый пример на странице инструмента интерактивный: его можно нажать, переключить и набрать текст, удерживая Alt.</p>
+<p>Примеры на странице инструмента интерактивны: нажимай, переключай и вводи текст, удерживая Alt.</p>
 <ul class="feature-list">
 <li><strong>Кнопки</strong><span>Варианты с разным padding, фоном, обводкой и радиусом.</span></li>
 <li><strong>Типографика</strong><span>Кегль, насыщенность, line-height и трекинг на шкале.</span></li>
