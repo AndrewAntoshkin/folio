@@ -532,7 +532,7 @@ function renderRail() {
 /* ---------- sidebar ---------- */
 function sbCreate() {
   const spec = {
-    files: ['fnew', t('Новый файл','New file')],
+    files: ['fcreate', t('Создать','Create')],
     mail: ['qm-mail', t('Написать письмо','Write email')],
     chat: ['newchat', t('Создать чат','New chat')],
     tasks: ['addtask', t('Создать задачу','New task')],
@@ -540,7 +540,7 @@ function sbCreate() {
     calls: ['newcall', t('Начать звонок','Start a call')],
   }[S.section];
   if (!spec) return '';
-  return `<button class="sb-create" data-a="${spec[0]}">${ic('plus', 14)}<span>${spec[1]}</span></button>`;
+  return `<button class="sb-create" data-a="${spec[0]}"${spec[0] === 'fcreate' ? ' aria-haspopup="menu"' : ''}>${ic('plus', 14)}<span>${spec[1]}</span></button>`;
 }
 function sbHead(title) {
   const q = S.sbQ || '';
@@ -1903,6 +1903,7 @@ function openChat(id) {
 function openDoc(id) {
   const f = MOD.findNode && MOD.findNode(S, id);
   const patch = { section:'files', fileId:id, drawer:null, mailOpen:null, calEvent:null, overlay:null };
+  if (f && !f.parent) patch.folderId = null;   /* a root file means «Создать» targets the root */
   if (f && f.parent) { patch.folderId = f.parent.id; if (MOD.pathTo) MOD.pathTo(S, f.parent.id).forEach(n => { if (n.type === 'folder') S.openFolders[n.id] = true; }); }
   nav(patch);
 }
@@ -1922,6 +1923,7 @@ function renderOverlay() {
   if (!S.overlay) { el.innerHTML = ''; return; }
   const ctx = modCtx();
   if (S.overlay === 'quick' && MOD.renderQuickMenu) el.innerHTML = MOD.renderQuickMenu(ctx);
+  else if (S.overlay === 'fcreate' && MOD.renderCreateMenu) el.innerHTML = MOD.renderCreateMenu(ctx);
   else if (S.overlay === 'downloads' && MOD.renderDownloadsPop) el.innerHTML = MOD.renderDownloadsPop(ctx);
   else if (S.overlay === 'settings' && MOD.renderSettingsModal) el.innerHTML = MOD.renderSettingsModal(ctx);
   else if (S.overlay === 'compose' && MOD.renderComposeModal) el.innerHTML = MOD.renderComposeModal(ctx);
@@ -2150,8 +2152,8 @@ document.addEventListener('click', e => {
       break;
     }
     case 'fcheck': S.docChecks[d] = !S.docChecks[d]; render(); break;
-    case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset':
-      if (MOD.filesAction) MOD.filesAction(modCtx({ render, toast, nav, ask }), a, d, el); break;
+    case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset': case 'fcreate': case 'fnewfolder':
+      if (MOD.filesAction) MOD.filesAction(modCtx({ render, renderOverlay, toast, nav, ask }), a, d, el); break;
     /* calendar */
     case 'calday': nav({ section:'cal', calDay:+d }); break;
     case 'callayer': S.calLayers[d] = !S.calLayers[d]; render(); break;
