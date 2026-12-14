@@ -49,11 +49,20 @@ const CSS = `
 .gm-card:hover{background:var(--s4,#202020)}.gm-card .ic{color:var(--t3)}.gm-card b{display:block;font-weight:500;font-size:14px}.gm-card span.s{font-size:12px;color:var(--t3)}
 .gm-frow{display:grid;grid-template-columns:22px 1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;width:100%;text-align:left;color:var(--t1,#f2f2f2);font-size:14px}
 .gm-frow:hover{background:var(--s3,#1c1c1c)}.gm-frow .s{font-size:12px;color:var(--t3)}.gm-frow .ic{color:var(--t3)}
-.gm-tree .gm-node{display:flex;align-items:center;gap:2px;width:100%}
-.gm-tree .gm-chev{width:20px;height:24px;display:grid;place-items:center;color:var(--t3);border-radius:6px;flex:none}
-.gm-tree .gm-chev:hover{background:var(--s5,#262626)}.gm-tree .gm-chev.sp{pointer-events:none}
+.gm-tree .gm-node{display:flex;align-items:center;width:100%;height:32px;min-width:0;box-sizing:border-box;border-radius:var(--r1,8px);transition:background .12s}
+.gm-tree .gm-node:hover,.gm-tree .gm-node.on{background:var(--s3,#1c1c1c)}
+.gm-tree .gm-chev{width:24px;height:24px;padding:0;display:grid;place-items:center;color:var(--t3);border-radius:6px;flex:none}
+.gm-tree .gm-chev:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}.gm-tree .gm-chev.sp{pointer-events:none}
 .gm-tree .gm-chev svg{transition:transform .15s}.gm-tree .gm-chev.open svg{transform:rotate(90deg)}
-.gm-tree .si{flex:1;min-width:0;width:auto}.gm-tree .si>span:not(.cnt){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-tree .si,.gm-tree .si:hover,.gm-tree .si.on{flex:1;min-width:0;width:auto;height:32px;padding:0 10px 0 2px;gap:8px;background:transparent}
+.gm-tree .si svg{flex:none}.gm-tree .si>span:not(.cnt){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-tree .si.ren{cursor:text}
+.gm-rn{flex:1;min-width:0;height:24px;padding:0 6px;border-radius:6px;background:var(--s1,#111);border:1px solid var(--blue,#4c8df6);color:var(--t1,#f2f2f2);font:inherit;font-size:13px;outline:none}
+h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;width:100%;max-width:100%}
+.gm-cm .ph{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-cm .gm-pi:focus-visible{background:var(--s4,#202020);outline:none;box-shadow:inset 0 0 0 1.5px var(--blue,#4c8df6)}
+.gm-cm .gm-pi .ic{width:20px;justify-content:center}
+.gm-cm .gm-sep{height:1px;background:var(--s5,#262626);margin:4px 6px}
 .gm-mini{width:100%;box-sizing:border-box;padding:2px 2px 12px}
 .gm-mini-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--t1,#f2f2f2);padding:2px 6px 10px}
 .gm-mini-h>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -397,6 +406,8 @@ function ensureState(S) {
   FSTATE = S;
   if (!S.openFolders) { S.openFolders = {}; walk(FILES_TREE, n => { if (n.type === 'folder') S.openFolders[n.id] = !!n.open; }); }
   if (!S.userDocs) S.userDocs = [];
+  if (!S.userFolders) S.userFolders = [];
+  if (S.frename === undefined) S.frename = null;
   if (!S.docNotes) S.docNotes = {};
   if (!S.docChecks) S.docChecks = { 'd-plan:0':true, 'd-plan:1':true };
   if (S.calDay === undefined) S.calDay = 3;
@@ -412,14 +423,15 @@ function ensureState(S) {
   return S;
 }
 let FSTATE = null;   /* last S seen by the files module (for global key / click handlers) */
+let FC_ANCHOR = null, FRENDER = null;   /* «Создать» button that opened the menu · full re-render callback for folder rename */
 function walk(list, fn, parent) { list.forEach(n => { fn(n, parent); if (n.children) walk(n.children, fn, n); }); }
 /* Tree including user-created docs (appended into their folder). */
 function fullTree(S) {
-  const docs = S.userDocs || [];
+  const docs = S.userDocs || [], fols = S.userFolders || [];
   const clone = list => list.map(n => n.type === 'folder'
-    ? Object.assign({}, n, { children: clone(n.children).concat(docs.filter(d => d.folder === n.id)) })
+    ? Object.assign({}, n, { children: clone((n.children || []).concat(fols.filter(f => f.folder === n.id))).concat(docs.filter(d => d.folder === n.id)) })
     : n);
-  return clone(FILES_TREE).concat(docs.filter(d => !d.folder));
+  return clone(FILES_TREE.concat(fols.filter(f => !f.folder))).concat(docs.filter(d => !d.folder));
 }
 function findNode(S, id) { let r = null; walk(fullTree(S), (n, p) => { if (n.id === id) r = { node:n, parent:p || null }; }); return r; }
 function pathTo(S, id) {
@@ -440,6 +452,20 @@ function createDoc(S, folderId, title) {
   S.folderId = fid; S.fileId = doc.id;
   return doc.id;
 }
+/* New empty folder inside the current folder (or the root). Expands the parent chain, opens the folder itself. */
+function createFolder(S, parentId) {
+  ensureState(S);
+  const target = arguments.length > 1 ? parentId : S.folderId;
+  const f = target ? findNode(S, target) : null;
+  const pid = f && f.node.type === 'folder' ? f.node.id : null;
+  const n = S.userFolders.length + 1;
+  const fol = { id:'f-new' + n, type:'folder', user:true, folder:pid, name:bi('Новая папка ' + n, 'New folder ' + n), children:[] };
+  S.userFolders.push(fol);
+  if (pid) pathTo(S, pid).forEach(p => { if (p.type === 'folder') S.openFolders[p.id] = true; });
+  S.openFolders[fol.id] = false;
+  S.folderId = fol.id; S.fileId = null;
+  return fol.id;
+}
 const fIc = n => n.type === 'folder' ? 'folder' : (n.kind === 'xls' ? 'xls' : 'doc');
 
 function renderFilesSb(ctx) {
@@ -449,18 +475,25 @@ function renderFilesSb(ctx) {
     const on = isF ? (S.fileId === null && S.folderId === n.id) : S.fileId === n.id;
     const kids = isF ? n.children.slice().sort((a, b) => (a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)) : [];
     const cnt = isF ? n.children.length : null;
-    let h = `<div class="gm-node" style="padding-left:${depth * 14}px">` +
-      (isF ? `<button class="gm-chev ${open ? 'open' : ''}" data-a="ftoggle" data-d="${n.id}" aria-label="toggle">${ic('chr', 12)}</button>` : `<span class="gm-chev sp"></span>`) +
-      `<button class="si ${on ? 'on' : ''}" data-a="${isF ? 'fopen' : 'fdoc'}" data-d="${n.id}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button></div>`;
+    const renaming = isF && S.frename === n.id && S.sbOpen !== false;
+    /* one grid for every row: chevron slot · icon · name · count (rows without children keep an empty chevron slot) */
+    let h = `<div class="gm-node ${on ? 'on' : ''}" style="padding-left:${depth * 14}px">` +
+      (isF ? `<button class="gm-chev ${open ? 'open' : ''}" data-a="ftoggle" data-d="${n.id}" aria-label="${esc(t('Развернуть или свернуть', 'Expand or collapse'))}" aria-expanded="${open ? 'true' : 'false'}">${ic('chr', 12)}</button>` : `<span class="gm-chev sp"></span>`) +
+      (renaming
+        ? `<div class="si ren">${ic('folder', 14)}<input id="frn" class="gm-rn" data-d="${n.id}" value="${esc(T(n.name))}" maxlength="80" autocomplete="off" spellcheck="false" aria-label="${esc(t('Название папки', 'Folder name'))}"><span class="cnt">${cnt}</span></div>`
+        : `<button class="si ${on ? 'on' : ''}" data-a="${isF ? 'fopen' : 'fdoc'}" data-d="${n.id}" title="${esc(T(n.name))}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button>`) +
+      `</div>`;
     if (isF && open) h += kids.map(c => row(c, depth + 1)).join('');
     return h;
   };
+  const recent = ['d-plan', 'd-budget', 'd-sandbox'].map(id => { const n = findNode(S, id).node, on = S.fileId === id;
+    return `<div class="gm-node ${on ? 'on' : ''}" style="padding-left:0px"><span class="gm-chev sp"></span><button class="si ${on ? 'on' : ''}" data-a="fdoc" data-d="${id}" title="${esc(T(n.name))}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span></button></div>`; }).join('');
   const sbh = ctx.sbHead ? ctx.sbHead(t('Файлы', 'Files')) : `<div class="sb-h"><b>${t('Файлы', 'Files')}</b></div>`;
   return sbh +
-    `<div class="sl">${t('Рабочее пространство', 'Workspace')}<button class="ib" data-a="fnew" title="${esc(t('Новый файл', 'New file'))}">${ic('plus', 12)}</button></div>` +
+    `<div class="sl">${t('Рабочее пространство', 'Workspace')}</div>` +
     `<div class="gm-tree">${fullTree(S).slice().sort((a, b) => (a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)).map(n => row(n, 0)).join('')}</div>` +
     `<div class="sl">${t('Недавние', 'Recent')}</div>` +
-    ['d-plan', 'd-budget', 'd-sandbox'].map(id => { const n = findNode(S, id).node; return `<button class="si ${S.fileId === id ? 'on' : ''}" data-a="fdoc" data-d="${id}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span></button>`; }).join('');
+    `<div class="gm-tree">${recent}</div>`;
 }
 
 /* ---- document bodies ---- */
@@ -790,11 +823,13 @@ function filesBody(h) {
   const sfolders = qfolders.slice().sort(cmp);
   const sec = (title, n, right) => `<div class="fx-sec"><b>${title}</b>${n != null ? `<em>${n}</em>` : ''}<span class="sp"></span>${right || ''}</div>`;
   const resetBtns = `<button class="btn" data-a="freset">${t('Сбросить поиск и фильтры', 'Reset search and filters')}</button>`;
-  const newBtns = `<button class="btn pri" data-a="fnew">${ic('plus', 13)}${t('Новый файл', 'New file')}</button><button class="btn" data-a="fupload">${ic('up', 13)}${t('Загрузить', 'Upload')}</button>`;
+  const newBtns = `<button class="btn pri" data-a="fcreate" aria-haspopup="menu">${ic('plus', 13)}${t('Создать', 'Create')}</button>`;
   let out = '';
 
   if (!searching && !M.docs.length && !qfolders.length) {
-    return fxEmpty('folder', t('Здесь пока пусто', 'Nothing here yet'), t('Создайте файл или загрузите его с компьютера.', 'Create a file or upload one from your computer.'), newBtns, h);
+    return M.folder
+      ? fxEmpty('folder', t('Папка пуста', 'This folder is empty'), t('Создайте файл или вложенную папку, либо загрузите файл с компьютера.', 'Create a file or a subfolder, or upload a file from your computer.'), newBtns, h)
+      : fxEmpty('folder', t('Здесь пока пусто', 'Nothing here yet'), t('Создайте файл или папку, либо загрузите файл с компьютера.', 'Create a file or a folder, or upload a file from your computer.'), newBtns, h);
   }
   if (searching && !qdocs.length && !qfolders.length) {
     return fxEmpty('search', t('Ничего не найдено', 'Nothing found'), t('По запросу «' + esc(S.fq.trim()) + '» нет файлов и папок. Проверьте написание или поищите по владельцу или тегу.', 'No files or folders match “' + esc(S.fq.trim()) + '”. Check the spelling or try an owner or tag.'), resetBtns, h);
@@ -851,7 +886,7 @@ function focusFilesSearch() {
   i.focus(); i.select(); return true;
 }
 /* Delegated actions (called from app.js click switch). */
-function filesAction(c, a, d) {
+function filesAction(c, a, d, el) {
   const h = H(c), { S, t, T } = h; ensureState(S);
   const { render, toast } = c;
   const defDir = k => (k === 'upd' ? -1 : 1);
@@ -891,8 +926,27 @@ function filesAction(c, a, d) {
       S.fup = S.fup || 0;
       const keepFile = S.fileId, id = createDoc(S, S.folderId), doc = S.userDocs[S.userDocs.length - 1];
       doc.name = names[S.fup++ % names.length]; doc.size = sz(2150); doc.kb = 2150; doc.hint = bi('Загружен только что', 'Just uploaded');
-      S.fileId = keepFile; S.fmenu = null; render();
+      S.fileId = keepFile; S.fmenu = null; S.overlay = null; render();
       toast(t('Файл загружен: ' + T(doc.name), 'File uploaded: ' + T(doc.name)), { a:'fdoc', d:id, label:t('Открыть', 'Open') });
+      break;
+    }
+    case 'fcreate': {
+      /* one «Создать» menu for the sidebar, the top bar and empty states; the target is the open folder (or the root) */
+      if (S.overlay === 'fcreate') { S.overlay = null; c.renderOverlay ? c.renderOverlay() : render(); break; }
+      const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(Math.max(Math.round(r.width), 252), vw - 16);
+      let left = r.left; if (left + w > vw - 8) left = r.right - w;
+      S.fcpos = { left:Math.max(8, Math.round(left)), top:Math.round(r.bottom + 6), width:w };
+      FC_ANCHOR = el; S.fmenu = null; S.overlay = 'fcreate';
+      c.renderOverlay ? c.renderOverlay() : render();
+      setTimeout(() => { const f = document.querySelector('.gm-cm [role="menuitem"]'); if (f) f.focus(); }, 0);
+      break;
+    }
+    case 'fnewfolder': {
+      const id = createFolder(S), f = findNode(S, id);
+      S.fileId = null; S.fmenu = null; S.overlay = null; S.frename = id; FRENDER = render;
+      c.nav({ section:'files', folderId:id, fileId:null, drawer:null, calEvent:null, overlay:null });
+      setTimeout(() => { const i = document.getElementById('frn'); if (i) { i.focus(); i.select(); } }, 0);
+      toast(t('Папка создана: ' + T(f.node.name), 'Folder created: ' + T(f.node.name)));
       break;
     }
     case 'fclear': S.fq = ''; render(); { const i = document.getElementById('fq'); if (i) i.focus(); } break;
@@ -970,12 +1024,12 @@ function renderFilesView(ctx) {
     <div class="fx-seg"><button class="${list ? 'on' : ''}" data-a="fview" data-d="list" title="${esc(t('Список', 'List'))}" aria-label="${esc(t('Список', 'List'))}">${ic('list', 15)}</button><button class="${list ? '' : 'on'}" data-a="fview" data-d="grid" title="${esc(t('Сетка', 'Grid'))}" aria-label="${esc(t('Сетка', 'Grid'))}">${ic('stack', 15)}</button></div>
   </div>`;
   const fst = folder ? fstat(folder) : null;
-  const head = folder ? `<h1 class="gm-h1">${esc(fname)}</h1>
+  const pageRename = folder && S.frename === folder.id && S.sbOpen === false;
+  const head = folder ? `${pageRename ? `<h1 class="gm-h1"><input id="frn" class="gm-rn gm-h1" data-d="${folder.id}" value="${esc(fname)}" maxlength="80" autocomplete="off" spellcheck="false" aria-label="${esc(t('Название папки', 'Folder name'))}"></h1>` : `<h1 class="gm-h1">${esc(fname)}</h1>`}
     <div class="gm-meta"><span>${ic('doc', 13)}${t(ruCount(fst.count, 'файл', 'файла', 'файлов'), fst.count === 1 ? '1 file' : fst.count + ' files')}</span>${fst.count ? `<span>${ic('clock', 13)}${t('Обновлено ', 'Updated ')}${esc(lcf(T(fst.upd)))}</span>` : ''}${fst.owners.length ? `<span class="fx-stack">${fst.owners.slice(0, 4).map(o => av(o, 18)).join('')}</span>` : ''}</div>` : '';
   return `
   <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
-    <button class="btn fx-tb" data-a="fupload" title="${esc(t('Загрузить файл', 'Upload a file'))}">${ic('up', 13)}<span>${t('Загрузить', 'Upload')}</span></button>
-    <button class="btn pri fx-tb" data-a="fnew" title="${esc(t('Новый файл', 'New file'))}">${ic('plus', 13)}<span>${t('Новый файл', 'New file')}</span></button>
+    <button class="btn pri fx-tb" data-a="fcreate" aria-haspopup="menu" title="${esc(t('Создать', 'Create'))}">${ic('plus', 13)}<span>${t('Создать', 'Create')}</span></button>
     ${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
   ${tools}
   <div class="scroll" data-sc="files"><div class="fx-wrap">${head}<div id="fres">${filesBody(h)}</div></div></div>`;
@@ -1458,6 +1512,75 @@ function renderQuickMenu(ctx) {
     <div style="height:1px;background:var(--s5,#262626);margin:4px 6px"></div>${it('search', 'spot', t('Поиск', 'Search'), '⌘K')}</div></div>`;
 }
 
+/* «Создать» menu of the Files section (sidebar button, top bar, empty states). Same popover style as the quick menu.
+   The target is the open folder (or the folder of the open file); without one the item lands in the root. */
+function renderCreateMenu(ctx) {
+  const { S, t, T, esc, ic } = H(ctx); ensureState(S);
+  const f = S.folderId ? findNode(S, S.folderId) : null;
+  const fol = f && f.node.type === 'folder' ? f.node : null;
+  const where = fol ? t('В папке «' + T(fol.name) + '»', 'In “' + T(fol.name) + '”') : t('В корне', 'In the root');
+  const p = S.fcpos || { left:68, top:96, width:252 };
+  const it = (icn, a, label, hint) => `<button class="gm-pi" role="menuitem" data-a="${a}"><span class="ic">${ic(icn, 15)}</span><span class="tx">${label}<span>${hint}</span></span></button>`;
+  return `<div class="gm-ov clear" data-a="ovclose"><div class="gm-pop gm-cm" role="menu" aria-label="${esc(t('Создать', 'Create'))}" style="left:${p.left}px;top:${p.top}px;width:${p.width}px">
+    <div class="ph" title="${esc(where)}">${esc(where)}</div>
+    ${it('doc', 'fnew', t('Файл', 'File'), t('Страница с текстом', 'A page with text'))}
+    ${it('folder', 'fnewfolder', t('Папка', 'Folder'), t('Для группировки файлов', 'To group your files'))}
+    <div class="gm-sep"></div>
+    ${it('up', 'fupload', t('Загрузить файл', 'Upload a file'), t('С вашего компьютера', 'From your computer'))}
+  </div></div>`;
+}
+(function bindCreateKeys() {
+  if (window.__gmFcBound) return; window.__gmFcBound = true;
+  const items = () => [...document.querySelectorAll('.gm-cm [role="menuitem"]')];
+  const focusAnchor = () => { const a = FC_ANCHOR && FC_ANCHOR.isConnected ? FC_ANCHOR : document.querySelector('[data-a="fcreate"]'); if (a) a.focus(); };
+  document.addEventListener('keydown', e => {
+    const S = FSTATE; if (!S || S.overlay !== 'fcreate') return;
+    const its = items(); if (!its.length) return;
+    const i = its.indexOf(document.activeElement), n = its.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % n].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + n) % n].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); its[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); its[n - 1].focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); const ov = document.querySelector('.gm-ov[data-a="ovclose"]'); if (ov) ov.click(); setTimeout(focusAnchor, 0); }
+    else if (e.key === 'Escape') setTimeout(focusAnchor, 0);   /* app.js closes the overlay; focus goes back to the button */
+  }, true);
+  /* inline rename of a freshly created folder (sidebar row, or the page title when the sidebar is hidden) */
+  const finish = (inp, cancel, inPlace) => {
+    const S = FSTATE; if (!S || S.frename == null) return;
+    const id = S.frename; S.frename = null;
+    const v = cancel ? '' : (inp.value || '').trim();
+    const fol = (S.userFolders || []).find(x => x.id === id);
+    if (fol && v) fol.name = bi(v, v);
+    const nm = fol ? Lx(fol.name) : v;
+    if (!inPlace) {
+      if (FRENDER) FRENDER();
+      const b = document.querySelector('#sb .si[data-d="' + id + '"]'); if (b) b.focus();
+      return;
+    }
+    const ren = inp.closest('.si.ren');
+    if (ren) {
+      const b = document.createElement('button');
+      b.className = 'si' + (S.folderId === id && !S.fileId ? ' on' : ''); b.dataset.a = 'fopen'; b.dataset.d = id; b.title = nm;
+      while (ren.firstChild) b.appendChild(ren.firstChild);
+      const sp = document.createElement('span'); sp.textContent = nm; inp.replaceWith(sp); ren.replaceWith(b);
+    } else {
+      const h1 = document.createElement('h1'); h1.className = 'gm-h1'; h1.textContent = nm; (inp.closest('h1') || inp).replaceWith(h1);
+    }
+    if (S.folderId === id && !S.fileId) document.querySelectorAll('.gm-crumbs b').forEach(b => { b.textContent = nm; });
+    /* a blur usually comes from a mouse press: re-render once the click has landed (or shortly after, when nothing was clicked) */
+    clearTimeout(pend); pend = setTimeout(flush, 600);
+  };
+  let pend = 0;
+  const flush = () => { if (!pend) return; clearTimeout(pend); pend = 0; if (FRENDER) FRENDER(); };
+  document.addEventListener('click', () => { if (pend) setTimeout(flush, 0); });
+  document.addEventListener('keydown', e => {
+    const tg = e.target; if (!tg || tg.id !== 'frn') return;
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); finish(tg, false, false); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(tg, true, false); }
+  }, true);
+  document.addEventListener('focusout', e => { if (e.target && e.target.id === 'frn') finish(e.target, false, true); }, true);
+})();
+
 function renderSettingsModal(ctx) {
   const { S, t, ic } = H(ctx); ensureState(S);
   const lang = H(ctx).lang, st = S.settings;
@@ -1516,7 +1639,7 @@ function renderDownloadsPop(ctx) {
 
 /* ---------- export ---------- */
 window.GARRY_MODS = {
-  ensureState, createDoc, findNode, pathTo, fullTree, docRecap,
+  ensureState, createDoc, createFolder, renderCreateMenu, findNode, pathTo, fullTree, docRecap,
   FILES_TREE, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
   CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer,
   /* meetings API (Home popovers): eventById(id[,S]) · joinInfo(idOrEvent[,S]) -> {phase:'past|live|soon|future', canJoin, url, provider, providerName,
@@ -1534,6 +1657,7 @@ window.GARRY_MODS = {
    data-a actions emitted:
      files:  ftoggle d=folderId | fopen d=folderId (sets folderId, fileId=null) | fdoc d=docId (sets fileId, folderId=parent)
              fhome (fileId=null, folderId='f-q4') | fback (fileId=null) | fnew (createDoc(S,S.folderId)) | fcheck d="docId:idx"
+             fcreate (opens overlay 'fcreate': Файл=fnew · Папка=fnewfolder → createFolder + inline rename · Загрузить=fupload)
      cal:    calday d=day | callayer d=layerId | calev d=eventId (S.calEvent=id; open #drawer via renderEventDrawer({...,el}))
              calnew (quick-add) | rsvp d=yes|maybe|no (S.rsvp[S.calEvent]=d)
      overlays: ovclose | setopt d="lang|density|auto|scen:value" | qm-task | qm-mail | cmpsend | cmpdraft | cmpclose
