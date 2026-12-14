@@ -22,7 +22,7 @@ if (window.GARRY_TOUR) return;
 
 const KEY = 'garry.tour';
 const STEPS = [
-  { id: 'welcome',
+  { id: 'welcome', hero: true,
     title: ['Добро пожаловать в Garry', 'Welcome to Garry'],
     body: ['Рабочее пространство, где в каждом разделе есть Agent. Короткий тур покажет, что где находится.', 'A workspace with Agent in every section. A short tour shows what lives where.'] },
   { id: 'home', nav: 'home', target: '#rail [data-a="sec"][data-d="home"]', side: 'right',
@@ -61,13 +61,15 @@ const STEPS = [
 
 const UI = {
   of: [(i, n) => `${i} из ${n}`, (i, n) => `${i} of ${n}`],
-  back: ['Назад', 'Back'], next: ['Далее', 'Next'], done: ['Готово', 'Done'],
+  back: ['Назад', 'Back'], start: ['Начать тур', 'Start tour'], next: ['Далее', 'Next'], done: ['Готово', 'Done'],
   skip: ['Пропустить тур', 'Skip tour'], close: ['Закрыть тур', 'Close tour'],
   step: ['Шаг', 'Step'], hint: ['Тур всегда доступен в настройках', 'The tour is always in Settings'],
   label: ['Тур по Garry', 'Garry tour'],
 };
 
 const doc = document;
+/* assets next to this script share its ?v= cache-bust */
+const VQ = (() => { try { const s = doc.currentScript && doc.currentScript.src; return s && s.includes('?') ? '?' + s.split('?')[1] : ''; } catch (_) { return ''; } })();
 const isEn = () => doc.documentElement.lang === 'en';
 const L = a => (typeof a === 'function' ? a[isEn() ? 1 : 0] : Array.isArray(a) ? a[isEn() ? 1 : 0] : a);
 const ui = k => { const v = UI[k]; return Array.isArray(v) ? v[isEn() ? 1 : 0] : v; };
@@ -89,6 +91,10 @@ function build() {
     <div class="tour-veil"></div>
     <div class="tour-spot"></div>
     <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-ti" aria-describedby="tour-bd" tabindex="-1">
+      <div class="tour-hero" aria-hidden="true">
+        <picture><source srcset="tour-welcome.webp${VQ}" type="image/webp"><img class="tour-art" src="tour-welcome.jpg${VQ}" alt="" width="600" height="280" decoding="async"></picture>
+        <img class="tour-logo" src="logo.png${VQ}" alt="" width="140" height="46" decoding="async">
+      </div>
       <div class="tour-top"><span class="tour-n"></span><span class="tour-sp"></span><button type="button" class="ib sm tour-x"></button></div>
       <div class="tour-live" aria-live="polite">
         <h3 id="tour-ti" class="tour-ti"></h3>
@@ -118,6 +124,9 @@ function build() {
   els.skip.addEventListener('click', () => close('skipped'));
   els.back.addEventListener('click', () => go(idx - 1));
   els.next.addEventListener('click', () => (idx >= STEPS.length - 1 ? close('done') : go(idx + 1)));
+  const art = root.querySelector('.tour-art');
+  const shown = () => art.classList.add('on');
+  if (art.complete && art.naturalWidth) shown(); else { art.addEventListener('load', shown); art.addEventListener('error', shown); }
   doc.body.appendChild(root);
 }
 
@@ -165,7 +174,8 @@ function layout(animate) {
 }
 function placeCard(r, pref) {
   const vw = doc.documentElement.clientWidth, vh = doc.documentElement.clientHeight;
-  card.style.maxWidth = Math.max(240, vw - EDGE * 2) + 'px';
+  const m = card.classList.contains('hero') ? 16 : EDGE;
+  card.style.maxWidth = Math.max(240, vw - m * 2) + 'px';
   const w = card.offsetWidth, h = card.offsetHeight;
   let x, y, side = 'center';
   if (!r) { x = (vw - w) / 2; y = Math.max(EDGE, (vh - h) / 2 - 12); }
@@ -206,7 +216,8 @@ function paint() {
   });
   els.hint.hidden = !(step.hint && step.hint.length);
   [...els.dots.children].forEach((d, i) => { d.className = i === idx ? 'on' : i < idx ? 'past' : ''; });
-  els.back.textContent = ui('back'); els.next.textContent = idx === n - 1 ? ui('done') : ui('next'); els.skip.textContent = ui('skip');
+  card.classList.toggle('hero', !!step.hero);
+  els.back.textContent = ui('back'); els.next.textContent = idx === n - 1 ? ui('done') : step.hero ? ui('start') : ui('next'); els.skip.textContent = ui('skip');
   els.back.style.visibility = idx === 0 ? 'hidden' : '';
   els.back.tabIndex = idx === 0 ? -1 : 0;
   els.skip.style.visibility = idx === n - 1 ? 'hidden' : '';
@@ -270,7 +281,7 @@ function start(opts) {
   layout(false);
   void root.offsetWidth;
   root.classList.add('on');
-  card.focus({ preventScroll: true });
+  (STEPS[0].hero ? els.next : card).focus({ preventScroll: true });   /* the welcome modal puts focus on its primary button */
   window.addEventListener('keydown', onKey, true);
   window.addEventListener('resize', onResize);
   window.addEventListener('scroll', onScroll, true);
