@@ -98,7 +98,7 @@ const stName = s => ({ todo:t('Не начата','Not started'), prog:t('В р�
 let seq = 150;
 const mk = (n, o) => Object.assign({ id: 't' + (++seq), key: 'GAR-' + seq, n, prio:'med', st:'todo', day:7, proj:'q4', as:['yakov'], tags:[], upd:['Вчера','Yesterday'], by:'other', est:['2 часа','2 hours'], sub:[], act:[], watchers:['timofey','yulia'] }, o);
 const TASKS0 = [
-  { id:'t1', key:'GAR-142', n:['Отправить Дане план запуска','Send Dana the launch plan'], prio:'urgent', st:'todo', day:4, proj:'q4', as:['yakov'], tags:['clients','q4'], upd:'15:00', by:'yakov', est:['4 часа','4 hours'], watchers:['timofey','yulia','valentina'], src:{ type:'mail', id:'dana' },
+  { id:'t1', key:'GAR-142', n:['Отправить Дане план запуска','Send Dana the launch plan'], prio:'urgent', st:'todo', day:4, proj:'q4', as:['yakov'], tags:['clients','q4'], upd:'14:24', by:'yakov', est:['4 часа','4 hours'], watchers:['timofey','yulia','valentina'], src:{ type:'mail', id:'dana' },
     desc:['Дана просит прислать итоговый план запуска Q4 до встречи в пятницу. Нужно собрать в одном документе даты анонса, бюджет на видеозаставку и список выступающих на презентации для партнёров.','Dana asks for the final Q4 launch plan before Friday\'s meeting. Put the announcement dates, the video intro budget and the list of presenters for the partner presentation in a single document.'],
     sub:[{ n:['Собрать даты анонса и дедлайны','Collect announcement dates and deadlines'], d:['3 нояб.','Nov 3'], p:'timofey', done:true },{ n:['Свести бюджет на видеозаставку','Reconcile video intro budget'], d:['3 нояб.','Nov 3'], p:'yulia', done:true },{ n:['Согласовать состав выступающих','Confirm the list of presenters'], d:['4 нояб.','Nov 4'], p:'valentina', done:false },{ n:['Отправить план Дане','Send the plan to Dana'], d:['4 нояб.','Nov 4'], p:'yakov', done:false }],
     act:[{ p:'timofey', time:'13:40', text:['Юлия обещала прислать смету до обеда — вставлю в бюджет, как придёт.','Yulia promised to send the estimate before lunch — I\'ll drop it into the budget once it arrives.'] },{ p:'yakov', time:'13:52', text:['Принято. Дана ждёт до пятницы, так что смета нужна сегодня.','Got it. Dana needs it by Friday, so we need the estimate today.'] }] },
@@ -162,7 +162,7 @@ const MAILS = [
   M('notion','x:N',['Недельный дайджест','Weekly digest'],['Что изменилось в ваших страницах за неделю','What changed across your pages this week'],['news'],['1 нояб.','Nov 1'],false,0,{ tab:'oth', name:['Notion','Notion'], sq:1 }),
 ];
 const mfrom = m => m.name ? T(m.name) : pn(m.p);
-const mavatar = (m, s) => m.p.startsWith('x:') ? mono(m.p.slice(2), s, !!m.sq) : av(m.p, s);
+const mavatar = (m, s) => m.p.startsWith('x:') ? mono(m.name ? T(m.name).charAt(0) : m.p.slice(2), s, !!m.sq) : av(m.p, s);
 
 /* ---------- chats data ---------- */
 const cm = (p, time, ru, en, o) => Object.assign({ p, time, text:[ru, en] }, o || {});
@@ -377,7 +377,7 @@ const S = {
   chats:CHATS0.map(c => ({ ...c, msgs:c.msgs.map(m => ({ ...m, replies:m.replies ? m.replies.map(r => ({ ...r })) : [] })) })),
   fresh:new Set(), collapsed:{}, adding:false, addingSub:false, drPop:null,
   callTab:'transcript', callCreated:{}, callPicks:{}, trSearchOpen:false, trSearch:'',
-  chatCall:[{ w:'u', text:['Какие сроки назвали?','What deadlines were mentioned?'] }, { w:'g', text:['Три срока: стенд для Northpeak — к четвергу, пресс-релиз — 18-го, лендинг на стейджинге — сегодня вечером.','Three deadlines: the Northpeak sandbox — by Thursday, the press release — the 18th, the landing page on staging — tonight.'], stamps:[21,38,52] }],
+  chatCall:[{ w:'u', call:'standup', text:['Какие сроки назвали?','What deadlines were mentioned?'] }, { w:'g', call:'standup', text:['Три срока: стенд для Northpeak — к четвергу, пресс-релиз — 18-го, лендинг на стейджинге — сегодня вечером.','Three deadlines: the Northpeak sandbox — by Thursday, the press release — the 18th, the landing page on staging — tonight.'], stamps:[21,38,52] }],
   chatGen:[], replies:{}, events:[], mailTaskDone:{}, sbOpen:window.innerWidth > 1020,
   sbFind:false, sbQ:'', mailFind:false, mailQ:'',
   taskView:'list', taskFind:false, taskQ:'', taskSort:{ k:'due', dir:1 },
@@ -419,6 +419,11 @@ const createLabel = n => lang === 'en' ? `Create ${n} ${plural(n)}` : `Созд�
 const taskById = id => S.tasks.find(x => x.id === id);
 
 /* ---------- toast ---------- */
+function copyText(s) {
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(s).catch(() => {}); return; } } catch (_) {}
+  const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove();
+}
 let toastTimer;
 function toast(msg, action) {
   const el = $('#toast');
@@ -747,7 +752,7 @@ function renderCallSummary(c) {
   };
   return `<div class="sum-wrap">
     <div class="sum-card">
-      <div class="sum-h">${ic('spark', 14)}<span>${t('Ключевые итоги встречи','Key meeting takeaways')}</span><em>${t('распознал Garry','extracted by Garry')}</em></div>
+      <div class="sum-h">${ic('spark', 14)}<span>${t('Ключевые итоги встречи','Key meeting takeaways')}</span><em>${t('выделил Agent','extracted by Agent')}</em></div>
       <ul class="sum-list">${sumItems}</ul>
     </div>
     ${tasks.length ? `<div class="sum-card">
@@ -875,7 +880,7 @@ function phList() {
 function renderGp() {
   const call = S.section === 'calls';
   const c = curCall();
-  const chat = call ? S.chatCall : S.chatGen;
+  const chat = call ? S.chatCall.filter(m => !m.call || m.call === c.id) : S.chatGen;
   const picks = callPickArr(c), created = isCallCreated(c);
   const nPick = picks.filter(Boolean).length;
   let body = '';
@@ -920,7 +925,7 @@ function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
   if (S.section !== 'calls') {
     if (/срочн|urgent|сегодня|today/.test(s)) return A('Срочных две задачи: «Отправить Дане план запуска» (завтра) и «Исправить синк календаря». В почте — письма Рави и Лены.','Two urgent tasks: "Send Dana the launch plan" (tomorrow) and "Fix calendar sync". In your inbox: emails from Ravi and Lena.');
-    if (/142|дан|dana|откуда|where|письм|email/.test(s)) return A('GAR-142 создана Garry из письма Даны «План запуска Q4»: она просит подтвердить дату анонса, бюджет и выступающих до пятницы.','GAR-142 was created by Garry from Dana\'s email "Q4 launch plan": she asks you to confirm the announcement date, budget and presenters by Friday.');
+    if (/142|дан|dana|откуда|where|письм|email/.test(s)) return A('GAR-142 создана Agent из письма Даны «План запуска Q4»: она просит подтвердить дату анонса, бюджет и выступающих до пятницы.','GAR-142 was created by Agent from Dana\'s email "Q4 launch plan": she asks you to confirm the announcement date, budget and presenters by Friday.');
     return A('Могу найти связанные письма, задачи и звонки. Уточните, что именно интересует.','I can find related emails, tasks and calls. Tell me what you\'re after.');
   }
   if (/northpeak|песочниц|sandbox/.test(s)) return A('Стенд для Northpeak будет готов к четвергу, до старта пилота. Тимофей отправит доступы, как только юристы согласуют.','The Northpeak sandbox will be ready by Thursday, before the pilot starts. Timofey will send access as soon as legal signs off.', [21]);
@@ -934,11 +939,12 @@ function answer(q) {
 }
 function ask(q) {
   q = q.trim(); if (!q) return;
-  const chat = S.section === 'calls' ? S.chatCall : S.chatGen;
-  chat.push({ w:'u', text:q });
-  const th = { w:'g', think:true }; chat.push(th);
+  const inCall = S.section === 'calls', cid = inCall ? curCall().id : undefined;
+  const chat = inCall ? S.chatCall : S.chatGen;
+  chat.push({ w:'u', text:q, call:cid });
+  const th = { w:'g', think:true, call:cid }; chat.push(th);
   renderGp(); scrollGp();
-  setTimeout(() => { const i = chat.indexOf(th); if (i >= 0) chat[i] = answer(q); renderGp(); scrollGp(); }, 750);
+  setTimeout(() => { const i = chat.indexOf(th); if (i >= 0) chat[i] = Object.assign(answer(q), { call:cid }); renderGp(); scrollGp(); }, 750);
 }
 function scrollGp() { const b = $('#gpbody'); if (b) b.scrollTop = b.scrollHeight; }
 
@@ -1131,9 +1137,9 @@ function renderDrawer() {
     : `<span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span><span class="vt">${x.as.length} ${t('исп.','ppl')}</span>`;
   const acts = [];
   if (srcMail) acts.push(`<div class="act sys">${av('dana', 20)}<span>${t('Дана Уитфилд попросила план в письме · вчера, 14:24','Dana Whitfield asked for the plan in an email · yesterday, 14:24')}</span></div>`);
-  if (srcCall) acts.push(`<div class="act sys">${ic('spark', 16)}<span>${t('Garry создал задачу из звонка «Утренний стендап» · только что','Garry created this task from the call "Morning standup" · just now')}</span></div>`);
+  if (srcCall) acts.push(`<div class="act sys">${ic('spark', 16)}<span>${t('Agent создал задачу из звонка «Утренний стендап» · только что','Agent created this task from the call "Morning standup" · just now')}</span></div>`);
   x.act.forEach(a => acts.push(`<div class="act">${av(a.p, 22)}<div class="tx"><b>${pn(a.p)}<small>${a.time}</small></b><p>${esc(T(a.text))}</p></div></div>`));
-  const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, вчера в 14:24 · задачу создал Garry','Dana Whitfield, yesterday at 14:24 · task created by Garry')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
+  const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, вчера в 14:24 · задачу создал Agent','Dana Whitfield, yesterday at 14:24 · task created by Agent')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
     : srcCall ? `<div class="prov" data-a="srccall" data-d="${x.src.ts}"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Из звонка «Утренний стендап»','From the call "Morning standup"')}</b><span>${esc(x.srcText || '')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>` : '';
   const desc = x.desc ? T(x.desc) : '';
   const subs = x.sub.map((s, i) => `<div class="sub ${s.done ? 'done' : ''}" data-a="sub" data-d="${i}"><span class="cb">${ic('check', 10, 'stroke-width="2.6"')}</span><span class="tt">${esc(T(s.n))}</span><span class="dt">${T(s.d)}</span>${av(s.p, 18)}</div>`).join('');
@@ -1188,7 +1194,7 @@ function mailList() {
     return `<div class="mrow" data-a="mopen" data-d="dana"><span class="ud"></span>${star()}${who(av('dana', 20), t('Дане Уитфилд','To Dana Whitfield'))}<span class="tx"><span class="sj">${t('Подтверждение: анонс Q4 18 ноября','Confirmed: Q4 announcement Nov 18')}</span><span class="pv">${t('Запланировано на завтра, 09:00 · можно открыть оригинал переписки','Scheduled for tomorrow, 09:00 · open original thread')}</span></span><span class="tg-w"></span><span class="tm">${t('Завтра 9:00','Tom 9:00')}</span></div>`;
   }
   if (S.mailFolder === 'spam') {
-    return `<div class="empty">${t('В спаме чисто — Garry отфильтровал 14 рассылок за неделю','Spam is clean — Garry filtered 14 promos this week')}</div>`;
+    return `<div class="empty">${t('В спаме чисто — Agent отфильтровал 14 рассылок за неделю','Spam is clean — Agent filtered 14 promos this week')}</div>`;
   }
   let items = MAILS.filter(m => !S.trashed[m.id]);
   if (S.mailFolder === 'inbox') items = items.filter(m => !S.archived[m.id] && m.tab === S.mailTab);
@@ -1223,7 +1229,7 @@ function draftDetail(dr) {
     <h2 class="mh1">${esc(subj)}</h2>
     <div class="mtg"><span class="tag">${t('Черновик','Draft')}</span></div>
     <div class="who">${av('yakov', 32)}<div class="i"><b>${t('Вы','You')}<span>yakov@northpeak.com</span></b><small>${t('кому: ','to: ')}${esc(to)}</small></div><span class="dt">${esc(T(dr.time))}</span></div>
-    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Garry','Garry\'s summary')}</div><p>${esc(body.split('\n')[0])}</p></div>
+    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Agent','Agent\'s summary')}</div><p>${esc(body.split('\n')[0])}</p></div>
     <div class="body-t">${esc(body)}</div>
     ${atts}
   </div></div>`;
@@ -1255,7 +1261,7 @@ function mailDetail() {
     <h2 class="mh1">${esc(T(m.subj))}</h2>
     <div class="mtg">${m.tags.map(tag).join('')}</div>
     <div class="who">${mavatar(m, 32)}<div class="i"><b>${mfrom(m)}${email ? `<span>${email}</span>` : ''}</b><small>${toLine}${ic('chd', 11)}</small></div><span class="dt">${typeof m.time === 'string' ? t('Сегодня, ', 'Today, ') + m.time : T(m.time)}</span></div>
-    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Garry','Garry\'s summary')}</div><p>${esc(summary)}</p>
+    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Agent','Agent\'s summary')}</div><p>${esc(summary)}</p>
       <div class="acts">
         <button class="btn ${hasTask ? 'ok' : ''}" data-a="mtask">${hasTask ? ic('check', 13, 'stroke-width="2"') : ic('tasks', 13)}${hasTask ? t('Задача создана','Task created') : t('Создать задачу','Create task')}</button>
         <button class="btn ${rp.length ? 'ok' : ''}" data-a="mconfirm">${rp.length ? ic('check', 13, 'stroke-width="2"') : ic('reply', 13)}${t('Ответить: Подтверждаю','Reply: Confirmed')}</button>
@@ -1285,13 +1291,15 @@ function briefHtml() {
     const mn = (a, d, html) => `<button class="mn" data-a="${a}" data-d="${d}">${html}</button>`;
     const who = (id, a, d) => mn(a, d, `${av(id, 16)}<span>${esc(pn(id))}</span>`);
     const fileCard = (icon, a, d, title, meta) => `<button class="brief-card" data-a="${a}" data-d="${d}"><span class="ic">${ic(icon, 16)}</span><span class="tx"><b>${title}</b><span>${meta}</span></span>${ic('arrow', 13)}</button>`;
+    const dm = MAILS.find(x => x.id === 'dana'), dAgo = dm && hmin(dm.time) !== null ? Math.max(0, HOME_NOW - hmin(dm.time)) : 1;
+    const agoRu = homeAgo(dAgo), agoEn = homeAgo(dAgo);
     const nxIc = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v3.5A2.5 2.5 0 0 0 5.5 9H13"/><path d="M10 6l3 3-3 3"/></svg>';
     const act = (n, title, text, a, d) => `<button class="nx" data-a="${a}" data-d="${d}"><span class="nx-ar">${nxIc}</span><span class="nx-tx"><b>${title}</b> ${text}</span></button>`;
     return `
       <article class="brief">
                 <p>${t(
-          `Сегодня всё сходится к одному письму. Пять минут назад ${who('dana','mopen','dana')} написала из Northpeak: до ${mn('calev','ev-dana', t('пятничного ревью','Friday’s review'))} ей нужны три подтверждения — анонс <b>18 ноября</b>, смета видеозаставки ${mn('fdoc','d-budget','<b>280 тыс. ₽</b>')} и состав выступающих. Я связал письмо с ${mn('opentask','t1','GAR-142')} и достал оба файла из папки запуска.`,
-          `Today comes down to one email. Five minutes ago ${who('dana','mopen','dana')} wrote from Northpeak: before ${mn('calev','ev-dana','Friday’s review')} she needs three confirmations — the <b>November 18</b> announcement, the video-intro budget ${mn('fdoc','d-budget','<b>₽280k</b>')}, and the presenters. I linked the email to ${mn('opentask','t1','GAR-142')} and pulled both files from the launch folder.`
+          `Сегодня всё сходится к одному письму. ${agoRu} ${who('dana','mopen','dana')} написала из Northpeak: до ${mn('calev','ev-dana', t('пятничного ревью','Friday’s review'))} ей нужны три подтверждения — анонс <b>18 ноября</b>, смета видеозаставки ${mn('fdoc','d-budget','<b>280 тыс. ₽</b>')} и состав выступающих. Я связал письмо с ${mn('opentask','t1','GAR-142')} и достал оба файла из папки запуска.`,
+          `Today comes down to one email. ${agoEn} ${who('dana','mopen','dana')} wrote from Northpeak: before ${mn('calev','ev-dana','Friday’s review')} she needs three confirmations — the <b>November 18</b> announcement, the video-intro budget ${mn('fdoc','d-budget','<b>₽280k</b>')}, and the presenters. I linked the email to ${mn('opentask','t1','GAR-142')} and pulled both files from the launch folder.`
         )}</p>
         <div class="brief-cards">
           ${fileCard('doc','fdoc','d-plan', t('План запуска Q4','Q4 Launch Plan'), t('2 из 3 этапов готовы · Презентация и PR','2 of 3 milestones done · Launch & PR'))}
@@ -1302,36 +1310,184 @@ function briefHtml() {
           `The estimate holds: <b>₽510,000</b> total, and ₽280k for the intro — the same number ${who('yulia','chatopen','dm-yulia')} already gave ${who('timofey','chatopen','dm-timofey')}. Two of three plan milestones are done. The open one is the presenter list: ${who('valentina','chatopen','dm-valentina')} said she’d close it today, along with the landing-page staging at <b>19:00</b>.`
         )}</p>
         <p>${t(
-          `Утро это уже зафиксировало. На ${mn('callsum','standup', ic('phone', 12) + '<span>' + t('стендапе','standup') + '</span>')} в 9:48 договорились о трёх треках: песочница Northpeak к четвергу, пресс-релиз на 18-е, лендинг на стейджинг вечером. Я бы не отправлял ответ Дане, пока не закрыты два пункта NDA — ${mn('fdoc','d-nda','п. 7.2 и п. 9.1')}. Без них ${who('sam','mopen','sam')} не отдаст доступы, и дата анонса повиснет.`,
-          `The morning already locked this in. On the ${mn('callsum','standup', ic('phone', 12) + '<span>standup</span>')} at 9:48 the team agreed three tracks: Northpeak sandbox by Thursday, press release on the 18th, landing page to staging tonight. I wouldn’t send Dana a reply until the two NDA clauses are closed — ${mn('fdoc','d-nda','7.2 and 9.1')}. Without them ${who('sam','mopen','sam')} won’t release access, and the announcement date stalls.`
+          `Утро это уже зафиксировало. На ${mn('callsum','standup', ic('phone', 12) + '<span>' + t('стендапе','standup') + '</span>')} в 9:48 договорились о трёх треках: песочница Northpeak к четвергу, пресс-релиз на 18-е, лендинг на стейджинг вечером. Ответ Дане лучше отправить, когда закрыты два пункта NDA — ${mn('fdoc','d-nda','п. 7.2 и п. 9.1')}. Без них ${who('sam','mopen','sam')} не отдаст доступы, и дата анонса повиснет.`,
+          `The morning already locked this in. On the ${mn('callsum','standup', ic('phone', 12) + '<span>standup</span>')} at 9:48 the team agreed three tracks: Northpeak sandbox by Thursday, press release on the 18th, landing page to staging tonight. I’d send Dana’s reply once the two NDA clauses are closed — ${mn('fdoc','d-nda','7.2 and 9.1')}. Without them ${who('sam','mopen','sam')} won’t release access, and the announcement date stalls.`
         )}</p>
         <p>${t(
-          `Отдельно, в 15:00, ${mn('calev','ev-sync', t('разбор синка календаря','calendar sync review'))} с ${who('ravi','mopen','ravi')} и ${who('chaitanya','calev','ev-sync')}. Это не про запуск, но слот стоит прямо перед окном, в котором ещё можно ответить Дане сегодня, а не тащить вопрос на пятницу. В ${mn('chatopen','launch','#' + t('запуск','launch'))} Валентина уже написала, что текст лендинга финальный.`,
-          `Separately, at 15:00, the ${mn('calev','ev-sync','calendar sync review')} with ${who('ravi','mopen','ravi')} and ${who('chaitanya','calev','ev-sync')}. It isn’t the launch, but it sits right before the window where you can still answer Dana today instead of carrying it to Friday. In ${mn('chatopen','launch','#' + t('launch','launch'))} Valentina already said the landing copy is final.`
+          `Отдельно, в 15:00, ${mn('calev','ev-sync', t('разбор синка календаря','calendar sync review'))} с ${who('ravi','mopen','ravi')} и ${who('chaitanya','calev','ev-sync')}. Слот стоит прямо перед окном, в котором ещё можно ответить Дане сегодня и не переносить вопрос на пятницу. В ${mn('chatopen','launch','#' + t('запуск','launch'))} Валентина уже написала, что текст лендинга финальный.`,
+          `Separately, at 15:00, the ${mn('calev','ev-sync','calendar sync review')} with ${who('ravi','mopen','ravi')} and ${who('chaitanya','calev','ev-sync')}. The slot sits right before the window where you can still answer Dana today and keep the question off Friday. In ${mn('chatopen','launch','#' + t('launch','launch'))} Valentina already said the landing copy is final.`
         )}</p>
         <p class="nx-lead">${t('Что я бы сделал дальше — нажмите, и я открою нужное:','What I’d do next — click and I’ll open it:')}</p>
         <div class="nx-list">
         ${act('1', t('Ответить Дане сегодня','Reply to Dana today'), t('18 ноября, 280 тыс. ₽, спикеры — после ответа Валентины.','Nov 18, ₽280k, presenters — after Valentina replies.'), 'mopen','dana')}
         ${act('2', t('Закрыть два пункта NDA','Close the two NDA clauses'), t('п. 7.2 и п. 9.1. Без них песочницу в четверг не сдать.','Clauses 7.2 and 9.1. Without them Thursday’s sandbox slips.'), 'fdoc','d-nda')}
-        ${act('3', t('Не смешать синк с запуском','Keep the sync review separate'), t('15:00 с Рави и Чайтаньей — логи, не план Даны.','15:00 with Ravi and Chaitanya — logs, not Dana’s plan.'), 'calev','ev-sync')}
+        ${act('3', t('Держать синк отдельно от запуска','Keep the sync review separate'), t('15:00 с Рави и Чайтаньей: разбираем логи синка.','15:00 with Ravi and Chaitanya: reviewing the sync logs.'), 'calev','ev-sync')}
         ${act('4', t('В 19:00 посмотреть стейджинг','Review staging at 19:00'), t('Лендинг и список выступающих — в канале запуска.','Landing page and the presenter list — in the launch channel.'), 'chatopen','launch')}
         </div>
       </article>`;
 }
+/* ---------- home insights: derived from S.tasks, MAILS, events, chats (now = Tue Nov 3, 14:25) ---------- */
+const HOME_DAY = 3, HOME_NOW = 14 * 60 + 25, HOME_ABS = HOME_DAY * 1440 + HOME_NOW, HOME_MORNING = 9 * 60 + 48;
+const HOME_DOW = {}; // Nov 1, 2026 is a Sunday
+[['Вс','Sun'], ['Пн','Mon'], ['Вт','Tue'], ['Ср','Wed'], ['Чт','Thu'], ['Пт','Fri'], ['Сб','Sat']].forEach((w, i) => { for (let d = i + 1; d <= 30; d += 7) HOME_DOW[d] = w; });
+const hmin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? '' : s)); return m ? +m[1] * 60 + +m[2] : null; };
+const hclock = x => { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + String(m).padStart(2, '0'); };
+const hplural = (n, a, b, c, en1, en2) => lang === 'en' ? (n === 1 ? en1 : en2) : (n % 10 === 1 && n % 100 !== 11 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c));
+const homeDue = (x, cap) => {
+  let s;
+  if (x.day === HOME_DAY) s = t('сегодня', 'today');
+  else if (x.day === HOME_DAY + 1) s = t('завтра', 'tomorrow');
+  else { const w = HOME_DOW[x.day]; s = w ? t(cap ? w[0] + ', ' + x.day + ' нояб.' : w[0].toLowerCase() + ', ' + x.day + ' ноября', w[1] + ', Nov ' + x.day) : t(x.day + (cap ? ' нояб.' : ' ноября'), 'Nov ' + x.day); }
+  return cap ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+};
+const homeUrgent = () => S.tasks.filter(x => x.prio === 'urgent' && x.st !== 'done').sort((a, b) => a.day - b.day);
+const homeUnread = () => MAILS.filter(m => m.un && m.tab === 'imp' && !S.archived[m.id] && !S.trashed[m.id]);
+const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
+const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
+const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
+const homeNext = () => homeEvents().filter(e => evAbs(e) > HOME_ABS).sort((a, b) => evAbs(a) - evAbs(b))[0] || null;
+const evClock = e => (e.d === HOME_DAY ? '' : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ' ' : '')) + hclock(e.s);
+const evIn = e => {
+  const m = evAbs(e) - HOME_ABS;
+  if (m < 60) return t(`через ${m} мин`, `in ${m} min`);
+  if (e.d === HOME_DAY) { const h = Math.floor(m / 60), r = m % 60; return t(`через ${h} ч${r ? ' ' + r + ' мин' : ''}`, `in ${h} h${r ? ' ' + r + ' min' : ''}`); }
+  return e.d === HOME_DAY + 1 ? t('завтра', 'tomorrow') : t(`через ${Math.round(m / 1440)} дн.`, `in ${Math.round(m / 1440)} days`);
+};
+/* join link: another agent may add it to events in modules.js — read every plausible shape defensively */
+const evJoin = e => {
+  const v = e && (e.join || e.joinUrl || e.joinLink || e.meet || e.meetUrl || e.link || e.url || e.conf);
+  const u = typeof v === 'string' ? v : (v && (v.url || v.href || v.link));
+  return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '';
+};
+const evPrep = e => {
+  const lk = (e.links || []).find(l => l.k === 'mail' && MAILS.some(m => m.id === l.id && m.un));
+  if (lk) { const m = MAILS.find(x => x.id === lk.id); return t(`Прочитайте письмо «${T(m.subj)}» до встречи.`, `Read the email “${T(m.subj)}” before the meeting.`); }
+  if (e.agenda) return T(e.agenda);
+  return t('Agent подготовит повестку по связанным материалам.', 'Agent will prepare an agenda from the linked material.');
+};
+const homeAv = (p, s) => PEOPLE[p] ? av(p, s) : '';
+const homeStack = (ids, s, max) => `<span class="stack">${(ids || []).filter(p => PEOPLE[p]).slice(0, max || 3).map(p => av(p, s)).join('')}</span>`;
+const taskBlocker = x => { const s = (x.sub || []).find(z => !z.done && z.p && z.p !== 'yakov' && PEOPLE[z.p]); return s ? { p:s.p, what:T(s.n) } : null; };
+const taskInsight = x => {
+  const b = taskBlocker(x);
+  if (b) return t(`Блокер: ${pn(b.p)} · ${b.what.charAt(0).toLowerCase() + b.what.slice(1)}`, `Blocker: ${pn(b.p)} · ${b.what.charAt(0).toLowerCase() + b.what.slice(1)}`);
+  const ev = homeEvents().filter(e => evAbs(e) > HOME_ABS && (e.links || []).some(l => l.k === 'task' && l.id === x.id)).sort((a, c) => evAbs(a) - evAbs(c))[0];
+  if (ev) return t(`${stName(x.st)} · ${T(ev.title)}, ${evClock(ev)}`, `${stName(x.st)} · ${T(ev.title)}, ${evClock(ev)}`);
+  const left = (x.sub || []).filter(z => !z.done).length;
+  if (left) return t(`Осталось ${left} из ${x.sub.length} подзадач`, `${left} of ${x.sub.length} subtasks left`);
+  return t(`${stName(x.st)} · срок ${homeDue(x)}`, `${stName(x.st)} · due ${homeDue(x)}`);
+};
+const homeBlocked = () => {
+  const rows = S.tasks.filter(x => x.st !== 'done').map(x => { const b = taskBlocker(x); return b ? { a:'opentask', d:x.id, day:x.day, p:b.p, title:x.key + ' · ' + T(x.n), sub:pn(b.p) + ' · ' + b.what } : null; }).filter(Boolean);
+  const lg = homeEvents().find(e => e.id === 'ev-legal');
+  if (lg && evAbs(lg) > HOME_ABS) rows.push({ a:'fdoc', d:'d-nda', day:lg.d, p:'sam', title:t('NDA Northpeak: п. 7.2 и 9.1', 'Northpeak NDA: clauses 7.2 and 9.1'), sub:pn('sam') + ' · ' + t('юристы ' + evClock(lg), 'legal ' + evClock(lg)) });
+  return rows.sort((a, b) => a.day - b.day);
+};
+const homeRisk = () => S.tasks.filter(x => { if (x.st === 'done') return false; const r = x.day - HOME_DAY; return r <= 0 || (r === 1 && x.st !== 'rev'); }).sort((a, b) => a.day - b.day);
+const homeSince = () => {
+  const chats = S.chats.reduce((n, c) => n + (c.un || 0), 0);
+  const mails = MAILS.filter(m => m.tab === 'imp' && typeof m.time === 'string' && hmin(m.time) >= HOME_MORNING).length;
+  const tasks = S.tasks.filter(x => Array.isArray(x.upd) ? x.upd[0] === 'сейчас' : (hmin(x.upd) !== null && hmin(x.upd) >= HOME_MORNING && hmin(x.upd) <= HOME_NOW)).length;
+  return { chats, mails, tasks };
+};
+const homeTop = () => S.tasks.filter(x => x.st !== 'done' && (x.prio === 'urgent' || x.prio === 'high')).sort((a, b) => (a.prio === 'urgent' ? 0 : 1) - (b.prio === 'urgent' ? 0 : 1) || a.day - b.day)[0] || null;
+const homeAgo = n => n < 1 ? t('Только что', 'Just now') : n === 1 ? t('Минуту назад', 'A minute ago') : t(`${n} ${hplural(n, 'минуту', 'минуты', 'минут')} назад`, `${n} minutes ago`);
+function homePills() {
+  const u = homeUrgent().length, r = homeUnread().length, ev = homeNext();
+  const pill = (kind, a, d, icon, num, label) => `<button class="hstat" data-a="${a}" data-d="${d}" data-pop="${kind}" aria-haspopup="true" aria-expanded="false" aria-controls="hpop">${ic(icon, 13)}<b>${num}</b><span>${label}</span></button>`;
+  return pill('urgent', 'sec', 'tasks', 'tasks', u, t(hplural(u, 'срочная задача', 'срочные задачи', 'срочных задач'), u === 1 ? 'urgent task' : 'urgent tasks'))
+    + pill('unread', 'sec', 'mail', 'mail', r, t(hplural(r, 'непрочитанное', 'непрочитанных', 'непрочитанных'), 'unread'))
+    + (ev ? pill('meeting', 'sec', 'cal', 'cal', evClock(ev), t('ближайшая встреча', 'next meeting')) : pill('meeting', 'sec', 'cal', 'cal', '—', t('встреч не осталось', 'no meetings left')));
+}
+function homeInsights() {
+  const top = homeTop(), ev = homeNext(), unread = homeUnread(), since = homeSince(), blocked = homeBlocked(), risk = homeRisk();
+  const item = (a, d, lead, title, sub, meta, cls) => `<button class="hpi ${cls || ''}" data-a="${a}" data-d="${esc(d)}">${lead ? `<span class="hpi-l">${lead}</span>` : ''}<span class="hpi-tx"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>${meta ? `<em>${esc(meta)}</em>` : ''}</button>`;
+  const cell = (icon, label, body) => `<div class="hcell"><div class="hcell-k">${ic(icon, 13)}<span>${label}</span></div>${body}</div>`;
+  let line;
+  if (top) {
+    const subs = top.sub || [], done = subs.filter(z => z.done).length, b = taskBlocker(top);
+    line = t(`Главное сегодня: ${esc(T(top.n).charAt(0).toLowerCase() + T(top.n).slice(1))} <button class="mn" data-a="opentask" data-d="${top.id}">${esc(top.key)}</button>. Срок — ${homeDue(top)}.${subs.length ? ` Готово ${done} из ${subs.length} шагов.` : ''}${b ? ` Остался шаг: ${esc(pn(b.p))} — ${esc(b.what.charAt(0).toLowerCase() + b.what.slice(1))}.` : ''}`,
+      `Top priority: ${esc(T(top.n).charAt(0).toLowerCase() + T(top.n).slice(1))} <button class="mn" data-a="opentask" data-d="${top.id}">${esc(top.key)}</button>. Due ${homeDue(top)}.${subs.length ? ` ${done} of ${subs.length} steps done.` : ''}${b ? ` Open step: ${esc(pn(b.p))} — ${esc(b.what.charAt(0).toLowerCase() + b.what.slice(1))}.` : ''}`);
+  } else line = t('Срочного нет. Займитесь задачами на контроле или почтой.', 'Nothing urgent. Pick up tracked tasks or catch up on mail.');
+  const meet = ev
+    ? item('calev', ev.id, homeStack(ev.who, 22, 3), T(ev.title), evPrep(ev), evClock(ev) + ' · ' + evIn(ev), 'soon')
+    : `<div class="hcell-e">${t('Встреч на сегодня больше нет.', 'No more meetings today.')}</div>`;
+  const firstUn = unread.find(m => (m.tags || []).includes('urgent')) || unread[0];
+  const mailBody = firstUn
+    ? item('mopen', firstUn.id, mavatar(firstUn, 22), (firstUn.tags || []).includes('urgent') ? t('Срочное: ', 'Urgent: ') + T(firstUn.subj) : T(firstUn.subj), mfrom(firstUn) + (unread.length > 1 ? t(` · ещё ${unread.length - 1}`, ` · ${unread.length - 1} more`) : ''), mailClock(firstUn))
+    : `<div class="hcell-e">${t('Все важные письма прочитаны.', 'All important mail is read.')}</div>`;
+  const sinceBody = `<div class="hchips"><button class="hchip" data-a="sec" data-d="mail"><b>${since.mails}</b> ${t(hplural(since.mails, 'письмо', 'письма', 'писем'), since.mails === 1 ? 'email' : 'emails')}</button><button class="hchip" data-a="sec" data-d="chat"><b>${since.chats}</b> ${t('новых в чатах', 'new in chats')}</button><button class="hchip" data-a="sec" data-d="tasks"><b>${since.tasks}</b> ${t(hplural(since.tasks, 'задача обновлена', 'задачи обновлены', 'задач обновлено'), since.tasks === 1 ? 'task updated' : 'tasks updated')}</button></div><div class="hcell-e">${t('После стендапа в 9:48.', 'Since the 9:48 standup.')}</div>`;
+  const blockedBody = blocked.length ? blocked.slice(0, 3).map(r => item(r.a, r.d, homeAv(r.p, 22), r.title, r.sub)).join('') : `<div class="hcell-e">${t('Блокеров нет.', 'Nothing is blocked.')}</div>`;
+  const riskBody = risk.length ? risk.slice(0, 3).map(x => { const s = x.sub || []; return item('opentask', x.id, '', x.key + ' · ' + T(x.n), stName(x.st) + (s.length ? ` · ${s.filter(z => z.done).length}/${s.length}` : '') , homeDue(x, true), 'soon'); }).join('') : `<div class="hcell-e">${t('Срокам ничего не угрожает.', 'No deadlines at risk.')}</div>`;
+  return `
+        <section class="hpri" aria-label="${esc(t('Приоритет дня', 'Priority of the day'))}">
+          <div class="hpri-main">
+            <div class="hb-k">${ic('spark', 13)}<span>${t('Agent · приоритет дня', 'Agent · priority of the day')}</span></div>
+            <p class="hpri-line">${line}</p>
+          </div>
+          <div class="hcells">
+            ${cell('cal', t('Ближайшая встреча', 'Next meeting'), meet)}
+            ${cell('mail', t('Почта', 'Mail'), mailBody)}
+            ${cell('clock', t('Что изменилось с утра', 'Since this morning'), sinceBody)}
+            ${cell('users', t('Заблокировано', 'Blocked'), blockedBody)}
+            ${cell('flag', t('Срок под угрозой', 'Deadline at risk'), riskBody)}
+          </div>
+        </section>`;
+}
+function homePopHtml(kind) {
+  const head = (icon, title, n) => `<div class="hpop-h">${ic(icon, 13)}<b>${title}</b>${n != null ? `<span>${n}</span>` : ''}</div>`;
+  const foot = (a, d, label) => `<div class="hpop-f"><button class="hpop-all" data-a="${a}" data-d="${d}">${label}${ic('arrow', 12)}</button></div>`;
+  const empty = txt => `<div class="hpop-e">${txt}</div>`;
+  if (kind === 'urgent') {
+    const list = homeUrgent();
+    return head('tasks', t('Срочные задачи', 'Urgent tasks'), list.length)
+      + `<div class="hpop-l">${list.length ? list.map(x => `<button class="hpop-it" data-a="opentask" data-d="${x.id}">
+          ${homeStack(x.as, 24, 2)}
+          <span class="hpop-tx"><span class="hpop-r"><b>${esc(T(x.n))}</b><em class="${x.day <= HOME_DAY + 1 ? 'soon' : ''}">${homeDue(x, true)}</em></span>
+          <span class="hpop-s">${ic('spark', 11)}<span>${esc(taskInsight(x))}</span></span></span></button>`).join('') : empty(t('Срочных задач нет.', 'No urgent tasks.'))}</div>`
+      + foot('sec', 'tasks', t('Все срочные', 'All urgent'));
+  }
+  if (kind === 'unread') {
+    const list = homeUnread();
+    return head('mail', t('Важные непрочитанные', 'Unread important'), list.length)
+      + `<div class="hpop-l">${list.length ? list.map(m => `<button class="hpop-it" data-a="mopen" data-d="${m.id}">
+          <span class="hpop-av">${mavatar(m, 28)}</span>
+          <span class="hpop-tx"><span class="hpop-r"><b>${esc(mfrom(m))}</b><em>${esc(mailClock(m))}</em></span>
+          <span class="hpop-m">${esc(T(m.subj))}</span><span class="hpop-s"><span>${esc(T(m.prev))}</span></span></span></button>`).join('') : empty(t('Все важные письма прочитаны.', 'All important mail is read.'))}</div>`
+      + foot('sec', 'mail', t('Открыть почту', 'Open mail'));
+  }
+  if (kind === 'meeting') {
+    const e = homeNext();
+    if (!e) return head('cal', t('Ближайшая встреча', 'Next meeting')) + `<div class="hpop-l">${empty(t('Встреч на сегодня больше нет.', 'No more meetings today.'))}</div>` + foot('sec', 'cal', t('Открыть календарь', 'Open calendar'));
+    const j = evJoin(e), end = typeof e.e === 'number' ? ' – ' + hclock(e.e) : '';
+    return head('cal', t('Ближайшая встреча', 'Next meeting'))
+      + `<div class="hpop-l"><button class="hpop-it" data-a="calev" data-d="${esc(e.id)}">
+          <span class="hpop-tx"><span class="hpop-r"><b>${esc(T(e.title))}</b></span>
+          <span class="hpop-m">${esc(evClock(e) + end)} · <span class="soon">${esc(evIn(e))}</span></span>
+          <span class="hpop-ppl">${homeStack(e.who, 22, 5)}<span>${esc((e.who || []).filter(p => PEOPLE[p]).map(pn).join(', '))}</span></span>
+          <span class="hpop-s">${ic('spark', 11)}<span>${esc(evPrep(e))}</span></span></span></button></div>`
+      + `<div class="hpop-f"><button class="hpop-all" data-a="sec" data-d="cal">${t('Календарь', 'Calendar')}${ic('arrow', 12)}</button>${j ? `<a class="hpop-join" href="${esc(j)}" target="_blank" rel="noopener noreferrer">${ic('phone', 13)}${t('Подключиться', 'Join')}</a>` : ''}</div>`;
+  }
+  return '';
+}
 function renderHome() {
-  const focusTasks = S.tasks.filter(x => x.st !== 'done' && x.id !== 't1' && (x.prio === 'urgent' || x.prio === 'high')).slice(0, 3);
-  const urgCount = S.tasks.filter(x => x.prio === 'urgent' && x.st !== 'done').length;
-  const unreadCnt = MAILS.filter(m => m.un && m.tab === 'imp').length;
+  const taskDone = x => x.st !== 'done';
+  const standupTasks = S.tasks.filter(x => taskDone(x) && x.src && x.src.type === 'call');
+  const focusTasks = standupTasks.concat(S.tasks.filter(x => taskDone(x) && x.id !== 't1' && !(x.src && x.src.type === 'call') && (x.prio === 'urgent' || x.prio === 'high'))).slice(0, 4);
+  const urgCount = homeUrgent().length;
+  const unreadCnt = homeUnread().length;
   const t1 = taskById('t1');
   const mDana = MAILS.find(m => m.id === 'dana');
   const mRavi = MAILS.find(m => m.id === 'ravi');
+  const danaReplied = !!(S.replies.dana && S.replies.dana.length);
+  const danaAgo = mDana && hmin(mDana.time) !== null ? Math.max(0, HOME_NOW - hmin(mDana.time)) : 1;
   const hf = S.homeFilter || 'today';
   const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Закладки','Saved') }[hf];
   const taskRow = x => `
     <div class="hrow" data-a="opentask" data-d="${x.id}">
       <span class="hrow-st" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</span>
       <div class="ht"><b>${esc(T(x.n))}</b><span>${x.key} · ${T(PROJ[x.proj])}</span></div>
-      <span class="hm ${x.day <= 4 && x.st !== 'done' ? 'soon' : ''}">${dueLabel(x.day, x.st === 'done')}</span>
+      <span class="hm ${x.day <= 4 && x.st !== 'done' ? 'soon' : ''}">${x.st === 'done' ? dueLabel(x.day, true) : homeDue(x, true)}</span>
     </div>`;
   let inner = '';
   if (hf === 'focus') {
@@ -1340,9 +1496,9 @@ function renderHome() {
       <div class="home-head">
         <div>
           <div class="home-kicker"><i></i><span>${t('На контроле','In focus')}</span></div>
-          <h1>${t(`${allUrg.length} активных задач`,`${allUrg.length} active tasks`)}</h1>
+          <h1>${t(`${allUrg.length} ${hplural(allUrg.length, 'активная задача', 'активные задачи', 'активных задач')}`,`${allUrg.length} active ${allUrg.length === 1 ? 'task' : 'tasks'}`)}</h1>
         </div>
-        <div class="sub">${t('Любую задачу можно закрыть прямо на главной или открыть её половинный дровер, не теряя списка.','Check off any task right here or open its half-screen drawer without losing the list.')}</div>
+        <div class="sub">${t('Закрывайте задачи прямо здесь или открывайте карточку, не покидая списка.','Check off tasks right here or open a card without leaving the list.')}</div>
       </div>
       <div class="home-stack">
         <section class="hband">
@@ -1398,33 +1554,46 @@ function renderHome() {
       </div>`;
   } else {
     const standupDone = !!S.created;
+    const evColor = e => ((MOD.CAL_LAYERS || []).find(l => l.id === e.cal) || {}).color || '#4c8df6';
+    const riskIds = new Set(homeRisk().map(x => x.id));
+    const evRow = e => `<div class="hrow" data-a="calev" data-d="${esc(e.id)}"><span class="hrow-dot" style="background:${evColor(e)}"></span><div class="ht"><b>${esc(T(e.title))}</b><span>${esc((e.who || []).filter(p => PEOPLE[p]).map(pn).join(', '))}${e.agenda ? ' · ' + esc(T(e.agenda)) : ''}</span></div><span class="hm ${evAbs(e) - HOME_ABS <= 90 || (e.links || []).some(l => l.k === 'task' && riskIds.has(l.id)) ? 'soon' : ''}">${e.d === HOME_DAY ? t('Сегодня ', 'Today ') + hclock(e.s) : evClock(e)}</span></div>`;
+    const evSync = homeEvents().find(e => e.id === 'ev-sync');
+    const lchat = S.chats.find(c => c.id === 'launch');
+    const lmsg = lchat ? lchat.msgs.filter(m => m.p !== 'garry' && PEOPLE[m.p]).slice(-1)[0] : null;
+    const sigRows = [
+      evSync ? evRow(evSync) : '',
+      mRavi ? `<div class="hrow" data-a="mopen" data-d="ravi">${mavatar(mRavi, 26)}<div class="ht"><b>${esc(T(mRavi.subj))}</b><span>${esc(mfrom(mRavi))} — ${esc(T(mRavi.prev))}</span></div><span class="hm">${esc(mailClock(mRavi))}</span></div>` : '',
+      lmsg ? `<div class="hrow" data-a="chatopen" data-d="launch">${av(lmsg.p, 26)}<div class="ht"><b>#${t('запуск','launch')} · ${esc(pn(lmsg.p))}</b><span>${esc(T(lmsg.text))}</span></div><span class="hm">${esc(lmsg.time)}</span></div>` : '',
+      `<div class="hrow" data-a="fdoc" data-d="d-nda"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('NDA и согласование юристов','NDA & legal sign-off')}</b><span>${t('Открыты п. 7.2 и п. 9.1 · доступы ждут согласования','Clauses 7.2 & 9.1 open · access waits for sign-off')}</span></div><span class="hm">${t('На согласовании','In review')}</span></div>`
+    ].filter(Boolean);
+    const weekEvs = homeEvents().filter(e => e.d > HOME_DAY).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
+    const wd = weekEvs.map(e => e.d), weekRange = wd.length ? `${Math.min(...wd)}–${Math.max(...wd)} ноября` : 'ноябрь', weekRangeEn = wd.length ? `Nov ${Math.min(...wd)}–${Math.max(...wd)}` : 'November';
     inner = `
       <div class="home-head">
         <div>
           <div class="home-kicker"><i></i><span>${t('Вторник, 3 ноября · 14:25','Tuesday, November 3 · 14:25')}</span></div>
           <h1>${t('Вот что происходит сегодня, Яков','Here is what is happening today, Yakov')}</h1>
         </div>
-        <div class="home-stats">
-          <button class="hstat" data-a="sec" data-d="tasks">${ic('tasks', 13)}<b>${urgCount}</b><span>${t('срочные задачи','urgent tasks')}</span></button>
-          <button class="hstat" data-a="sec" data-d="mail">${ic('mail', 13)}<b>${unreadCnt}</b><span>${t('непрочитанных','unread')}</span></button>
-          <button class="hstat" data-a="sec" data-d="cal">${ic('cal', 13)}<b>15:00</b><span>${t('ближайшая встреча','next meeting')}</span></button>
-        </div>
+        <div class="home-stats">${homePills()}</div>
       </div>
 
       <div class="home-stack">
+        ${homeInsights()}
         <section class="hband">
           <div class="hb-story">
-            <div class="hb-k">${ic('spark', 13)}<span>${t('01 · Сейчас ждёт ответа','01 · Needs your reply')}</span></div>
-            <h2>${t('Дана ждёт финальный план запуска Q4','Dana needs the final Q4 launch plan')}</h2>
-            <p>${t('Пять минут назад <b>Дана Уитфилд</b> написала из Northpeak: до пятничного ревью нужно подтвердить дату публичного анонса (<b>18 ноября</b>), смету видеозаставки (<b>280 тыс. ₽</b>) и состав выступающих. Garry уже связал письмо с задачей <b>GAR-142</b> и подтянул оба документа из папки запуска.', 'Five minutes ago <b>Dana Whitfield</b> emailed from Northpeak: before Friday’s review she needs confirmation on the announcement date (<b>Nov 18</b>), video intro budget (<b>₽280k</b>), and presenters. Garry already linked her email to <b>GAR-142</b> and pulled both docs from the launch folder.')}</p>
+            <div class="hb-k">${ic('spark', 13)}<span>${danaReplied ? t('01 · Ответ отправлен','01 · Reply sent') : t('01 · Сейчас ждёт ответа','01 · Needs your reply')}</span></div>
+            <h2>${danaReplied ? t('Дана получила подтверждение','Dana has your confirmation') : t('Дана ждёт финальный план запуска Q4','Dana needs the final Q4 launch plan')}</h2>
+            <p>${danaReplied
+              ? t('Вы подтвердили анонс <b>18 ноября</b> и смету видеозаставки <b>280 тыс. ₽</b>. Остался один пункт — состав выступающих: <b>Валентина</b> ждёт ответа от двух спикеров. Отправьте список Дане до пятничного ревью.', 'You confirmed the <b>Nov 18</b> announcement and the <b>₽280k</b> video intro budget. One item is open — the presenter list: <b>Valentina</b> is waiting on two speakers. Send Dana the list before Friday’s review.')
+              : t(`${homeAgo(danaAgo)} <b>Дана Уитфилд</b> написала из Northpeak: до пятничного ревью нужно подтвердить дату публичного анонса (<b>18 ноября</b>), смету видеозаставки (<b>280 тыс. ₽</b>) и состав выступающих. Agent уже связал письмо с задачей <b>GAR-142</b> и подтянул оба документа из папки запуска.`, `${homeAgo(danaAgo)} <b>Dana Whitfield</b> emailed from Northpeak: before Friday’s review she needs confirmation on the announcement date (<b>Nov 18</b>), video intro budget (<b>₽280k</b>), and presenters. Agent already linked her email to <b>GAR-142</b> and pulled both docs from the launch folder.`)}</p>
             <div class="hb-acts">
               <button class="btn" data-a="mopen" data-d="dana">${ic('mail', 13)}${t('Открыть письмо Даны','Open Dana’s email')}</button>
-              <button class="btn" data-a="opentask" data-d="t1">${ic('tasks', 13)}${t('Дровер GAR-142','GAR-142 drawer')}</button>
+              <button class="btn" data-a="opentask" data-d="t1">${ic('tasks', 13)}${t('Задача GAR-142','Task GAR-142')}</button>
             </div>
           </div>
           <div class="hb-info">
             <div class="hb-info-h"><b>${t('Связанная цепочка · Запуск Q4','Connected chain · Q4 Launch')}</b><span>${t('письмо · задача · 2 файла','email · task · 2 files')}</span></div>
-            ${mDana ? `<div class="hrow" data-a="mopen" data-d="dana">${mavatar(mDana, 26)}<div class="ht"><b>${esc(T(mDana.subj))}</b><span>${esc(mfrom(mDana))} — ${esc(T(mDana.prev))}</span></div><span class="hm soon">14:24</span></div>` : ''}
+            ${mDana ? `<div class="hrow" data-a="mopen" data-d="dana">${mavatar(mDana, 26)}<div class="ht"><b>${esc(T(mDana.subj))}</b><span>${esc(mfrom(mDana))} — ${esc(T(mDana.prev))}</span></div><span class="hm">${esc(mailClock(mDana))}</span></div>` : ''}
             ${t1 ? taskRow(t1) : ''}
             <div class="hrow" data-a="fdoc" data-d="d-plan"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('План запуска Q4','Q4 Launch Plan')}</b><span>${t('Запуск Q4 / Презентация и PR · 2 из 3 этапов готовы','Q4 Launch / Launch & PR · 2 of 3 milestones done')}</span></div><span class="hm">${t('Файлы','Files')}</span></div>
             <div class="hrow" data-a="fdoc" data-d="d-budget"><span class="hrow-ic">${ic('xls', 14)}</span><div class="ht"><b>${t('Смета Q4.xlsx','Q4 Estimate.xlsx')}</b><span>${t('Итого 510 000 ₽ · видеозаставка 280 000 ₽','Total ₽510,000 · video intro ₽280,000')}</span></div><span class="hm">${t('Таблица','Sheet')}</span></div>
@@ -1437,7 +1606,7 @@ function renderHome() {
             <h2>${t('О чём договорились на стендапе','What the team agreed on standup')}</h2>
             <p>${standupDone
               ? t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Все три задачи со стендапа уже перенесены в трекер.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. All three call tasks are already in your tracker.')
-              : t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Garry разобрал запись на транскрипт, саммари и <b>3 задачи</b> — их можно подтвердить в один клик.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. Garry extracted a transcript, summary, and <b>3 tasks</b> ready to create in one click.')}</p>
+              : t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Agent разобрал запись на транскрипт, саммари и <b>3 задачи</b> — их можно подтвердить в один клик.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. Agent extracted a transcript, summary, and <b>3 tasks</b> ready to create in one click.')}</p>
             <div class="hb-acts">
               <button class="btn" data-a="callsum" data-d="standup">${ic('spark', 13)}${t('Открыть саммари','Open summary')}</button>
               <button class="btn" data-a="srccall" data-d="14">${ic('phone', 13)}${t('Транскрипт','Transcript')}</button>
@@ -1465,11 +1634,8 @@ function renderHome() {
             </div>
           </div>
           <div class="hb-info">
-            <div class="hb-info-h"><b>${t('События и сигналы','Live signals')}</b><span>4</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-sync"><span class="hrow-dot" style="background:#4c8df6"></span><div class="ht"><b>${t('Разбор синка календаря','Calendar sync review')}</b><span>${t('Рави, Чайтанья, Яков · связано с GAR-139','Ravi, Chaitanya, Yakov · linked to GAR-139')}</span></div><span class="hm soon">${t('Сегодня 15:00','Today 15:00')}</span></div>
-            ${mRavi ? `<div class="hrow" data-a="mopen" data-d="ravi">${mavatar(mRavi, 26)}<div class="ht"><b>${esc(T(mRavi.subj))}</b><span>${esc(mfrom(mRavi))} — ${esc(T(mRavi.prev))}</span></div><span class="hm">14:10</span></div>` : ''}
-            <div class="hrow" data-a="chatopen" data-d="launch">${av('valentina', 26)}<div class="ht"><b>#${t('запуск','launch')} · ${pn('valentina')}</b><span>${t('Лендинг с финальным текстом уйдёт на стейджинг сегодня к 19:00.','Landing page with final copy goes to staging at 19:00 today.')}</span></div><span class="hm">10:26</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-nda"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('NDA и согласование юристов','NDA & legal sign-off')}</b><span>${t('Открыты п. 7.2 и п. 9.1 · без них доступы не выдаём','Clauses 7.2 & 9.1 open · holding sandbox access')}</span></div><span class="hm">${t('На согласовании','In review')}</span></div>
+            <div class="hb-info-h"><b>${t('События и сигналы','Live signals')}</b><span>${sigRows.length}</span></div>
+            ${sigRows.join('')}
           </div>
         </section>
 
@@ -1483,11 +1649,8 @@ function renderHome() {
             </div>
           </div>
           <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Расписание · 4–6 ноября','Schedule · Nov 4–6')}</b><span>${t('4 встречи','4 meetings')}</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-design"><span class="hrow-dot" style="background:#f59e0b"></span><div class="ht"><b>${t('Дизайн-ревью онбординга','Onboarding design review')}</b><span>${t('Валентина, Тимофей, Яков · 4 экрана онбординга','Valentina, Timofey, Yakov · 4 onboarding screens')}</span></div><span class="hm">${t('Ср 11:00','Wed 11:00')}</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-legal"><span class="hrow-dot" style="background:#8b5cf6"></span><div class="ht"><b>${t('Юристы: NDA Northpeak','Legal: Northpeak NDA')}</b><span>${t('Сэм Окафор, Тимофей, Яков · закрыть п. 7.2 и 9.1','Sam Okafor, Timofey, Yakov · close clauses 7.2 & 9.1')}</span></div><span class="hm">${t('Ср 16:00','Wed 16:00')}</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-sandbox"><span class="hrow-dot" style="background:#8b5cf6"></span><div class="ht"><b>${t('Сдача песочницы Northpeak','Northpeak sandbox handoff')}</b><span>${t('Тимофей, Яков · тенант, SSO и доступы','Timofey, Yakov · tenant, SSO & credentials')}</span></div><span class="hm">${t('Чт 14:00','Thu 14:00')}</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-dana"><span class="hrow-dot" style="background:#22c55e"></span><div class="ht"><b>${t('Ревью плана запуска Q4','Q4 launch plan review')}</b><span>${t('Дана, Яков, Тимофей · дата анонса, смета и спикеры','Dana, Yakov, Timofey · announcement date, budget & speakers')}</span></div><span class="hm soon">${t('Пт 11:00','Fri 11:00')}</span></div>
+            <div class="hb-info-h"><b>${t(`Расписание · ${weekRange}`,`Schedule · ${weekRangeEn}`)}</b><span>${weekEvs.length} ${t(hplural(weekEvs.length, 'встреча', 'встречи', 'встреч'), weekEvs.length === 1 ? 'meeting' : 'meetings')}</span></div>
+            ${weekEvs.map(evRow).join('')}
           </div>
         </section>
       </div>`;
@@ -1521,7 +1684,7 @@ function renderChats() {
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
-          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Garry' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${esc(T(thMsg.text))}</p></div>
+          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${esc(T(thMsg.text))}</p></div>
         </div>
         <div class="ct-div">${t('Ответы в треде','Thread replies')}</div>
         ${(thMsg.replies || []).map(r => `
@@ -1559,7 +1722,7 @@ function renderChats() {
             <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''}">
               ${ava}
               <div class="cbod">
-                <div class="ch"><b>${isG ? 'Garry' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span></div>
+                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span></div>
                 <p>${esc(T(m.text))}</p>
                 ${renderObj(m.obj)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
@@ -1572,8 +1735,8 @@ function renderChats() {
         </div>
         <div class="chat-foot">
           <div class="cin">
-            <input id="chatin" data-in="chatmsg" placeholder="${t(`Написать в ${title} (или @Garry)...`, `Message ${title} (or @Garry)...`)}" autocomplete="off">
-            <button class="ib sm" data-a="chatgarry" title="${esc(t('Спросить Garry в чате','Ask Garry in chat'))}">${ic('spark', 14)}</button>
+            <input id="chatin" data-in="chatmsg" placeholder="${t(`Написать в ${title} (или @Agent)...`, `Message ${title} (or @Agent)...`)}" autocomplete="off">
+            <button class="ib sm" data-a="chatgarry" title="${esc(t('Спросить Agent в чате','Ask Agent in chat'))}">${ic('spark', 14)}</button>
             <button class="send" data-a="chatsend" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button>
           </div>
         </div>
@@ -1587,7 +1750,7 @@ function sendChatMsg(v) {
   const ch = S.chats.find(c => c.id === S.chatId); if (!ch) return;
   const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
   ch.msgs.push({ p:'yakov', time:now, text:[v, v] });
-  if (/@garry|garry|гарри|итог|задач|срок/i.test(v)) {
+  if (/@agent|agent|агент|@garry|garry|гарри|итог|задач|срок/i.test(v)) {
     ch.msgs.push({
       p:'garry', time:now,
       text:['Зафиксировал в контексте канала. Если нужно, могу сразу создать задачу в «Запуск Q4» или подтянуть детали из письма Даны.', 'Noted in channel context. I can create a task in Q4 Launch or pull details from Dana\'s email if you\'d like.'],
@@ -1674,8 +1837,8 @@ function spotItems() {
   }
   if (q) {
     items.unshift({
-      grp:'Garry', icn:'spark',
-      title:t(`Спросить Garry: «${S.spotQ.trim()}»`, `Ask Garry: "${S.spotQ.trim()}"`),
+      grp:'Agent', icn:'spark',
+      title:t(`Спросить Agent: «${S.spotQ.trim()}»`, `Ask Agent: "${S.spotQ.trim()}"`),
       sub:t('Ответит с учётом звонков, задач, почты, файлов и чатов','Answers across calls, tasks, mail, files and chats'),
       meta:'↵',
       run:() => { const qv = S.spotQ.trim(); S.spotOpen = false; nav({ garryOpen:true }); ask(qv); }
@@ -1780,6 +1943,7 @@ function render() {
     renderMail();
   if (S.drawer && S.section === 'tasks') renderDrawer();
   else if (S.calEvent && S.section === 'cal' && MOD.renderEventDrawer) MOD.renderEventDrawer(modCtx({ el:$('#drawer') }));
+  document.querySelectorAll('#view .hrow[data-a]').forEach(r => { r.tabIndex = 0; r.setAttribute('role', 'button'); });
   renderGp(); renderSpot(); renderOverlay(); renderProfile();
   if (S.section === 'calls') updatePlayer();
   restoreScroll(sc); lastSec = S.section;
@@ -1798,7 +1962,7 @@ function createCallTasks(silent, callId) {
   const picked = (c.tasks || []).map((tk, i) => [tk, i]).filter(([, i]) => picks[i]);
   if (!picked.length) return;
   picked.forEach(([tk]) => {
-    const x = mk(tk.n, { prio:'high', st:'todo', day:tk.day, proj:c.proj || 'q4', as:[tk.p], tags:[c.proj === 'plat' ? 'design' : 'q4'], upd:['сейчас','now'], by:'yakov', src:{ type:'call', ts:tk.ts }, srcText:T(tk.q), desc:[`Задача выделена Garry из звонка «${T(c.title)}». ${T(tk.q)}`, `Task extracted by Garry from "${T(c.title)}". ${T(tk.q)}`] });
+    const x = mk(tk.n, { prio:'high', st:'todo', day:tk.day, proj:c.proj || 'q4', as:[tk.p], tags:[c.proj === 'plat' ? 'design' : 'q4'], upd:['сейчас','now'], by:'yakov', src:{ type:'call', ts:tk.ts }, srcText:T(tk.q), desc:[`Agent выделил задачу из звонка «${T(c.title)}». ${T(tk.q)}`, `Task extracted by Agent from "${T(c.title)}". ${T(tk.q)}`] });
     S.tasks.push(x); S.fresh.add(x.id);
   });
   if (c.id === 'standup') S.created = true;
@@ -1811,7 +1975,7 @@ function mailAction(kind) {
   if (kind === 'task') {
     const ex = S.tasks.find(x => x.src && x.src.type === 'mail' && x.src.id === m.id);
     if (ex) { toast(t('Задача уже создана — ' + ex.key, 'Task already exists — ' + ex.key), { a:'opentask', d:ex.id, label:t('Открыть задачу','Open task') }); return; }
-    const x = mk([`Ответить: ${T(m.subj)}`, `Follow up: ${T(m.subj)}`], { prio:'high', day:4, proj:'q4', as:['yakov'], tags:m.tags.slice(0, 2), upd:['сейчас','now'], by:'yakov', src:{ type:'mail', id:m.id }, desc:[`Задача создана Garry из письма. ${T(m.prev)}`, `Task created by Garry from an email. ${T(m.prev)}`] });
+    const x = mk([`Ответить: ${T(m.subj)}`, `Follow up: ${T(m.subj)}`], { prio:'high', day:4, proj:'q4', as:['yakov'], tags:m.tags.slice(0, 2), upd:['сейчас','now'], by:'yakov', src:{ type:'mail', id:m.id }, desc:[`Agent создал задачу из письма. ${T(m.prev)}`, `Task created by Agent from an email. ${T(m.prev)}`] });
     S.tasks.push(x); S.fresh.add(x.id); S.badge++; render();
     toast(t('Задача создана: ' + x.key, 'Task created: ' + x.key), { a:'opentask', d:x.id, label:t('Открыть задачу','Open task') });
   } else if (kind === 'confirm') {
@@ -1875,7 +2039,7 @@ document.addEventListener('click', e => {
       if (S.garryOpen) setTimeout(() => { const i = $('#gin'); if (i) i.focus(); }, 340);
       break;
     case 'sidebar': S.sbOpen = !S.sbOpen; render(); break;
-    case 'sbfind': S.sbFind = !S.sbFind; if (!S.sbFind) S.sbQ = ''; render(); if (S.sbFind) { const i = $('#sbq'); if (i) i.focus(); } break;
+    case 'sbfind': if (MOD.focusFilesSearch && MOD.focusFilesSearch()) break; S.sbFind = !S.sbFind; if (!S.sbFind) S.sbQ = ''; render(); if (S.sbFind) { const i = $('#sbq'); if (i) i.focus(); } break;
     case 'sbclear': S.sbQ = ''; renderSb(); { const i = $('#sbq'); if (i) i.focus(); } break;
     case 'mailfind': S.mailFind = !S.mailFind; if (!S.mailFind) S.mailQ = ''; render(); if (S.mailFind) { const i = $('#mailq'); if (i) i.focus(); } break;
     case 'mailclear': S.mailQ = ''; render(); { const i = $('#mailq'); if (i) i.focus(); } break;
@@ -1977,6 +2141,8 @@ document.addEventListener('click', e => {
       break;
     }
     case 'fcheck': S.docChecks[d] = !S.docChecks[d]; render(); break;
+    case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset':
+      if (MOD.filesAction) MOD.filesAction(modCtx({ render, toast, nav, ask }), a, d, el); break;
     /* calendar */
     case 'calday': nav({ section:'cal', calDay:+d }); break;
     case 'callayer': S.calLayers[d] = !S.calLayers[d]; render(); break;
@@ -2004,12 +2170,15 @@ document.addEventListener('click', e => {
     }
     case 'calnew': {
       S.overlay = null;
-      const day = Math.max(2, Math.min(6, S.calDay || 3));
+      const day = Math.max(3, Math.min(6, S.calDay || 3));
       const id = 'ev-u' + (S.userEvents.length + 1);
       S.userEvents.push({
         id, d:day, s:16, e:17, cal:'q4',
         title:['Синк по запуску Q4','Q4 launch sync'],
-        who:['yakov','timofey','valentina'],
+        who:['yakov','timofey','valentina'], org:'yakov', rs:{ yakov:'yes', timofey:'wait', valentina:'wait' }, rem:10,
+        join:{ prov:'app', url:'https://meet.garry.app/new-' + id.slice(3) + '-q4s' },
+        desc:['Короткая сверка статусов перед отправкой плана Дане.','A short status check before sending the plan to Dana.'],
+        plan:[{ t:['Статусы по запуску','Launch status'], m:25 }, { t:['Решения и владельцы','Decisions and owners'], m:15 }, { t:['Что отправить Дане','What to send Dana'], m:20 }],
         agenda:['Короткая сверка статусов перед отправкой финального плана Дане.','Quick status check before sending the final plan to Dana.'],
         links:[{ k:'task', id:'t1', l:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'] }]
       });
@@ -2017,7 +2186,9 @@ document.addEventListener('click', e => {
       toast(t('Встреча добавлена в календарь · 16:00','Meeting added to calendar · 16:00'));
       break;
     }
-    case 'rsvp': if (S.calEvent) { S.rsvp[S.calEvent] = d; render(); toast(d === 'yes' ? t('Ответ: Пойду','RSVP: Going') : d === 'maybe' ? t('Ответ: Возможно','RSVP: Maybe') : t('Ответ: Не смогу','RSVP: Declined')); } break;
+    case 'rsvp': if (S.calEvent) { S.rsvp[S.calEvent] = d; render(); const rb = document.querySelector('.gm-rsvp [data-d="' + d + '"]'); if (rb) rb.focus(); toast(d === 'yes' ? t('Ответ: иду','RSVP: Going') : d === 'maybe' ? t('Ответ: под вопросом','RSVP: Maybe') : t('Ответ: не смогу','RSVP: Declined')); } break;
+    case 'evjoin': { e.stopPropagation(); const ji = MOD.joinInfo && MOD.joinInfo(d, S); if (ji && ji.canJoin && ji.url) window.open(ji.url, '_blank', 'noopener,noreferrer'); else openEvent(d); break; }
+    case 'evcopy': { const [ck, cid] = (d || '').split(':'); const c = MOD.copyField && MOD.copyField(S, cid || S.calEvent, ck); if (c) { copyText(c.text); toast(t(c.ru, c.en)); } break; }
     /* overlays & settings & compose */
     case 'ov': S.overlay = S.overlay === d ? null : d; renderOverlay(); renderRail(); break;
     case 'ovclose': if (el.tagName === 'BUTTON' || e.target === el) { S.overlay = null; renderOverlay(); renderRail(); } break;
@@ -2068,7 +2239,7 @@ document.addEventListener('click', e => {
     case 'chf': S.chatFilter = d; renderSb(); break;
     case 'chatopen': openChat(d); break;
     case 'chatsend': { const i = $('#chatin'); if (i) sendChatMsg(i.value); break; }
-    case 'chatgarry': { const i = $('#chatin'); if (i) { i.value = '@Garry '; i.focus(); } break; }
+    case 'chatgarry': { const i = $('#chatin'); if (i) { i.value = '@Agent '; i.focus(); } break; }
     case 'thopen': S.chatThread = { chatId:S.chatId, idx:+d }; render(); setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0); break;
     case 'thclose': S.chatThread = null; render(); break;
     case 'thsend': { const i = $('#thin'); if (i) sendThreadMsg(i.value); break; }
@@ -2089,6 +2260,7 @@ document.addEventListener('input', e => {
   else if (k === 'cmpbody') S.compose.body = e.target.value;
   else if (k === 'drtitle') { const x = taskById(S.drawer); if (x) { x.n = [e.target.value, e.target.value]; const row = document.querySelector(`.row[data-d="${x.id}"] .nm`); if (row) row.textContent = e.target.value; } }
   else if (k === 'drdesc') { const x = taskById(S.drawer); if (x) x.desc = [e.target.value, e.target.value]; }
+  else if (k === 'fq') { if (MOD.filesSearch) MOD.filesSearch(modCtx(), e.target.value); }
   else if (k === 'sbq') { S.sbQ = e.target.value; filterSb(); }
   else if (k === 'mailq') { S.mailQ = e.target.value; filterMail(); }
   else if (k === 'taskq') { S.taskQ = e.target.value; filterTasks(); }
@@ -2103,6 +2275,9 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && !S.spotOpen && e.target.classList && e.target.classList.contains('hrow')) {
+    e.preventDefault(); e.target.click(); return;
+  }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     openSpot(!S.spotOpen);
@@ -2267,6 +2442,123 @@ window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);
 })();
+/* ---------- home pill popovers (delegated; survive render()) ---------- */
+(function homePopovers() {
+  const win = document.getElementById('win'), view = document.getElementById('view');
+  if (!win || !view) return;
+  const pop = document.createElement('div');
+  pop.className = 'hpop'; pop.id = 'hpop'; pop.setAttribute('role', 'dialog');
+  win.appendChild(pop);
+  let kind = null, anchor = null, timer = 0, ptype = 'mouse';
+  const canHover = () => ptype !== 'touch' && window.matchMedia('(hover: hover)').matches;
+  const clear = () => { if (timer) { clearTimeout(timer); timer = 0; } };
+  const pillOf = n => n && n.closest ? n.closest('[data-pop]') : null;
+  const titles = { urgent:['Срочные задачи', 'Urgent tasks'], unread:['Важные непрочитанные', 'Unread important'], meeting:['Ближайшая встреча', 'Next meeting'] };
+  function place() {
+    if (!anchor) return;
+    const r = anchor.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    const w = Math.min(360, vw - 16);
+    pop.style.width = w + 'px';
+    let left = r.left;
+    if (left + w > vw - 8) left = r.right - w;
+    left = Math.max(8, Math.min(left, vw - w - 8));
+    pop.classList.remove('up');
+    pop.style.maxHeight = Math.max(160, vh - r.bottom - 12) + 'px';
+    pop.style.left = left + 'px'; pop.style.top = r.bottom + 'px'; pop.style.bottom = '';
+    const h = pop.offsetHeight;
+    if (r.bottom + h > vh - 8 && r.top > h + 8) {
+      pop.classList.add('up');
+      pop.style.maxHeight = Math.max(160, r.top - 12) + 'px';
+      pop.style.top = ''; pop.style.bottom = (vh - r.top) + 'px';
+    }
+  }
+  function fill() { pop.innerHTML = `<div class="hpop-card">${homePopHtml(kind)}</div>`; pop.setAttribute('aria-label', T(titles[kind] || ['', ''])); }
+  function open(k, el) {
+    if (!el || !el.isConnected) return;
+    if (anchor && anchor !== el) anchor.setAttribute('aria-expanded', 'false');
+    kind = k; anchor = el;
+    fill(); place();
+    el.setAttribute('aria-expanded', 'true');
+    pop.classList.add('open');
+  }
+  function close(refocus) {
+    clear();
+    if (!kind) return;
+    const had = pop.contains(document.activeElement);
+    if (anchor) anchor.setAttribute('aria-expanded', 'false');
+    pop.classList.remove('open');
+    const a = anchor; kind = null; anchor = null;
+    if (refocus && had && a && a.isConnected) a.focus();
+  }
+  const schedOpen = (k, el, ms) => { clear(); if (kind === k && anchor === el) return; timer = setTimeout(() => { timer = 0; open(k, el); }, ms); };
+  const schedClose = ms => { clear(); if (!kind) return; timer = setTimeout(() => { timer = 0; close(); }, ms); };
+  const focusables = () => Array.from(pop.querySelectorAll('button, a[href]'));
+
+  document.addEventListener('pointerdown', e => {
+    ptype = e.pointerType || 'mouse';
+    if (kind && !pop.contains(e.target) && !pillOf(e.target)) close();
+  }, true);
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') ptype = 'mouse'; }, { passive:true });
+  document.addEventListener('mouseover', e => {
+    if (!canHover()) return;
+    const p = pillOf(e.target);
+    if (p) { schedOpen(p.dataset.pop, p, kind ? 60 : 120); return; }
+    if (kind && pop.contains(e.target)) clear();
+  });
+  document.addEventListener('mouseout', e => {
+    if (!canHover() || !kind) { if (!kind) clear(); return; }
+    const from = pillOf(e.target) || (pop.contains(e.target) ? pop : null);
+    if (!from) return;
+    const to = e.relatedTarget;
+    if (to && (pop.contains(to) || pillOf(to))) return;
+    schedClose(160);
+  });
+  document.addEventListener('focusin', e => {
+    const p = pillOf(e.target);
+    if (p) { if (p.matches(':focus-visible')) schedOpen(p.dataset.pop, p, 120); return; }
+    if (kind && pop.contains(e.target)) clear();
+  });
+  document.addEventListener('focusout', e => {
+    if (!kind) return;
+    const to = e.relatedTarget;
+    if (to && (pop.contains(to) || pillOf(to))) return;
+    if (pop.contains(e.target) || pillOf(e.target)) schedClose(160);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && kind) { e.stopPropagation(); close(true); return; }
+    const p = pillOf(e.target);
+    if (p && e.key === 'ArrowDown') { e.preventDefault(); clear(); open(p.dataset.pop, p); const f = focusables()[0]; if (f) f.focus(); return; }
+    if (p && e.key === 'Tab' && !e.shiftKey && kind && anchor === p) { const f = focusables()[0]; if (f) { e.preventDefault(); f.focus(); } return; }
+    if (kind && pop.contains(e.target) && e.key === 'Tab') {
+      const fs = focusables(), i = fs.indexOf(e.target);
+      if (e.shiftKey && i === 0) { e.preventDefault(); const a = anchor; a.focus(); }
+      else if (!e.shiftKey && i === fs.length - 1) { e.preventDefault(); const a = anchor, nx = a && a.nextElementSibling; close(); (nx || a).focus(); }
+    }
+  }, true);
+  /* touch / no-hover devices: tap on a pill toggles the popover instead of navigating */
+  document.addEventListener('click', e => {
+    const p = pillOf(e.target);
+    if (!p) return;
+    if (e.pointerType === 'touch' || !canHover()) {
+      e.preventDefault(); e.stopPropagation();
+      if (kind === p.dataset.pop && anchor === p) close(); else { clear(); open(p.dataset.pop, p); }
+    }
+  }, true);
+  document.addEventListener('click', e => {
+    if (!kind) return;
+    if (pillOf(e.target) || (pop.contains(e.target) && e.target.closest('[data-a], a[href]'))) close();
+  });
+  document.addEventListener('scroll', e => { if (kind && e.target !== win && !pop.contains(e.target)) close(); }, true);
+  window.addEventListener('resize', () => { if (kind) close(); });
+  /* render() replaces #view innerHTML: re-bind the popover to the fresh pill or drop it */
+  new MutationObserver(() => {
+    if (!kind) return;
+    const el = view.querySelector('[data-pop="' + kind + '"]');
+    if (!el) { close(); return; }
+    anchor = el; el.setAttribute('aria-expanded', 'true'); fill(); place();
+  }).observe(view, { childList:true });
+})();
+
 S._m = isMobileish();
 
 /* ---------- boot ---------- */

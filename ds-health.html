@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ds-health — Андрей Антошкин</title>
-  <meta name="description" content="Инструмент открывает страницу по ссылке в браузере и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
+  <meta name="description" content="Открывает страницу по ссылке и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
   <meta property="og:title" content="ds-health — Андрей Антошкин">
-  <meta property="og:description" content="Инструмент открывает страницу по ссылке в браузере и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
+  <meta property="og:description" content="Открывает страницу по ссылке и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/ds-health">
   <meta property="og:image" content="https://antoshkin.tech/og/ds-health.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ds-health — Андрей Антошкин">
-  <meta name="twitter:description" content="Инструмент открывает страницу по ссылке в браузере и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
+  <meta name="twitter:description" content="Открывает страницу по ссылке и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.">
   <meta name="twitter:image" content="https://antoshkin.tech/og/ds-health.jpg">
   <link rel="canonical" href="https://antoshkin.tech/ds-health">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
@@ -29,10 +29,10 @@
     <h1>ds-health</h1>
     <div class="tags"><span class="tag">Веб-утилита</span><span class="tag">open source</span></div>
   </header>
-  <div class="art-intro"><p>Инструмент открывает страницу по ссылке в браузере и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-health" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
+  <div class="art-intro"><p>Открывает страницу по ссылке и считает, сколько на ней разных цветов, размеров шрифта, отступов и скруглений.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-health" target="_blank" rel="noopener">Репозиторий на&nbsp;GitHub</a></div></div>
   <div class="prose"><div class="pcover "><div class="bg" style="background-image:url(/img/gen/ds-health.jpg)"></div><span class="plogo">ds-health</span></div><section id="measures"><h2>Что считает</h2>
-<ul class="feature-list"><li><strong>Цвета</strong><span>Сколько уникальных цветов текста и фона встретилось на странице и видны ли CSS-переменные в стилях документа.</span></li><li><strong>Типографика</strong><span>Семейства, кегли и начертания видимого текста — насколько компактна типографическая шкала страницы.</span></li><li><strong>Отступы</strong><span>Сколько разных значений <code>padding</code> и <code>gap</code> реально отрендерил браузер.</span></li><li><strong>Радиус</strong><span>Сколько ненулевых значений <code>border-radius</code> используется у контейнеров и контролов.</span></li></ul>
-<p>Граница метода: инструмент оценивает сходимость вычисленных стилей (<code>getComputedStyle</code>) на открытой странице. Меньшее число уникальных значений и наличие CSS-переменных — полезная эвристика для первичного аудита вёрстки, но не прямое доказательство качества архитектуры дизайн-системы в исходниках.</p></section>
+<ul class="feature-list"><li><strong>Цвета</strong><span>Сколько разных цветов текста и фона на странице и есть ли в стилях CSS-переменные.</span></li><li><strong>Типографика</strong><span>Семейства, кегли и начертания видимого текста. Показывает, насколько компактна шкала.</span></li><li><strong>Отступы</strong><span>Сколько разных значений <code>padding</code> и <code>gap</code> отрисовал браузер.</span></li><li><strong>Радиус</strong><span>Сколько ненулевых значений <code>border-radius</code> у контейнеров и контролов.</span></li></ul>
+<p>Ограничение метода: инструмент сравнивает вычисленные стили (<code>getComputedStyle</code>) на открытой странице и не читает исходники. Мало уникальных значений и наличие CSS-переменных говорят о порядке в вёрстке. Для первичного аудита этого хватает, но качество архитектуры дизайн-системы по ним не проверить.</p></section>
 <section id="run"><h2>Запуск</h2>
 <pre><code>git clone https://github.com/AndrewAntoshkin/ds-health.git
 cd ds-health
@@ -43,7 +43,7 @@ npm start</code></pre>
 <p>Если Playwright не находит браузер:</p>
 <pre><code>npx playwright install chromium</code></pre></section>
 <section id="how"><h2>Как устроено</h2>
-<p>Инструмент открывает страницу в Chromium через Playwright. Берёт видимые элементы и читает стили, которые браузер уже применил. Потом отдаёт баллы, сигналы и рекомендации.</p>
+<p>Инструмент открывает страницу в Chromium через Playwright, берёт видимые элементы и читает применённые браузером стили. Затем выдаёт баллы, сигналы и рекомендации.</p>
 <pre><code>URL → Playwright (Chromium) → getComputedStyle() on sampled elements
 → Count unique colors, fonts, spacing, radii
 → Score each category (0–100)
@@ -56,12 +56,12 @@ npm start</code></pre>
 <h3>Запрос</h3>
 <table><thead><tr><th>Поле</th><th>Тип</th><th>Описание</th></tr></thead><tbody><tr><td>url</td><td>строка</td><td>Публичный HTTP/HTTPS-адрес страницы</td></tr></tbody></table>
 <h3>Ответ</h3>
-<table><thead><tr><th>Поле</th><th>Тип</th><th>Описание</th></tr></thead><tbody><tr><td>health.overall</td><td>число</td><td>Средний балл от 0 до 100</td></tr><tr><td>health.color</td><td>число</td><td>Насколько цвета близки к одной шкале</td></tr><tr><td>health.typography</td><td>число</td><td>Насколько типографика близка к одной шкале</td></tr><tr><td>health.spacing</td><td>число</td><td>Насколько отступы близки к одной шкале</td></tr><tr><td>health.radius</td><td>число</td><td>Насколько радиусы близки к одной шкале</td></tr><tr><td>health.label</td><td>строка</td><td>«Близко к шкале», «Небольшой разброс» и другие</td></tr><tr><td>executiveSummary</td><td>строка</td><td>Короткий вывод обычным языком</td></tr><tr><td>priorities</td><td>массив</td><td>Что чинить первым</td></tr><tr><td>recommendations</td><td>массив</td><td>Конкретные следующие шаги</td></tr><tr><td>signals</td><td>массив</td><td>Отдельные наблюдения</td></tr><tr><td>topValues</td><td>объект</td><td>Самые частые значения по категориям</td></tr></tbody></table>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Описание</th></tr></thead><tbody><tr><td>health.overall</td><td>число</td><td>Средний балл от 0 до 100</td></tr><tr><td>health.color</td><td>число</td><td>Близость цветов к одной шкале</td></tr><tr><td>health.typography</td><td>число</td><td>Близость типографики к одной шкале</td></tr><tr><td>health.spacing</td><td>число</td><td>Близость отступов к одной шкале</td></tr><tr><td>health.radius</td><td>число</td><td>Близость радиусов к одной шкале</td></tr><tr><td>health.label</td><td>строка</td><td>«Близко к шкале», «Небольшой разброс» и другие</td></tr><tr><td>executiveSummary</td><td>строка</td><td>Короткий вывод простым языком</td></tr><tr><td>priorities</td><td>массив</td><td>Что чинить первым</td></tr><tr><td>recommendations</td><td>массив</td><td>Следующие шаги</td></tr><tr><td>signals</td><td>массив</td><td>Отдельные наблюдения</td></tr><tr><td>topValues</td><td>объект</td><td>Самые частые значения по категориям</td></tr></tbody></table>
 <h3>GET /health</h3>
-<p>Возвращает <code>{ "ok": true }</code> — удобно для проверки, что сервис жив.</p></section>
+<p>Возвращает <code>{ "ok": true }</code>. Так можно проверить, что сервис жив.</p></section>
 <section id="healthy"><h2>Пример страницы, близкой к одной шкале</h2>
-<p>Результат разбора <code>barvian.me</code> — минималистичный сайт:</p>
-<table><thead><tr><th>Значение</th><th>Что значит</th></tr></thead><tbody><tr><td>100</td><td>Цвет</td></tr><tr><td>100</td><td>Типографика</td></tr><tr><td>100</td><td>Отступы</td></tr><tr><td>100</td><td>Скругление</td></tr></tbody></table>
+<p>Разбор <code>barvian.me</code>, минималистичного сайта:</p>
+<table><thead><tr><th>Балл</th><th>Категория</th></tr></thead><tbody><tr><td>100</td><td>Цвет</td></tr><tr><td>100</td><td>Типографика</td></tr><tr><td>100</td><td>Отступы</td></tr><tr><td>100</td><td>Скругление</td></tr></tbody></table>
 <pre><code>{
 "elementsSampled": 69,
 "textNodesSampled": 41,
@@ -80,8 +80,8 @@ Executive summary:
 detected, and no major consistency issues stood
 out in the sampled page."</code></pre></section>
 <section id="fragmented"><h2>Пример раздробленного сайта</h2>
-<p>Страница с кучей разных значений — обычная история легаси и быстрых прототипов:</p>
-<table><thead><tr><th>Значение</th><th>Что значит</th></tr></thead><tbody><tr><td>65</td><td>Цвет</td></tr><tr><td>45</td><td>Типографика</td></tr><tr><td>70</td><td>Отступы</td></tr><tr><td>90</td><td>Скругление</td></tr></tbody></table>
+<p>Так выглядят легаси и быстрые прототипы: на странице много разных значений.</p>
+<table><thead><tr><th>Балл</th><th>Категория</th></tr></thead><tbody><tr><td>65</td><td>Цвет</td></tr><tr><td>45</td><td>Типографика</td></tr><tr><td>70</td><td>Отступы</td></tr><tr><td>90</td><td>Скругление</td></tr></tbody></table>
 <pre><code>Priority issues:
 ⚠ 14 text colors detected — consider consolidating
 ⚠ 4 font families in use — reduce to 1–2
@@ -94,10 +94,10 @@ Recommendations:
 → Define a spacing scale (4, 8, 12, 16, 24, 32)
 → Introduce CSS custom properties for tokens</code></pre></section>
 <section id="report"><h2>Как читать отчёт</h2>
-<p>Удобный порядок чтения: <strong>сначала балл</strong>, потом короткий вывод, потом приоритеты, потом сырые значения.</p>
-<table><thead><tr><th>Раздел</th><th>Что показывает</th></tr></thead><tbody><tr><td>Общий балл</td><td>Среднее четырёх оценок. Быстро видно, прошло или нет.</td></tr><tr><td>Короткий вывод</td><td>Вывод для тех, кто не читает сырые цифры</td></tr><tr><td>Приоритеты</td><td>Что чинить первым — с наибольшим эффектом</td></tr><tr><td>Рекомендации</td><td>Практичные шаги, которые можно поставить в спринт</td></tr><tr><td>Сигналы</td><td>Отдельные наблюдения. По ним видно, откуда балл.</td></tr><tr><td>Частые значения</td><td>Самые частые цвета, размеры и отступы. Их в первую очередь стоит собрать в токены.</td></tr><tr><td>Группы похожих значений</td><td>Почти одинаковые значения собраны в группы.</td></tr></tbody></table></section>
+<p>Читай в таком порядке: <strong>сначала балл</strong>, затем короткий вывод, приоритеты и сырые значения.</p>
+<table><thead><tr><th>Раздел</th><th>Что показывает</th></tr></thead><tbody><tr><td>Общий балл</td><td>Среднее четырёх оценок. Быстро видно, прошло или нет.</td></tr><tr><td>Короткий вывод</td><td>Для тех, кто не читает сырые цифры</td></tr><tr><td>Приоритеты</td><td>Что чинить первым. Эти правки дают больше всего.</td></tr><tr><td>Рекомендации</td><td>Шаги, которые можно поставить в спринт</td></tr><tr><td>Сигналы</td><td>Отдельные наблюдения. По ним видно, откуда балл.</td></tr><tr><td>Частые значения</td><td>Самые частые цвета, размеры и отступы. С них начинай токены.</td></tr><tr><td>Группы похожих значений</td><td>Почти одинаковые значения в одной группе.</td></tr></tbody></table></section>
 <section id="scores"><h2>Шкала</h2>
-<table><thead><tr><th>Диапазон</th><th>Метка</th><th>Что значит</th></tr></thead><tbody><tr><td>90–100</td><td>Близко к шкале</td><td>Мало цветов, немного вариантов шрифта, небольшой набор отступов</td></tr><tr><td>70–89</td><td>Небольшой разброс</td><td>Есть разброс или несколько разовых значений</td></tr><tr><td>50–69</td><td>Нужно внимание</td><td>Визуальная система расползается — стоит посмотреть ближе</td></tr><tr><td>0–49</td><td>Раздробленный</td><td>Слишком много разных значений — слоя токенов, скорее всего, нет</td></tr></tbody></table></section>
+<table><thead><tr><th>Диапазон</th><th>Метка</th><th>Что значит</th></tr></thead><tbody><tr><td>90–100</td><td>Близко к шкале</td><td>Мало цветов, немного вариантов шрифта, небольшой набор отступов</td></tr><tr><td>70–89</td><td>Небольшой разброс</td><td>Есть разброс или разовые значения</td></tr><tr><td>50–69</td><td>Нужно внимание</td><td>Визуальная система расползается. Посмотри ближе.</td></tr><tr><td>0–49</td><td>Раздробленный</td><td>Слишком много разных значений. Слоя токенов, скорее всего, нет.</td></tr></tbody></table></section>
 <p><a href="https://github.com/AndrewAntoshkin/ds-health" target="_blank" rel="noopener noreferrer">Код на GitHub</a></p>
 </div>
 </article></div></main>
