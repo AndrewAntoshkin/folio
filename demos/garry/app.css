@@ -1145,3 +1145,77 @@ img{display:block}
   .unv .chat-head .ch-meta,.thd-n{display:none}
 }
 @media (prefers-reduced-motion:reduce){.cmsg.hl{animation:none;background:var(--s5)}}
+
+/* ---------- bookmarks: one quiet star everywhere ---------- */
+.bmk svg{transition:fill .12s}
+.bmk.on{color:var(--t1)}
+.bmk.on svg{fill:currentColor}
+.ib.bmk.on{background:transparent}
+.ib.bmk.on:hover{background:var(--s4)}
+.bmk.in{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none;padding:0;color:var(--t3);opacity:0;transition:opacity .12s,color .12s,background .12s}
+.bmk.in:hover{color:var(--t1);background:var(--s5)}
+.row:hover .bmk.in,.tcard:hover .bmk.in,.bmk.in:focus-visible,.bmk.in.on{opacity:1}
+.tcard .bmk.in{margin-left:auto}
+.bmk:focus-visible,.bm-t:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media (hover:none){.bmk.in{opacity:1}}
+.cmsg{position:relative}
+.c-tb{position:absolute;top:6px;right:10px;display:none;align-items:center;gap:2px;padding:2px;border-radius:10px;background:var(--s6)}
+.cmsg:hover .c-tb,.cmsg:focus-within .c-tb{display:flex}
+.c-tb .bm-t{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 7px;border-radius:8px;font-size:11.5px;font-weight:500;color:var(--t2);transition:background .12s,color .12s}
+.c-tb .bm-t:hover{background:var(--s5);color:var(--t1)}
+.c-tb .bm-t.on{color:var(--t1)}
+.bm-flag{display:inline-flex;align-items:center;color:var(--t2)}
+.bm-flag svg{fill:currentColor}
+.thr-acts .bmk{color:var(--t3)}
+.thr-acts .bmk.on{color:var(--t1)}
+.thd-head .bmk{flex:none}
+.spot-bm{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none;color:var(--t3);opacity:0;transition:opacity .1s,color .1s,background .1s;cursor:pointer}
+.spot-item:hover .spot-bm,.spot-item.sel .spot-bm,.spot-bm.on{opacity:1}
+.spot-bm:hover{color:var(--t1);background:var(--s6)}
+.spot-bm.on{color:var(--t1)}
+
+/* Home → Закладки */
+.bm-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.bm-acts{display:flex;gap:8px}
+.bm-acts .btn.pri,.bm-empty .btn.pri{height:32px;padding:0 14px}
+.bm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:-6px 0 18px}
+.bm-tools .bm-find{flex:1 1 220px;max-width:340px}
+.bm-tools .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.bm-tools .seg::-webkit-scrollbar{display:none}
+.bm-tools .seg button{white-space:nowrap}
+.bm-chips{flex:0 1 auto}
+.bm-sort{margin-left:auto}
+.bm-list{display:flex;flex-direction:column;gap:6px}
+.bm-sec .thv-day{padding:14px 4px 8px;align-items:center}
+.bm-sec .thv-day svg{color:var(--t3)}
+.bm-sec:first-child .thv-day{padding-top:0}
+.bm-card{background:var(--s3);border-radius:var(--r3);padding:6px 16px}
+.bm-row .hrow-ic{background:var(--s4)}
+.bm-row .ib{flex:none;margin-right:-4px}
+.bm-row:hover .ib.bmk:hover{background:var(--s5)}
+.bm-empty{padding-top:56px}
+.bm-empty .btn{margin-top:14px}
+@media (max-width:640px){
+  .bm-tools .bm-find{flex-basis:100%;max-width:none}
+  .bm-sort{margin-left:0}
+  .bm-row .hm{display:none}
+}
+
+/* picker */
+.bmp{width:min(560px,94vw);display:flex;flex-direction:column;max-height:min(640px,88vh)}
+.bmp-in{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;color:var(--t3);flex:none}
+.bmp-in input{flex:1;min-width:0;font-size:14px;color:var(--t1);background:none;border:0;outline:0}
+.bmp-in input::placeholder{color:var(--t3)}
+.bmp-tabs{flex-wrap:wrap;border-bottom:0;padding-top:2px}
+.bmp-list{flex:1;min-height:120px;max-height:none}
+.bmp-row{position:relative}
+.bmp-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;background:var(--s5)}
+.bmp-st{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:11.5px;color:var(--t3)}
+.bmp-row.on .bmp-st{color:var(--t1)}
+.bmp-row.on .bmp-st svg{fill:currentColor}
+.bmp-row:not(.on) .bmp-st .bm-l{opacity:0;transition:opacity .1s}
+.bmp-row:not(.on):hover .bmp-st .bm-l,.bmp-row:not(.on):focus-visible .bmp-st .bm-l{opacity:1}
+.bmp .spot-foot .btn{height:28px}
+@media (max-width:640px){.bmp-st .bm-l{display:none}}
+.cmsg .ch .bm-flag{display:none}
+.cmsg:has(.c-tb .bmk.on) .ch .bm-flag{display:inline-flex}

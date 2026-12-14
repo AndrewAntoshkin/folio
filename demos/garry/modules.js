@@ -1550,7 +1550,7 @@ function renderEventDrawer(ctx) {
   const body = past ? [summary, acts, recRow, att, agenda, mats] : [joinData, agenda, att, prep, mats];
   const html = `
     <div class="dr-h"><div class="crumb">${ic('cal', 14)}<span>${t('Календарь', 'Calendar')}</span>${ic('chr', 11)}<span>${t(day[1], day[2])} ${e.d} ${t('нояб.', 'Nov')}</span></div><span style="flex:1"></span>
-      <button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
+      ${ctx.bmBtn ? ctx.bmBtn('ev', e.id) : ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
     <div class="dr-body ev-dr" data-sc="drawer">
       <h2 class="dr-title">${esc(T(e.title))}</h2>
       ${meta}
