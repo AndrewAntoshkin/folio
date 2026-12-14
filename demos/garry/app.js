@@ -396,6 +396,8 @@ function agentBtn() {
   return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" aria-label="Agent"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
 }
 const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn }, extra || {});
+/* editor.js (Files menu + page editor) pulls the live helpers through this factory */
+if (MOD.ED_init) MOD.ED_init(() => modCtx({ render, renderOverlay, toast, nav, ask, renderSb, renderTb, renderGp }));
 
 /* history */
 const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter]);
@@ -436,7 +438,7 @@ function toast(msg, action) {
   el.innerHTML = `<span class="ck">${ic('check', 11, 'stroke-width="2.4"')}</span><span>${esc(msg)}</span>${action ? `<button data-a="${action.a}" ${action.d ? `data-d="${esc(action.d)}"` : ''}>${esc(action.label)}</button>` : ''}`;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), (action && action.ms) || 4200);
 }
 
 /* ---------- render: titlebar / rail ---------- */
