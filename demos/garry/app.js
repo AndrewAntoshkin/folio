@@ -2069,7 +2069,7 @@ function thDetailHtml(th) {
   const n = reps.length;
   const lbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
   const msg = (x, s, root) => `<div class="cmsg"><span class="cav">${avx(x.p, s)}</span><div class="cbod"><div class="ch"><b>${esc(who(x))}</b><span>${esc(whenLbl(atOf(x, root)))}</span></div><p>${esc(T(x.text))}</p>${x === m ? chatObj(m.obj) : ''}</div></div>`;
-  return `<aside class="thv-det" id="thdet">
+  return `<aside class="thv-det" id="thdet">${thResHtml()}
     <div class="thd-head">
       <button class="ib sm thd-back" data-a="thvclose" aria-label="${esc(t('Назад к тредам','Back to threads'))}">${ic('chl', 14)}</button>
       <b>${chIcon(c, 14)}<span>${esc(c.type === 'ch' ? T(c.name) : pn(c.p))}</span></b><span class="thd-n">${lbl}</span><span class="sp"></span>
@@ -2216,7 +2216,7 @@ function renderChats() {
   S.chatHl = null;
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
   const threadHtml = thMsg ? `
-    <div class="chat-thread">
+    <div class="chat-thread">${thResHtml()}
       <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" aria-label="close">${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
@@ -2239,7 +2239,7 @@ function renderChats() {
       </div>
     </div>` : '';
   return `
-  <div class="chat-wrap">
+  <div class="chat-wrap ${thMsg ? 'th-open' : ''}">
     <div class="chat-head">
       <b>${ch.type === 'ch' ? ic('hash', 15) : av(ch.p, 22)}<span>${esc(ch.type === 'ch' ? T(ch.name) : pn(ch.p))}</span></b>
       <span class="ch-meta">${esc(sub)}</span>
@@ -2249,7 +2249,7 @@ function renderChats() {
     </div>
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
       <div class="chat-main">
-        <div class="chat-msgs" data-sc="chat" id="chatmsgs">
+        <div class="chat-msgs" data-sc="chat" id="chatmsgs"><div class="chat-in">
           ${ch.msgs.length ? '' : `<div class="chat-day">${dayHead(0)}</div>`}
           ${ch.msgs.map((m, idx) => {
             const isG = m.p === 'garry';
@@ -2272,7 +2272,7 @@ function renderChats() {
               <div class="c-tb">${bmBtn('msg', ch.id + ':' + idx, 'bm-t', 13, true)}</div>
             </div>`;
           }).join('')}
-        </div>
+        </div></div>
         <div class="chat-foot">
           <div class="cin">
             <input id="chatin" data-in="chatmsg" placeholder="${t(`Написать в ${title} (или @Agent)...`, `Message ${title} (or @Agent)...`)}" autocomplete="off">
@@ -2491,6 +2491,7 @@ function render() {
   renderGp(); renderSpot(); renderOverlay(); renderProfile();
   if (S.section === 'calls') updatePlayer();
   restoreScroll(sc); lastSec = S.section;
+  syncThRes();
   if (S.section === 'mail') filterMail();
   if (S.section === 'tasks') filterTasks();
   if (S.garryOpen) scrollGp();
@@ -3021,6 +3022,89 @@ window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._
   });
   h.addEventListener('pointerup', end);
   h.addEventListener('pointercancel', end);
+})();
+/* thread panel (channel) and detail pane (All threads): one shared user-resizable width, S.threadW + localStorage garry.threadW */
+const TH_KEY = 'garry.threadW', TH_MIN = 320, TH_DEF = 400, TH_COL = 360;
+const thBounds = area => [TH_MIN, Math.max(TH_MIN, Math.min(Math.round(area * 0.6), Math.round(area - TH_COL)))];
+const thArea = () => { const w = document.querySelector('#view .chat-wrap'); return w ? w.getBoundingClientRect().width : 0; };
+const thClamp = (v, area) => { const [mn, mx] = thBounds(area); return Math.round(Math.max(mn, Math.min(mx, v))); };
+const thPanelW = () => { const p = document.querySelector('#view .chat-thread, #view .thv-det'); return p ? Math.round(p.getBoundingClientRect().width) : Math.round(S.threadW); };
+function thResHtml() {
+  const lbl = t('Изменить ширину треда', 'Resize thread');
+  return `<div class="th-res" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${esc(lbl)}" aria-valuemin="${TH_MIN}" aria-valuemax="${thBounds(thArea() || 1200)[1]}" aria-valuenow="${Math.round(S.threadW)}"></div>`;
+}
+function syncThRes() {
+  const hs = document.querySelectorAll('#view .th-res'); if (!hs.length) return;
+  const [mn, mx] = thBounds(thArea()), now = thPanelW();
+  hs.forEach(h => { h.setAttribute('aria-valuemin', mn); h.setAttribute('aria-valuemax', mx); h.setAttribute('aria-valuenow', now); });
+}
+function setThreadW(px, save) {
+  S.threadW = thClamp(px, thArea());
+  document.getElementById('win').style.setProperty('--thw', S.threadW + 'px');
+  syncThRes();
+  if (save) { try { localStorage.setItem(TH_KEY, String(S.threadW)); } catch (e) {} }
+}
+(function bindThreadResize() {
+  const win = document.getElementById('win');
+  let saved = NaN; try { saved = parseInt(localStorage.getItem(TH_KEY), 10); } catch (e) {}
+  S.threadW = Number.isFinite(saved) && saved >= TH_MIN && saved <= 4000 ? saved : TH_DEF;
+  win.style.setProperty('--thw', S.threadW + 'px');
+  /* scrollbar width, so header / filter row / composer keep the same inset as the scrollers that reserve a gutter */
+  const pr = document.createElement('div');
+  pr.style.cssText = 'position:absolute;visibility:hidden;width:60px;height:60px;overflow:scroll;pointer-events:none';
+  document.body.appendChild(pr);
+  document.documentElement.style.setProperty('--sbg', (pr.offsetWidth - pr.clientWidth) + 'px');
+  pr.remove();
+  let drag = null;
+  const end = e => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const h = drag.h; drag = null;
+    h.classList.remove('drag');
+    win.classList.remove('th-drag');
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    try { localStorage.setItem(TH_KEY, String(S.threadW)); } catch (err) {}
+  };
+  document.addEventListener('pointerdown', e => {
+    const h = e.target.closest && e.target.closest('.th-res');
+    if (!h || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+    drag = { h, id:e.pointerId, x:e.clientX, w:thPanelW() };
+    h.classList.add('drag');
+    win.classList.add('th-drag');
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  }, true);
+  document.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    setThreadW(drag.w - (e.clientX - drag.x), false);
+  });
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  window.addEventListener('keydown', e => {
+    const h = e.target.closest && e.target.closest('.th-res'); if (!h) return;
+    const [mn, mx] = thBounds(thArea()), step = e.shiftKey ? 48 : 16, cur = thPanelW();
+    let w;
+    if (e.key === 'ArrowLeft') w = cur + step;
+    else if (e.key === 'ArrowRight') w = cur - step;
+    else if (e.key === 'Home') w = mn;
+    else if (e.key === 'End') w = mx;
+    else return;
+    e.preventDefault(); e.stopPropagation();
+    setThreadW(w, true);
+  }, true);
+  document.addEventListener('dblclick', e => {
+    if (!e.target.closest || !e.target.closest('.th-res')) return;
+    S.threadW = TH_DEF;
+    win.style.setProperty('--thw', TH_DEF + 'px');
+    try { localStorage.removeItem(TH_KEY); } catch (err) {}
+    syncThRes();
+  });
+  window.addEventListener('resize', syncThRes);
+  /* the agent panel and the sidebar change the chat area width without a window resize */
+  if (window.ResizeObserver) new ResizeObserver(syncThRes).observe(document.getElementById('view'));
 })();
 (function bindTabDrag() {
   const tb = document.getElementById('tb');

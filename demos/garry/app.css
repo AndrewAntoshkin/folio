@@ -662,7 +662,8 @@ img{display:block}
 .chat-head b{font-size:14px;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:7px}
 .chat-head .ch-meta{font-size:12px;color:var(--t3)}
 .chat-head .sp{flex:1}
-.chat-msgs{flex:1;min-height:0;overflow:auto;padding:12px 24px 20px;display:flex;flex-direction:column;gap:2px}
+.chat-msgs{flex:1;min-height:0;overflow:auto;padding:12px 0 20px}
+.chat-in{display:flex;flex-direction:column;gap:2px}
 .chat-day{display:flex;align-items:center;gap:12px;margin:10px 0 14px;font-size:11px;color:var(--t3)}
 .chat-day::before,.chat-day::after{content:"";flex:1;height:1px;background:var(--s4)}
 .cmsg{display:flex;align-items:flex-start;gap:11px;padding:8px 10px;margin:0 -10px;border-radius:var(--r2);transition:background .12s}
@@ -681,7 +682,7 @@ img{display:block}
 .cmsg .c-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .cmsg .c-acts .btn{height:27px;background:var(--s5);font-size:11.5px}
 .cmsg .c-acts .btn:hover{background:var(--s6)}
-.chat-foot{flex:none;padding:0 24px 56px}
+.chat-foot{flex:none;padding-bottom:56px}
 .chat-foot .cin{max-width:100%}
 .chat-typing{font-size:11.5px;color:var(--t3);padding:4px 0 6px}
 .dm-dot{position:relative;display:inline-flex;flex:none}
@@ -848,15 +849,15 @@ img{display:block}
 .ev-part.no i{background:var(--red)}
 
 /* ---------- Nested chat thread split pane ---------- */
-.chat-body{flex:1;min-height:0;display:flex;overflow:hidden;position:relative}
+.chat-body{flex:1;min-height:0;display:flex;overflow:hidden}
 .chat-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.chat-thread{width:340px;flex:none;background:var(--s2);border-left:1px solid rgba(255,255,255,.05);display:none;flex-direction:column}
+.chat-thread{background:var(--s2);border-left:1px solid rgba(255,255,255,.05);display:none;flex-direction:column}
 .chat-body.th-open .chat-thread{display:flex;animation:fadein .18s}
-.cth-head,.ct-head{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;border-bottom:1px solid rgba(255,255,255,.05)}
+.cth-head,.ct-head{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;border-bottom:1px solid rgba(255,255,255,.05)}
 .cth-head b,.ct-head b{font-size:13px;font-weight:600;color:var(--t1)}
 .cth-msgs,.ct-msgs{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px}
 .ct-div{font-size:11px;font-weight:500;color:var(--t3);margin:8px 0 4px;padding:6px 0 4px;border-top:1px solid rgba(255,255,255,.05)}
-.cth-foot,.ct-foot{flex:none;padding:0 14px 56px}
+.cth-foot,.ct-foot{flex:none;padding:0 16px 56px}
 .c-th-row{margin-top:6px}
 .c-th-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--r1);background:transparent;color:var(--t3);font-size:11.5px;font-weight:500;transition:background .12s,color .12s}
 .c-th-btn.has{background:var(--s3);color:var(--blue)}
@@ -924,7 +925,6 @@ img{display:block}
   .cal-now{left:42px}
   .cal-wrap{overflow-x:auto}
   .ev{padding:4px 6px}
-  .chat-thread{position:absolute;top:0;right:0;bottom:0;width:min(340px,100%);z-index:15;box-shadow:-16px 0 40px rgba(0,0,0,.55)}
   .qmenu,.dlpop{max-width:calc(100vw - 72px)}
 }
 @media (min-width:1021px){
@@ -1021,13 +1021,10 @@ img{display:block}
 
 
 /* ===== chat overview: all threads and unread (surface tones only, colour for unread state) ===== */
-.thv,.unv{container:thv / inline-size}
 .stage.sec-chat{overflow:clip}
 .thv-body{flex:1;min-height:0;display:flex}
 .thv-feed{flex:1;min-width:0;display:flex;flex-direction:column}
-.thv.has-det .thv-feed{flex:0 0 clamp(400px,46%,540px)}
-.thv-tools{width:100%;max-width:900px;margin:0 auto;padding:4px 24px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.thv.has-det .thv-tools{max-width:none;padding:4px 14px 12px}
+.thv-tools{padding-block:4px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .thv-tools .seg{flex:none;max-width:100%;overflow-x:auto}
 .thv-tools .seg button{white-space:nowrap}
 .seg button em{font-style:normal;margin-left:6px;font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums}
@@ -1038,8 +1035,7 @@ img{display:block}
 .thv-find .ib{width:20px;height:20px}
 .thv-find [hidden]{display:none}
 .thv-scroll{flex:1;min-height:0;overflow:auto;padding-bottom:40px}
-.thv-list{width:100%;max-width:900px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:6px}
-.thv.has-det .thv-list{max-width:none;padding:0 14px}
+.thv-list{display:flex;flex-direction:column;gap:6px}
 .thv-day{display:flex;align-items:baseline;gap:8px;padding:16px 6px 4px;font-size:12px;font-weight:500;color:var(--t3)}
 .thv-day:first-child{padding-top:4px}
 .thv-day span{font-weight:400;font-variant-numeric:tabular-nums}
@@ -1091,7 +1087,7 @@ img{display:block}
 .thv-empty b{margin-top:6px;font-size:14px;font-weight:500;color:var(--t1)}
 .thv-empty .btn{margin-top:10px}
 .thv-empty.big{padding-top:110px}
-.thv-det{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--s1);border-radius:var(--r3) 0 0 0;animation:fadein .18s}
+.thv-det{display:flex;flex-direction:column;background:var(--s1);border-radius:var(--r3) 0 0 0;animation:fadein .18s}
 .thd-head{height:48px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px}
 .thd-head b{display:flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;font-weight:600;color:var(--t1)}
 .thd-head b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1106,12 +1102,12 @@ img{display:block}
 .thd-ag b{font-weight:500;color:var(--t1)}
 .thd-new{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:11px;font-weight:500;color:var(--blue)}
 .thd-new::after{content:"";flex:1;height:1px;background:rgba(76,141,246,.35)}
-.thd-foot{flex:none;padding:0 16px 28px}
+.thd-foot{flex:none;padding:0 16px 56px}
 .thd-foot .cin{background:var(--s3)}
 .cmsg.hl{animation:thhl 2.6s ease-out}
 @keyframes thhl{0%,40%{background:var(--s5)}100%{background:transparent}}
 .unv-scroll{flex:1;min-height:0;overflow:auto;padding-bottom:40px}
-.unv-in{max-width:800px;margin:0 auto;padding:6px 24px;display:flex;flex-direction:column;gap:14px}
+.unv-in{padding-block:6px;display:flex;flex-direction:column;gap:14px}
 .unv .chat-head .btn{height:28px;background:var(--s4);font-size:12px}
 .unv .chat-head .btn:hover{background:var(--s5)}
 .ug{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:var(--r3);background:var(--s3)}
@@ -1131,17 +1127,11 @@ img{display:block}
 .ui p{margin-top:2px;font-size:13px;line-height:1.5;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ui .ctx{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0;font-size:11.5px;color:var(--t3)}
 .ui .ctx span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@container thv (max-width:860px){
-  .thv.has-det .thv-feed{display:none}
-  .thv.has-det .thd-back{display:grid}
-  .thv.has-det .thd-x{display:none}
-  .thv-det{border-radius:0}
-  .thv-tools{padding:4px 14px 12px}
-  .thv-list,.unv-in{padding-left:14px;padding-right:14px}
+@container (max-width:860px){
   .thr-foot .lt{display:none}
   .thd-msgs{padding-left:14px;padding-right:14px}
 }
-@container thv (max-width:560px){
+@container (max-width:560px){
   .unv .chat-head .ch-meta,.thd-n{display:none}
 }
 @media (prefers-reduced-motion:reduce){.cmsg.hl{animation:none;background:var(--s5)}}
@@ -1219,3 +1209,33 @@ img{display:block}
 @media (max-width:640px){.bmp-st .bm-l{display:none}}
 .cmsg .ch .bm-flag{display:none}
 .cmsg:has(.c-tb .bmk.on) .ch .bm-flag{display:inline-flex}
+
+/* ===== chat column system: one width, one alignment and one set of paddings for channel, DM, all threads and unread =====
+   --cw: column width (box incl. side paddings), --cpad: side padding, --pw: thread/detail pane width,
+   --sbg: scrollbar width (measured at boot, 0 with overlay scrollbars). Scrollers reserve the gutter on both edges,
+   so header, filter row and composer (which do not scroll) get the same extra inset and every edge stays identical. */
+:root{--sbg:0px}
+.win{--thw:400px}
+.chat-wrap{--cw:760px;--cpad:clamp(14px,2.4cqw,24px);--pw:max(320px,min(var(--thw),60cqw,calc(100cqw - 360px)));position:relative}
+.chat-wrap.has-det,.chat-wrap.th-open{padding-right:var(--pw)}
+.chat-head,.thv-tools,.chat-foot{width:100%;max-width:calc(var(--cw) + var(--sbg) * 2);margin-inline:auto;padding-inline:calc(var(--cpad) + var(--sbg))}
+.thv-list,.unv-in,.chat-in{width:100%;max-width:var(--cw);margin-inline:auto;padding-inline:var(--cpad)}
+.chat-msgs,.thv-scroll,.unv-scroll,.thd-msgs,.ct-msgs{scrollbar-gutter:stable both-edges}
+.chat-head b{flex:none;white-space:nowrap}
+.chat-head .ch-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-thread,.thv-det{position:absolute;top:0;right:0;bottom:0;width:var(--pw);z-index:15}
+.th-res{position:absolute;top:0;bottom:0;left:0;width:0;z-index:5;cursor:col-resize;touch-action:none;outline:0}
+.th-res::before{content:"";position:absolute;top:0;bottom:0;left:-4px;width:9px}
+.th-res::after{content:"";position:absolute;top:0;bottom:0;left:-1px;width:3px;background:transparent;transition:background .15s;pointer-events:none}
+.th-res:hover::after,.th-res:focus-visible::after{background:var(--s6)}
+.th-res.drag::after{background:rgba(255,255,255,.2)}
+.win.th-drag,.win.th-drag *{user-select:none;cursor:col-resize}
+.win.th-drag *{transition:none !important;animation-duration:0s !important;animation-delay:0s !important}
+@container (max-width:700px){
+  .chat-wrap.has-det,.chat-wrap.th-open{padding-right:0}
+  .thv.has-det .thv-feed{display:none}
+  .thv.has-det .thd-back{display:grid}
+  .thv.has-det .thd-x{display:none}
+  .chat-thread,.thv-det{top:48px;left:0;width:auto;border-radius:0}
+  .th-res{display:none}
+}
