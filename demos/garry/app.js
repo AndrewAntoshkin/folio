@@ -172,9 +172,16 @@ const mavatar = (m, s) => m.p.startsWith('x:') ? mono(m.name ? T(m.name).charAt(
 
 /* ---------- chats data ---------- */
 const cm = (p, time, ru, en, o) => Object.assign({ p, time, text:[ru, en] }, o || {});
-const cr = (p, time, ru, en) => ({ p, time, text:[ru, en] });
+const cr = (p, time, ru, en, o) => Object.assign({ p, time, text:[ru, en] }, o || {});
+/* d = days ago (0 today, -1 yesterday); nw = unread; agent = one-line Agent note shown in the threads overview */
 const CHATS0 = [
   { id:'launch', type:'ch', name:['запуск','launch'], desc:['4 участника · Запуск Q4','4 members · Q4 Launch'], un:2, msgs:[
+    cm('yakov','12:00',"Фиксируем структуру плана запуска для Даны: даты, бюджет, спикеры, риски. Возражения есть?","Locking the launch plan structure for Dana: dates, budget, speakers, risks. Any objections?",{ d:-1, agent:["Структура согласована, раздел рисков добавила Юлия.","Structure agreed, Yulia added the risks section."], replies:[
+      cr('valentina','12:10',"Структура ок. Спикеров лучше вынести отдельным блоком.","Structure is fine. Speakers are better as a separate block."),
+      cr('yulia','12:14',"Добавлю раздел про риски — три пункта, не больше.","I'll add a risks section — three points, no more."),
+      cr('timofey','12:30',"Цифры по стенду для бюджета пришлю до вечера.","I'll send the sandbox numbers for the budget by tonight."),
+      cr('yulia','09:40',"Раздел про риски добавила, смотрите в плане.","Risks section added, see the plan.",{ d:0 }),
+    ]}),
     cm('yulia','10:12',"Обновила видеозаставку v2 — сократила интро до 4 секунд и поправила финальный титр.","Updated video intro v2 — trimmed the intro to 4 seconds and fixed the end title.",{ replies:[
       cr('valentina','10:15',"Смотрится намного бодрее! Поставила новый хронометраж в план запуска.","Feels way punchier! Updated the timing in the launch plan."),
       cr('yulia','10:16',"Ура, а то боялась, что 4 секунды — слишком резко 😅","Phew, I was worried 4 seconds was too abrupt 😅"),
@@ -187,6 +194,7 @@ const CHATS0 = [
       cr('timofey','10:21',"Ок. Тогда пока докручу SSO, чтобы после апрува ничего не ждать.","OK. I'll finish SSO in the meantime so nothing waits after sign-off."),
       cr('valentina','10:34',"А тенант под демо отдельный или на общем?","Is the demo tenant separate or on the shared one?"),
       cr('timofey','10:36',"Отдельный, чтобы данные пилота не мешались с нашими. Уже создал.","Separate, so pilot data doesn't mix with ours. Already created."),
+      cr('timofey','14:20',"@Яков, юристы вернули NDA, пункт 7.2 закрыт. Выдаю доступы после твоего «ок».","@Yakov, legal sent the NDA back, clause 7.2 is closed. I'll grant access after your “ok”.",{ nw:true }),
     ]}),
     cm('valentina','10:26',"Лендинг с финальным текстом уйдёт на стейджинг сегодня к 19:00. Проверьте заодно план запуска для Даны — она ждёт до пятницы.","The landing page with final copy goes to staging at 19:00 today. Also check the launch plan for Dana — she needs it by Friday.",{ obj:{ type:'task', id:'t1', label:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'], meta:['Срочный · Завтра','Urgent · Tomorrow'] }, replies:[
       cr('timofey','10:31',"Бюджет на видеозаставку подтверждён — 280 тыс. ₽.","Video intro budget is confirmed — ₽280k."),
@@ -195,10 +203,11 @@ const CHATS0 = [
       cr('yakov','10:36',"Тогда оставь плейсхолдер, стейджинг не блокируем.","Then leave a placeholder, we won't block staging."),
     ]}),
     { p:'garry', time:'10:27', text:['Связал тред с задачей GAR-142 и утренним стендапом. До пятницы осталось закрыть 2 подзадачи: состав выступающих и отправку плана Дане.','Linked this thread to GAR-142 and the morning standup. Two subtasks remain before Friday: presenters lineup and sending the plan to Dana.'], acts:[{ a:'opentask', d:'t1', label:['Открыть GAR-142','Open GAR-142'] }, { a:'mopen', d:'dana', label:['Письмо Даны','Dana\'s email'] }, { a:'fdoc', d:'d-plan', label:['План запуска Q4','Q4 Launch Plan'] }] },
-    cm('yakov','11:40',"Коллеги, напоминаю: ответ Дане сегодня до 17:00. Нужны подтверждения по трём пунктам — дата, смета, спикеры.","Reminder: we reply to Dana today by 5pm. Three things to confirm — date, estimate, speakers.",{ replies:[
+    cm('yakov','11:40',"Коллеги, напоминаю: ответ Дане сегодня до 17:00. Нужны подтверждения по трём пунктам — дата, смета, спикеры.","Reminder: we reply to Dana today by 5pm. Three things to confirm — date, estimate, speakers.",{ obj:{ type:'task', id:'t1', label:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'], meta:['Срочный · Завтра','Urgent · Tomorrow'] }, agent:["Дата и смета подтверждены, ждём список спикеров до 17:00.","Date and estimate confirmed, waiting for the speaker list by 5pm."], replies:[
       cr('yulia','11:42',"Смета у меня: 280 за заставку, итого 510. Закину Тимофею и в общую папку.","I have the estimate: 280 for the intro, 510 total. Sending to Timofey and the shared folder."),
       cr('valentina','11:50',"По спикерам жду ответа от двоих, к 15:00 будет ясно.","Waiting on two speakers, we'll know by 3pm."),
       cr('timofey','11:55',"Дату 18-го подтверждаю с нашей стороны, стенд к этому времени точно будет.","I confirm the 18th from our side, the sandbox will definitely be ready by then."),
+      cr('valentina','14:08',"@Яков, один спикер подтвердил, второй ответит до 16:00. Отправляем Дане с плейсхолдером?","@Yakov, one speaker confirmed, the second replies by 4pm. Do we send it to Dana with a placeholder?",{ nw:true }),
     ]}),
     cm('yulia','12:15',"Пресс-кит v3 залила в папку запуска. Глянете абзац про Northpeak? Не уверена в формулировке.","Uploaded press kit v3 to the launch folder. Can you check the Northpeak paragraph? Not sure about the wording.",{ obj:{ type:'doc', id:'d-press', label:['Документ · Пресс-кит v3','Doc · Press kit v3'], meta:['Запуск Q4','Q4 Launch'] }, replies:[
       cr('yakov','12:40',"Прочитал. «Стратегический партнёр» — громковато для пилота, давай «пилотный партнёр».","Read it. “Strategic partner” is a bit much for a pilot, let's say “pilot partner”."),
@@ -211,6 +220,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'design', type:'ch', name:['дизайн','design'], desc:['5 участников · UI и макеты','5 members · UI & mocks'], un:0, msgs:[
+    cm('yulia','16:10',"@Яков, какую иллюстрацию берём для лендинга — вариант А или Б?","@Yakov, which illustration do we take for the landing page — option A or B?",{ d:-1, replies:[
+      cr('valentina','16:15',"Мне ближе Б — спокойнее и легче по весу.","B feels closer to me — calmer and lighter in weight."),
+      cr('timofey','16:20',"Б, +1. На мобиле меньше килобайт.","B, +1. Fewer kilobytes on mobile."),
+    ]}),
     cm('valentina','09:15',"Залила обновлённые экраны онбординга и поправила отступы в карточке тарифов.","Pushed updated onboarding screens and tightened spacing on the pricing card.",{ obj:{ type:'doc', id:'d-onb', label:['Документ · Экраны онбординга','Doc · Onboarding screens'], meta:['Дизайн-система','Design System'] }, replies:[
       cr('yulia','09:20',"Шаг 3 с выбором роли очень удачный. Подпись под радиокнопками только мелковата.","Step 3 with role selection works really well. The caption under the radios is a bit small though."),
       cr('valentina','09:22',"Подниму до 13, спасибо!","I'll bump it to 13, thanks!"),
@@ -231,6 +244,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'general', type:'ch', name:['общее','general'], desc:['12 участников · Вся команда','12 members · Whole team'], un:0, msgs:[
+    cm('lena','15:00',"Квартальный созвон в пятницу в 16:00. Кто не сможет — напишите мне.","Quarter review call on Friday at 4pm. If you can't make it, message me.",{ d:-1, replies:[
+      cr('yakov','15:05',"Буду. Подготовлю слайды по запуску.","I'll be there. I'll prepare the launch slides."),
+      cr('lena','15:07',"Отлично, спасибо!","Great, thanks!"),
+    ]}),
     cm('lena','09:00',"Доброе утро! В пятницу общий созвон по итогам квартала в 16:00. Подготовьте по паре слайдов от команды.","Good morning! Friday we have the quarter review call at 4pm. Please prepare a couple of slides per team.",{ replies:[
       cr('valentina','09:05',"Слайды от дизайна будут в четверг вечером.","Design slides will be ready Thursday evening."),
       cr('timofey','09:12',"Инженеры — тоже в четверг.","Engineering too — Thursday."),
@@ -247,6 +264,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'dev', type:'ch', name:['разработка','dev'], desc:['8 участников · Код и релизы','8 members · Code & releases'], un:0, msgs:[
+    cm('chaitanya','17:30',"@Яков, текст уведомления про лимиты синка нужно согласовать до релиза 4.13. Вариант лежит в документе.","@Yakov, the sync limits notification text needs sign-off before release 4.13. The draft is in the doc.",{ d:-1, agent:["Ждут твоего апрува на текст уведомления.","Waiting for your approval of the notification text."], replies:[
+      cr('timofey','17:34',"Текст нормальный, заменил «ошибка» на «задержка».","The text is fine, I replaced “error” with “delay”."),
+      cr('chaitanya','17:40',"Яков, дай знать, если правим — выкатываем завтра утром.","Yakov, let me know if we edit — we ship tomorrow morning."),
+    ]}),
     cm('chaitanya','09:50',"Релиз 4.12 вышел на прод, откатов нет. Следим за очередью воркеров.","Release 4.12 is live, no rollbacks. Keeping an eye on the worker queue.",{ replies:[
       cr('timofey','09:52',"Метрики в норме, p95 по синку 380 мс.","Metrics look fine, sync p95 is 380 ms."),
       cr('chaitanya','09:55',"Отлично. Посмотрим ещё раз после ночного импорта.","Great. We'll check again after the nightly import."),
@@ -259,6 +280,11 @@ const CHATS0 = [
     cm('chaitanya','14:05',"Лимиты воркеров подняли до 24. Если синк снова просядет — пишите сюда.","Worker limits are now 24. If sync dips again, post here.",{ obj:{ type:'task', id:'t6', label:['GAR-128 · Лимиты на воркеры синхронизации','GAR-128 · Sync worker limits'], meta:['В ревью','In review'] } }),
   ]},
   { id:'support', type:'ch', name:['поддержка','support'], desc:['6 участников · Клиенты','6 members · Customers'], un:1, msgs:[
+    cm('yulia','11:30',"Клиент Fieldnote просит скидку на годовой тариф. Что отвечаем?","The Fieldnote customer asks for a discount on the annual plan. What do we reply?",{ d:-1, replies:[
+      cr('yakov','11:40',"До 10% можно сразу, больше — через Лену.","Up to 10% right away, more goes through Lena."),
+      cr('lena','11:50',"Подтверждаю, 10% без согласования.","Confirmed, 10% without approval."),
+      cr('yulia','11:55',"Ответила клиенту, ждём подтверждения от них.","Replied to the customer, waiting for their confirmation."),
+    ]}),
     cm('yulia','10:05',"Клиент спрашивает про экспорт отчётов в CSV — он уже выкатился?","A customer is asking about CSV report export — has it shipped yet?",{ replies:[
       cr('timofey','10:09',"Нет, в этом релизе его нет, в бэклоге на декабрь.","No, it's not in this release, it's in the December backlog."),
       cr('yulia','10:10',"Поняла, отвечу, что в планах.","Got it, I'll tell them it's planned."),
@@ -272,6 +298,7 @@ const CHATS0 = [
       cr('yakov','14:17',"Стоит ли написать клиенту, что мы в курсе?","Should we tell the customer we're aware?"),
       cr('chaitanya','14:18',"Да, лучше сейчас. Коротко: знаем, чиним, вернёмся до 15:00.","Yes, do it now. Short: we know, we're fixing it, back by 3pm."),
       cr('yakov','14:19',"Напишу сам.","I'll write it myself."),
+      cr('chaitanya','14:24',"Воркеры разобрали очередь, синк возвращается. Рави можно писать.","Workers cleared the queue, sync is coming back. You can tell Ravi.",{ nw:true }),
     ]}),
     cm('yakov','14:20',"Ответил Рави, пообещал апдейт до 15:00. Задача GAR-139 в ревью.","Replied to Ravi, promised an update by 3pm. GAR-139 is in review.",{ obj:{ type:'task', id:'t2', label:['GAR-139 · Исправить синк календаря','GAR-139 · Fix calendar sync'], meta:['Срочный · В ревью','Urgent · In review'] } }),
   ]},
@@ -294,6 +321,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'legal', type:'ch', name:['юристы','legal'], desc:['4 участника · NDA и договоры','4 members · NDAs & contracts'], un:0, msgs:[
+    cm('yakov','16:20',"Сэм, пришли, пожалуйста, чек-лист по NDA — хочу закрыть вопросы до среды.","Sam, please send the NDA checklist — I want to close the questions by Wednesday.",{ d:-4, replies:[
+      cr('sam','16:40',"Чек-лист в документе: открыты пункты 7.2 и 9.1.","The checklist is in the doc: clauses 7.2 and 9.1 are open."),
+      cr('yakov','16:45',"Спасибо, разберём в понедельник.","Thanks, we'll go through it on Monday."),
+    ]}),
     cm('sam','10:05',"Коллеги, пришлю правки по NDA сегодня до 15:00. Остаются два пункта — 7.2 и 9.1.","Colleagues, I'll send NDA edits today by 3pm. Two clauses remain — 7.2 and 9.1.",{ obj:{ type:'doc', id:'d-nda', label:['Документ · NDA и согласование юристов','Doc · NDA & legal sign-off'], meta:['Northpeak','Northpeak'] }, replies:[
       cr('yakov','10:10',"Что именно по 7.2?","What exactly is in 7.2?"),
       cr('sam','10:14',"Срок хранения данных после пилота. Предлагаем 12 месяцев вместо бессрочно.","Data retention after the pilot. We propose 12 months instead of indefinite."),
@@ -307,6 +338,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'marketing', type:'ch', name:['маркетинг','marketing'], desc:['5 участников · Анонс и PR','5 members · Announcement & PR'], un:0, msgs:[
+    cm('yulia','10:30',"@Яков, три варианта заголовка пресс-релиза — выбери один до понедельника.","@Yakov, three headline options for the press release — please pick one by Monday.",{ d:-2, replies:[
+      cr('valentina','10:40',"Мне нравится второй — короткий и понятный.","I like the second one — short and clear."),
+      cr('yulia','10:45',"Тогда жду Якова, чтобы зафиксировать.","Then I'll wait for Yakov to lock it in."),
+    ]}),
     cm('yulia','10:00',"Утверждаем заголовок пресс-релиза: «Garry — рабочее пространство, которое всё понимает»?","Do we approve the press release headline: “Garry — the workspace that understands everything”?",{ replies:[
       cr('yakov','10:05',"Нравится, но «всё понимает» звучит громко. Может, «понимает контекст»?","I like it, but “understands everything” is a bold claim. Maybe “understands context”?"),
       cr('yulia','10:08',"Ок, оставлю «контекст», а «всё» уберу.","OK, I'll go with “context” and drop “everything”."),
@@ -327,6 +362,10 @@ const CHATS0 = [
     ]}),
   ]},
   { id:'dm-timofey', type:'dm', p:'timofey', status:'on', msgs:[
+    cm('timofey','18:10',"Яков, SSO для пилота делаем сейчас или после запуска? Решить нужно до завтра.","Yakov, do we do SSO for the pilot now or after launch? We need to decide by tomorrow.",{ d:-1, replies:[
+      cr('yakov','18:15',"Делаем сейчас, это ключевое для Northpeak.","Now, it's key for Northpeak."),
+      cr('timofey','18:20',"Понял, беру с утра.","Got it, starting first thing in the morning."),
+    ]}),
     cm('timofey','13:41',"Как юристы отпишутся по Northpeak, сразу кину сюда и обновлю задачу.","As soon as legal signs off on Northpeak, I'll ping you here and update the task."),
     cm('yakov','13:44',"Договорились. Кстати, по SSO для пилота что-то осталось?","Deal. By the way, anything left on SSO for the pilot?"),
     cm('timofey','13:46',"Только тест на их тенанте, это минут 20 после доступов.","Only a test on their tenant, about 20 minutes after access."),
@@ -343,6 +382,10 @@ const CHATS0 = [
     cm('valentina','12:06',"Да, согласна. Передвину и обновлю документ.","Agreed. I'll shift it and update the doc."),
   ]},
   { id:'dm-dana', type:'dm', p:'dana', status:'on', msgs:[
+    cm('dana','17:00',"Яков, пришли, пожалуйста, итоговую смету до среды.","Yakov, please send the final estimate by Wednesday.",{ d:-2, replies:[
+      cr('yakov','17:20',"Отправлю во вторник вечером.","I'll send it on Tuesday evening."),
+      cr('dana','17:25',"Спасибо!","Thank you!"),
+    ]}),
     cm('dana','13:50',"Яков, привет! Уточню: смета на заставку — это включая озвучку?","Hi Yakov! Quick check: does the intro estimate include voice-over?"),
     cm('yakov','13:55',"Привет, Дана! Да, 280 тыс. включает озвучку и два раунда правок.","Hi Dana! Yes, ₽280k covers voice-over and two rounds of edits."),
     cm('dana','14:25',"Отправила на почту план запуска Q4 и смету — если всё ок, давай заберём слот у Тимофея завтра.","Emailed the Q4 launch plan and estimate — if it looks good, let's grab Timofey's slot tomorrow.",{ obj:{ type:'mail', id:'dana', label:['Письмо · План запуска Q4','Email · Q4 launch plan'], meta:['Дана Уитфилд · 14:24','Dana Whitfield · 14:24'] } }),
@@ -372,7 +415,7 @@ const MOD = window.GARRY_MODS || {};
 /* ---------- state ---------- */
 const S = {
   section:'home', garryOpen:false, drawer:null, mailOpen:null, mailTab:'imp', mailFolder:'inbox', taskFilter:'all', callFilter:'all',
-  homeFilter:'today', chatId:'launch', chatFilter:'all', chatThread:null,
+  homeFilter:'today', chatId:'launch', chatFilter:'all', chatThread:null, chatView:null, thFilter:'all', thQ:'', thCur:null, thOpen:null, thNewFrom:-1, chatHl:null,
   projOpen:true, projFilter:null, tabs:['home'],
   starred:{ dana:true, ravi:true }, archived:{}, trashed:{},
   drafts:[{ id:'dr1', to:'timofey@northpeak.com', subj:['NDA Northpeak — финальные правки','Northpeak NDA — final edits'], body:['Тимофей, пришли статус от юристов до 16:00, чтобы мы успели сдать песочницу в четверг.','Timofey, send the legal update by 16:00 so we ship the sandbox on Thursday.'], time:['13:15','13:15'] }],
@@ -400,13 +443,14 @@ const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, s
 if (MOD.ED_init) MOD.ED_init(() => modCtx({ render, renderOverlay, toast, nav, ask, renderSb, renderTb, renderGp }));
 
 /* history */
-const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter]);
-const apply = j => { [S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter] = JSON.parse(j); };
+const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView]);
+const apply = j => { [S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter, S.chatView] = JSON.parse(j); };
 let hist = [snap()], hi = 0;
 function nav(patch) {
   const prevSec = S.section;
   S.profileOpen = false;
   Object.assign(S, patch);
+  if (S.section === 'chat') ensureChatView();
   if (S.section !== prevSec) { S.sbFind = false; S.sbQ = ''; S.mailFind = false; S.mailQ = ''; S.taskFind = false; S.taskQ = ''; }
   if (S.section === 'tasks') S.badge = 0;
   if (!S.tabs.includes(S.section)) S.tabs = [...S.tabs, S.section].slice(-5);
@@ -444,7 +488,7 @@ function toast(msg, action) {
 /* ---------- render: titlebar / rail ---------- */
 function tabMeta(s) {
   const ch = S.chats.find(c => c.id === S.chatId);
-  const chatTitle = ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
+  const chatTitle = S.chatView === 'threads' ? t('Все треды','All threads') : S.chatView === 'unread' ? t('Непрочитанные','Unread') : ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
   const fdoc = S.fileId && MOD.findNode ? MOD.findNode(S, S.fileId) : null;
   return {
     home:[t('Главная','Home'), 'home'],
@@ -572,16 +616,17 @@ function renderSb() {
   } else if (S.section === 'cal' && MOD.renderCalSb) {
     h = MOD.renderCalSb(modCtx());
   } else if (S.section === 'chat') {
-    const chs = S.chats.filter(c => c.type === 'ch' && (S.chatFilter !== 'unread' || c.un));
-    const dms = S.chats.filter(c => c.type === 'dm' && (S.chatFilter !== 'unread' || c.un));
+    const chs = S.chats.filter(c => c.type === 'ch');
+    const dms = S.chats.filter(c => c.type === 'dm');
     const ur = S.chats.reduce((n, c) => n + (c.un || 0), 0);
+    const inCh = S.chatView === 'chan';
     h = sbHead(t('Чаты','Chats')) +
-      sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatFilter === 'unread', 'chf', ur || null) +
-      sbItem('chat', t('Все треды','All threads'), 'all', S.chatFilter === 'all', 'chf') +
+      sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatView === 'unread', 'chf', ur || null) +
+      sbItem('chat', t('Все треды','All threads'), 'threads', S.chatView === 'threads', 'chf') +
       `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
-      chs.map(c => sbItem('hash', T(c.name), c.id, S.chatId === c.id, 'chatopen', c.un || null)).join('') +
+      chs.map(c => sbItem('hash', T(c.name), c.id, inCh && S.chatId === c.id, 'chatopen', c.un || null)).join('') +
       `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
-      dms.map(c => `<button class="si ${S.chatId === c.id ? 'on' : ''}" data-a="chatopen" data-d="${c.id}"><span class="dm-dot ${c.status === 'away' ? 'away' : ''}">${av(c.p, 18)}<i></i></span><span>${esc(pn(c.p))}</span>${c.un ? `<span class="cnt">${c.un}</span>` : ''}</button>`).join('');
+      dms.map(c => `<button class="si ${inCh && S.chatId === c.id ? 'on' : ''}" data-a="chatopen" data-d="${c.id}"><span class="dm-dot ${c.status === 'away' ? 'away' : ''}">${av(c.p, 18)}<i></i></span><span>${esc(pn(c.p))}</span>${c.un ? `<span class="cnt">${c.un}</span>` : ''}</button>`).join('');
   } else if (S.section === 'calls') {
     const f = S.callFilter;
     const calls = MOD.CALLS_LIST || [];
@@ -849,6 +894,8 @@ function ctxChip() {
   if (S.section === 'cal') return t('Неделя 2–6 нояб.','Week Nov 2–6');
   if (S.section === 'chat') {
     const ch = S.chats.find(c => c.id === S.chatId);
+    if (S.chatView === 'threads') return t('Все треды','All threads');
+    if (S.chatView === 'unread') return t('Непрочитанные','Unread');
     return ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
   }
   if (S.section === 'calls') return `${T(curCall().title)} · ${T(curCall().date).split(' ').slice(0,2).join(' ')}`;
@@ -1674,20 +1721,260 @@ function renderHome() {
   <div class="scroll" data-sc="home"><div class="homewrap">${inner}</div></div>`;
 }
 
+/* ---------- chats overview: all threads and unread ---------- */
+const NOWM = 14 * 60 + 25;   /* prototype clock: Tue Nov 3, 14:25 */
+const hmm = s => { const [h, m] = String(s).split(':'); return (+h) * 60 + (+m); };
+const atOf = (x, root) => (x.at != null ? x.at : ((x.d != null ? x.d : ((root && root.d) || 0)) * 1440 + hmm(x.time)));
+const hhmm = at => { const m = ((at % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const dayOfAt = at => Math.floor(at / 1440);
+const dateLbl = d => { const n = 3 + d; return n >= 1 ? t(`${n} нояб.`, `Nov ${n}`) : t(`${31 + n} окт.`, `Oct ${31 + n}`); };
+const dayHead = d => d === 0 ? t('Сегодня, 3 ноября', 'Today, November 3') : d === -1 ? t('Вчера, 2 ноября', 'Yesterday, November 2') : (3 + d >= 1 ? t(`${3 + d} ноября`, `November ${3 + d}`) : t(`${34 + d} октября`, `October ${34 + d}`));
+const whenLbl = at => { const d = dayOfAt(at); return d === 0 ? hhmm(at) : d === -1 ? t('Вчера', 'Yesterday') + ', ' + hhmm(at) : dateLbl(d) + ', ' + hhmm(at); };
+const shortWhen = at => { const d = dayOfAt(at); return d >= 0 ? hhmm(at) : d === -1 ? t('Вчера', 'Yesterday') : dateLbl(d); };
+const nextAt = () => { S.atN = Math.max(S.atN || NOWM, NOWM) + 1; return S.atN; };
+const who = x => x.p === 'garry' ? 'Agent' : pn(x.p);
+const avx = (p, s) => p === 'garry' ? `<span class="av mono s${s}" style="background:var(--s5);color:var(--t1)">${ic('spark', Math.round(s / 2))}</span>` : av(p, s);
+const flagsOf = m => [m].concat(m.replies || []);
+const mentionsMe = x => x.p !== 'yakov' && /@(Яков|Yakov)/i.test((x.text[0] || '') + ' ' + (x.text[1] || ''));
+const recount = () => S.chats.forEach(c => { c.un = c.msgs.reduce((n, m) => n + flagsOf(m).filter(x => x.nw).length, 0); });
+recount();
+function ensureChatView() { if (!S.chatView) S.chatView = S.chats.some(c => c.un) ? 'unread' : 'threads'; }
+const chLabel = c => c.type === 'ch' ? '#' + T(c.name) : pn(c.p);
+const chIcon = (c, s) => c.type === 'ch' ? ic('hash', s) : av(c.p, s + 4);
+const snip = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+const hlTxt = (s, q) => {
+  s = String(s); if (!q) return esc(s);
+  const lo = s.toLowerCase(), ql = q.toLowerCase(); let out = '', i = 0;
+  for (;;) { const j = lo.indexOf(ql, i); if (j < 0) break; out += esc(s.slice(i, j)) + '<mark>' + esc(s.slice(j, j + ql.length)) + '</mark>'; i = j + ql.length; }
+  return out + esc(s.slice(i));
+};
+function chatObj(o) {
+  if (!o) return '';
+  if (o.type === 'task') return `<button class="c-obj" data-a="opentask" data-d="${o.id}">${ic('tasks', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
+  if (o.type === 'mail') return `<button class="c-obj" data-a="mopen" data-d="${o.id}">${ic('mail', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
+  if (o.type === 'call') return `<button class="c-obj" data-a="srccall" data-d="${o.ts}">${ic('phone', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
+  if (o.type === 'doc') return `<button class="c-obj" data-a="fdoc" data-d="${o.id}">${ic('doc', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
+  return '';
+}
+const readThread = m => flagsOf(m).forEach(x => { delete x.nw; });
+
+/* threads the user takes part in: started, replied or was mentioned */
+function threadsAll() {
+  const out = [];
+  S.chats.forEach(c => c.msgs.forEach((m, idx) => {
+    const reps = m.replies || [];
+    if (!reps.length || m.p === 'garry') return;
+    const started = m.p === 'yakov', replied = reps.some(r => r.p === 'yakov'), ment = flagsOf(m).some(mentionsMe);
+    if (!started && !replied && !ment) return;
+    const rootAt = atOf(m), lastAt = Math.max(rootAt, ...reps.map(r => atOf(r, m)));
+    out.push({ key:c.id + ':' + idx, c, idx, m, reps, started, replied, ment, rootAt, lastAt, unread:flagsOf(m).filter(x => x.nw).length, agent:m.agent });
+  }));
+  return out.sort((a, b) => b.lastAt - a.lastAt);
+}
+const thBlob = th => (chLabel(th.c) + ' ' + flagsOf(th.m).map(x => who(x) + ' ' + T(x.text)).join(' ')).toLowerCase();
+const thPass = (th, f) => f === 'unread' ? th.unread > 0 : f === 'mine' ? th.started : f === 'ment' ? th.ment : true;
+const thFiltered = all => { const q = S.thQ.trim().toLowerCase(); return all.filter(th => thPass(th, S.thFilter) && (!q || thBlob(th).includes(q))); };
+const thById = key => threadsAll().find(x => x.key === key);
+const thWaiting = all => all.filter(th => th.unread || (th.ment && !th.replied && !th.started));
+const countLbl = n => t(`${n} ${hplural(n, 'тред', 'треда', 'тредов')}`, `${n} ${n === 1 ? 'thread' : 'threads'}`);
+
+function thRowHtml(th, q) {
+  const { c, m, reps } = th;
+  const ql = q.trim();
+  const match = x => ql && (who(x) + ' ' + T(x.text)).toLowerCase().includes(ql.toLowerCase());
+  let prev = reps.slice(-2);
+  if (ql) { const hits = reps.filter(match); if (hits.length) prev = hits.slice(-2); }
+  const people = []; flagsOf(m).forEach(x => { if (!people.includes(x.p)) people.push(x.p); });
+  const n = reps.length;
+  const cntLbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
+  const where = `<span class="thr-where">${c.type === 'ch' ? ic('hash', 12) : av(c.p, 16)}<span>${hlTxt(c.type === 'ch' ? T(c.name) : pn(c.p), ql)}</span></span>`;
+  return `<div class="thr ${th.unread ? 'un' : ''} ${S.thOpen === th.key ? 'sel' : ''} ${S.thCur === th.key ? 'cur' : ''}" role="button" tabindex="0" data-a="thvopen" data-d="${th.key}" data-k="${th.key}">
+    <span class="thr-ud" aria-hidden="true"></span>
+    <div class="thr-main">
+      <div class="thr-top">${where}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
+      <div class="thr-root">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
+      <div class="thr-reps">${prev.map(r => `<div class="thr-rep">${avx(r.p, 18)}<b>${hlTxt(who(r), ql)}</b><span class="tm">${esc(shortWhen(atOf(r, m)))}</span><span class="tx">${hlTxt(T(r.text), ql)}</span></div>`).join('')}</div>
+      ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
+      <div class="thr-foot"><span class="stack">${people.slice(0, 4).map(p => avx(p, 18)).join('')}</span><span class="n">${cntLbl}</span>${th.unread ? `<span class="new">${t(`${th.unread} ${hplural(th.unread, 'новый', 'новых', 'новых')}`, `${th.unread} new`)}</span>` : ''}${th.ment ? `<span class="mn">${t('Упоминание','Mention')}</span>` : ''}<span class="lt">${t('последний ответ','last reply')} ${esc(whenLbl(th.lastAt))}</span></div>
+    </div>
+    <div class="thr-acts">
+      ${th.unread ? `<button class="ib sm" data-a="thvread" data-d="${th.key}" title="${esc(t('Отметить прочитанным','Mark as read'))}" aria-label="${esc(t('Отметить прочитанным','Mark as read'))}">${ic('check', 14)}</button>` : ''}
+      <button class="ib sm" data-a="thvchan" data-d="${th.key}" title="${esc(t('Открыть в канале','Open in channel'))}" aria-label="${esc(t('Открыть в канале','Open in channel'))}">${ic('arrow', 14)}</button>
+    </div>
+  </div>`;
+}
+function thAgentLine(all) {
+  const w = thWaiting(all); if (!w.length) return '';
+  const main = w.find(th => th.m.obj && th.m.obj.type === 'task' && th.unread) || w.find(th => th.m.obj && th.m.obj.type === 'task') || w[0];
+  const task = main.m.obj && main.m.obj.type === 'task' ? T(main.m.obj.label).split(' · ')[0] : null;
+  const where = main.c.type === 'ch' ? t('в #' + T(main.c.name), 'in #' + T(main.c.name)) : t('в чате: ' + pn(main.c.p), 'in chat: ' + pn(main.c.p));
+  const what = task || '«' + snip(T(main.m.text), 28) + '»';
+  const n = w.length;
+  const txt = t(`${n} ${hplural(n, 'тред ждёт', 'треда ждут', 'тредов ждут')} твоего ответа — главный: ${what} ${where}`, `${n} ${n === 1 ? 'thread is' : 'threads are'} waiting for your reply — top one: ${what} ${where}`);
+  return `<div class="thv-ag">${ic('spark', 14)}<span class="tx"><b>Agent:</b> ${esc(txt)}</span><button class="btn" data-a="thvopen" data-d="${main.key}">${t('Открыть','Open')}</button></div>`;
+}
+function thListHtml(all, list) {
+  const q = S.thQ;
+  if (!list.length) return `<div class="thv-empty">${ic('search', 22)}<b>${t('Ничего не найдено','Nothing found')}</b><span>${t('Попробуйте другой запрос или фильтр','Try another query or filter')}</span><button class="btn" data-a="thvreset">${t('Сбросить','Reset')}</button></div>`;
+  const grp = [[t('Сегодня','Today'), x => dayOfAt(x.lastAt) === 0], [t('Вчера','Yesterday'), x => dayOfAt(x.lastAt) === -1], [t('Ранее','Earlier'), x => dayOfAt(x.lastAt) < -1]];
+  return (q.trim() || S.thFilter !== 'all' ? '' : thAgentLine(all)) + grp.map(([name, fn]) => {
+    const rows = list.filter(fn); if (!rows.length) return '';
+    return `<div class="thv-day">${name}<span>${rows.length}</span></div>` + rows.map(th => thRowHtml(th, q)).join('');
+  }).join('');
+}
+function thFiltersHtml(all) {
+  const f = [['all', t('Все','All')], ['unread', t('Непрочитанные','Unread')], ['mine', t('Я начал','Started by me')], ['ment', t('Упоминания','Mentions')]];
+  return f.map(([k, l]) => `<button class="${S.thFilter === k ? 'on' : ''}" data-a="thvf" data-d="${k}">${l}<em>${all.filter(th => thPass(th, k)).length}</em></button>`).join('');
+}
+function thDetailHtml(th) {
+  const { c, m, reps } = th;
+  const n = reps.length;
+  const lbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
+  const msg = (x, s, root) => `<div class="cmsg"><span class="cav">${avx(x.p, s)}</span><div class="cbod"><div class="ch"><b>${esc(who(x))}</b><span>${esc(whenLbl(atOf(x, root)))}</span></div><p>${esc(T(x.text))}</p>${x === m ? chatObj(m.obj) : ''}</div></div>`;
+  return `<aside class="thv-det" id="thdet">
+    <div class="thd-head">
+      <button class="ib sm thd-back" data-a="thvclose" aria-label="${esc(t('Назад к тредам','Back to threads'))}">${ic('chl', 14)}</button>
+      <b>${chIcon(c, 14)}<span>${esc(c.type === 'ch' ? T(c.name) : pn(c.p))}</span></b><span class="thd-n">${lbl}</span><span class="sp"></span>
+      <button class="btn" data-a="thvchan" data-d="${th.key}">${ic('arrow', 13)}${t('Открыть в канале','Open in channel')}</button>
+      <button class="ib sm thd-x" data-a="thvclose" aria-label="${esc(t('Закрыть','Close'))}">${ic('x', 14)}</button>
+    </div>
+    <div class="thd-msgs" id="thvmsgs">
+      ${th.agent ? `<div class="thd-ag">${ic('spark', 13)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
+      ${msg(m, 26, m)}
+      <div class="ct-div">${lbl}</div>
+      ${reps.map((r, i) => (i === S.thNewFrom ? `<div class="thd-new"><span>${t('Новые','New')}</span></div>` : '') + msg(r, 24, m)).join('')}
+    </div>
+    <div class="thd-foot"><div class="cin">
+      <input id="thvin" data-in="thvreply" placeholder="${esc(t('Ответить в тред...','Reply in thread...'))}" autocomplete="off">
+      <button class="send" data-a="thvsend" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button>
+    </div></div>
+  </aside>`;
+}
+function renderThreadsView() {
+  const all = threadsAll(), list = thFiltered(all);
+  const open = S.thOpen ? all.find(x => x.key === S.thOpen) : null;
+  if (!open) S.thOpen = null;
+  return `
+  <div class="chat-wrap thv ${open ? 'has-det' : ''}">
+    <div class="chat-head">
+      <b>${ic('chat', 15)}<span>${t('Все треды','All threads')}</span></b>
+      <span class="ch-meta" id="thcount">${countLbl(list.length)}</span>
+      <span class="sp"></span>
+      ${agentBtn()}
+    </div>
+    <div class="thv-body">
+      <section class="thv-feed">
+        <div class="thv-tools">
+          <div class="seg" id="thfilters">${thFiltersHtml(all)}</div>
+          <label class="thv-find">${ic('search', 14)}<input id="thq" data-in="thq" value="${esc(S.thQ)}" placeholder="${esc(t('Искать в тредах','Search threads'))}" autocomplete="off" aria-label="${esc(t('Искать в тредах','Search threads'))}"><button class="ib sm" id="thqx" data-a="thqclear" ${S.thQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></label>
+        </div>
+        <div class="thv-scroll" data-sc="thfeed" id="thlist"><div class="thv-list">${thListHtml(all, list)}</div></div>
+      </section>
+      ${open ? thDetailHtml(open) : ''}
+    </div>
+  </div>`;
+}
+/* light refresh: list, filters, count, badges (keeps the search field and open reply draft untouched) */
+function thRefresh(keepScroll = true) {
+  recount(); renderRail(); renderSb(); renderTb();
+  if (S.section !== 'chat' || S.chatView !== 'threads') return;
+  const all = threadsAll(), list = thFiltered(all);
+  const L = $('#thlist'); if (L) { const st = L.scrollTop; L.innerHTML = `<div class="thv-list">${thListHtml(all, list)}</div>`; if (keepScroll) L.scrollTop = st; }
+  const F = $('#thfilters'); if (F) F.innerHTML = thFiltersHtml(all);
+  const C = $('#thcount'); if (C) C.textContent = countLbl(list.length);
+  const X = $('#thqx'); if (X) X.hidden = !S.thQ;
+}
+function thvOpen(key, focus) {
+  const th = thById(key); if (!th) return;
+  S.thOpen = key; S.thCur = key;
+  S.thNewFrom = th.m.replies.findIndex(r => r.nw);
+  readThread(th.m); recount();
+  render();
+  const b = $('#thvmsgs'); if (b) b.scrollTop = b.scrollHeight;
+  if (focus) { const i = $('#thvin'); if (i) i.focus(); }
+}
+function thvSend(v) {
+  v = v.trim(); if (!v || !S.thOpen) return;
+  const th = thById(S.thOpen); if (!th) return;
+  const at = nextAt();
+  th.m.replies.push({ p:'yakov', at, time:hhmm(at), text:[v, v] });
+  S.thNewFrom = -1;
+  render();
+  const b = $('#thvmsgs'); if (b) b.scrollTop = b.scrollHeight;
+  const i = $('#thvin'); if (i) i.focus();
+}
+function openAt(cid, idx, thread) {
+  const c = S.chats.find(x => x.id === cid); if (!c) return;
+  const m = c.msgs[idx];
+  if (m) { if (thread) readThread(m); else delete m.nw; }
+  recount();
+  S.chatThread = thread ? { chatId:cid, idx } : null;
+  S.chatHl = { chatId:cid, idx };
+  nav({ section:'chat', chatView:'chan', chatId:cid, drawer:null, mailOpen:null, calEvent:null, garryOpen:false });
+  setTimeout(() => { const h = document.querySelector('#chatmsgs .cmsg.hl'); if (h) h.scrollIntoView({ block:'center' }); }, 0);
+}
+
+/* unread: every unread message, grouped by conversation */
+function unreadGroups() {
+  const gs = [];
+  S.chats.forEach(c => {
+    const items = [];
+    c.msgs.forEach((m, idx) => {
+      if (m.nw) items.push({ c, idx, rep:-1, x:m, m, at:atOf(m) });
+      (m.replies || []).forEach((r, ri) => { if (r.nw) items.push({ c, idx, rep:ri, x:r, m, at:atOf(r, m) }); });
+    });
+    if (items.length) { items.sort((a, b) => a.at - b.at); gs.push({ c, items, last:items[items.length - 1].at }); }
+  });
+  return gs.sort((a, b) => b.last - a.last);
+}
+function renderUnreadView() {
+  const gs = unreadGroups();
+  const total = gs.reduce((n, g) => n + g.items.length, 0);
+  const msgLbl = n => t(`${n} ${hplural(n, 'сообщение', 'сообщения', 'сообщений')}`, `${n} ${n === 1 ? 'message' : 'messages'}`);
+  const body = gs.length ? gs.map(g => `
+    <section class="ug">
+      <div class="ug-h">${chIcon(g.c, 14)}<b>${esc(chLabel(g.c).replace(/^#/, ''))}</b><span class="cnt">${g.items.length}</span><span class="sp"></span>
+        <button class="btn" data-a="ugread" data-d="${g.c.id}">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button></div>
+      ${g.items.map(it => `<div class="ui" role="button" tabindex="0" data-a="unopen" data-d="${it.c.id}:${it.idx}:${it.rep}">
+        <span class="thr-ud" aria-hidden="true"></span>${avx(it.x.p, 26)}
+        <div class="b"><div class="h"><b>${esc(who(it.x))}</b><span>${esc(whenLbl(it.at))}</span></div>
+          <p>${esc(T(it.x.text))}</p>
+          ${it.rep >= 0 ? `<div class="ctx">${ic('chat', 12)}<span>${t('В треде','In thread')}: «${esc(snip(T(it.m.text), 60))}»</span></div>` : ''}</div>
+      </div>`).join('')}
+    </section>`).join('')
+    : `<div class="thv-empty big">${ic('check', 26)}<b>${t('Всё прочитано','All caught up')}</b><span>${t('Новых сообщений нет','No new messages')}</span><button class="btn" data-a="chf" data-d="threads">${ic('chat', 13)}${t('Открыть все треды','Open all threads')}</button></div>`;
+  return `
+  <div class="chat-wrap unv">
+    <div class="chat-head">
+      <b>${ic('inbox', 15)}<span>${t('Непрочитанные','Unread')}</span></b>
+      <span class="ch-meta">${total ? msgLbl(total) : t('Новых нет','Nothing new')}</span>
+      <span class="sp"></span>
+      ${total ? `<button class="btn" data-a="ugread" data-d="*">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button>` : ''}
+      ${agentBtn()}
+    </div>
+    <div class="unv-scroll" data-sc="unv"><div class="unv-in">${body}</div></div>
+  </div>`;
+}
+function markGroupRead(cid) {
+  const refs = [];
+  S.chats.forEach(c => { if (cid !== '*' && c.id !== cid) return; c.msgs.forEach(m => flagsOf(m).forEach(x => { if (x.nw) { refs.push(x); delete x.nw; } })); });
+  if (!refs.length) return;
+  S.undoRead = refs;
+  recount(); render();
+  toast(t('Отмечено прочитанным','Marked as read'), { a:'undoread', label:t('Отменить','Undo') });
+}
+
 /* ---------- chats view ---------- */
 function renderChats() {
+  if (S.chatView === 'threads') return renderThreadsView();
+  if (S.chatView === 'unread') return renderUnreadView();
   const ch = S.chats.find(c => c.id === S.chatId) || S.chats[0];
   const title = ch.type === 'ch' ? `# ${T(ch.name)}` : pn(ch.p);
   const sub = ch.type === 'ch' ? T(ch.desc) : t('Личные сообщения','Direct message');
-  const renderObj = o => {
-    if (!o) return '';
-    if (o.type === 'task') return `<button class="c-obj" data-a="opentask" data-d="${o.id}">${ic('tasks', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
-    if (o.type === 'mail') return `<button class="c-obj" data-a="mopen" data-d="${o.id}">${ic('mail', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
-    if (o.type === 'call') return `<button class="c-obj" data-a="srccall" data-d="${o.ts}">${ic('phone', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
-    if (o.type === 'doc') return `<button class="c-obj" data-a="fdoc" data-d="${o.id}">${ic('doc', 14)}<span><b>${esc(T(o.label))}</b> · ${esc(T(o.meta))}</span>${ic('arrow', 12)}</button>`;
-    return '';
-  };
+  const renderObj = chatObj;
   const thIdx = S.chatThread && S.chatThread.chatId === ch.id ? S.chatThread.idx : -1;
+  const hlIdx = S.chatHl && S.chatHl.chatId === ch.id ? S.chatHl.idx : -1;
+  S.chatHl = null;
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
   const threadHtml = thMsg ? `
     <div class="chat-thread">
@@ -1724,13 +2011,15 @@ function renderChats() {
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
       <div class="chat-main">
         <div class="chat-msgs" data-sc="chat" id="chatmsgs">
-          <div class="chat-day">${t('Сегодня, 3 ноября','Today, November 3')}</div>
+          ${ch.msgs.length ? '' : `<div class="chat-day">${dayHead(0)}</div>`}
           ${ch.msgs.map((m, idx) => {
             const isG = m.p === 'garry';
+            const dh = idx === 0 || (m.d || 0) !== (ch.msgs[idx - 1].d || 0) ? `<div class="chat-day">${dayHead(m.d || 0)}</div>` : '';
+            const hl = hlIdx === idx ? 'hl' : '';
             const ava = isG ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(m.p, 26);
             const rcnt = (m.replies || []).length;
-            return `
-            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''}">
+            return `${dh}
+            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl}" data-mi="${idx}">
               ${ava}
               <div class="cbod">
                 <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span></div>
@@ -1759,11 +2048,11 @@ function renderChats() {
 function sendChatMsg(v) {
   v = v.trim(); if (!v) return;
   const ch = S.chats.find(c => c.id === S.chatId); if (!ch) return;
-  const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-  ch.msgs.push({ p:'yakov', time:now, text:[v, v] });
+  const at = nextAt(), now = hhmm(at);
+  ch.msgs.push({ p:'yakov', time:now, at, text:[v, v] });
   if (/@agent|agent|агент|@garry|garry|гарри|итог|задач|срок/i.test(v)) {
     ch.msgs.push({
-      p:'garry', time:now,
+      p:'garry', time:now, at,
       text:['Зафиксировал в контексте канала. Если нужно, могу сразу создать задачу в «Запуск Q4» или подтянуть детали из письма Даны.', 'Noted in channel context. I can create a task in Q4 Launch or pull details from Dana\'s email if you\'d like.'],
       acts:[{ a:'opentask', d:'t1', label:['Открыть GAR-142','Open GAR-142'] }, { a:'fdoc', d:'d-plan', label:['План запуска Q4','Q4 Launch Plan'] }]
     });
@@ -1775,8 +2064,8 @@ function sendThreadMsg(v) {
   v = v.trim(); if (!v || !S.chatThread) return;
   const ch = S.chats.find(c => c.id === S.chatThread.chatId); if (!ch) return;
   const m = ch.msgs[S.chatThread.idx]; if (!m) return;
-  const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-  (m.replies = m.replies || []).push({ p:'yakov', time:now, text:[v, v] });
+  const at = nextAt();
+  (m.replies = m.replies || []).push({ p:'yakov', time:hhmm(at), at, text:[v, v] });
   render();
   const box = $('#thmsgs'); if (box) box.scrollTop = box.scrollHeight;
 }
@@ -1897,9 +2186,9 @@ function openSpot(open) {
 }
 function openChat(id) {
   const ch = S.chats.find(c => c.id === id);
-  if (ch) ch.un = 0;
+  if (ch) { ch.msgs.forEach(readThread); recount(); }
   S.chatThread = null;
-  nav({ section:'chat', chatId:id, drawer:null, mailOpen:null, calEvent:null, garryOpen:false });
+  nav({ section:'chat', chatView:'chan', chatId:id, drawer:null, mailOpen:null, calEvent:null, garryOpen:false });
   setTimeout(() => { const b = $('#chatmsgs'); if (b) b.scrollTop = b.scrollHeight; }, 0);
 }
 function openDoc(id) {
@@ -1937,6 +2226,7 @@ function saveScroll() { const o = {}; document.querySelectorAll('[data-sc]').for
 function restoreScroll(o) { document.querySelectorAll('[data-sc]').forEach(e => { if (o[e.dataset.sc]) e.scrollTop = o[e.dataset.sc]; }); }
 let lastSec = null;
 function render() {
+  if (S.section === 'chat') ensureChatView();
   const sc = lastSec === S.section ? saveScroll() : {};
   const win = $('#win');
   win.classList.toggle('gp-open', S.garryOpen);
@@ -2249,11 +2539,22 @@ document.addEventListener('click', e => {
     case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); break;
     case 'spotpick': { const it = spotItems()[+d]; if (it) it.run(); break; }
     case 'hf': S.homeFilter = d; render(); break;
-    case 'chf': S.chatFilter = d; renderSb(); break;
+    case 'chf': S.chatThread = null; nav({ section:'chat', chatView:d }); break;
+    case 'thvopen': if (e.target.closest('.thr-acts')) break; thvOpen(d, e.detail > 0); break;
+    case 'thvclose': S.thOpen = null; render(); break;
+    case 'thvsend': { const i = $('#thvin'); if (i) thvSend(i.value); break; }
+    case 'thvread': { e.stopPropagation(); const th = thById(d); if (th) { S.undoRead = flagsOf(th.m).filter(x => x.nw); readThread(th.m); thRefresh(); toast(t('Тред отмечен прочитанным','Thread marked as read'), { a:'undoread', label:t('Отменить','Undo') }); } break; }
+    case 'thvchan': { e.stopPropagation(); const th = thById(d); if (th) openAt(th.c.id, th.idx, false); break; }
+    case 'thvf': S.thFilter = d; thRefresh(false); break;
+    case 'thvreset': S.thFilter = 'all'; S.thQ = ''; { const q = $('#thq'); if (q) q.value = ''; } thRefresh(false); break;
+    case 'thqclear': S.thQ = ''; { const q = $('#thq'); if (q) { q.value = ''; q.focus(); } } thRefresh(false); break;
+    case 'unopen': { const [cid, idx, rep] = d.split(':'); openAt(cid, +idx, +rep >= 0); break; }
+    case 'ugread': markGroupRead(d); break;
+    case 'undoread': (S.undoRead || []).forEach(x => { x.nw = true; }); S.undoRead = null; recount(); if (S.section === 'chat' && S.chatView === 'threads') thRefresh(); else render(); $('#toast').classList.remove('show'); break;
     case 'chatopen': openChat(d); break;
     case 'chatsend': { const i = $('#chatin'); if (i) sendChatMsg(i.value); break; }
     case 'chatgarry': { const i = $('#chatin'); if (i) { i.value = '@Agent '; i.focus(); } break; }
-    case 'thopen': S.chatThread = { chatId:S.chatId, idx:+d }; render(); setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0); break;
+    case 'thopen': { const tc = S.chats.find(c => c.id === S.chatId), tm = tc && tc.msgs[+d]; if (tm) { readThread(tm); recount(); } } S.chatThread = { chatId:S.chatId, idx:+d }; render(); setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0); break;
     case 'thclose': S.chatThread = null; render(); break;
     case 'thsend': { const i = $('#thin'); if (i) sendThreadMsg(i.value); break; }
     case 'callsum': S.callTab = 'summary'; nav({ section:'calls', callId:d || 'standup', drawer:null, mailOpen:null, calEvent:null }); break;
@@ -2275,6 +2576,7 @@ document.addEventListener('input', e => {
   else if (k === 'drdesc') { const x = taskById(S.drawer); if (x) x.desc = [e.target.value, e.target.value]; }
   else if (k === 'fq') { if (MOD.filesSearch) MOD.filesSearch(modCtx(), e.target.value); }
   else if (k === 'sbq') { S.sbQ = e.target.value; filterSb(); }
+  else if (k === 'thq') { S.thQ = e.target.value; thRefresh(false); }
   else if (k === 'mailq') { S.mailQ = e.target.value; filterMail(); }
   else if (k === 'taskq') { S.taskQ = e.target.value; filterTasks(); }
   else if (k === 'trsearch') {
@@ -2309,6 +2611,7 @@ document.addEventListener('keydown', e => {
     if (k === 'chat') { e.target.value = ''; ask(v); }
     else if (k === 'chatmsg') { e.target.value = ''; sendChatMsg(v); }
     else if (k === 'threadreply') { e.target.value = ''; sendThreadMsg(v); }
+    else if (k === 'thvreply') { e.target.value = ''; thvSend(v); }
     else if (k === 'newtask') submitNewTask(v);
     else if (k === 'newsub') { v.trim() && taskById(S.drawer).sub.push({ n:[v.trim(), v.trim()], d:['сегодня','today'], p:'yakov', done:false }); S.addingSub = false; render(); }
     else if (k === 'cmt') sendComment(v);
@@ -2326,6 +2629,37 @@ document.addEventListener('keydown', e => {
     else if (S.chatThread) { S.chatThread = null; render(); }
     else if (S.drawer || S.calEvent) nav({ drawer:null, calEvent:null });
     else if (S.mailOpen) nav({ mailOpen:null });
+  }
+});
+/* all threads: Up/Down move, Enter opens, E marks read, / searches, Esc closes the detail */
+document.addEventListener('keydown', e => {
+  if (S.section !== 'chat' || S.chatView !== 'threads' || S.spotOpen || S.overlay || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tg = e.target, field = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable);
+  if (field) {
+    if (e.key === 'Escape' && tg.id === 'thvin') { e.preventDefault(); tg.blur(); }
+    else if (e.key === 'Escape' && tg.id === 'thq') { e.preventDefault(); if (tg.value) { tg.value = ''; S.thQ = ''; thRefresh(false); } else tg.blur(); }
+    return;
+  }
+  const all = threadsAll(), list = thFiltered(all);
+  const rowK = tg && tg.closest && tg.closest('.thr') ? tg.closest('.thr').dataset.k : null;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!list.length) return;
+    e.preventDefault();
+    const i = list.findIndex(x => x.key === (S.thCur || rowK));
+    const n = i < 0 ? 0 : Math.max(0, Math.min(list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+    S.thCur = list[n].key; thRefresh();
+    const r = document.querySelector('.thr.cur'); if (r) { r.scrollIntoView({ block:'nearest' }); r.focus({ preventScroll:true }); }
+  } else if (e.key === 'Enter') {
+    const k = rowK || S.thCur; if (!k || (tg && tg.closest && tg.closest('button, a') && !tg.classList.contains('thr'))) return;
+    e.preventDefault(); thvOpen(k, false);
+    const r = document.querySelector('.thr.cur'); if (r) r.focus({ preventScroll:true });
+  } else if (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') {
+    const k = rowK || S.thCur || S.thOpen, th = k && thById(k);
+    if (th && th.unread) { e.preventDefault(); S.undoRead = flagsOf(th.m).filter(x => x.nw); readThread(th.m); thRefresh(); toast(t('Тред отмечен прочитанным','Thread marked as read'), { a:'undoread', label:t('Отменить','Undo') }); }
+  } else if (e.key === '/') {
+    const q = $('#thq'); if (q) { e.preventDefault(); q.focus(); }
+  } else if (e.key === 'Escape' && S.thOpen) {
+    S.thOpen = null; render();
   }
 });
 document.addEventListener('focusout', e => { if (e.target.id === 'newtask' && S.adding && !e.target.value.trim()) { S.adding = false; setTimeout(render, 0); } });
@@ -2581,6 +2915,9 @@ S._m = isMobileish();
   else if (v === 'files') { S.section = 'files'; }
   else if (v === 'cal' || v === 'calendar') { S.section = 'cal'; }
   else if (v === 'chat' || v === 'chats') { S.section = 'chat'; }
+  else if (v === 'chat-threads') { S.section = 'chat'; S.chatView = 'threads'; }
+  else if (v === 'chat-unread') { S.section = 'chat'; S.chatView = 'unread'; }
+  else if (v === 'chat-channel') { S.section = 'chat'; S.chatView = 'chan'; }
   else if (v === 'search' || v === 'spotlight') { S.section = 'home'; S.spotOpen = true; }
   else if (v === 'calls') { S.section = 'calls'; }
   else if (v === 'call-summary') { S.section = 'calls'; S.callTab = 'summary'; }
