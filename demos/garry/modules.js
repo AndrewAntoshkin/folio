@@ -732,6 +732,12 @@ function fxModel(h) {
   folders.forEach(r => { r.st = fstat(r.n); r.ts = r.st.ts; r.kb = r.st.kb; });
   return { folder, docs, folders, all, direct };
 }
+/* Bookmarked files, same predicate as the Favorites tab; Home «Закладки» (badge and page) reads it. */
+function favDocs(S) {
+  ensureState(S);
+  const all = []; fxCollect(fullTree(S), null, all, []);
+  return all.filter(r => S.fstar[r.n.id]);
+}
 /* Folder summary: recursive file count, last update, size and members (by file count). */
 function fstat(f) {
   const docs = []; fxCollect(f.children || [], f, docs, []);
@@ -1787,7 +1793,7 @@ function renderDownloadsPop(ctx) {
 /* ---------- export ---------- */
 window.GARRY_MODS = {
   ensureState, createDoc, createFolder, renderCreateMenu, findNode, pathTo, fullTree, docRecap, docHtml,
-  FILES_TREE, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
+  FILES_TREE, favDocs, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
   CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer,
   /* meetings API (Home popovers): eventById(id[,S]) · joinInfo(idOrEvent[,S]) -> {phase:'past|live|soon|future', canJoin, url, provider, providerName,
      meetingId, passcode, dial, room, rel, startsText, minsToStart, time, ...} · nextMeeting([S]) -> {event, join} · copyField(S,id,kind) · NOW · JOIN_BEFORE */

@@ -109,7 +109,7 @@ const TASKS0 = [
     sub:[{ n:['Собрать даты анонса и дедлайны','Collect announcement dates and deadlines'], d:['3 нояб.','Nov 3'], p:'timofey', done:true },{ n:['Свести бюджет на видеозаставку','Reconcile video intro budget'], d:['3 нояб.','Nov 3'], p:'yulia', done:true },{ n:['Согласовать состав выступающих','Confirm the list of presenters'], d:['4 нояб.','Nov 4'], p:'valentina', done:false },{ n:['Отправить план Дане','Send the plan to Dana'], d:['4 нояб.','Nov 4'], p:'yakov', done:false }],
     act:[{ p:'timofey', time:'13:40', text:['Юлия обещала прислать смету до обеда — вставлю в бюджет, как придёт.','Yulia promised to send the estimate before lunch — I\'ll drop it into the budget once it arrives.'] },{ p:'yakov', time:'13:52', text:['Принято. Дана ждёт до пятницы, так что смета нужна сегодня.','Got it. Dana needs it by Friday, so we need the estimate today.'] }] },
   { id:'t2', key:'GAR-139', n:['Исправить синк календаря','Fix calendar sync'], prio:'urgent', st:'rev', day:5, proj:'plat', as:['chaitanya','timofey'], tags:['bug','clients'], upd:'14:00', by:'other' },
-  { id:'t3', key:'GAR-131', n:['Исправить оплату на тарифах','Fix billing on the pricing page'], prio:'high', st:'prog', day:6, proj:'q4', as:['timofey'], tags:['bug','finance','product'], upd:'14:00', by:'yakov' },
+  { id:'t3', key:'GAR-131', n:['Исправить оплату на тарифах','Fix billing on the pricing page'], prio:'high', st:'prog', day:6, proj:'q4', as:['timofey'], tags:['bug','finance','product'], upd:'14:00', by:'yakov', watch:true },
   { id:'t4', key:'GAR-133', n:['Обновить тексты на странице тарифов','Update copy on the pricing page'], prio:'high', st:'todo', day:6, proj:'q4', as:['timofey'], tags:['q4'], upd:'13:00', by:'other' },
   { id:'t5', key:'GAR-136', n:['Финальная вычитка пресс-кита','Final proofread of the press kit'], prio:'high', st:'todo', day:7, proj:'q4', as:['yulia','yakov'], tags:['q4'], upd:'12:00', by:'yakov' },
   { id:'t6', key:'GAR-128', n:['Лимиты на воркеры синхронизации','Sync worker limits'], prio:'med', st:'rev', day:9, proj:'plat', as:['chaitanya'], tags:['bug'], by:'other' },
@@ -599,12 +599,12 @@ function renderSb() {
   let h = '';
   if (S.section === 'home') {
     const f = S.homeFilter;
-    const urgCnt = S.tasks.filter(x => x.prio === 'urgent' && x.st !== 'done').length;
-    const starCnt = Object.values(S.starred).filter(Boolean).length;
+    const focusCnt = homeFocus().length;
+    const savedCnt = homeSaved().length;
     h = sbHead(t('Главная','Home')) +
       sbItem('home', t('Сегодня','Today'), 'today', f === 'today', 'hf') +
-      sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', urgCnt || null) +
-      sbItem('star', t('Закладки','Saved'), 'saved', f === 'saved', 'hf', starCnt || null) +
+      sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', focusCnt || null) +
+      sbItem('star', t('Закладки','Saved'), 'saved', f === 'saved', 'hf', savedCnt || null) +
       `<div class="sl">${t('Недавние','Recent')}</div>` +
       `<button class="si" data-a="srccall" data-d="14">${ic('phone', 14)}<span>${t('Утренний стендап','Morning standup')}</span></button>` +
       `<button class="si" data-a="opentask" data-d="t1">${ic('tasks', 14)}<span>GAR-142</span></button>` +
@@ -661,7 +661,7 @@ function renderSb() {
   } else {
     const f = S.mailFolder;
     const ur = MAILS.filter(m => m.un && m.tab === 'imp' && !S.archived[m.id] && !S.trashed[m.id]).length;
-    const starN = Object.values(S.starred).filter(Boolean).length;
+    const starN = starredMails().length;
     const sentN = S.sentMsgs.length + Object.values(S.replies).flat().length;
     const archN = Object.values(S.archived).filter(Boolean).length;
     const trN = Object.values(S.trashed).filter(Boolean).length;
@@ -1206,7 +1206,7 @@ function renderDrawer() {
   const dueExtra = x.day === 3 ? t(' · 3 нояб.',' · Nov 3') : x.day === 4 ? t(' · 4 нояб.',' · Nov 4') : '';
   el.innerHTML = `
     <div class="dr-h"><div class="crumb" style="cursor:pointer" data-a="pfilter" data-d="${x.proj}">${ic('box', 14)}<span>${T(PROJ[x.proj])}</span>${ic('chr', 11)}<span>${x.key}</span></div>
-      <button class="ib sm" data-a="dnav" data-d="-1">${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1">${ic('chd', 14)}</button><button class="ib sm" data-a="copylink" data-d="${x.key}">${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" aria-label="close">${ic('x', 14)}</button></div>
+      <button class="ib sm ${x.watch ? 'on' : ''}" data-a="twatch" data-d="${x.id}" title="${esc(x.watch ? t('Убрать с контроля','Remove from focus') : t('Поставить на контроль','Add to focus'))}" aria-pressed="${!!x.watch}">${ic('eye', 14)}</button><button class="ib sm" data-a="dnav" data-d="-1">${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1">${ic('chd', 14)}</button><button class="ib sm" data-a="copylink" data-d="${x.key}">${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" aria-label="close">${ic('x', 14)}</button></div>
     <div class="dr-body" data-sc="drawer">
       <input class="dr-title-in" data-in="drtitle" value="${esc(T(x.n))}" aria-label="${esc(t('Название задачи','Task title'))}">
       <div class="mg">
@@ -1400,6 +1400,13 @@ const homeDue = (x, cap) => {
 };
 const homeUrgent = () => S.tasks.filter(x => x.prio === 'urgent' && x.st !== 'done').sort((a, b) => a.day - b.day);
 const homeUnread = () => MAILS.filter(m => m.un && m.tab === 'imp' && !S.archived[m.id] && !S.trashed[m.id]);
+/* «На контроле»: active tasks that need attention today — urgent, overdue or due by tomorrow, blocked by someone else, or pinned with the eye in the task card. Sidebar badge and page share this list. */
+const onFocus = x => x.st !== 'done' && (!!x.watch || x.prio === 'urgent' || x.day <= HOME_DAY + 1 || !!taskBlocker(x));
+const homeFocus = () => S.tasks.filter(onFocus).sort((a, b) => (a.prio === 'urgent' ? 0 : 1) - (b.prio === 'urgent' ? 0 : 1) || a.day - b.day);
+/* «Закладки»: starred mail (the Starred folder) + favorite files (the Favorites tab in Files). */
+const starredMails = () => MAILS.filter(m => !!S.starred[m.id] && !S.trashed[m.id]);
+const savedDocs = () => (MOD.favDocs ? MOD.favDocs(S) : []);
+const homeSaved = () => starredMails().map(m => ({ k:'mail', m })).concat(savedDocs().map(r => ({ k:'doc', r })));
 const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
 const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
 const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
@@ -1530,8 +1537,7 @@ function homePopHtml(kind) {
 }
 function renderHome() {
   const taskDone = x => x.st !== 'done';
-  const standupTasks = S.tasks.filter(x => taskDone(x) && x.src && x.src.type === 'call');
-  const focusTasks = standupTasks.concat(S.tasks.filter(x => taskDone(x) && x.id !== 't1' && !(x.src && x.src.type === 'call') && (x.prio === 'urgent' || x.prio === 'high'))).slice(0, 4);
+  const focusTasks = homeFocus().filter(x => x.id !== 't1').slice(0, 4);   /* same list as «На контроле»; GAR-142 sits in the chain above */
   const urgCount = homeUrgent().length;
   const unreadCnt = homeUnread().length;
   const t1 = taskById('t1');
@@ -1549,12 +1555,18 @@ function renderHome() {
     </div>`;
   let inner = '';
   if (hf === 'focus') {
-    const allUrg = S.tasks.filter(x => x.st !== 'done');
+    const fl = homeFocus(), fn = fl.length;
+    const activeN = S.tasks.filter(x => x.st !== 'done').length, restN = activeN - fn;
+    const topNames = fl.slice(0, 2).map(x => `«${esc(T(x.n))}» (${x.key})`);
+    const topNamesEn = fl.slice(0, 2).map(x => `"${esc(T(x.n))}" (${x.key})`);
+    const introTop = topNames.length ? t(`Сверху — ${topNames.join(' и ')}.`, `On top: ${topNamesEn.join(' and ')}.`) : t('Срочного и горящего нет.', 'Nothing urgent or due soon.');
+    const introRule = t('Здесь срочные задачи, задачи со сроком до завтра, с блокером и отмеченные глазом в карточке.', 'This list holds urgent tasks, tasks due by tomorrow, blocked ones and tasks you marked with the eye in the card.');
+    const introRest = restN > 0 ? t(` Ещё ${restN} ${hplural(restN, 'активная задача', 'активные задачи', 'активных задач')} — в «Задачах».`, ` ${restN} more active ${restN === 1 ? 'task is' : 'tasks are'} in Tasks.`) : '';
     inner = `
       <div class="home-head">
         <div>
-          <div class="home-kicker"><i></i><span>${t('На контроле','In focus')}</span></div>
-          <h1>${t(`${allUrg.length} ${hplural(allUrg.length, 'активная задача', 'активные задачи', 'активных задач')}`,`${allUrg.length} active ${allUrg.length === 1 ? 'task' : 'tasks'}`)}</h1>
+          <div class="home-kicker"><i></i><span>${t(`На контроле · из ${activeN} ${hplural(activeN, 'активной задачи', 'активных задач', 'активных задач')}`, `In focus · of ${activeN} active ${activeN === 1 ? 'task' : 'tasks'}`)}</span></div>
+          <h1>${t(`${fn} ${hplural(fn, 'задача', 'задачи', 'задач')} на контроле`, `${fn} ${fn === 1 ? 'task' : 'tasks'} in focus`)}</h1>
         </div>
         <div class="sub">${t('Закрывайте задачи прямо здесь или открывайте карточку, не покидая списка.','Check off tasks right here or open a card without leaving the list.')}</div>
       </div>
@@ -1562,51 +1574,51 @@ function renderHome() {
         <section class="hband">
           <div class="hb-story">
             <div class="hb-k">${ic('tasks', 13)}<span>${t('Приоритетная очередь','Priority queue')}</span></div>
-            <h2>${t('Что сейчас в работе','Currently active')}</h2>
-            <p>${t('Сверху — срочные задачи по запуску Q4 и инциденту синка календаря. Нажмите на иконку статуса, чтобы отметить готовность, или на строку, чтобы открыть дровер с источником.', 'Urgent Q4 launch items and the calendar-sync fix sit on top. Tap a status circle to toggle it, or click a row to inspect details and provenance.')}</p>
+            <h2>${t('Что требует внимания','What needs attention')}</h2>
+            <p>${introTop} ${introRule}${introRest} ${t('Нажмите на иконку статуса, чтобы отметить готовность, или на строку, чтобы открыть карточку.', 'Tap a status circle to mark a task done, or click a row to open its card.')}</p>
             <div class="hb-acts"><button class="btn" data-a="sec" data-d="tasks">${t('Открыть все задачи','Open all tasks')} →</button></div>
           </div>
           <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Задачи в работе','Active tasks')}</b><span>${allUrg.length}</span></div>
-            ${allUrg.map(taskRow).join('')}
+            <div class="hb-info-h"><b>${t('На контроле','In focus')}</b><span>${fn}</span></div>
+            ${fn ? fl.map(taskRow).join('') : `<div class="hcell-e">${t('Всё спокойно: срочного и горящего нет.', 'All calm: nothing urgent or due soon.')}</div>`}
           </div>
         </section>
       </div>`;
   } else if (hf === 'saved') {
-    const stMails = MAILS.filter(m => !!S.starred[m.id]);
+    const stMails = starredMails(), stDocs = savedDocs(), stN = stMails.length + stDocs.length;
+    const unstar = (a, id, label) => `<button class="ib sm on" data-a="${a}" data-d="${id}" title="${esc(label)}" aria-label="${esc(label)}" style="color:var(--amb)">${ic('star', 14)}</button>`;
+    const docRow = r => { const n = r.n; return `<div class="hrow" data-a="fdoc" data-d="${n.id}"><span class="hrow-ic">${ic(n.kind === 'xls' ? 'xls' : 'doc', 14)}</span><div class="ht"><b>${esc(T(n.name))}</b><span>${esc(r.p ? T(r.p.name) : t('Файлы', 'Files'))}</span></div><span class="hm">${esc(T(n.upd))}</span>${unstar('fstar', n.id, t('Убрать из избранного', 'Remove from favorites'))}</div>`; };
     inner = `
       <div class="home-head">
         <div>
           <div class="home-kicker"><i></i><span>${t('Закладки','Saved')}</span></div>
-          <h1>${t('Закреплённые материалы','Pinned materials')}</h1>
+          <h1>${t(`${stN} ${hplural(stN, 'закладка', 'закладки', 'закладок')}`, `${stN} saved ${stN === 1 ? 'item' : 'items'}`)}</h1>
         </div>
-        <div class="sub">${t('Документы, таблицы и отмеченные письма, к которым вы возвращаетесь чаще всего.','Documents, sheets, and starred emails you return to most often.')}</div>
+        <div class="sub">${t(`Файлов: ${stDocs.length}, писем: ${stMails.length}.`, `Files: ${stDocs.length}, emails: ${stMails.length}.`)}</div>
       </div>
       <div class="home-stack">
         <section class="hband">
           <div class="hb-story">
             <div class="hb-k">${ic('doc', 13)}<span>${t('Рабочие документы','Working docs')}</span></div>
-            <h2>${t('Ключевые файлы запуска Q4','Key Q4 launch files')}</h2>
-            <p>${t('План запуска с интерактивным чеклистом, смета на 510 000 ₽ и требования к песочнице Northpeak — всё открывается в трёхуровневом дереве Файлов.', 'The launch plan with live milestones, the ₽510k estimate, and Northpeak sandbox requirements — all linked directly into Files.')}</p>
+            <h2>${t('Файлы в избранном','Favorite files')}</h2>
+            <p>${t('Файлы со звёздочкой в разделе «Файлы». Звёздочка в строке убирает файл из закладок.', 'Files starred in Files. The star in a row removes the file from saved.')}</p>
             <div class="hb-acts"><button class="btn" data-a="sec" data-d="files">${t('Открыть Файлы','Open Files')} →</button></div>
           </div>
           <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Документы','Documents')}</b><span>3</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-plan"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('План запуска Q4','Q4 Launch Plan')}</b><span>${t('Запуск Q4 / Презентация и PR','Q4 Launch / Launch & PR')}</span></div><span class="hm">14:24</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-budget"><span class="hrow-ic">${ic('xls', 14)}</span><div class="ht"><b>${t('Смета Q4.xlsx','Q4 Estimate.xlsx')}</b><span>${t('Итого 510 000 ₽ · видеозаставка 280 тыс. ₽','Total ₽510k · video intro ₽280k')}</span></div><span class="hm">11:40</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-sandbox"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('Требования к песочнице','Sandbox requirements')}</b><span>${t('Запуск Q4 / Пилот Northpeak','Q4 Launch / Northpeak Pilot')}</span></div><span class="hm">${t('вчера','yesterday')}</span></div>
+            <div class="hb-info-h"><b>${t('Документы','Documents')}</b><span>${stDocs.length}</span></div>
+            ${stDocs.length ? stDocs.map(docRow).join('') : `<div class="hcell-e">${t('Звёздочка у файла в «Файлах» добавит его сюда.', 'A star on a file in Files adds it here.')}</div>`}
           </div>
         </section>
         <section class="hband">
           <div class="hb-story">
             <div class="hb-k">${ic('star', 13)}<span>${t('Почта','Mail')}</span></div>
             <h2>${t('Избранные письма','Starred emails')}</h2>
-            <p>${t('Письма, отмеченные звёздочкой во входящих: вопросы Даны по запуску и инцидент с календарём от Рави.', 'Messages starred in your inbox: Dana’s launch questions and Ravi’s calendar sync report.')}</p>
+            <p>${t('Письма со звёздочкой в разделе «Почта». Звёздочка в строке убирает письмо из закладок.', 'Emails starred in Mail. The star in a row removes the email from saved.')}</p>
             <div class="hb-acts"><button class="btn" data-a="mf" data-d="star">${t('Открыть Избранное','Open Starred')} →</button></div>
           </div>
           <div class="hb-info">
             <div class="hb-info-h"><b>${t('Избранное','Starred')}</b><span>${stMails.length}</span></div>
-            ${stMails.map(m => `<div class="hrow" data-a="mopen" data-d="${m.id}">${mavatar(m, 26)}<div class="ht"><b>${esc(T(m.subj))}</b><span>${esc(mfrom(m))}</span></div><span class="hm">${typeof m.time === 'string' ? m.time : T(m.time)}</span></div>`).join('')}
+            ${stMails.length ? stMails.map(m => `<div class="hrow" data-a="mopen" data-d="${m.id}">${mavatar(m, 26)}<div class="ht"><b>${esc(T(m.subj))}</b><span>${esc(mfrom(m))}</span></div><span class="hm">${typeof m.time === 'string' ? m.time : T(m.time)}</span>${unstar('mstar', m.id, t('Убрать из избранного', 'Unstar'))}</div>`).join('') : `<div class="hcell-e">${t('Звёздочка у письма в «Почте» добавит его сюда.', 'A star on an email in Mail adds it here.')}</div>`}
           </div>
         </section>
       </div>`;
@@ -2380,6 +2392,7 @@ document.addEventListener('click', e => {
     case 'pfilter': e.stopPropagation(); nav({ section:'tasks', projFilter:d, drawer:null, garryOpen:false }); break;
     case 'grp': S.collapsed[d] = !S.collapsed[d]; render(); break;
     case 'tstat': { e.stopPropagation(); const x = taskById(d); x.st = x.st === 'done' ? 'todo' : 'done'; S.fresh.delete(d); render(); if (x.st === 'done') toast(t('Готово: ' + T(x.n), 'Done: ' + T(x.n))); break; }
+    case 'twatch': { e.stopPropagation(); const x = taskById(d); if (!x) break; x.watch = !x.watch; render(); toast(x.watch ? t('Задача на контроле: ' + x.key, 'In focus: ' + x.key) : t('Снято с контроля: ' + x.key, 'Removed from focus: ' + x.key)); break; }
     case 'open': S.addingSub = false; S.drPop = null; nav({ drawer:d, garryOpen:false }); break;
     case 'drawer-close': S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null }); break;
     case 'dnav': { S.drPop = null; const l = visibleTasks(); const i = l.findIndex(x => x.id === S.drawer) + (+d); if (l[i]) nav({ drawer:l[i].id }); break; }
