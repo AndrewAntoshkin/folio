@@ -512,7 +512,7 @@ function renderFilesSb(ctx) {
       (isF ? `<button class="gm-chev ${open ? 'open' : ''}" data-a="ftoggle" data-d="${n.id}" aria-label="${esc(t('Развернуть или свернуть', 'Expand or collapse'))}" aria-expanded="${open ? 'true' : 'false'}">${ic('chr', 12)}</button>` : `<span class="gm-chev sp"></span>`) +
       (renaming
         ? `<div class="si ren">${ic(fIc(n), 14)}<input id="frn" class="gm-rn" data-d="${n.id}" value="${esc(T(n.name))}" maxlength="80" autocomplete="off" spellcheck="false" aria-label="${esc(isF ? t('Название папки', 'Folder name') : t('Название файла', 'File name'))}">${isF ? `<span class="cnt">${cnt}</span>` : ''}</div>`
-        : `<button class="si ${on ? 'on' : ''}" data-a="${isF ? 'fopen' : 'fdoc'}" data-d="${n.id}" title="${esc(T(n.name))}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button>` +
+        : `<button class="si ${on ? 'on' : ''}" data-a="${isF ? 'fopen' : 'fdoc'}" data-d="${n.id}" title="${esc(T(n.name))}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span>${cnt != null ? `<span class="cnt" data-tip="${esc(t('Элементов: ' + cnt, 'Items: ' + cnt))}">${cnt}</span>` : ''}</button>` +
           `<button class="gm-mo" data-a="fnodemenu" data-d="${n.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия: ', 'Actions: ') + T(n.name))}">${ic('dots', 14)}</button>`) +
       `</div>`;
     if (isF && open) h += kids.map(c => row(c, depth + 1)).join('');
@@ -777,13 +777,13 @@ const FX_PRED = {
 };
 const fxStack = (owners, h, max) => {
   const m = max || 3, extra = owners.length - m;
-  return `<span class="fx-stack">${owners.slice(0, m).map(o => h.av(o, 20)).join('')}${extra > 0 ? `<em>+${extra}</em>` : ''}</span>`;
+  return `<span class="fx-stack">${owners.slice(0, m).map(o => h.av(o, 20)).join('')}${extra > 0 ? `<em data-tip="${h.esc(owners.slice(m).map(o => h.pn(o)).join(', '))}">+${extra}</em>` : ''}</span>`;
 };
 const fxCount = (n, h) => h.t(ruCount(n, 'файл', 'файла', 'файлов'), n === 1 ? '1 file' : n + ' files');
 const fxLink = (n, h) => {
   if (!n.link) return '';
   const m = FX_LINK[n.link.k];
-  return `<button class="fx-link" data-a="${m[1]}" data-d="${n.link.id}" title="${h.esc(h.t('Связанный объект', 'Linked item'))}">${h.ic(m[0], 11)}<span>${h.esc(h.T(n.link.l))}</span></button>`;
+  return `<button class="fx-link" data-a="${m[1]}" data-d="${n.link.id}" title="${h.esc(h.t('Связанный объект', 'Linked item') + ': ' + h.T(n.link.l))}">${h.ic(m[0], 11)}<span>${h.esc(h.T(n.link.l))}</span></button>`;
 };
 const fxTags = (n, X, max) => (n.tags || []).slice(0, max).map(k => `<span class="fx-tag">${fxHl(X.h.T(FTAGS[k] || k), X.toks, X.h.esc)}</span>`).join('');
 function fxMenu(n, X) {
@@ -791,7 +791,7 @@ function fxMenu(n, X) {
   return `<div class="fx-menu" data-menu="${n.id}">
     <button class="fx-mi" data-a="fdoc" data-d="${n.id}">${ic('arrow', 14)}<span>${t('Открыть', 'Open')}</span></button>
     <button class="fx-mi" data-a="fask" data-d="${n.id}">${ic('spark', 14)}<span>${t('Спросить Agent', 'Ask Agent')}</span></button>
-    <button class="fx-mi" data-a="fcopy" data-d="${n.id}">${ic('link', 14)}<span>${t('Копировать ссылку', 'Copy link')}</span></button>
+    <button class="fx-mi" data-a="fcopy" data-d="${n.id}">${ic('link', 14)}<span>${t('Скопировать ссылку', 'Copy link')}</span></button>
     <button class="fx-mi" data-a="fstar" data-d="${n.id}">${ic('star', 14)}<span>${on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites')}</span></button>
     ${n.user ? `<div class="fx-sep"></div><button class="fx-mi danger" data-a="fdel" data-d="${n.id}">${ic('trash', 14)}<span>${t('Удалить', 'Delete')}</span></button>` : ''}
   </div>`;
@@ -799,8 +799,8 @@ function fxMenu(n, X) {
 function fxActs(n, X, full) {
   const { h, S } = X, { t, ic, esc } = h, on = !!S.fstar[n.id];
   return `${full ? `<button class="fx-ab fx-open" data-a="fdoc" data-d="${n.id}" title="${esc(t('Открыть', 'Open'))}" aria-label="${esc(t('Открыть', 'Open'))}">${ic('arrow', 14)}</button>` : ''}
-    ${X.favs ? '' : `<button class="fx-ab fx-st ${on ? 'on' : ''}" data-a="fstar" data-d="${n.id}" title="${esc(on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'))}" aria-label="${esc(t('Избранное', 'Favorite'))}">${ic('star', 14)}</button>`}
-    ${full ? `<button class="fx-ab fx-cp" data-a="fcopy" data-d="${n.id}" title="${esc(t('Копировать ссылку', 'Copy link'))}" aria-label="${esc(t('Копировать ссылку', 'Copy link'))}">${ic('link', 14)}</button>` : ''}
+    ${X.favs ? '' : `<button class="fx-ab fx-st ${on ? 'on' : ''}" data-a="fstar" data-d="${n.id}" title="${esc(on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'))}" aria-label="${esc(on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'))}" aria-pressed="${on}">${ic('star', 14)}</button>`}
+    ${full ? `<button class="fx-ab fx-cp" data-a="fcopy" data-d="${n.id}" title="${esc(t('Скопировать ссылку', 'Copy link'))}" aria-label="${esc(t('Скопировать ссылку', 'Copy link'))}">${ic('link', 14)}</button>` : ''}
     <span class="fx-mw"><button class="fx-ab" data-a="fnodemenu" data-d="${n.id}" aria-haspopup="menu" title="${esc(t('Ещё', 'More'))}" aria-label="${esc(t('Ещё', 'More'))}">${ic('dots', 14)}</button></span>`;
 }
 const fxPin = (n, X) => !X.S.fstar[n.id] ? '' : X.favs
@@ -826,7 +826,7 @@ function fxFolderRow(r, X) {
     <div class="c-f">${fxCount(st.count, h)}</div>
     <div class="c-u">${esc(T(st.upd))}</div>
     <div class="c-s">${esc(T(sz(st.kb)))}</div>
-    <div class="c-a fx-acts"><button class="fx-ab fx-open" data-a="fopen" data-d="${r.n.id}" aria-label="${esc(h.t('Открыть', 'Open'))}">${ic('arrow', 14)}</button><button class="fx-ab" data-a="fnodemenu" data-d="${r.n.id}" aria-haspopup="menu" title="${esc(h.t('Ещё', 'More'))}" aria-label="${esc(h.t('Ещё', 'More'))}">${ic('dots', 14)}</button></div>
+    <div class="c-a fx-acts"><button class="fx-ab fx-open" data-a="fopen" data-d="${r.n.id}" title="${esc(h.t('Открыть', 'Open'))}" aria-label="${esc(h.t('Открыть', 'Open'))}">${ic('arrow', 14)}</button><button class="fx-ab" data-a="fnodemenu" data-d="${r.n.id}" aria-haspopup="menu" title="${esc(h.t('Ещё', 'More'))}" aria-label="${esc(h.t('Ещё', 'More'))}">${ic('dots', 14)}</button></div>
   </div>`;
 }
 function fxFolderCard(r, X) {
@@ -1157,7 +1157,7 @@ function renderFilesView(ctx) {
     return `
     <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
       <button class="ib" data-a="fback" title="${esc(t('Назад к папке', 'Back to folder'))}">${ic('chl', 15)}</button>
-      <button class="ib" data-a="stub">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
+      <button class="ib" data-a="stub" title="${esc(t('Скачать', 'Download'))}" aria-label="${esc(t('Скачать', 'Download'))}">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
     <div class="scroll" data-sc="files"><div class="gm-wrap ed-wrap">
       ${ED.titleHtml(h, d)}
       <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span id="ed-upd">${ic('clock', 13)}${T(d.upd)}</span><span id="ed-size">${ic(fIc(d), 13)}${T(d.size)}</span><span>${ic('folder', 13)}${parent ? esc(T(parent.name)) : t('Файлы', 'Files')}</span>${ED.statusHtml()}</div>
@@ -1392,11 +1392,12 @@ function renderCalSb(ctx) {
   let cells = '<span class="e"></span>'.repeat(6);
   for (let d = 1; d <= 30; d++) {
     const wk = d >= 2 && d <= 6, cls = [wk ? 'wk' : '', d === 2 ? 'f' : '', d === 6 ? 'l' : '', d === 3 ? 'td' : '', d === S.calDay ? 'sel' : ''].join(' ');
-    cells += `<button class="${cls}" data-a="calday" data-d="${d}"><span>${d}</span></button>`;
+    const dl = T(wd[(d + 5) % 7]) + ', ' + t(d + ' ноября', 'Nov ' + d);
+    cells += `<button class="${cls}" data-a="calday" data-d="${d}" data-tip="${esc(dl)}" aria-label="${esc(dl)}"><span>${d}</span></button>`;
   }
   const sbh = ctx.sbHead ? ctx.sbHead(t('Календарь', 'Calendar')) : `<div class="sb-h"><b>${t('Календарь', 'Calendar')}</b></div>`;
   return sbh + `
-    <div class="gm-mini"><div class="gm-mini-h"><span>${t('Ноябрь 2026', 'November 2026')}</span><span style="display:flex;gap:2px"><button class="ib sm" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}">${ic('chl', 13)}</button><button class="ib sm" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}">${ic('chr', 13)}</button></span></div>
+    <div class="gm-mini"><div class="gm-mini-h"><span>${t('Ноябрь 2026', 'November 2026')}</span><span style="display:flex;gap:2px"><button class="ib sm" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}" title="${t('Предыдущий день', 'Previous day')}" aria-label="${t('Предыдущий день', 'Previous day')}">${ic('chl', 13)}</button><button class="ib sm" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}" title="${t('Следующий день', 'Next day')}" aria-label="${t('Следующий день', 'Next day')}">${ic('chr', 13)}</button></span></div>
       <div class="gm-mini-g">${wd.map(w => `<span class="w">${T(w)}</span>`).join('')}${cells}</div></div>
     <div class="sl">${t('Календари', 'Calendars')}</div>
     ${CAL_LAYERS.map(l => `<button class="gm-lay ${S.calLayers[l.id] ? 'on' : ''}" style="--c:${l.color}" data-a="callayer" data-d="${l.id}"><span class="bx">${ic('check', 10, 'stroke-width="3"')}</span><span>${esc(T(l.name))}</span></button>`).join('')}`;
@@ -1424,7 +1425,7 @@ function renderCalView(ctx) {
   return `
   <div class="topbar"><div class="crumb"><span>${t('Календарь', 'Calendar')}</span>${ic('chr', 12)}<b>${t('2–6 ноября 2026', 'Nov 2–6, 2026')}</b></div>
     <button class="btn" data-a="calday" data-d="3" style="background:var(--s3);height:28px">${t('Сегодня', 'Today')}</button>
-    <button class="ib" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}">${ic('chl', 15)}</button><button class="ib" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}">${ic('chr', 15)}</button>
+    <button class="ib" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}" title="${t('Предыдущий день', 'Previous day')}" aria-label="${t('Предыдущий день', 'Previous day')}">${ic('chl', 15)}</button><button class="ib" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}" title="${t('Следующий день', 'Next day')}" aria-label="${t('Следующий день', 'Next day')}">${ic('chr', 15)}</button>
     <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
   <div class="gm-cal-shell">
     <div class="gm-wk-h"><div></div>${head}</div>
@@ -1487,7 +1488,7 @@ function renderEventDrawer(ctx) {
     const near = (startMin(e) - nowMin()) <= 120, can = ji.canJoin;
     const lab = can || !near ? t('Подключиться', 'Join') : startsText(e);
     const hint = can ? '' : t('Кнопка станет активной за ' + JOIN_BEFORE + ' мин до начала', 'The button activates ' + JOIN_BEFORE + ' min before the start');
-    rows.push(row(svg('vid', 14), t('Звонок', 'Call'), `${ro(`<span class="ev-pt" style="--pc:${P.c}">${svg('vid', 11)}</span><span class="vt">${esc(T(P.name))}</span>`)}${cp('link', t('Копировать ссылку', 'Copy link'))}<span class="ev-sp"></span>`
+    rows.push(row(svg('vid', 14), t('Звонок', 'Call'), `${ro(`<span class="ev-pt" style="--pc:${P.c}">${svg('vid', 11)}</span><span class="vt">${esc(T(P.name))}</span>`)}${cp('link', t('Скопировать ссылку', 'Copy link'))}<span class="ev-sp"></span>`
       + (can ? `<a class="btn pri ev-joinbtn" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">${svg('vid', 14)}${t('Подключиться', 'Join')}</a>`
         : `<button class="btn pri ev-joinbtn" disabled aria-disabled="true" title="${esc(hint)}">${svg('vid', 14)}${esc(lab)}</button>`), 'full ev-jr'));
   } else if (j) {
@@ -1740,11 +1741,12 @@ function renderSettingsModal(ctx) {
   const seg = (key, opts) => `<span class="gm-seg">${opts.map(([v, label]) => `<button class="${v === key.cur ? 'on' : ''}" data-a="setopt" data-d="${key.name}:${v}">${label}</button>`).join('')}</span>`;
   const row = (title, sub, ctl) => `<div class="gm-set"><div><b style="font-weight:500">${title}</b><small>${sub}</small></div><span class="sp"></span>${ctl}</div>`;
   return `<div class="gm-ov" data-a="ovclose"><div class="gm-modal">
-    <div class="gm-mh">${ic('settings', 16)}${t('Настройки', 'Settings')}<span class="sp"></span><button class="ib sm" data-a="ovclose" aria-label="close">${ic('x', 14)}</button></div>
+    <div class="gm-mh">${ic('settings', 16)}${t('Настройки', 'Settings')}<span class="sp"></span><button class="ib sm" data-a="ovclose" title="${t('Закрыть', 'Close')}" data-tip-kbd="Esc" aria-label="${t('Закрыть', 'Close')}">${ic('x', 14)}</button></div>
     <div class="gm-mb">
       ${row(t('Язык', 'Language'), t('Интерфейс и демо-данные', 'Interface and demo data'), seg({ name:'lang', cur:lang }, [['ru', 'Русский'], ['en', 'English']]))}
       ${row(t('Плотность', 'Density'), t('Размер строк в списках', 'Row size in lists'), seg({ name:'density', cur:st.density }, [['normal', t('Обычная', 'Comfortable')], ['compact', t('Компактная', 'Compact')]]))}
       ${row(t('Автосводки Agent', 'Agent auto-briefs'), t('Готовить сводку к встречам и письмам', 'Prepare briefs for meetings and emails'), seg({ name:'auto', cur:st.auto ? 'on' : 'off' }, [['on', t('Вкл', 'On')], ['off', t('Выкл', 'Off')]]))}
+      ${row(t('Тур по Garry', 'Garry tour'), t('Короткий обзор разделов', 'A short walkthrough of the sections'), `<button class="btn" data-a="tour">${t('Показать', 'Show')}</button>`)}
     </div></div></div>`;
 }
 
@@ -1765,11 +1767,11 @@ function renderComposeModal(ctx) {
   }).join('');
   const pick = c.pick ? `<div class="cmp-pick">${COMPOSE_FILES.map(f => `<button class="gm-pi" data-a="cmpatt" data-d="${f.id}"><span class="ic">${ic(f.icon, 15)}</span><span class="tx">${esc(T(f.name))}</span>${files.includes(f.id) ? ic('check', 13) : ''}</button>`).join('')}</div>` : '';
   return `<div class="gm-ov clear" style="align-items:flex-end;justify-content:flex-end;padding:0 24px 24px;pointer-events:none"><div class="gm-modal" style="pointer-events:auto;width:min(520px,92vw)">
-    <div class="gm-mh">${ic('mail', 16)}${t('Новое письмо', 'New email')}<span class="sp"></span><button class="ib sm" data-a="cmpclose" aria-label="close">${ic('x', 14)}</button></div>
+    <div class="gm-mh">${ic('mail', 16)}${t('Новое письмо', 'New email')}<span class="sp"></span><button class="ib sm" data-a="cmpclose" title="${t('Закрыть', 'Close')}" data-tip-kbd="Esc" aria-label="${t('Закрыть', 'Close')}">${ic('x', 14)}</button></div>
     <div class="gm-mb">
-      <div class="gm-f"><label>${t('Кому', 'To')}</label><input data-in="cmpto" value="${esc(c.to)}" placeholder="dana@northpeak.com" autocomplete="off"></div>
-      <div class="gm-f"><label>${t('Тема', 'Subject')}</label><input data-in="cmpsubj" value="${esc(c.subj)}" autocomplete="off"></div>
-      <textarea class="gm-ta" data-in="cmpbody" placeholder="${esc(t('Текст', 'Message'))}">${esc(c.body)}</textarea>
+      <div class="gm-f"><label>${t('Кому', 'To')}</label><input data-in="cmpto" aria-label="${t('Кому', 'To')}" value="${esc(c.to)}" placeholder="dana@northpeak.com" autocomplete="off"></div>
+      <div class="gm-f"><label>${t('Тема', 'Subject')}</label><input data-in="cmpsubj" aria-label="${t('Тема', 'Subject')}" value="${esc(c.subj)}" autocomplete="off"></div>
+      <textarea class="gm-ta" data-in="cmpbody" aria-label="${t('Текст', 'Message')}" placeholder="${esc(t('Текст', 'Message'))}">${esc(c.body)}</textarea>
       ${chips ? `<div class="cmp-atts">${chips}</div>` : ''}
       ${pick}
     </div>

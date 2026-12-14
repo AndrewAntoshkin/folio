@@ -76,7 +76,7 @@ function nodeItems(c, n) {
   const out = [it('rename', EI.pencil, t('Переименовать', 'Rename'))];
   if (isF) out.push(it('newfile', ic('doc', 15), t('Новый файл здесь', 'New file here')), it('newfolder', ic('folder', 15), t('Новая папка здесь', 'New folder here')));
   else out.push(it('dup', ic('copy', 15), t('Дублировать', 'Duplicate')), it('fav', ic('star', 15), fav ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites')));
-  out.push(it('link', ic('link', 15), t('Копировать ссылку', 'Copy link')), it('move', EI.move, t('Переместить в…', 'Move to…'), { more:true }),
+  out.push(it('link', ic('link', 15), t('Скопировать ссылку', 'Copy link')), it('move', EI.move, t('Переместить в…', 'Move to…'), { more:true }),
     { sep:true }, it('del', ic('trash', 15), t('Удалить', 'Delete'), { danger:true }));
   return out;
 }
@@ -124,7 +124,7 @@ function openNodeMenu(id, anchor, opener) {
   document.body.appendChild(el);
   POP = { el, id, view:'menu', anchor, opener:opener || document.activeElement };
   paintPop(); placePop(anchor);
-  if (opener && opener.setAttribute) { opener.setAttribute('aria-expanded', 'true'); opener.classList.add('open'); }
+  if (opener && opener.setAttribute) { opener.setAttribute('aria-expanded', 'true'); opener.setAttribute('aria-haspopup', 'menu'); opener.classList.add('open'); }
   const first = popItems()[0]; if (first) first.focus();
 }
 function closePop(restore) {
