@@ -1417,7 +1417,257 @@ const homeFocus = () => S.tasks.filter(onFocus).sort((a, b) => (a.prio === 'urge
 /* «Закладки»: starred mail (the Starred folder) + favorite files (the Favorites tab in Files). */
 const starredMails = () => MAILS.filter(m => !!S.starred[m.id] && !S.trashed[m.id]);
 const savedDocs = () => (MOD.favDocs ? MOD.favDocs(S) : []);
-const homeSaved = () => starredMails().map(m => ({ k:'mail', m })).concat(savedDocs().map(r => ({ k:'doc', r })));
+
+/* ---------- «Закладки»: one model ----------
+   S.bm = ordered list of { type, id, at }. Types: task · mail · doc (file) · msg (chat message) · thr (thread) · ev (calendar event) · call · link.
+   `at` is the prototype clock in minutes (day*1440 + minute) and shares the counter S.fstarSeq with the Files module.
+   The Mail star (S.starred) and the Files star (S.fstar / S.fstarAt) are proxies over S.bm, so Mail, Files, the sidebar badge and the page read one source. */
+const BM_GROUPS = [
+  { k:'task', types:['task'], ru:'Задачи', en:'Tasks', icon:'tasks' },
+  { k:'mail', types:['mail'], ru:'Письма', en:'Emails', icon:'mail' },
+  { k:'doc', types:['doc'], ru:'Файлы', en:'Files', icon:'doc' },
+  { k:'chat', types:['msg', 'thr'], ru:'Чаты', en:'Chats', icon:'chat' },
+  { k:'ev', types:['ev'], ru:'Встречи', en:'Meetings', icon:'cal' },
+  { k:'call', types:['call'], ru:'Звонки', en:'Calls', icon:'phone' },
+  { k:'link', types:['link'], ru:'Ссылки', en:'Links', icon:'link' },
+];
+const bmFind = (type, id) => S.bm.findIndex(b => b.type === type && b.id === id);
+const bmHas = (type, id) => bmFind(type, id) >= 0;
+function bmAdd(type, id, extra) {
+  if (bmHas(type, id)) return null;
+  const b = Object.assign({ type, id, at:++S.fstarSeq }, extra || {});
+  S.bm.push(b); delete S.bmGhost[type + '|' + id];
+  return b;
+}
+function bmDel(type, id) {
+  const i = bmFind(type, id); if (i < 0) return null;
+  return S.bm.splice(i, 1)[0];
+}
+(function bmInit() {
+  const A = (day, h, m) => day * 1440 + h * 60 + m;
+  const mailAt = { ravi:A(2, 17, 45), dana:A(3, 11, 5) };
+  const docAt = { 'd-plan':A(1, 15, 30), 'd-budget':A(1, 12, 10), 'd-onb':A(2, 11, 0) };
+  const seed = [];
+  Object.keys(S.starred || {}).forEach(k => { if (S.starred[k]) seed.push({ type:'mail', id:k, at:mailAt[k] || A(3, 9, 0) }); });
+  Object.keys(S.fstar || {}).forEach(k => { if (S.fstar[k]) seed.push({ type:'doc', id:k, at:docAt[k] || A(2, 9, 0) }); });
+  seed.push({ type:'task', id:'t3', at:A(2, 16, 20) }, { type:'call', id:'standup', at:A(3, 10, 10) }, { type:'msg', id:'launch:1', at:A(3, 12, 40) }, { type:'ev', id:'ev-sync', at:A(3, 13, 30) });
+  S.bm = seed; S.bmGhost = {}; S.fstarSeq = HOME_ABS;
+  const flag = type => new Proxy({}, {
+    get: (_, k) => typeof k === 'string' ? bmHas(type, k) : undefined,
+    has: (_, k) => typeof k === 'string' && bmHas(type, k),
+    set: (_, k, v) => { if (typeof k !== 'string') return true; if (v) bmAdd(type, k); else { const e = bmDel(type, k); if (e && type === 'doc') S.bmGhost[type + '|' + k] = e; } return true; },
+    deleteProperty: (_, k) => { bmDel(type, k); return true; },
+    ownKeys: () => S.bm.filter(b => b.type === type).map(b => b.id),
+    getOwnPropertyDescriptor: (_, k) => bmHas(type, k) ? { value:true, enumerable:true, configurable:true, writable:true } : undefined,
+  });
+  S.starred = flag('mail'); S.fstar = flag('doc');
+  /* Files keeps «added at» per file (sort «Добавлено», undo): it lives on the same entry */
+  S.fstarAt = new Proxy({}, {
+    get: (_, k) => { if (typeof k !== 'string') return undefined; const i = bmFind('doc', k); return i >= 0 ? S.bm[i].at : (S.bmGhost['doc|' + k] || {}).at; },
+    set: (_, k, v) => { const i = bmFind('doc', k); if (i >= 0) S.bm[i].at = v; return true; },
+    deleteProperty: (_, k) => { delete S.bmGhost['doc|' + k]; return true; },
+  });
+})();
+const bmWhen = at => { const d = Math.floor(at / 1440); return at > HOME_ABS ? t('Только что', 'Just now') : d === HOME_DAY ? hhmm(at) : d === HOME_DAY - 1 ? t('Вчера', 'Yesterday') : t(d + ' нояб.', 'Nov ' + d); };
+const bmHost = u => { try { return new URL(/^https?:/i.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (_) { return u; } };
+/* resolve one bookmark into a row model; objects that no longer exist (deleted file, trashed mail) drop out, so badge and page share the same list */
+function bmRow(b) {
+  const o = { b, type:b.type, id:b.id, at:b.at, key:b.type + '|' + b.id };
+  const chatRef = () => { const i = b.id.lastIndexOf(':'); const c = S.chats.find(x => x.id === b.id.slice(0, i)); const m = c && c.msgs[+b.id.slice(i + 1)]; return c && m ? { c, m } : null; };
+  if (b.type === 'task') {
+    const x = taskById(b.id); if (!x) return null;
+    return Object.assign(o, { icon:'tasks', title:T(x.n), sub:`${x.key} · ${T(PROJ[x.proj])}` });
+  }
+  if (b.type === 'mail') {
+    const m = MAILS.find(z => z.id === b.id); if (!m || S.trashed[b.id]) return null;
+    return Object.assign(o, { icon:'mail', title:T(m.subj), sub:`${mfrom(m)} · ${mailClock(m)}` });
+  }
+  if (b.type === 'doc') {
+    const f = MOD.findNode && MOD.findNode(S, b.id); if (!f || f.node.type === 'folder') return null;
+    return Object.assign(o, { icon:f.node.kind === 'xls' || f.node.kind === 'sheet' ? 'xls' : 'doc', title:T(f.node.name), sub:f.parent ? T(f.parent.name) : t('Файлы', 'Files') });
+  }
+  if (b.type === 'msg' || b.type === 'thr') {
+    const r = chatRef(); if (!r) return null;
+    const n = (r.m.replies || []).length;
+    const head = r.c.type === 'ch' ? chLabel(r.c) + ' · ' + who(r.m) : chLabel(r.c);
+    const tail = b.type === 'thr' ? ' · ' + t(`Тред, ${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `Thread, ${n} ${n === 1 ? 'reply' : 'replies'}`) : '';
+    return Object.assign(o, { icon:b.type === 'thr' ? 'reply' : 'chat', title:snip(T(r.m.text), 110), sub:head + tail });
+  }
+  if (b.type === 'ev') {
+    const e = (MOD.EVENTS0 || []).concat(S.userEvents || []).find(z => z.id === b.id); if (!e) return null;
+    const day = e.d === HOME_DAY ? t('Сегодня', 'Today') : e.d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ', ' : '') + t(e.d + ' нояб.', 'Nov ' + e.d);
+    const when = typeof e.s === 'number' ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
+    return Object.assign(o, { icon:'cal', title:T(e.title), sub:day + (when ? ' · ' + when : '') });
+  }
+  if (b.type === 'call') {
+    const c = (MOD.CALLS_LIST || []).find(z => z.id === b.id); if (!c) return null;
+    return Object.assign(o, { icon:'phone', title:T(c.title), sub:`${T(c.date)} · ${T(c.durLabel)}` });
+  }
+  if (b.type === 'link') return Object.assign(o, { icon:'link', title:b.title || b.id.replace(/^https?:\/\/(www\.)?/i, ''), sub:bmHost(b.id) });
+  return null;
+}
+const bmItems = () => S.bm.map(bmRow).filter(Boolean);
+const bmGroupOf = type => BM_GROUPS.find(g => g.types.includes(type));
+const homeSaved = () => bmItems();
+const bmLabel = on => on ? t('Убрать из закладок', 'Remove from saved') : t('Добавить в закладки', 'Add to saved');
+/* quiet star button; every [data-bm] on screen is kept in sync by bmSync() */
+function bmBtn(type, id, cls, size, withLabel) {
+  const on = bmHas(type, id), k = type + '|' + id;
+  const lab = bmLabel(on);
+  const onL = t('Сохранено', 'Saved'), offL = t('Сохранить', 'Save');
+  return `<button class="${cls || 'ib sm'} bmk ${on ? 'on' : ''}" data-a="bm" data-d="${esc(k)}" data-bm="${esc(k)}" aria-pressed="${on}" title="${esc(lab)}" aria-label="${esc(lab)}">${ic('star', size || 14)}${withLabel ? `<span class="bm-l" data-on="${esc(onL)}" data-off="${esc(offL)}">${on ? onL : offL}</span>` : ''}</button>`;
+}
+function bmSync(type) {
+  const act = document.activeElement, fk = act && act.dataset ? act.dataset.bm : null;
+  document.querySelectorAll('[data-bm]').forEach(el => {
+    const k = el.dataset.bm, i = k.indexOf('|'), on = bmHas(k.slice(0, i), k.slice(i + 1));
+    el.classList.toggle('on', on); el.setAttribute('aria-pressed', String(on));
+    if (!el.hasAttribute('data-bmx')) { const lab = bmLabel(on); el.title = lab; el.setAttribute('aria-label', lab); }
+    el.querySelectorAll('.bm-l').forEach(l => { l.textContent = on ? l.dataset.on : l.dataset.off; });
+  });
+  renderSb();
+  if ((type === 'mail' && S.section === 'mail') || (type === 'doc' && S.section === 'files')) render();
+  if (S.section === 'home' && S.homeFilter === 'saved') bmRefreshPage();
+  if (S.section === 'chat' && S.chatView === 'threads' && (type === 'thr' || !type)) thRefresh();
+  if (fk && (!document.activeElement || document.activeElement === document.body)) { const n = [...document.querySelectorAll('[data-bm]')].find(el => el.dataset.bm === fk); if (n) n.focus({ preventScroll:true }); }
+}
+function bmToggle(type, id, o) {
+  o = o || {};
+  const was = bmHas(type, id);
+  const entry = was ? bmDel(type, id) : bmAdd(type, id, o.extra);
+  S.bmLast = { was, entry };
+  bmSync(type);
+  if (!o.quiet) toast(was ? t('Убрано из закладок', 'Removed from saved') : t('Добавлено в закладки', 'Added to saved'), { a:'bmundo', label:t('Отменить', 'Undo') });
+}
+function bmUndo() {
+  const u = S.bmLast; if (!u || !u.entry) return;
+  S.bmLast = null;
+  if (u.was) { if (!bmHas(u.entry.type, u.entry.id)) S.bm.push(u.entry); } else bmDel(u.entry.type, u.entry.id);
+  bmSync(u.entry.type);
+  $('#toast').classList.remove('show');
+}
+function bmOpen(key) {
+  const i = key.indexOf('|'), type = key.slice(0, i), id = key.slice(i + 1);
+  const ci = id.lastIndexOf(':');
+  if (type === 'task') nav({ section:'tasks', drawer:id, taskFilter:'all', projFilter:null, calEvent:null, garryOpen:false });
+  else if (type === 'mail') openMail(id);
+  else if (type === 'doc') openDoc(id);
+  else if (type === 'msg') openAt(id.slice(0, ci), +id.slice(ci + 1), false);
+  else if (type === 'thr') openAt(id.slice(0, ci), +id.slice(ci + 1), true);
+  else if (type === 'ev') openEvent(id);
+  else if (type === 'call') { S.trSearch = ''; S.trSearchOpen = false; openCall(id); }
+  else if (type === 'link') window.open(/^https?:/i.test(id) ? id : 'https://' + id, '_blank', 'noopener,noreferrer');
+}
+/* the object under focus or open in the current view (for the B shortcut) */
+function bmCurrent() {
+  const a = document.activeElement, row = a && a.closest ? a.closest('.row[data-d],.tcard[data-d],.mrow[data-d],.thr[data-k],.cmsg[data-mi]') : null;
+  if (row) {
+    if (row.matches('.row,.tcard')) return ['task', row.dataset.d];
+    if (row.matches('.mrow')) return MAILS.some(m => m.id === row.dataset.d) ? ['mail', row.dataset.d] : null;
+    if (row.matches('.thr')) return ['thr', row.dataset.k];
+    if (row.matches('.cmsg')) return ['msg', S.chatId + ':' + row.dataset.mi];
+  }
+  if (S.section === 'tasks' && S.drawer) return ['task', S.drawer];
+  if (S.section === 'cal' && S.calEvent) return ['ev', S.calEvent];
+  if (S.section === 'mail' && S.mailOpen && MAILS.some(m => m.id === S.mailOpen)) return ['mail', S.mailOpen];
+  if (S.section === 'files' && S.fileId) { const f = MOD.findNode && MOD.findNode(S, S.fileId); return f && f.node.type !== 'folder' ? ['doc', S.fileId] : null; }
+  if (S.section === 'calls') return ['call', curCall().id];
+  if (S.section === 'chat') {
+    if (S.chatView === 'threads') { const k = S.thOpen || S.thCur; return k ? ['thr', k] : null; }
+    if (S.chatThread) return ['thr', S.chatThread.chatId + ':' + S.chatThread.idx];
+  }
+  return null;
+}
+
+/* page: header, toolbar, grouped list */
+const bmTypeOk = () => { const gs = BM_GROUPS.filter(g => bmItems().some(o => g.types.includes(o.type))); return S.bmType === 'all' || gs.some(g => g.k === S.bmType) ? S.bmType : 'all'; };
+function bmListHtml() {
+  const all = bmItems(), q = (S.bmQ || '').trim().toLowerCase(), ft = bmTypeOk();
+  const cmp = S.bmSort === 'name' ? (a, b) => a.title.localeCompare(b.title, lang === 'en' ? 'en' : 'ru') : (a, b) => b.at - a.at;
+  const secs = BM_GROUPS.filter(g => ft === 'all' || g.k === ft).map(g => ({ g, items:all.filter(o => g.types.includes(o.type) && (!q || (o.title + ' ' + o.sub).toLowerCase().includes(q))).sort(cmp) })).filter(s => s.items.length);
+  if (!secs.length) return `<div class="thv-empty">${ic('search', 22)}<b>${t('Ничего не найдено', 'Nothing found')}</b><span>${t('Попробуйте другой запрос или тип', 'Try another query or type')}</span><button class="btn" data-a="bmreset">${t('Сбросить', 'Reset')}</button></div>`;
+  const row = o => `<div class="hrow bm-row" role="button" tabindex="0" data-a="bmopen" data-d="${esc(o.key)}"><span class="hrow-ic">${ic(o.icon, 14)}</span><div class="ht"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></div><span class="hm">${esc(bmWhen(o.at))}</span>${bmBtn(o.type, o.id, 'ib sm bmk', 14)}</div>`;
+  return secs.map(s => `<section class="bm-sec" aria-label="${esc(t(s.g.ru, s.g.en))}"><div class="thv-day">${ic(s.g.icon, 13)}${t(s.g.ru, s.g.en)}<span>${s.items.length}</span></div><div class="bm-card">${s.items.map(row).join('')}</div></section>`).join('');
+}
+function bmPageHtml() {
+  const all = bmItems(), n = all.length, ft = bmTypeOk(), q = S.bmQ || '';
+  const title = t(`${n} ${hplural(n, 'закладка', 'закладки', 'закладок')}`, `${n} saved ${n === 1 ? 'item' : 'items'}`);
+  const hint = t('Нажми на закладку у задачи, письма, файла, сообщения или встречи — они соберутся здесь', 'Tap the bookmark on a task, email, file, message or meeting — they collect here');
+  const sub = n ? t('Закладка у задачи, письма, файла, сообщения, встречи или звонка собирает их здесь. Клавиша B сохраняет открытый объект.', 'A bookmark on a task, email, file, message, meeting or call collects it here. The B key saves the open object.') : hint;
+  const add = `<button class="btn pri" data-a="bmpick" aria-haspopup="dialog">${ic('plus', 14)}${t('Добавить', 'Add')}</button>`;
+  const chip = (k, label, c) => `<button class="${ft === k ? 'on' : ''}" aria-pressed="${ft === k}" data-a="bmtype" data-d="${k}">${label}<em>${c}</em></button>`;
+  const chips = chip('all', t('Все', 'All'), n) + BM_GROUPS.map(g => { const c = all.filter(o => g.types.includes(o.type)).length; return c ? chip(g.k, t(g.ru, g.en), c) : ''; }).join('');
+  const sortBtn = (k, l) => `<button class="${(S.bmSort || 'recent') === k ? 'on' : ''}" aria-pressed="${(S.bmSort || 'recent') === k}" data-a="bmsort" data-d="${k}">${l}</button>`;
+  const tools = `<div class="bm-tools">
+      <label class="thv-find bm-find">${ic('search', 14)}<input id="bmq" data-in="bmq" value="${esc(q)}" placeholder="${esc(t('Искать в закладках', 'Search saved'))}" aria-label="${esc(t('Искать в закладках', 'Search saved'))}" autocomplete="off"><button class="ib sm" data-a="bmqclear" ${q ? '' : 'hidden'} aria-label="${esc(t('Очистить', 'Clear'))}">${ic('x', 12)}</button></label>
+      <div class="seg bm-chips" role="group" aria-label="${esc(t('Тип', 'Type'))}">${chips}</div>
+      <div class="seg bm-sort" role="group" aria-label="${esc(t('Сортировка', 'Sort'))}">${sortBtn('recent', t('Недавно добавленные', 'Recently added'))}${sortBtn('name', t('По названию', 'By name'))}</div>
+    </div>`;
+  const empty = `<div class="thv-empty big bm-empty">${ic('star', 26)}<b>${t('Закладок пока нет', 'Nothing saved yet')}</b><span>${t('Сохраняй важное одним нажатием и возвращайся к нему отсюда', 'Save what matters in one tap and come back to it from here')}</span></div>`;
+  return `
+      <div class="home-head">
+        <div>
+          <div class="home-kicker"><i></i><span>${t('Закладки', 'Saved')}</span></div>
+          <h1>${title}</h1>
+        </div>
+        <div class="bm-side"><div class="sub">${sub}</div><div class="bm-acts">${add}</div></div>
+      </div>
+      ${n ? tools + `<div class="bm-list" id="bmlist">${bmListHtml()}</div>` : empty}`;
+}
+function bmRefreshPage() {
+  const root = $('#bmroot'); if (!root) return;
+  const a = document.activeElement, inQ = a && a.id === 'bmq', pos = inQ ? a.selectionStart : 0;
+  const sc = document.querySelector('[data-sc="home"]'), st = sc ? sc.scrollTop : 0;
+  root.innerHTML = bmPageHtml();
+  if (sc) sc.scrollTop = st;
+  if (inQ) { const i = $('#bmq'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+}
+function bmFilterList() { const L = $('#bmlist'); if (L) L.innerHTML = bmListHtml(); const x = document.querySelector('[data-a="bmqclear"]'); if (x) x.hidden = !S.bmQ; }
+
+/* picker: search across all objects, click a row to add it, click again to remove it */
+function bmCands() {
+  const q = (S.bmPQ || '').trim().toLowerCase(), ft = S.bmPType || 'all';
+  const out = [];
+  const push = (type, id) => { const o = bmRow({ type, id, at:0 }); if (o) out.push(o); };
+  const u = (S.bmPQ || '').trim();
+  const isUrl = /^(https?:\/\/|www\.)\S+$/i.test(u);
+  if (isUrl && (ft === 'all' || ft === 'link')) push('link', u);
+  S.bm.filter(b => b.type === 'link' && b.id !== u).forEach(b => push('link', b.id));
+  S.tasks.forEach(x => push('task', x.id));
+  MAILS.forEach(m => push('mail', m.id));
+  if (MOD.fullTree) { const walk = ns => ns.forEach(n => { if (n.type === 'folder') walk(n.children || []); else push('doc', n.id); }); walk(MOD.fullTree(S)); }
+  S.chats.forEach(c => c.msgs.forEach((m, i) => { if (m.p === 'garry' || !T(m.text)) return; push('msg', c.id + ':' + i); if ((m.replies || []).length) push('thr', c.id + ':' + i); }));
+  (MOD.EVENTS0 || []).concat(S.userEvents || []).forEach(e => push('ev', e.id));
+  (MOD.CALLS_LIST || []).forEach(c => push('call', c.id));
+  let res = out.filter(o => (ft === 'all' || bmGroupOf(o.type).k === ft) && (!q || (isUrl && o.type === 'link' && o.id === u) || (o.title + ' ' + o.sub).toLowerCase().includes(q)));
+  if (ft === 'all' && !q) { const seen = {}; res = res.filter(o => { const k = bmGroupOf(o.type).k; seen[k] = (seen[k] || 0) + 1; return seen[k] <= 4; }); }
+  return res.slice(0, 40);
+}
+function bmPickListHtml() {
+  const res = bmCands();
+  if (!res.length) return `<div class="spot-empty">${t('Ничего не найдено. Вставь ссылку, чтобы сохранить её', 'Nothing found. Paste a link to save it')}</div>`;
+  const order = BM_GROUPS.map(g => g.k);
+  res.sort((a, b) => order.indexOf(bmGroupOf(a.type).k) - order.indexOf(bmGroupOf(b.type).k));
+  let last = '', h = '';
+  res.forEach(o => {
+    const g = bmGroupOf(o.type);
+    if (g.k !== last) { last = g.k; h += `<div class="spot-grp" role="presentation">${esc(t(g.ru, g.en))}</div>`; }
+    const on = bmHas(o.type, o.id);
+    h += `<button class="spot-item bmp-row ${on ? 'on' : ''}" data-a="bm" data-d="${esc(o.key)}" data-bm="${esc(o.key)}" data-bmx aria-pressed="${on}"><span class="sic">${ic(o.icon, 14)}</span><span class="stxt"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></span><span class="bmp-st">${ic('star', 14)}<span class="bm-l" data-on="${esc(t('В закладках', 'Saved'))}" data-off="${esc(t('Добавить', 'Add'))}">${on ? t('В закладках', 'Saved') : t('Добавить', 'Add')}</span></span></button>`;
+  });
+  return h;
+}
+function bmPickerHtml() {
+  const ft = S.bmPType || 'all';
+  const chips = [['all', t('Все', 'All')]].concat(BM_GROUPS.filter(g => g.k !== 'link').map(g => [g.k, t(g.ru, g.en)])).map(([k, l]) => `<button class="${ft === k ? 'on' : ''}" aria-pressed="${ft === k}" data-a="bmptype" data-d="${k}">${l}</button>`).join('');
+  return `<div class="gm-ov" data-a="ovclose"><div class="gm-modal bmp" role="dialog" aria-modal="true" aria-label="${esc(t('Добавить в закладки', 'Add to saved'))}">
+    <div class="gm-mh">${ic('star', 16)}${t('Добавить в закладки', 'Add to saved')}<span class="sp"></span><button class="ib sm" data-a="ovclose" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
+    <div class="bmp-in">${ic('search', 16)}<input id="bmpq" data-in="bmpq" value="${esc(S.bmPQ || '')}" placeholder="${esc(t('Найти задачу, письмо, файл, чат, встречу или звонок', 'Find a task, email, file, chat, meeting or call'))}" aria-label="${esc(t('Поиск по всем объектам', 'Search all objects'))}" autocomplete="off"></div>
+    <div class="spot-tabs bmp-tabs" id="bmpchips" role="group" aria-label="${esc(t('Тип', 'Type'))}">${chips}</div>
+    <div class="spot-list bmp-list" id="bmplist">${bmPickListHtml()}</div>
+    <div class="spot-foot"><span>${t('Нажми на строку, чтобы добавить или убрать', 'Click a row to add or remove it')}</span><button class="btn" data-a="ovclose">${t('Готово', 'Done')}</button></div>
+  </div></div>`;
+}
 const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
 const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
 const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
@@ -2011,7 +2261,7 @@ function renderChats() {
             <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl}" data-mi="${idx}">
               ${ava}
               <div class="cbod">
-                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span></div>
+                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" title="${esc(t('В закладках', 'Saved'))}">${ic('star', 11)}</span></div>
                 <p>${esc(T(m.text))}</p>
                 ${renderObj(m.obj)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
@@ -2069,7 +2319,7 @@ function spotItems() {
     S.tasks.forEach(x => {
       const title = T(x.n), sub = `${x.key} · ${T(PROJ[x.proj])} · ${dueLabel(x.day, x.st === 'done')}`;
       if (!q || (title + ' ' + sub + ' ' + x.tags.join(' ')).toLowerCase().includes(q)) {
-        items.push({ grp:t('Задачи','Tasks'), icn:'tasks', title, sub, meta:x.key, run:() => { S.spotOpen = false; nav({ section:'tasks', drawer:x.id, taskFilter:'all', projFilter:null, garryOpen:false }); } });
+        items.push({ grp:t('Задачи','Tasks'), icn:'tasks', title, sub, meta:x.key, bm:['task', x.id], run:() => { S.spotOpen = false; nav({ section:'tasks', drawer:x.id, taskFilter:'all', projFilter:null, garryOpen:false }); } });
       }
     });
   }
@@ -2079,7 +2329,7 @@ function spotItems() {
       else {
         const title = T(n.name), sub = path.join(' / ');
         if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-          items.push({ grp:t('Файлы','Files'), icn:n.kind === 'sheet' ? 'xls' : 'doc', title, sub, meta:T(n.upd || ['','']), run:() => { S.spotOpen = false; openDoc(n.id); } });
+          items.push({ grp:t('Файлы','Files'), icn:n.kind === 'sheet' ? 'xls' : 'doc', title, sub, meta:T(n.upd || ['','']), bm:['doc', n.id], run:() => { S.spotOpen = false; openDoc(n.id); } });
         }
       }
     });
@@ -2089,7 +2339,7 @@ function spotItems() {
     MOD.EVENTS0.concat(S.userEvents || []).forEach(ev => {
       const title = T(ev.title), sub = `${t(ev.d + ' нояб.', 'Nov ' + ev.d)} · ${T(ev.agenda || ['',''])}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:t(ev.d + ' нояб.', 'Nov ' + ev.d), run:() => { S.spotOpen = false; openEvent(ev.id); } });
+        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:t(ev.d + ' нояб.', 'Nov ' + ev.d), bm:['ev', ev.id], run:() => { S.spotOpen = false; openEvent(ev.id); } });
       }
     });
   }
@@ -2097,7 +2347,7 @@ function spotItems() {
     MAILS.filter(m => m.tab === 'imp').forEach(m => {
       const title = T(m.subj), sub = `${mfrom(m)} — ${T(m.prev)}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Почта','Mail'), icn:'mail', title, sub, meta:typeof m.time === 'string' ? m.time : T(m.time), run:() => { S.spotOpen = false; openMail(m.id); } });
+        items.push({ grp:t('Почта','Mail'), icn:'mail', title, sub, meta:typeof m.time === 'string' ? m.time : T(m.time), bm:['mail', m.id], run:() => { S.spotOpen = false; openMail(m.id); } });
       }
     });
   }
@@ -2115,7 +2365,7 @@ function spotItems() {
     (MOD.CALLS_LIST || []).forEach(c => {
       const title = T(c.title), sub = `${T(c.date)} · ${T(c.durLabel)} · ${t('Транскрипт и итоги','Transcript & summary')}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Звонки','Calls'), icn:'phone', title, sub, meta:c.time, run:() => { S.spotOpen = false; openCall(c.id); } });
+        items.push({ grp:t('Звонки','Calls'), icn:'phone', title, sub, meta:c.time, bm:['call', c.id], run:() => { S.spotOpen = false; openCall(c.id); } });
       }
     });
     UTT.forEach(u => {
@@ -2147,7 +2397,7 @@ function renderSpot() {
   let lastGrp = '', listHtml = '';
   items.forEach((it, idx) => {
     if (it.grp !== lastGrp) { lastGrp = it.grp; listHtml += `<div class="spot-grp">${esc(it.grp)}</div>`; }
-    listHtml += `<button class="spot-item ${idx === S.spotIdx ? 'sel' : ''}" data-a="spotpick" data-d="${idx}"><span class="sic">${ic(it.icn, 14)}</span><span class="stxt"><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><span class="sm">${esc(it.meta)}</span></button>`;
+    listHtml += `<button class="spot-item ${idx === S.spotIdx ? 'sel' : ''}" data-a="spotpick" data-d="${idx}"><span class="sic">${ic(it.icn, 14)}</span><span class="stxt"><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><span class="sm">${esc(it.meta)}</span>${it.bm ? bmBtn(it.bm[0], it.bm[1], 'spot-bm', 14).replace('<button', '<span role="button" tabindex="-1"').replace('</button>', '</span>') : ''}</button>`;
   });
   if (!items.length) listHtml = `<div class="spot-empty">${t('Ничего не найдено — попробуйте «Northpeak», «Дана», «Смета» или «GAR-142»','Nothing found — try "Northpeak", "Dana", "Estimate", or "GAR-142"')}</div>`;
   wrap.innerHTML = `
@@ -2161,7 +2411,7 @@ function renderSpot() {
       <div class="spot-list" id="spotlist">${listHtml}</div>
       <div class="spot-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> ${t('навигация','navigate')}</span>
-        <span><kbd>↵</kbd> ${t('открыть','open')} · <kbd>⌘K</kbd> ${t('поиск','search')}</span>
+        <span><kbd>↵</kbd> ${t('открыть','open')} · <kbd>⌘B</kbd> ${t('в закладки','save')} · <kbd>⌘K</kbd> ${t('поиск','search')}</span>
       </div>
     </div>`;
   const inp = $('#spotin');
@@ -2539,6 +2789,16 @@ document.addEventListener('click', e => {
     case 'spot': openSpot(!S.spotOpen); break;
     case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); break;
     case 'spotpick': { const it = spotItems()[+d]; if (it) it.run(); break; }
+    /* bookmarks */
+    case 'bm': { const i = (d || '').indexOf('|'); bmToggle(d.slice(0, i), d.slice(i + 1), { quiet:S.overlay === 'bmpick' || S.spotOpen }); break; }
+    case 'bmundo': bmUndo(); break;
+    case 'bmopen': bmOpen(d); break;
+    case 'bmpick': S.overlay = 'bmpick'; S.bmPQ = ''; S.bmPType = 'all'; renderOverlay(); renderRail(); break;
+    case 'bmptype': S.bmPType = d; { const L = $('#bmplist'); if (L) L.innerHTML = bmPickListHtml(); const C = $('#bmpchips'); if (C) C.querySelectorAll('button').forEach(b => { const on = b.dataset.d === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); const i = $('#bmpq'); if (i) i.focus(); } break;
+    case 'bmtype': S.bmType = d; bmRefreshPage(); break;
+    case 'bmsort': S.bmSort = d === 'name' ? 'name' : 'recent'; bmRefreshPage(); break;
+    case 'bmqclear': S.bmQ = ''; bmRefreshPage(); { const i = $('#bmq'); if (i) i.focus(); } break;
+    case 'bmreset': S.bmQ = ''; S.bmType = 'all'; bmRefreshPage(); break;
     case 'hf': S.homeFilter = d; render(); break;
     case 'chf': S.chatThread = null; nav({ section:'chat', chatView:d }); break;
     case 'thvopen': if (e.target.closest('.thr-acts')) break; thvOpen(d, e.detail > 0); break;
@@ -2568,6 +2828,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'spotin') { S.spotQ = e.target.value; S.spotIdx = 0; renderSpot(); return; }
+  if (e.target.id === 'bmq') { S.bmQ = e.target.value; bmFilterList(); return; }
+  if (e.target.id === 'bmpq') { S.bmPQ = e.target.value; const L = $('#bmplist'); if (L) L.innerHTML = bmPickListHtml(); return; }
   const k = e.target.dataset && e.target.dataset.in;
   if (k === 'docnote') S.docNotes[e.target.dataset.d] = e.target.value;
   else if (k === 'cmpto') S.compose.to = e.target.value;
@@ -2602,6 +2864,7 @@ document.addEventListener('keydown', e => {
   if (S.spotOpen) {
     const items = spotItems();
     if (e.key === 'Escape') { e.preventDefault(); openSpot(false); return; }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); const it = items[S.spotIdx]; if (it && it.bm) bmToggle(it.bm[0], it.bm[1], { quiet:true }); return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) { S.spotIdx = (S.spotIdx + 1) % items.length; renderSpot(); } return; }
     if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) { S.spotIdx = (S.spotIdx - 1 + items.length) % items.length; renderSpot(); } return; }
     if (e.key === 'Enter') { e.preventDefault(); if (items[S.spotIdx]) items[S.spotIdx].run(); return; }
@@ -2631,6 +2894,34 @@ document.addEventListener('keydown', e => {
     else if (S.drawer || S.calEvent) nav({ drawer:null, calEvent:null });
     else if (S.mailOpen) nav({ mailOpen:null });
   }
+});
+/* bookmarks: B saves the focused or open object; the picker moves with arrows and traps Tab */
+document.addEventListener('keydown', e => {
+  if (S.overlay === 'bmpick') {
+    const rows = () => [...document.querySelectorAll('#bmplist .bmp-row')], inp = $('#bmpq');
+    if (e.key === 'Tab') {
+      const f = [...document.querySelectorAll('.bmp button, .bmp input')].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const r = rows(); if (!r.length) return;
+      e.preventDefault();
+      const i = r.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') (r[i + 1] || r[0]).focus();
+      else if (i <= 0) inp.focus(); else r[i - 1].focus();
+    } else if (e.key === 'Enter' && document.activeElement === inp) {
+      const r = rows(); if (r[0]) { e.preventDefault(); r[0].click(); }
+    }
+    return;
+  }
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || S.spotOpen || S.overlay) return;
+  if (!['b', 'B', 'и', 'И'].includes(e.key)) return;
+  const tg = e.target;
+  if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
+  const c = bmCurrent(); if (!c) return;
+  e.preventDefault(); bmToggle(c[0], c[1]);
 });
 /* all threads: Up/Down move, Enter opens, E marks read, / searches, Esc closes the detail */
 document.addEventListener('keydown', e => {
