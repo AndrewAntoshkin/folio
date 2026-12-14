@@ -26,8 +26,6 @@ const CSS = `
 .gm-meta span{display:inline-flex;align-items:center;gap:6px}
 .gm-badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;font-size:12px;background:var(--s4,#202020);color:var(--t2,#d4d4d4)}
 .gm-badge i{width:7px;height:7px;border-radius:50%;background:var(--c,#4c8df6)}
-.gm-strip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--s3,#1c1c1c);border:1px solid var(--s5,#262626);margin-bottom:22px;font-size:13px;line-height:1.5;color:var(--t2,#d4d4d4)}
-.gm-strip>svg{flex:none;margin-top:2px;color:var(--blue,#4c8df6)}.gm-strip b{display:block;color:var(--t1,#f2f2f2);font-weight:500;margin-bottom:2px}
 .gm-sec{font-size:12.5px;font-weight:500;color:var(--t3);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
 .gm-sec .sp{flex:1}
 .gm-p{font-size:14px;line-height:1.6;color:var(--t2,#d4d4d4);margin:0 0 10px}
@@ -598,6 +596,8 @@ const DOC_RECAP = {
   'd-offbudget': bi('Итого 295 000 ₽. Бюджет ждёт вашего утверждения.', 'Total ₽295,000. The budget awaits your approval.'),
   'd-logistics': bi('Отель и трансфер подтверждены. Ждём список гостей от клиентов.', 'Hotel and transfer are confirmed. We are waiting for the clients\' guest list.'),
 };
+/* recap of the open file, shown in the Agent panel (bilingual pair) */
+const docRecap = id => DOC_RECAP[id] || bi('Новая страница. Agent свяжет её с задачами и письмами, когда появится текст.', 'New page. Agent will link it to tasks and mail once there is text.');
 
 const ruCount = (n, one, few, many) => {
   const a = n % 10, b = n % 100;
@@ -943,7 +943,6 @@ function renderFilesView(ctx) {
     <div class="scroll" data-sc="files"><div class="gm-wrap">
       <h1 class="gm-h1">${esc(T(d.name))}</h1>
       <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span>${ic('clock', 13)}${T(d.upd)}</span><span>${ic(fIc(d), 13)}${T(d.size)}</span><span>${ic('folder', 13)}${parent ? esc(T(parent.name)) : t('Файлы', 'Files')}</span></div>
-      <div class="gm-strip">${ic('spark', 15)}<div><b>${t('Кратко от Agent', 'Agent recap')}</b>${esc(T(DOC_RECAP[d.id] || bi('Новая страница. Agent свяжет её с задачами и письмами, когда появится текст.', 'New page. Agent will link it to tasks and mail once there is text.')))}</div></div>
       ${d.user ? '' : `${docBody(d.id, h, ctx)}<div class="gm-sec">${t('Моя заметка', 'My note')}</div>`}
       <textarea class="gm-note" data-in="docnote" data-d="${d.id}" placeholder="${esc(d.user ? t('Текст страницы — сохраняется автоматически', 'Page text — saved automatically') : t('Пишите здесь — сохраняется автоматически', 'Write here — saved automatically'))}">${esc(note)}</textarea>
     </div></div>`;
@@ -1517,7 +1516,7 @@ function renderDownloadsPop(ctx) {
 
 /* ---------- export ---------- */
 window.GARRY_MODS = {
-  ensureState, createDoc, findNode, pathTo, fullTree,
+  ensureState, createDoc, findNode, pathTo, fullTree, docRecap,
   FILES_TREE, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
   CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer,
   /* meetings API (Home popovers): eventById(id[,S]) · joinInfo(idOrEvent[,S]) -> {phase:'past|live|soon|future', canJoin, url, provider, providerName,
