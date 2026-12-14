@@ -424,7 +424,7 @@ const S = {
   cur:14, playing:false, picks:[true,true,true], created:false, badge:0,
   tasks:TASKS0.map(x => ({ ...x, sub:x.sub.map(s => ({ ...s })), act:[...x.act] })),
   chats:CHATS0.map(c => ({ ...c, msgs:c.msgs.map(m => ({ ...m, replies:m.replies ? m.replies.map(r => ({ ...r })) : [] })) })),
-  fresh:new Set(), collapsed:{}, adding:false, addingSub:false, drPop:null,
+  fresh:new Set(), collapsed:{}, adding:false, addingSub:false, drPop:null, drMore:false,
   callTab:'transcript', callCreated:{}, callPicks:{}, trSearchOpen:false, trSearch:'',
   chatCall:[{ w:'u', call:'standup', text:['Какие сроки назвали?','What deadlines were mentioned?'] }, { w:'g', call:'standup', text:['Три срока: стенд для Northpeak — к четвергу, пресс-релиз — 18-го, лендинг на стейджинге — сегодня вечером.','Three deadlines: the Northpeak sandbox — by Thursday, the press release — the 18th, the landing page on staging — tonight.'], stamps:[21,38,52] }],
   chatGen:[], replies:{}, events:[], mailTaskDone:{}, sbOpen:window.innerWidth > 1020,
@@ -438,7 +438,7 @@ const curCall = () => (MOD.CALLS_LIST && MOD.CALLS_LIST.find(c => c.id === S.cal
 function agentBtn() {
   return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" aria-label="Agent"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
 }
-const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn }, extra || {});
+const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn, bmBtn }, extra || {});
 /* editor.js (Files menu + page editor) pulls the live helpers through this factory */
 if (MOD.ED_init) MOD.ED_init(() => modCtx({ render, renderOverlay, toast, nav, ask, renderSb, renderTb, renderGp }));
 
@@ -841,6 +841,7 @@ function renderCalls() {
   const isSum = S.callTab === 'summary';
   return `
   <div class="topbar"><div class="crumb"><span>${t('Звонки','Calls')}</span>${ic('chr', 12)}<b>${esc(T(c.title))}</b></div>
+    ${bmBtn('call', c.id, 'ib', 15)}
     <button class="ib" data-a="ov" data-d="downloads" title="${esc(t('Загрузки','Downloads'))}">${ic('download', 15)}</button>
     <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" title="${esc(t('Скопировать ссылку','Copy link'))}">${ic('copy', 15)}</button>
     ${agentBtn()}</div>
@@ -1086,7 +1087,7 @@ function rowHtml(x) {
   const done = x.st === 'done'; const urgentDue = x.day === 4 && !done;
   const tg = x.tags.length <= 2 ? x.tags.map(tag).join('') : tag(x.tags[0]) + `<span class="tag more">${t('+' + (x.tags.length - 1) + ' тега', '+' + (x.tags.length - 1) + ' tags')}</span>`;
   return `<div class="row ${done ? 'done' : ''} ${S.drawer === x.id ? 'sel' : ''} ${S.fresh.has(x.id) ? 'fresh' : ''}" data-a="open" data-d="${x.id}">
-    <div class="c1">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}" style="display:grid">${stIc(x.st)}</button><span class="nm">${esc(T(x.n))}</span><span class="tg">${tg}</span></div>
+    <div class="c1">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}" style="display:grid">${stIc(x.st)}</button><span class="nm">${esc(T(x.n))}</span>${bmBtn('task', x.id, 'bmk in', 14)}<span class="tg">${tg}</span></div>
     <span class="c dd ${urgentDue ? 'warn' : ''}">${ic('cal', 13)}${dueLabel(x.day, done)}${urgentDue ? ic('chd', 11) : ''}</span>
     <span class="c pj" data-a="pfilter" data-d="${x.proj}">${ic('box', 13)}${T(PROJ[x.proj])}</span>
     ${assigneesCell(x)}
@@ -1097,7 +1098,7 @@ function cardHtml(x) {
   const urgentDue = x.day === 4 && !done;
   const tg = x.tags.slice(0, 2).map(tag).join('');
   return `<div class="tcard ${done ? 'done' : ''} ${S.drawer === x.id ? 'sel' : ''} ${S.fresh.has(x.id) ? 'fresh' : ''}" data-a="open" data-d="${x.id}">
-    <div class="tcard-top">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</button><span class="k">${esc(x.key)}</span></div>
+    <div class="tcard-top">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</button><span class="k">${esc(x.key)}</span>${bmBtn('task', x.id, 'bmk in', 14)}</div>
     <div class="nm">${esc(T(x.n))}</div>
     <div class="tg">${tg}</div>
     <div class="tcard-f"><span class="dd ${urgentDue ? 'warn' : ''}">${ic('cal', 13)}${dueLabel(x.day, done)}</span><span class="pj">${ic('box', 13)}<span>${esc(T(PROJ[x.proj]))}</span></span><span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span></div>
@@ -1204,26 +1205,36 @@ function renderDrawer() {
   const subAdd = S.addingSub ? `<div class="sub"><span class="cb"></span><input id="newsub" data-in="newsub" placeholder="${t('Название подзадачи и Enter','Subtask name, then Enter')}" style="flex:1;font-size:12.5px" autocomplete="off"></div>` : '';
   const dueSoon = (x.day === 3 || x.day === 4) && x.st !== 'done';
   const dueExtra = x.day === 3 ? t(' · 3 нояб.',' · Nov 3') : x.day === 4 ? t(' · 4 нояб.',' · Nov 4') : '';
+  /* meta rows: one column; five primary rows + folded rest (S.drMore persists across tasks) */
+  const pr = (kind, icn, label, val, add) => `<div class="mr"><button class="mr-b ${S.drPop === kind ? 'open' : ''}" data-a="dpick" data-d="${kind}"><span class="k">${icn}${label}</span><span class="v">${val}${add ? '<span class="v-add">+</span>' : ''}</span></button>${drawerPickerHtml(x, kind)}</div>`;
+  const nMore = 4, plF = n => lang === 'en' ? (n === 1 ? 'field' : 'fields') : (n % 10 === 1 && n % 100 !== 11 ? 'поле' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'поля' : 'полей'));
+  const moreTxt = t('Ещё ' + nMore + ' ' + plF(nMore), nMore + ' more ' + plF(nMore)), lessTxt = t('Свернуть', 'Show less');
+  const morePv = (x.tags.length || x.watchers.length) ? `<span class="pv">${x.tags.length ? `<span class="pt">${esc(x.tags.slice(0, 3).map(k => T(TAGS[k])).join(', '))}${x.tags.length > 3 ? ' +' + (x.tags.length - 3) : ''}</span>` : ''}${x.watchers.length ? `<span class="stack">${x.watchers.slice(0, 3).map(p => av(p, 16)).join('')}</span>` : ''}</span>` : '';
+  const updRaw = T(x.upd), updTxt = esc(/^\d/.test(updRaw) ? t('сегодня, ', 'today, ') + updRaw : updRaw);
   el.innerHTML = `
     <div class="dr-h"><div class="crumb" style="cursor:pointer" data-a="pfilter" data-d="${x.proj}">${ic('box', 14)}<span>${T(PROJ[x.proj])}</span>${ic('chr', 11)}<span>${x.key}</span></div>
-      <button class="ib sm ${x.watch ? 'on' : ''}" data-a="twatch" data-d="${x.id}" title="${esc(x.watch ? t('Убрать с контроля','Remove from focus') : t('Поставить на контроль','Add to focus'))}" aria-pressed="${!!x.watch}">${ic('eye', 14)}</button><button class="ib sm" data-a="dnav" data-d="-1">${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1">${ic('chd', 14)}</button><button class="ib sm" data-a="copylink" data-d="${x.key}">${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" aria-label="close">${ic('x', 14)}</button></div>
-    <div class="dr-body" data-sc="drawer">
+      <button class="ib sm ${x.watch ? 'on' : ''}" data-a="twatch" data-d="${x.id}" title="${esc(x.watch ? t('Убрать с контроля','Remove from focus') : t('Поставить на контроль','Add to focus'))}" aria-pressed="${!!x.watch}">${ic('eye', 14)}</button><button class="ib sm" data-a="dnav" data-d="-1">${ic('chu', 14)}</button><button class="ib sm" data-a="dnav" data-d="1">${ic('chd', 14)}</button>${bmBtn('task', x.id)}<button class="ib sm" data-a="copylink" data-d="${x.key}">${ic('link', 14)}</button><button class="ib sm" data-a="drawer-close" aria-label="close">${ic('x', 14)}</button></div>
+    <div class="dr-body tk-dr" data-sc="drawer">
       <input class="dr-title-in" data-in="drtitle" value="${esc(T(x.n))}" aria-label="${esc(t('Название задачи','Task title'))}">
-      <div class="mg">
-        <div class="mr"><span class="k">${ic('timer', 14)}${t('Статус','Status')}</span><button class="v ${S.drPop === 'st' ? 'open' : ''}" data-a="dpick" data-d="st">${stIc(x.st)}<span class="vt">${stName(x.st)}</span></button>${drawerPickerHtml(x, 'st')}</div>
-        <div class="mr col-r"><span class="k">${ic('box', 14)}${t('Проект','Project')}</span><button class="v ${S.drPop === 'proj' ? 'open' : ''}" data-a="dpick" data-d="proj"><span class="vt">${T(PROJ[x.proj])}</span></button>${drawerPickerHtml(x, 'proj')}</div>
-        <div class="mr"><span class="k">${ic('flag', 14)}${t('Приоритет','Priority')}</span><button class="v ${S.drPop === 'prio' ? 'open' : ''}" data-a="dpick" data-d="prio">${prioIc(x.prio)}<span class="vt">${prioName(x.prio)}</span></button>${drawerPickerHtml(x, 'prio')}</div>
-        <div class="mr col-r"><span class="k">${ic('tag', 14)}${t('Теги','Tags')}</span><button class="v ${S.drPop === 'tags' ? 'open' : ''}" data-a="dpick" data-d="tags">${x.tags.length ? x.tags.slice(0, 2).map(tag).join('') + (x.tags.length > 2 ? `<span class="tag more">+${x.tags.length - 2}</span>` : '') : `<span style="color:var(--t3)">${t('Добавить','Add')}</span>`}<span class="v-add">+</span></button>${drawerPickerHtml(x, 'tags')}</div>
-        <div class="mr"><span class="k">${ic('user', 14)}${t('Исполнитель','Assignee')}</span><button class="v ${S.drPop === 'as' ? 'open' : ''}" data-a="dpick" data-d="as">${asBtn}</button>${drawerPickerHtml(x, 'as')}</div>
-        <div class="mr col-r"><span class="k">${ic('clock', 14)}${t('Оценка','Estimate')}</span><button class="v ${S.drPop === 'est' ? 'open' : ''}" data-a="dpick" data-d="est"><span class="vt">${T(x.est)}</span></button>${drawerPickerHtml(x, 'est')}</div>
-        <div class="mr"><span class="k">${ic('cal', 14)}${t('Срок','Due')}</span><button class="v ${S.drPop === 'due' ? 'open' : ''}" data-a="dpick" data-d="due"><span class="vt ${dueSoon ? 'warn' : ''}">${dueLabel(x.day, x.st === 'done')}</span>${dueExtra ? `<span style="color:var(--t3)">${dueExtra}</span>` : ''}</button>${drawerPickerHtml(x, 'due')}</div>
-        <div class="mr col-r"><span class="k">${ic('eye', 14)}${t('Наблюдатели','Watchers')}</span><button class="v ${S.drPop === 'watchers' ? 'open' : ''}" data-a="dpick" data-d="watchers">${x.watchers.length ? `<span class="stack">${x.watchers.slice(0, 4).map(p => av(p, 20)).join('')}</span>` : `<span style="color:var(--t3)">${t('Нет','None')}</span>`}<span class="v-add">+</span></button>${drawerPickerHtml(x, 'watchers')}</div>
+      <div class="mg mg-col">
+        ${pr('st', ic('timer', 14), t('Статус','Status'), `${stIc(x.st)}<span class="vt">${stName(x.st)}</span>`)}
+        ${pr('prio', ic('flag', 14), t('Приоритет','Priority'), `${prioIc(x.prio)}<span class="vt">${prioName(x.prio)}</span>`)}
+        ${pr('as', ic('user', 14), t('Исполнитель','Assignee'), asBtn)}
+        ${pr('due', ic('cal', 14), t('Срок','Due'), `<span class="vt ${dueSoon ? 'warn' : ''}">${dueLabel(x.day, x.st === 'done')}</span>${dueExtra ? `<span class="mut">${dueExtra}</span>` : ''}`)}
+        ${pr('proj', ic('box', 14), t('Проект','Project'), `<span class="vt">${T(PROJ[x.proj])}</span>`)}
+        <button class="mg-tog ${S.drMore ? 'open' : ''}" data-a="dmore" aria-expanded="${!!S.drMore}" aria-controls="mg-more" data-more="${esc(moreTxt)}" data-less="${esc(lessTxt)}"><span class="ch">${ic('chr', 12)}</span><span class="lb">${S.drMore ? lessTxt : moreTxt}</span>${morePv}</button>
+        <div class="mg-more ${S.drMore ? 'open' : ''}" id="mg-more">
+          ${pr('tags', ic('tag', 14), t('Теги','Tags'), x.tags.length ? x.tags.slice(0, 2).map(tag).join('') + (x.tags.length > 2 ? `<span class="tag more">+${x.tags.length - 2}</span>` : '') : `<span class="mut">${t('Добавить','Add')}</span>`, true)}
+          ${pr('est', ic('clock', 14), t('Оценка','Estimate'), `<span class="vt">${T(x.est)}</span>`)}
+          ${pr('watchers', ic('eye', 14), t('Наблюдатели','Watchers'), x.watchers.length ? `<span class="stack">${x.watchers.slice(0, 4).map(p => av(p, 20)).join('')}</span>` : `<span class="mut">${t('Добавить','Add')}</span>`, true)}
+          <div class="mr ro"><span class="k">${ic('draft', 14)}${t('Обновлено','Updated')}</span><span class="v"><span class="vt">${updTxt}</span></span></div>
+        </div>
       </div>
       ${prov}
-      <div class="sec-t">${t('Описание','Description')}</div><textarea class="dr-desc" data-in="drdesc" rows="3" placeholder="${esc(t('Добавьте описание задачи...','Add task description...'))}">${esc(desc)}</textarea>
-      <div class="sec-t">${t('Подзадачи','Subtasks')}${x.sub.length ? `<span>${t(done + ' из ' + x.sub.length, done + ' of ' + x.sub.length)}</span><span class="pbar"><i style="width:${pc}%"></i></span>` : ''}<span class="sp"></span><button class="btn" style="background:none;color:var(--t3);height:24px;padding:0 6px" data-a="addsub">${ic('plus', 13)}${t('Добавить','Add')}</button></div>
+      <div class="sec-t">${t('Описание','Description')}</div><textarea class="dr-desc" data-in="drdesc" rows="${desc ? 3 : 1}" placeholder="${esc(t('Добавьте описание задачи...','Add task description...'))}">${esc(desc)}</textarea>
+      <div class="sec-t">${t('Подзадачи','Subtasks')}${x.sub.length ? `<span>${t(done + ' из ' + x.sub.length, done + ' of ' + x.sub.length)}</span><span class="pbar"><i style="width:${pc}%"></i></span>` : ''}<span class="sp"></span><button class="btn sec-add" data-a="addsub">${ic('plus', 13)}${t('Добавить','Add')}</button></div>
       ${subs}${subAdd}
-      <div class="sec-t">${t('Активность','Activity')}</div>${acts.join('')}
+      <div class="sec-t">${t('Активность','Activity')}</div>${acts.join('') || `<div class="act sys">${t('Здесь появятся комментарии и изменения','Comments and changes will appear here')}</div>`}
     </div>
     <div class="dr-f"><div class="cin"><input id="cmt" data-in="cmt" placeholder="${t('Написать комментарий...','Write a comment...')}" autocomplete="off"><button class="send" data-a="cmt" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 }
@@ -1585,43 +1596,7 @@ function renderHome() {
         </section>
       </div>`;
   } else if (hf === 'saved') {
-    const stMails = starredMails(), stDocs = savedDocs(), stN = stMails.length + stDocs.length;
-    const unstar = (a, id, label) => `<button class="ib sm on" data-a="${a}" data-d="${id}" title="${esc(label)}" aria-label="${esc(label)}" style="color:var(--amb)">${ic('star', 14)}</button>`;
-    const docRow = r => { const n = r.n; return `<div class="hrow" data-a="fdoc" data-d="${n.id}"><span class="hrow-ic">${ic(n.kind === 'xls' ? 'xls' : 'doc', 14)}</span><div class="ht"><b>${esc(T(n.name))}</b><span>${esc(r.p ? T(r.p.name) : t('Файлы', 'Files'))}</span></div><span class="hm">${esc(T(n.upd))}</span>${unstar('fstar', n.id, t('Убрать из избранного', 'Remove from favorites'))}</div>`; };
-    inner = `
-      <div class="home-head">
-        <div>
-          <div class="home-kicker"><i></i><span>${t('Закладки','Saved')}</span></div>
-          <h1>${t(`${stN} ${hplural(stN, 'закладка', 'закладки', 'закладок')}`, `${stN} saved ${stN === 1 ? 'item' : 'items'}`)}</h1>
-        </div>
-        <div class="sub">${t(`Файлов: ${stDocs.length}, писем: ${stMails.length}.`, `Files: ${stDocs.length}, emails: ${stMails.length}.`)}</div>
-      </div>
-      <div class="home-stack">
-        <section class="hband">
-          <div class="hb-story">
-            <div class="hb-k">${ic('doc', 13)}<span>${t('Рабочие документы','Working docs')}</span></div>
-            <h2>${t('Файлы в избранном','Favorite files')}</h2>
-            <p>${t('Файлы со звёздочкой в разделе «Файлы». Звёздочка в строке убирает файл из закладок.', 'Files starred in Files. The star in a row removes the file from saved.')}</p>
-            <div class="hb-acts"><button class="btn" data-a="sec" data-d="files">${t('Открыть Файлы','Open Files')} →</button></div>
-          </div>
-          <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Документы','Documents')}</b><span>${stDocs.length}</span></div>
-            ${stDocs.length ? stDocs.map(docRow).join('') : `<div class="hcell-e">${t('Звёздочка у файла в «Файлах» добавит его сюда.', 'A star on a file in Files adds it here.')}</div>`}
-          </div>
-        </section>
-        <section class="hband">
-          <div class="hb-story">
-            <div class="hb-k">${ic('star', 13)}<span>${t('Почта','Mail')}</span></div>
-            <h2>${t('Избранные письма','Starred emails')}</h2>
-            <p>${t('Письма со звёздочкой в разделе «Почта». Звёздочка в строке убирает письмо из закладок.', 'Emails starred in Mail. The star in a row removes the email from saved.')}</p>
-            <div class="hb-acts"><button class="btn" data-a="mf" data-d="star">${t('Открыть Избранное','Open Starred')} →</button></div>
-          </div>
-          <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Избранное','Starred')}</b><span>${stMails.length}</span></div>
-            ${stMails.length ? stMails.map(m => `<div class="hrow" data-a="mopen" data-d="${m.id}">${mavatar(m, 26)}<div class="ht"><b>${esc(T(m.subj))}</b><span>${esc(mfrom(m))}</span></div><span class="hm">${typeof m.time === 'string' ? m.time : T(m.time)}</span>${unstar('mstar', m.id, t('Убрать из избранного', 'Unstar'))}</div>`).join('') : `<div class="hcell-e">${t('Звёздочка у письма в «Почте» добавит его сюда.', 'A star on an email in Mail adds it here.')}</div>`}
-          </div>
-        </section>
-      </div>`;
+    inner = `<div id="bmroot">${bmPageHtml()}</div>`;
   } else {
     const standupDone = !!S.created;
     const evColor = e => ((MOD.CAL_LAYERS || []).find(l => l.id === e.cal) || {}).color || '#4c8df6';
@@ -1803,13 +1778,14 @@ function thRowHtml(th, q) {
   return `<div class="thr ${th.unread ? 'un' : ''} ${S.thOpen === th.key ? 'sel' : ''} ${S.thCur === th.key ? 'cur' : ''}" role="button" tabindex="0" data-a="thvopen" data-d="${th.key}" data-k="${th.key}">
     <span class="thr-ud" aria-hidden="true"></span>
     <div class="thr-main">
-      <div class="thr-top">${where}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
+      <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" title="${esc(t('В закладках', 'Saved'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
       <div class="thr-root">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
       <div class="thr-reps">${prev.map(r => `<div class="thr-rep">${avx(r.p, 18)}<b>${hlTxt(who(r), ql)}</b><span class="tm">${esc(shortWhen(atOf(r, m)))}</span><span class="tx">${hlTxt(T(r.text), ql)}</span></div>`).join('')}</div>
       ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
       <div class="thr-foot"><span class="stack">${people.slice(0, 4).map(p => avx(p, 18)).join('')}</span><span class="n">${cntLbl}</span>${th.unread ? `<span class="new">${t(`${th.unread} ${hplural(th.unread, 'новый', 'новых', 'новых')}`, `${th.unread} new`)}</span>` : ''}${th.ment ? `<span class="mn">${t('Упоминание','Mention')}</span>` : ''}<span class="lt">${t('последний ответ','last reply')} ${esc(whenLbl(th.lastAt))}</span></div>
     </div>
     <div class="thr-acts">
+      ${bmBtn('thr', th.key)}
       ${th.unread ? `<button class="ib sm" data-a="thvread" data-d="${th.key}" title="${esc(t('Отметить прочитанным','Mark as read'))}" aria-label="${esc(t('Отметить прочитанным','Mark as read'))}">${ic('check', 14)}</button>` : ''}
       <button class="ib sm" data-a="thvchan" data-d="${th.key}" title="${esc(t('Открыть в канале','Open in channel'))}" aria-label="${esc(t('Открыть в канале','Open in channel'))}">${ic('arrow', 14)}</button>
     </div>
@@ -1847,6 +1823,7 @@ function thDetailHtml(th) {
     <div class="thd-head">
       <button class="ib sm thd-back" data-a="thvclose" aria-label="${esc(t('Назад к тредам','Back to threads'))}">${ic('chl', 14)}</button>
       <b>${chIcon(c, 14)}<span>${esc(c.type === 'ch' ? T(c.name) : pn(c.p))}</span></b><span class="thd-n">${lbl}</span><span class="sp"></span>
+      ${bmBtn('thr', th.key)}
       <button class="btn" data-a="thvchan" data-d="${th.key}">${ic('arrow', 13)}${t('Открыть в канале','Open in channel')}</button>
       <button class="ib sm thd-x" data-a="thvclose" aria-label="${esc(t('Закрыть','Close'))}">${ic('x', 14)}</button>
     </div>
@@ -1990,7 +1967,7 @@ function renderChats() {
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
   const threadHtml = thMsg ? `
     <div class="chat-thread">
-      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span><button class="ib sm" data-a="thclose" aria-label="close">${ic('x', 14)}</button></div>
+      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" aria-label="close">${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
@@ -2042,6 +2019,7 @@ function renderChats() {
                   <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${(rcnt % 10 === 1 && rcnt % 100 !== 11) ? 'ответ' : (rcnt % 10 >= 2 && rcnt % 10 <= 4 && (rcnt % 100 < 12 || rcnt % 100 > 14)) ? 'ответа' : 'ответов'} в треде`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
                 </div>
               </div>
+              <div class="c-tb">${bmBtn('msg', ch.id + ':' + idx, 'bm-t', 13, true)}</div>
             </div>`;
           }).join('')}
         </div>
@@ -2223,9 +2201,10 @@ function openCall(id) {
 function renderOverlay() {
   const el = $('#poplayer'); if (!el) return;
   el.classList.toggle('open', !!S.overlay);
-  if (!S.overlay) { el.innerHTML = ''; return; }
+  if (!S.overlay) { el.innerHTML = ''; if (S._bmOv) { S._bmOv = false; const b = document.querySelector('[data-a="bmpick"]'); if (b) b.focus(); } return; }
   const ctx = modCtx();
   if (S.overlay === 'quick' && MOD.renderQuickMenu) el.innerHTML = MOD.renderQuickMenu(ctx);
+  else if (S.overlay === 'bmpick') { el.innerHTML = bmPickerHtml(); S._bmOv = true; if (!el.querySelector('#bmpq:focus')) setTimeout(() => { const i = $('#bmpq'); if (i && S.overlay === 'bmpick') i.focus(); }, 0); }
   else if (S.overlay === 'fcreate' && MOD.renderCreateMenu) el.innerHTML = MOD.renderCreateMenu(ctx);
   else if (S.overlay === 'downloads' && MOD.renderDownloadsPop) el.innerHTML = MOD.renderDownloadsPop(ctx);
   else if (S.overlay === 'settings' && MOD.renderSettingsModal) el.innerHTML = MOD.renderSettingsModal(ctx);
@@ -2396,7 +2375,16 @@ document.addEventListener('click', e => {
     case 'open': S.addingSub = false; S.drPop = null; nav({ drawer:d, garryOpen:false }); break;
     case 'drawer-close': S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null }); break;
     case 'dnav': { S.drPop = null; const l = visibleTasks(); const i = l.findIndex(x => x.id === S.drawer) + (+d); if (l[i]) nav({ drawer:l[i].id }); break; }
-    case 'dpick': S.drPop = S.drPop === d ? null : d; renderDrawer(); break;
+    case 'dpick': { const sc = $('.dr-body'), top = sc ? sc.scrollTop : 0; S.drPop = S.drPop === d ? null : d; renderDrawer(); const nb = $('.dr-body'); if (nb) nb.scrollTop = top; const pp = $('.dr-pop'); if (pp) pp.scrollIntoView({ block:'nearest' }); break; }
+    case 'dmore': {
+      S.drMore = !S.drMore; S.drPop = null;
+      const w = el.closest('.mg'); if (!w) break;
+      const m = w.querySelector('.mg-more'); if (m) m.classList.toggle('open', S.drMore);
+      el.classList.toggle('open', S.drMore); el.setAttribute('aria-expanded', S.drMore);
+      const lb = el.querySelector('.lb'); if (lb) lb.textContent = S.drMore ? el.dataset.less : el.dataset.more;
+      w.querySelectorAll('.dr-pop').forEach(n => n.remove()); w.querySelectorAll('.mr-b.open').forEach(n => n.classList.remove('open'));
+      break;
+    }
     case 'dset': {
       const x = taskById(S.drawer); if (!x) break;
       const [k, v] = (d || '').split(':');
