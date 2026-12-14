@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=20261214">
 </head>
 <body>
 <div class="win sb-open" id="win">
@@ -15,18 +15,22 @@
   <div class="body">
     <nav class="rail" id="rail"></nav>
     <aside class="sb" id="sb"></aside>
+    <div class="sb-res" id="sbres" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"><span class="ln"></span></div>
     <div class="stage" id="stage">
       <main class="view" id="view"></main>
       <div class="dim" id="dim" data-a="drawer-close"></div>
       <section class="drawer" id="drawer"></section>
     </div>
     <aside class="gp" id="gp"><div class="gp-in" id="gpin"></div></aside>
+    <div class="gp-res" id="gpres" role="separator" aria-orientation="vertical" aria-label="Resize agent"><span class="ln"></span></div>
   </div>
+  <div class="prof-dim" data-a="profile-close"></div>
+  <aside class="prof" id="prof" aria-label="Профиль"></aside>
   <div class="pop-layer" id="poplayer"></div>
   <div class="spot-wrap" id="spot" aria-hidden="true"></div>
   <div class="toast" id="toast"></div>
 </div>
-<script src="modules.js"></script>
-<script src="app.js"></script>
+<script src="modules.js?v=20261214"></script>
+<script src="app.js?v=20261214"></script>
 </body>
 </html>

@@ -55,18 +55,24 @@ const CSS = `
 .gm-tree .gm-chev{width:20px;height:24px;display:grid;place-items:center;color:var(--t3);border-radius:6px;flex:none}
 .gm-tree .gm-chev:hover{background:var(--s5,#262626)}.gm-tree .gm-chev.sp{pointer-events:none}
 .gm-tree .gm-chev svg{transition:transform .15s}.gm-tree .gm-chev.open svg{transform:rotate(90deg)}
-.gm-tree .si{flex:1;min-width:0}.gm-tree .si span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gm-mini{padding:4px 8px 10px}.gm-mini-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;color:var(--t1,#f2f2f2);padding:4px 2px 8px}
-.gm-mini-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
-.gm-mini-g .w{font-size:10.5px;color:var(--t3);padding:2px 0}
-.gm-mini-g button{height:26px;font-size:12px;color:var(--t2,#d4d4d4);border-radius:0;position:relative}
-.gm-mini-g button.wk{background:var(--s4,#202020)}
-.gm-mini-g button.wk.f{border-radius:7px 0 0 7px}.gm-mini-g button.wk.l{border-radius:0 7px 7px 0}
-.gm-mini-g button.td{color:var(--blue,#4c8df6);font-weight:600}
-.gm-mini-g button.sel::after{content:'';position:absolute;inset:2px 4px;border-radius:7px;background:var(--blue,#4c8df6);z-index:0}
-.gm-mini-g button.sel{color:#fff;font-weight:600}.gm-mini-g button.sel>span{position:relative;z-index:1}
-.gm-mini-g .e{pointer-events:none}
-.gm-lay{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--t2,#d4d4d4);text-align:left}
+.gm-tree .si{flex:1;min-width:0;width:auto}.gm-tree .si>span:not(.cnt){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-mini{width:100%;box-sizing:border-box;padding:2px 2px 12px}
+.gm-mini-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--t1,#f2f2f2);padding:2px 6px 10px}
+.gm-mini-h>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-mini-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;row-gap:1px}
+.gm-mini-g .w{height:24px;display:grid;place-items:center;font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.01em}
+.gm-mini-g .e{height:32px;pointer-events:none}
+.gm-mini-g button{height:32px;width:100%;min-width:0;padding:0;margin:0;display:grid;place-items:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--t2,#d4d4d4);border-radius:0;background:transparent;text-align:center;position:relative}
+.gm-mini-g button>span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
+.gm-mini-g button.wk{background:rgba(255,255,255,.055)}
+.gm-mini-g button.wk.f{border-radius:9px 0 0 9px}
+.gm-mini-g button.wk.l{border-radius:0 9px 9px 0}
+.gm-mini-g button.td:not(.sel){color:var(--blue,#4c8df6);font-weight:600}
+.gm-mini-g button.sel>span{background:var(--blue,#4c8df6);color:#fff;font-weight:600}
+.gm-mini-g button:hover>span{background:var(--s5,#262626)}
+.gm-mini-g button.sel:hover>span{background:var(--blue,#4c8df6)}
+.gm-lay{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--t2,#d4d4d4);text-align:left}
+.gm-lay>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm-lay:hover{background:var(--s4,#202020)}
 .gm-lay .bx{width:15px;height:15px;border-radius:5px;border:1.5px solid var(--c);display:grid;place-items:center;color:#fff;flex:none}
 .gm-lay.on .bx{background:var(--c)}.gm-lay:not(.on) .bx svg{display:none}.gm-lay:not(.on){color:var(--t3)}
@@ -106,6 +112,12 @@ const CSS = `
 .gm-f{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--s4,#202020)}
 .gm-f label{width:48px;font-size:12.5px;color:var(--t3)}.gm-f input{flex:1;font-size:14px;color:var(--t1,#f2f2f2)}
 .gm-ta{width:100%;min-height:150px;margin-top:10px;resize:vertical;font:inherit;font-size:14px;line-height:1.55;color:var(--t1,#f2f2f2);outline:none}
+.cmp-pick{margin-top:8px;padding:4px;border-radius:12px;background:var(--s2,#171717)}
+.cmp-atts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmp-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 4px 0 8px;border-radius:8px;background:var(--s4,#202020);color:var(--t1,#f2f2f2);font-size:12px}
+.cmp-chip b{font-weight:500}
+.cmp-chip button{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:var(--t3)}
+.cmp-chip button:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
 .gm-pop{position:fixed;width:300px;border-radius:14px;padding:6px;background:var(--s3,#1c1c1c);border:1px solid var(--s6,#2e2e2e);box-shadow:0 18px 44px rgba(0,0,0,.5)}
 .gm-pop .ph{font-size:12px;color:var(--t3);padding:8px 10px 6px}
 .gm-pi{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;text-align:left;font-size:13.5px;color:var(--t1,#f2f2f2)}
@@ -123,13 +135,13 @@ const CSS = `
    1. FILES & FOLDERS
    ===================================================================== */
 const FILES_TREE = [
-  { id:'f-q4', type:'folder', name:bi('Запуск Q4', 'Q4 Launch'), open:true, children:[
-    { id:'f-pr', type:'folder', name:bi('Презентация и PR', 'Launch & PR'), open:true, children:[
+  { id:'f-q4', type:'folder', name:bi('Запуск Q4', 'Q4 Launch'), open:false, children:[
+    { id:'f-pr', type:'folder', name:bi('Презентация и PR', 'Launch & PR'), open:false, children:[
       { id:'d-plan', type:'doc', kind:'doc', name:bi('План запуска Q4', 'Q4 Launch Plan'), owner:'yakov', upd:bi('Сегодня, 14:24', 'Today, 14:24'), size:bi('1,2 МБ', '1.2 MB') },
       { id:'d-budget', type:'doc', kind:'xls', name:bi('Смета Q4.xlsx', 'Q4 Estimate.xlsx'), owner:'yulia', upd:bi('Сегодня, 11:40', 'Today, 11:40'), size:bi('84 КБ', '84 KB') },
       { id:'d-press', type:'doc', kind:'doc', name:bi('Пресс-кит · v3', 'Press kit · v3'), owner:'yulia', upd:bi('Сегодня, 12:05', 'Today, 12:05'), size:bi('3,4 МБ', '3.4 MB') },
     ] },
-    { id:'f-np', type:'folder', name:bi('Пилот Northpeak', 'Northpeak Pilot'), open:true, children:[
+    { id:'f-np', type:'folder', name:bi('Пилот Northpeak', 'Northpeak Pilot'), open:false, children:[
       { id:'d-sandbox', type:'doc', kind:'doc', name:bi('Требования к песочнице', 'Sandbox requirements'), owner:'timofey', upd:bi('Вчера', 'Yesterday'), size:bi('220 КБ', '220 KB') },
       { id:'d-nda', type:'doc', kind:'doc', name:bi('NDA и согласование юристов', 'NDA & legal sign-off'), owner:'yakov', upd:bi('1 нояб.', 'Nov 1'), size:bi('410 КБ', '410 KB') },
     ] },
@@ -146,7 +158,7 @@ const FILES_TREE = [
 /* Initialise module-owned slots on S (idempotent). Call once after S is created. */
 function ensureState(S) {
   if (S.fileId === undefined) S.fileId = null;
-  if (S.folderId === undefined) S.folderId = 'f-pr';
+  if (S.folderId === undefined) S.folderId = null;
   if (!S.openFolders) { S.openFolders = {}; walk(FILES_TREE, n => { if (n.type === 'folder') S.openFolders[n.id] = !!n.open; }); }
   if (!S.userDocs) S.userDocs = [];
   if (!S.docNotes) S.docNotes = {};
@@ -158,17 +170,19 @@ function ensureState(S) {
   if (!S.userEvents) S.userEvents = [];
   if (S.callId === undefined) S.callId = 'standup';
   if (!S.settings) S.settings = { density:'normal', auto:true };
-  if (!S.compose) S.compose = { to:'', subj:'', body:'' };
+  if (!S.compose) S.compose = { to:'', subj:'', body:'', files:[] };
+  if (!S.compose.files) S.compose.files = [];
   if (S.overlay === undefined) S.overlay = null;   // null | 'quick' | 'settings' | 'compose' | 'downloads'
   return S;
 }
 function walk(list, fn, parent) { list.forEach(n => { fn(n, parent); if (n.children) walk(n.children, fn, n); }); }
 /* Tree including user-created docs (appended into their folder). */
 function fullTree(S) {
+  const docs = S.userDocs || [];
   const clone = list => list.map(n => n.type === 'folder'
-    ? Object.assign({}, n, { children: clone(n.children).concat((S.userDocs || []).filter(d => d.folder === n.id)) })
+    ? Object.assign({}, n, { children: clone(n.children).concat(docs.filter(d => d.folder === n.id)) })
     : n);
-  return clone(FILES_TREE);
+  return clone(FILES_TREE).concat(docs.filter(d => !d.folder));
 }
 function findNode(S, id) { let r = null; walk(fullTree(S), (n, p) => { if (n.id === id) r = { node:n, parent:p || null }; }); return r; }
 function pathTo(S, id) {
@@ -178,13 +192,15 @@ function pathTo(S, id) {
 }
 function createDoc(S, folderId, title) {
   ensureState(S);
-  const f = findNode(S, folderId || S.folderId);
-  const fid = f && f.node.type === 'folder' ? f.node.id : 'f-pr';
+  const target = arguments.length > 1 ? folderId : S.folderId;
+  const f = target ? findNode(S, target) : null;
+  const fid = f && f.node.type === 'folder' ? f.node.id : null;
   const n = S.userDocs.length + 1;
   const doc = { id:'d-new' + n, type:'doc', kind:'doc', user:true, folder:fid,
-    name: title ? bi(title, title) : bi('Новая заметка ' + n, 'New note ' + n), owner:'yakov', upd:bi('Только что', 'Just now'), size:bi('0 КБ', '0 KB') };
+    name: title ? bi(title, title) : bi('Новый файл ' + n, 'New file ' + n), owner:'yakov', upd:bi('Только что', 'Just now'), size:bi('0 КБ', '0 KB') };
   S.userDocs.push(doc);
-  S.openFolders[fid] = true; S.folderId = fid; S.fileId = doc.id;
+  if (fid) S.openFolders[fid] = true;
+  S.folderId = fid; S.fileId = doc.id;
   return doc.id;
 }
 const fIc = n => n.type === 'folder' ? 'folder' : (n.kind === 'xls' ? 'xls' : 'doc');
@@ -194,17 +210,18 @@ function renderFilesSb(ctx) {
   const row = (n, depth) => {
     const isF = n.type === 'folder', open = isF && S.openFolders[n.id];
     const on = isF ? (S.fileId === null && S.folderId === n.id) : S.fileId === n.id;
+    const kids = isF ? n.children.slice().sort((a, b) => (a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)) : [];
     const cnt = isF ? n.children.length : null;
     let h = `<div class="gm-node" style="padding-left:${depth * 14}px">` +
       (isF ? `<button class="gm-chev ${open ? 'open' : ''}" data-a="ftoggle" data-d="${n.id}" aria-label="toggle">${ic('chr', 12)}</button>` : `<span class="gm-chev sp"></span>`) +
       `<button class="si ${on ? 'on' : ''}" data-a="${isF ? 'fopen' : 'fdoc'}" data-d="${n.id}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button></div>`;
-    if (isF && open) h += n.children.map(c => row(c, depth + 1)).join('');
+    if (isF && open) h += kids.map(c => row(c, depth + 1)).join('');
     return h;
   };
   const sbh = ctx.sbHead ? ctx.sbHead(t('Файлы', 'Files')) : `<div class="sb-h"><b>${t('Файлы', 'Files')}</b></div>`;
   return sbh +
-    `<div class="sl">${t('Рабочее пространство', 'Workspace')}<button class="ib" data-a="fnew" title="${esc(t('Новая заметка', 'New note'))}">${ic('plus', 12)}</button></div>` +
-    `<div class="gm-tree">${fullTree(S).map(n => row(n, 0)).join('')}</div>` +
+    `<div class="sl">${t('Рабочее пространство', 'Workspace')}<button class="ib" data-a="fnew" title="${esc(t('Новый файл', 'New file'))}">${ic('plus', 12)}</button></div>` +
+    `<div class="gm-tree">${fullTree(S).slice().sort((a, b) => (a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)).map(n => row(n, 0)).join('')}</div>` +
     `<div class="sl">${t('Недавние', 'Recent')}</div>` +
     ['d-plan', 'd-budget', 'd-sandbox'].map(id => { const n = findNode(S, id).node; return `<button class="si ${S.fileId === id ? 'on' : ''}" data-a="fdoc" data-d="${id}">${ic(fIc(n), 14)}<span>${esc(T(n.name))}</span></button>`; }).join('');
 }
@@ -277,7 +294,7 @@ function docBody(id, h, ctx) {
       ${check('d-agenda', 1, 'Воркшоп по пилоту Northpeak', 'Northpeak pilot workshop', ['12:00', '12:00'])}
       ${check('d-agenda', 2, 'Ужин с клиентами', 'Dinner with clients', ['19:00', '19:00'])}
       <div class="gm-links" style="margin-top:12px">${obj(ic('tasks', 13), 'opentask', 't8', 'GAR-120')}</div>`;
-    default: return `<p class="gm-p" style="color:var(--t3)">${t('Пустая заметка. Начните писать ниже.', 'Empty note. Start writing below.')}</p>`;
+    default: return `<p class="gm-p" style="color:var(--t3)">${t('Пустая страница.', 'Empty page.')}</p>`;
   }
 }
 const DOC_RECAP = {
@@ -291,9 +308,23 @@ const DOC_RECAP = {
   'd-agenda': bi('Черновик повестки выезда: три блока, ужин с клиентами вечером.', 'Draft offsite agenda: three blocks, client dinner in the evening.'),
 };
 
+const ruCount = (n, one, few, many) => {
+  const a = n % 10, b = n % 100;
+  const w = a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+  return n + ' ' + w;
+};
+const bagLabel = (children, t) => {
+  const nf = children.filter(c => c.type === 'folder').length;
+  const nd = children.length - nf;
+  const bits = [];
+  if (nf) bits.push(t(ruCount(nf, 'папка', 'папки', 'папок'), nf === 1 ? '1 folder' : nf + ' folders'));
+  if (nd) bits.push(t(ruCount(nd, 'файл', 'файла', 'файлов'), nd === 1 ? '1 file' : nd + ' files'));
+  return bits.join(' · ') || t('пусто', 'empty');
+};
 function crumbs(S, h) {
   const { t, T, esc } = h;
-  const parts = S.fileId ? pathTo(S, S.fileId) : pathTo(S, S.folderId);
+  const parts = S.fileId ? pathTo(S, S.fileId) : (S.folderId ? pathTo(S, S.folderId) : []);
+  if (!parts.length) return `<b>${t('Файлы', 'Files')}</b>`;
   const items = [`<button data-a="fhome">${t('Файлы', 'Files')}</button>`];
   parts.forEach((n, i) => {
     const last = i === parts.length - 1;
@@ -313,27 +344,29 @@ function renderFilesView(ctx) {
     return `
     <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
       <button class="ib" data-a="fback" title="${esc(t('Назад к папке', 'Back to folder'))}">${ic('chl', 15)}</button>
-      <button class="ib" data-a="stub">${ic('download', 15)}</button><button class="ib" data-a="stub">${ic('dots', 15)}</button></div>
+      <button class="ib" data-a="stub">${ic('download', 15)}</button><button class="ib" data-a="stub">${ic('dots', 15)}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
     <div class="scroll" data-sc="files"><div class="gm-wrap">
       <h1 class="gm-h1">${esc(T(d.name))}</h1>
-      <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span>${ic('clock', 13)}${T(d.upd)}</span><span>${ic(fIc(d), 13)}${T(d.size)}</span>${parent ? `<span>${ic('folder', 13)}${esc(T(parent.name))}</span>` : ''}</div>
-      <div class="gm-strip">${ic('spark', 15)}<div><b>${t('Кратко от Garry', 'Garry recap')}</b>${esc(T(DOC_RECAP[d.id] || bi('Новая заметка — Garry подскажет связи с задачами и письмами, когда появится текст.', 'New note — Garry will suggest links to tasks and mail once there is text.')))}</div></div>
-      ${docBody(d.id, h, ctx)}
-      <div class="gm-sec">${t('Моя заметка', 'My note')}</div>
-      <textarea class="gm-note" data-in="docnote" data-d="${d.id}" placeholder="${esc(t('Пишите здесь — сохраняется автоматически', 'Write here — saved automatically'))}">${esc(note)}</textarea>
+      <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span>${ic('clock', 13)}${T(d.upd)}</span><span>${ic(fIc(d), 13)}${T(d.size)}</span><span>${ic('folder', 13)}${parent ? esc(T(parent.name)) : t('Файлы', 'Files')}</span></div>
+      <div class="gm-strip">${ic('spark', 15)}<div><b>${t('Кратко от Garry', 'Garry recap')}</b>${esc(T(DOC_RECAP[d.id] || bi('Новая страница. Garry свяжет её с задачами и письмами, когда появится текст.', 'New page. Garry will link it to tasks and mail once there is text.')))}</div></div>
+      ${d.user ? '' : `${docBody(d.id, h, ctx)}<div class="gm-sec">${t('Моя заметка', 'My note')}</div>`}
+      <textarea class="gm-note" data-in="docnote" data-d="${d.id}" placeholder="${esc(d.user ? t('Текст страницы — сохраняется автоматически', 'Page text — saved automatically') : t('Пишите здесь — сохраняется автоматически', 'Write here — saved automatically'))}">${esc(note)}</textarea>
     </div></div>`;
   }
-  const folder = (findNode(S, S.folderId) || findNode(S, 'f-pr')).node;
-  const subs = folder.children.filter(c => c.type === 'folder'), docs = folder.children.filter(c => c.type === 'doc');
+  const found = S.folderId ? findNode(S, S.folderId) : null;
+  const folder = found && found.node.type === 'folder' ? found.node : null;
+  const items = folder ? folder.children : fullTree(S);
+  const subs = items.filter(c => c.type === 'folder'), docs = items.filter(c => c.type !== 'folder');
+  const folderRow = s => `<button class="gm-frow" data-a="fopen" data-d="${s.id}"><span class="ic">${ic('folder', 16)}</span><span>${esc(T(s.name))}</span><span class="s"></span><span class="s">${bagLabel(s.children, t)}</span></button>`;
+  const fileRow = n => `<button class="gm-frow" data-a="fdoc" data-d="${n.id}"><span class="ic">${ic(fIc(n), 16)}</span><span>${esc(T(n.name))}</span><span class="s">${av(n.owner, 18)}</span><span class="s">${T(n.upd)}</span></button>`;
   return `
-  <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
-    <button class="btn" data-a="fnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Новая заметка', 'New note')}</button></div>
+  <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
   <div class="scroll" data-sc="files"><div class="gm-wrap">
-    <h1 class="gm-h1">${esc(T(folder.name))}</h1>
-    <div class="gm-meta"><span>${ic('folder', 13)}${subs.length} ${t('папок', 'folders')}</span><span>${ic('doc', 13)}${docs.length} ${t('файлов', 'files')}</span></div>
-    ${subs.length ? `<div class="gm-sec">${t('Папки', 'Folders')}</div><div class="gm-grid">${subs.map(s => `<button class="gm-card" data-a="fopen" data-d="${s.id}"><span class="ic">${ic('folder', 20)}</span><div><b>${esc(T(s.name))}</b><span class="s">${s.children.length} ${t('файла', 'items')}</span></div></button>`).join('')}</div>` : ''}
-    <div class="gm-sec">${t('Файлы', 'Files')}</div>
-    ${docs.length ? docs.map(n => `<button class="gm-frow" data-a="fdoc" data-d="${n.id}"><span class="ic">${ic(fIc(n), 16)}</span><span>${esc(T(n.name))}</span><span class="s">${av(n.owner, 18)}</span><span class="s">${T(n.upd)}</span></button>`).join('') : `<div class="empty">${t('Здесь пока пусто', 'Nothing here yet')}</div>`}
+    <h1 class="gm-h1">${folder ? esc(T(folder.name)) : t('Файлы', 'Files')}</h1>
+    <div class="gm-meta">${subs.length ? `<span>${ic('folder', 13)}${t(ruCount(subs.length, 'папка', 'папки', 'папок'), subs.length === 1 ? '1 folder' : subs.length + ' folders')}</span>` : ''}${docs.length ? `<span>${ic('doc', 13)}${t(ruCount(docs.length, 'файл', 'файла', 'файлов'), docs.length === 1 ? '1 file' : docs.length + ' files')}</span>` : ''}</div>
+    ${subs.length ? `<div class="gm-sec">${t('Папки', 'Folders')}</div>${subs.map(folderRow).join('')}` : ''}
+    ${docs.length ? `<div class="gm-sec">${t('Файлы', 'Files')}</div>${docs.map(fileRow).join('')}` : ''}
+    ${!subs.length && !docs.length ? `<div class="empty">${t('Здесь пока пусто', 'Nothing here yet')}</div>` : ''}
   </div></div>`;
 }
 
@@ -419,7 +452,7 @@ function renderCalView(ctx) {
   <div class="topbar"><div class="crumb"><span>${t('Календарь', 'Calendar')}</span>${ic('chr', 12)}<b>${t('2–6 ноября 2026', 'Nov 2–6, 2026')}</b></div>
     <button class="btn" data-a="calday" data-d="3" style="background:var(--s3);height:28px">${t('Сегодня', 'Today')}</button>
     <button class="ib" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}">${ic('chl', 15)}</button><button class="ib" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}">${ic('chr', 15)}</button>
-    <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button></div>
+    <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
   <div class="gm-cal-shell">
     <div class="gm-wk-h"><div></div>${head}</div>
     <div class="gm-week-sc" data-sc="cal"><div class="gm-week"><div class="gm-hours" style="height:${total}px">${hours}</div>${cols}</div></div>
@@ -555,7 +588,7 @@ function renderQuickMenu(ctx) {
   const it = (icn, a, label, kbd) => `<button class="gm-pi" data-a="${a}"><span class="ic">${ic(icn, 15)}</span><span class="tx">${label}</span>${kbd ? `<kbd>${kbd}</kbd>` : ''}</button>`;
   const pos = ctx.pos || { left:68, top:96 };
   return `<div class="gm-ov clear" data-a="ovclose"><div class="gm-pop" style="left:${pos.left}px;top:${pos.top}px;width:240px">
-    ${it('tasks', 'qm-task', t('Новая задача', 'New task'))}${it('mail', 'qm-mail', t('Новое письмо', 'New email'))}${it('draft', 'fnew', t('Новая заметка', 'New note'))}${it('cal', 'calnew', t('Новая встреча', 'New meeting'))}
+    ${it('tasks', 'qm-task', t('Новая задача', 'New task'))}${it('mail', 'qm-mail', t('Новое письмо', 'New email'))}${it('draft', 'fnew', t('Новый файл', 'New file'))}${it('cal', 'calnew', t('Новая встреча', 'New meeting'))}
     <div style="height:1px;background:var(--s5,#262626);margin:4px 6px"></div>${it('search', 'spot', t('Поиск', 'Search'), '⌘K')}</div></div>`;
 }
 
@@ -573,17 +606,32 @@ function renderSettingsModal(ctx) {
     </div></div></div>`;
 }
 
+const COMPOSE_FILES = [
+  { id:'d-plan', icon:'doc', name:bi('План запуска Q4', 'Q4 Launch Plan') },
+  { id:'d-budget', icon:'xls', name:bi('Смета Q4.xlsx', 'Q4 Estimate.xlsx') },
+  { id:'d-nda', icon:'doc', name:bi('NDA Northpeak', 'Northpeak NDA') },
+  { id:'d-press', icon:'doc', name:bi('Пресс-релиз', 'Press release') },
+];
 function renderComposeModal(ctx) {
-  const { S, t, esc, ic } = H(ctx); ensureState(S);
+  const { S, t, T, esc, ic } = H(ctx); ensureState(S);
   const c = S.compose;
+  const files = c.files || [];
+  const chips = files.map(id => {
+    const f = COMPOSE_FILES.find(x => x.id === id);
+    if (!f) return '';
+    return `<span class="cmp-chip">${ic(f.icon, 13)}<b>${esc(T(f.name))}</b><button data-a="cmpx" data-d="${id}" aria-label="${esc(t('Убрать', 'Remove'))}">${ic('x', 11)}</button></span>`;
+  }).join('');
+  const pick = c.pick ? `<div class="cmp-pick">${COMPOSE_FILES.map(f => `<button class="gm-pi" data-a="cmpatt" data-d="${f.id}"><span class="ic">${ic(f.icon, 15)}</span><span class="tx">${esc(T(f.name))}</span>${files.includes(f.id) ? ic('check', 13) : ''}</button>`).join('')}</div>` : '';
   return `<div class="gm-ov clear" style="align-items:flex-end;justify-content:flex-end;padding:0 24px 24px;pointer-events:none"><div class="gm-modal" style="pointer-events:auto;width:min(520px,92vw)">
     <div class="gm-mh">${ic('mail', 16)}${t('Новое письмо', 'New email')}<span class="sp"></span><button class="ib sm" data-a="cmpclose" aria-label="close">${ic('x', 14)}</button></div>
     <div class="gm-mb">
       <div class="gm-f"><label>${t('Кому', 'To')}</label><input data-in="cmpto" value="${esc(c.to)}" placeholder="dana@northpeak.com" autocomplete="off"></div>
       <div class="gm-f"><label>${t('Тема', 'Subject')}</label><input data-in="cmpsubj" value="${esc(c.subj)}" autocomplete="off"></div>
       <textarea class="gm-ta" data-in="cmpbody" placeholder="${esc(t('Текст', 'Message'))}">${esc(c.body)}</textarea>
+      ${chips ? `<div class="cmp-atts">${chips}</div>` : ''}
+      ${pick}
     </div>
-    <div class="gm-mf"><button class="btn" data-a="cmpdraft">${t('В черновики', 'Save draft')}</button><button class="btn" data-a="cmpsend" style="background:var(--blue,#4c8df6);color:#fff">${ic('send', 13)}${t('Отправить', 'Send')}</button></div>
+    <div class="gm-mf"><button class="ib ${c.pick ? 'on' : ''}" data-a="cmpclip" title="${esc(t('Прикрепить файл', 'Attach a file'))}">${ic('clip', 15)}</button><span class="sp"></span><button class="btn" data-a="cmpdraft">${t('В черновики', 'Save draft')}</button><button class="btn" data-a="cmpsend" style="background:var(--blue,#4c8df6);color:#fff">${ic('send', 13)}${t('Отправить', 'Send')}</button></div>
   </div></div>`;
 }
 

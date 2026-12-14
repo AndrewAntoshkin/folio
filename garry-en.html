@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Garry — Andrew Antoshkin</title>
-  <meta name="description" content="Garry — concept and interactive prototype of a unified team workspace: narrative Home instead of widget dashboards, a shared context graph across calls, tasks, mail, chats, files, and calendar, and an assistant built as an action layer.">
+  <meta name="description" content="Garry — concept and interactive prototype of a unified team workspace: narrative Home instead of widget dashboards, a shared context graph across calls, tasks, mail, chats, files, and calendar, and an agent in every section as an action layer. Also: my vision and what I am learning along the way.">
   <meta property="og:title" content="Garry — Andrew Antoshkin">
   <meta property="og:description" content="Concept and interactive prototype of a unified team workspace: narrative Home, shared context across tools, and an assistant built as an action layer.">
   <meta property="og:type" content="website">
@@ -23,13 +23,13 @@
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Idea</a><a href="#problem">Problem</a><a href="#logic">Product logic</a><a href="#visual">Visual system</a><a href="#screens">Flows</a><a href="#takeaways">Trade-offs</a></nav></header>
+<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Idea</a><a href="#vision">Vision</a><a href="#problem">Problem</a><a href="#logic">Product logic</a><a href="#visual">Visual system</a><a href="#screens">Flows</a><a href="#learning">What I’m learning</a><a href="#takeaways">Trade-offs</a></nav></header>
 <main id="main"><div class="col"><article class="art">
   <header class="art-top">
     <h1>Garry</h1>
   </header>
   <div class="art-intro">
-    <p>Concept and interactive prototype of a unified team workspace: a narrative Home instead of widget dashboards, shared context across calls, tasks, mail, files, chats, and calendar, and an assistant built as an action layer.</p>
+    <p>Concept and interactive prototype of a unified team workspace: a narrative Home instead of widget dashboards, shared context across calls, tasks, mail, files, chats, and calendar, and an agent in every section as an action layer. Below: the idea, my vision, and what I am learning while building it.</p>
     <div class="actions" style="justify-content:flex-start"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a></div>
   </div>
   <div class="case-id"><span class="case-who"><b>Concept &amp; prototype</b><span>Personal project</span></span><time>Figma · HTML · CSS · JS</time></div>
@@ -50,6 +50,17 @@
   </dl>
 </div>
 <p class="case-stat-note">Prototype on mock data — built to test cross-domain flow and the assistant’s role across a full workday.</p>
+
+<h2 id="vision">My vision</h2>
+<p>I see a team workspace as a conversation with the team where every decision stays visible and within reach. In a few years, I expect we will open one shared context and ask it: what matters today, where did this task come from, what did I miss. The apps stay, and a layer between them remembers the connections and helps you act.</p>
+<p>In that picture the agent works as a lens over the data. It lives on every page, knows which email, thread, task, or call recording is open right now, and answers within that place.</p>
+
+<ul class="feature-list">
+  <li><strong>An agent in every section header</strong><span>The Agent button sits to the right of search in mail, tasks, files, calendar, chats, and calls. The panel opens on the right, shows its context (“Today · Nov 3”, the open email, the channel) and adapts its suggested questions to the section.</span></li>
+  <li><strong>Answers shaped as a story</strong><span>On Home, clicking Agent produces a short connected narrative: people, documents, meetings, and tasks appear as inline mention chips, followed by two file cards and a list of next steps. Every link opens its target while the panel stays beside it.</span></li>
+  <li><strong>Next steps read like sentences</strong><span>The actions under the answer are written as plain text with an arrow and an underline: “Reply to Dana today”, “Close the two NDA clauses”. A click opens the right email, document, meeting, or chat.</span></li>
+  <li><strong>People stand behind every object</strong><span>The prototype holds channels and threads with real back-and-forth, direct messages, and a profile card with role, department, and manager. Context is made of conversations between people, and I work to make that visible in the data.</span></li>
+</ul>
 
 <h2 id="problem">The seam problem</h2>
 <p>Individual team tools are often well designed on their own, yet each one sees only a slice of the picture. Meaning breaks down at the seams between them.</p>
@@ -126,6 +137,17 @@
   <img src="/img/garry/cal_week.jpg" alt="Garry Calendar view with meeting prep and linked context" loading="lazy">
   <figcaption><strong>Calendar with prep:</strong> every scheduled meeting carries its discussion context, open tasks, and documents right alongside it.</figcaption>
 </figure>
+
+<h2 id="learning">What I’m learning while building Garry</h2>
+<p>Garry stays a personal research project, so I keep notes on what the work itself reveals. Here is the current list.</p>
+
+<ul class="feature-list">
+  <li><strong>A clickable day exposes problems faster than a mockup</strong><span>In a live prototype you immediately see what happens on back navigation, how the agent panel behaves when you follow a link inside it, and what stays on screen while a thread is open. Static frames never raise these questions.</span></li>
+  <li><strong>Place is a good way to set the agent’s context</strong><span>The Agent button first lived in the window title bar. After I moved it into each section header, the question “what are you asking about?” disappeared: the agent answers about whatever is open now. The position of a control carries meaning by itself.</span></li>
+  <li><strong>Small layout details build trust</strong><span>Mention chips aligned to the text line, long names truncated in a narrow panel, draggable tabs, resizable side panels — these turn a picture into a product. They take a real share of the time, and that time pays off.</span></li>
+  <li><strong>Realistic data beats new features</strong><span>Once threads held real questions, disagreements, and clarifications, the interface started working differently: long branches, reply counters, plural forms, and message order all became visible. Good mock data works as a stress test.</span></li>
+  <li><strong>Working with a coding agent rewards the habit of checking</strong><span>I build the prototype together with an AI agent and ask it to show results in the browser: a screenshot, a click on the live screen. Once a report of a finished feature arrived before the feature itself, and verification became part of the process. Small steps and fast feedback give the best quality.</span></li>
+</ul>
 
 <h2 id="takeaways">Trade-offs &amp; boundaries</h2>
 <ul class="case-cards tk plain">

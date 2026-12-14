@@ -165,40 +165,199 @@ const mfrom = m => m.name ? T(m.name) : pn(m.p);
 const mavatar = (m, s) => m.p.startsWith('x:') ? mono(m.p.slice(2), s, !!m.sq) : av(m.p, s);
 
 /* ---------- chats data ---------- */
+const cm = (p, time, ru, en, o) => Object.assign({ p, time, text:[ru, en] }, o || {});
+const cr = (p, time, ru, en) => ({ p, time, text:[ru, en] });
 const CHATS0 = [
   { id:'launch', type:'ch', name:['запуск','launch'], desc:['4 участника · Запуск Q4','4 members · Q4 Launch'], un:2, msgs:[
-    { p:'yulia', time:'10:12', text:['Обновила видеозаставку v2 — сократила интро до 4 секунд и поправила финальный титр.','Updated video intro v2 — trimmed the intro to 4 seconds and fixed the end title.'], replies:[
-      { p:'valentina', time:'10:15', text:['Смотрится намного бодрее! Поставила новый хронометраж в план запуска.','Feels way punchier! Updated the timing in the launch plan.'] },
-      { p:'yakov', time:'10:17', text:['Отлично, отправляю смету вместе с планом Дане.','Great, sending the estimate with the plan to Dana.'] },
-    ]},
-    { p:'timofey', time:'10:18', text:['По песочнице Northpeak: сборка готова, жду финальный апрув юристов по NDA и сразу выдам доступы.','On the Northpeak sandbox: build is ready, waiting on final legal NDA sign-off before sending access.'], obj:{ type:'doc', id:'d-sandbox', label:['Документ · Требования к песочнице','Doc · Sandbox requirements'], meta:['Пилот Northpeak','Northpeak Pilot'] } },
-    { p:'valentina', time:'10:26', text:['Лендинг с финальным текстом уйдёт на стейджинг сегодня к 19:00. Проверьте заодно план запуска для Даны — она ждёт до пятницы.','The landing page with final copy goes to staging at 19:00 today. Also check the launch plan for Dana — she needs it by Friday.'], obj:{ type:'task', id:'t1', label:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'], meta:['Срочный · Завтра','Urgent · Tomorrow'] }, replies:[
-      { p:'timofey', time:'10:31', text:['Бюджет на видеозаставку подтверждён — 280 тыс. ₽.','Video intro budget is confirmed — ₽280k.'] },
-    ]},
+    cm('yulia','10:12',"Обновила видеозаставку v2 — сократила интро до 4 секунд и поправила финальный титр.","Updated video intro v2 — trimmed the intro to 4 seconds and fixed the end title.",{ replies:[
+      cr('valentina','10:15',"Смотрится намного бодрее! Поставила новый хронометраж в план запуска.","Feels way punchier! Updated the timing in the launch plan."),
+      cr('yulia','10:16',"Ура, а то боялась, что 4 секунды — слишком резко 😅","Phew, I was worried 4 seconds was too abrupt 😅"),
+      cr('yakov','10:17',"Отлично, отправляю смету вместе с планом Дане.","Great, sending the estimate with the plan to Dana."),
+      cr('timofey','10:19',"В самый раз. Только финальный титр опусти чуть ниже — на мобиле его обрезает.","Just right. Move the end title a bit lower though — it gets cropped on mobile."),
+      cr('yulia','10:22',"Поняла, сейчас поправлю. v2.1 будет минут через десять.","Got it, fixing now. v2.1 in about ten minutes."),
+    ]}),
+    cm('timofey','10:18',"По песочнице Northpeak: сборка готова, жду финальный апрув юристов по NDA и сразу выдам доступы.","On the Northpeak sandbox: build is ready, waiting on final legal NDA sign-off before sending access.",{ obj:{ type:'doc', id:'d-sandbox', label:['Документ · Требования к песочнице','Doc · Sandbox requirements'], meta:['Пилот Northpeak','Northpeak Pilot'] }, replies:[
+      cr('yakov','10:20',"Юристы обещали до обеда. Если к 14:00 тишина — пингану Сэма сам.","Legal promised before lunch. If it's still quiet by 2pm I'll ping Sam myself."),
+      cr('timofey','10:21',"Ок. Тогда пока докручу SSO, чтобы после апрува ничего не ждать.","OK. I'll finish SSO in the meantime so nothing waits after sign-off."),
+      cr('valentina','10:34',"А тенант под демо отдельный или на общем?","Is the demo tenant separate or on the shared one?"),
+      cr('timofey','10:36',"Отдельный, чтобы данные пилота не мешались с нашими. Уже создал.","Separate, so pilot data doesn't mix with ours. Already created."),
+    ]}),
+    cm('valentina','10:26',"Лендинг с финальным текстом уйдёт на стейджинг сегодня к 19:00. Проверьте заодно план запуска для Даны — она ждёт до пятницы.","The landing page with final copy goes to staging at 19:00 today. Also check the launch plan for Dana — she needs it by Friday.",{ obj:{ type:'task', id:'t1', label:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'], meta:['Срочный · Завтра','Urgent · Tomorrow'] }, replies:[
+      cr('timofey','10:31',"Бюджет на видеозаставку подтверждён — 280 тыс. ₽.","Video intro budget is confirmed — ₽280k."),
+      cr('yakov','10:33',"Супер. Валь, текст финальный или ещё ждём правки от Даны?","Great. Val, is the copy final or are we waiting on Dana's edits?"),
+      cr('valentina','10:35',"Финальный. Дана просила добавить имена спикеров, но список ещё не закрыт.","Final. Dana asked to add speaker names, but the list isn't closed yet."),
+      cr('yakov','10:36',"Тогда оставь плейсхолдер, стейджинг не блокируем.","Then leave a placeholder, we won't block staging."),
+    ]}),
     { p:'garry', time:'10:27', text:['Связал тред с задачей GAR-142 и утренним стендапом. До пятницы осталось закрыть 2 подзадачи: состав выступающих и отправку плана Дане.','Linked this thread to GAR-142 and the morning standup. Two subtasks remain before Friday: presenters lineup and sending the plan to Dana.'], acts:[{ a:'opentask', d:'t1', label:['Открыть GAR-142','Open GAR-142'] }, { a:'mopen', d:'dana', label:['Письмо Даны','Dana\'s email'] }, { a:'fdoc', d:'d-plan', label:['План запуска Q4','Q4 Launch Plan'] }] },
+    cm('yakov','11:40',"Коллеги, напоминаю: ответ Дане сегодня до 17:00. Нужны подтверждения по трём пунктам — дата, смета, спикеры.","Reminder: we reply to Dana today by 5pm. Three things to confirm — date, estimate, speakers.",{ replies:[
+      cr('yulia','11:42',"Смета у меня: 280 за заставку, итого 510. Закину Тимофею и в общую папку.","I have the estimate: 280 for the intro, 510 total. Sending to Timofey and the shared folder."),
+      cr('valentina','11:50',"По спикерам жду ответа от двоих, к 15:00 будет ясно.","Waiting on two speakers, we'll know by 3pm."),
+      cr('timofey','11:55',"Дату 18-го подтверждаю с нашей стороны, стенд к этому времени точно будет.","I confirm the 18th from our side, the sandbox will definitely be ready by then."),
+    ]}),
+    cm('yulia','12:15',"Пресс-кит v3 залила в папку запуска. Глянете абзац про Northpeak? Не уверена в формулировке.","Uploaded press kit v3 to the launch folder. Can you check the Northpeak paragraph? Not sure about the wording.",{ obj:{ type:'doc', id:'d-press', label:['Документ · Пресс-кит v3','Doc · Press kit v3'], meta:['Запуск Q4','Q4 Launch'] }, replies:[
+      cr('yakov','12:40',"Прочитал. «Стратегический партнёр» — громковато для пилота, давай «пилотный партнёр».","Read it. “Strategic partner” is a bit much for a pilot, let's say “pilot partner”."),
+      cr('yulia','12:43',"Согласна, заменю. Больше ничего не цепляет?","Agreed, will change. Anything else catching your eye?"),
+      cr('yakov','12:45',"Нет, остальное ок. Вычитку отдай Валентине, у неё глаз свежий.","No, the rest is fine. Give proofreading to Valentina, she has fresh eyes."),
+    ]}),
+    cm('valentina','14:02',"Кто-нибудь видел финальный логотип Northpeak? В папке два файла, оба старые.","Has anyone seen the final Northpeak logo? There are two files in the folder, both old.",{ replies:[
+      cr('yulia','14:04',"Новый у Даны в письме, во вложении. Сейчас вытащу.","The new one is attached to Dana's email. Pulling it out now."),
+      cr('yulia','14:06',"Положила в «Материалы» — SVG и PNG.","Put it in “Materials” — SVG and PNG."),
+    ]}),
   ]},
   { id:'design', type:'ch', name:['дизайн','design'], desc:['5 участников · UI и макеты','5 members · UI & mocks'], un:0, msgs:[
-    { p:'valentina', time:'09:15', text:['Залила обновлённые экраны онбординга и поправила отступы в карточке тарифов.','Pushed updated onboarding screens and tightened spacing on the pricing card.'], obj:{ type:'doc', id:'d-onb', label:['Документ · Экраны онбординга','Doc · Onboarding screens'], meta:['Дизайн-система','Design System'] } },
-    { p:'timofey', time:'09:24', text:['Супер, забираю в ветку release/q4. Скриншоты для доков Юлия уже обновила.','Great, pulling into release/q4. Yulia already refreshed the docs screenshots.'] },
+    cm('valentina','09:15',"Залила обновлённые экраны онбординга и поправила отступы в карточке тарифов.","Pushed updated onboarding screens and tightened spacing on the pricing card.",{ obj:{ type:'doc', id:'d-onb', label:['Документ · Экраны онбординга','Doc · Onboarding screens'], meta:['Дизайн-система','Design System'] }, replies:[
+      cr('yulia','09:20',"Шаг 3 с выбором роли очень удачный. Подпись под радиокнопками только мелковата.","Step 3 with role selection works really well. The caption under the radios is a bit small though."),
+      cr('valentina','09:22',"Подниму до 13, спасибо!","I'll bump it to 13, thanks!"),
+      cr('yakov','09:31',"А тёмная версия онбординга есть или это на следующий спринт?","Is there a dark version of onboarding or is that next sprint?"),
+      cr('valentina','09:33',"Тёмная в следующем. Сначала закрываем светлую, потом прогоним оба варианта.","Dark is next sprint. Let's close light first, then run both variants."),
+    ]}),
+    cm('timofey','09:24',"Супер, забираю в ветку release/q4. Скриншоты для доков Юлия уже обновила.","Great, pulling into release/q4. Yulia already refreshed the docs screenshots."),
+    cm('yulia','10:50',"Народ, кто-то менял цвет кнопок в карточке тарифов? У меня на скринах уже другой оттенок.","Folks, did anyone change the button colour on the pricing card? My screenshots now show a different shade.",{ replies:[
+      cr('valentina','10:52',"Я. Подогнала под токен primary-500, в Figma он теперь везде одинаковый.","Me. Aligned it with the primary-500 token, it's now the same everywhere in Figma."),
+      cr('yulia','10:53',"Ага, значит скрины надо переснять. Займусь после обеда.","Got it, so I need to retake the screens. Will do after lunch."),
+      cr('timofey','10:58',"Токен в коде тоже обновил, в release/q4 уже есть.","Updated the token in code too, it's already in release/q4."),
+    ]}),
+    cm('valentina','13:20',"Хочу показать вариант карточки тарифов с годовой скидкой. Что лучше — бейдж «−20%» или перечёркнутая цена?","Want to show a pricing card variant with an annual discount. Which is better — a “−20%” badge or a struck-through price?",{ obj:{ type:'doc', id:'d-price', label:['Документ · Страница тарифов · спека','Doc · Pricing page · spec'], meta:['Дизайн-система','Design System'] }, replies:[
+      cr('yakov','13:24',"Бейдж. Перечёркнутая цена на мобиле съедает полстроки.","Badge. A struck-through price eats half a line on mobile."),
+      cr('timofey','13:26',"+1 за бейдж. И покажи итоговую сумму за год, не только за месяц.","+1 for the badge. And show the yearly total, not just monthly."),
+      cr('yulia','13:31',"В рассылке напишу «экономия 20%», чтобы совпадало.","I'll write “save 20%” in the newsletter so it matches."),
+      cr('valentina','13:40',"Окей, бейдж и сумма за год. К вечеру выложу макет.","OK, badge and yearly total. I'll post the mock by tonight."),
+    ]}),
+  ]},
+  { id:'general', type:'ch', name:['общее','general'], desc:['12 участников · Вся команда','12 members · Whole team'], un:0, msgs:[
+    cm('lena','09:00',"Доброе утро! В пятницу общий созвон по итогам квартала в 16:00. Подготовьте по паре слайдов от команды.","Good morning! Friday we have the quarter review call at 4pm. Please prepare a couple of slides per team.",{ replies:[
+      cr('valentina','09:05',"Слайды от дизайна будут в четверг вечером.","Design slides will be ready Thursday evening."),
+      cr('timofey','09:12',"Инженеры — тоже в четверг.","Engineering too — Thursday."),
+      cr('lena','09:14',"Идеально, спасибо!","Perfect, thanks!"),
+    ]}),
+    cm('owen','10:40',"Кофемашина на втором этаже снова работает 🎉","The coffee machine on the second floor works again 🎉",{ replies:[
+      cr('yulia','10:41',"Наконец-то!","Finally!"),
+      cr('timofey','10:43',"Спасибо, спас утро.","Thanks, you saved my morning."),
+    ]}),
+    cm('lena','12:10',"Про выезд: Валентина сегодня закрывает повестку, пожелания пишите в тред.","About the offsite: Valentina is closing the agenda today, drop your wishes in the thread.",{ replies:[
+      cr('yulia','12:14',"Можно в этот раз без квеста? Лучше больше времени на разбор Q4.","Can we skip the quest this time? More time for the Q4 review would be better."),
+      cr('timofey','12:16',"+1. И хорошо бы свободный вечер.","+1. And a free evening would be great."),
+      cr('valentina','12:20',"Записала: меньше активностей, больше разбора Q4. Повестку выложу до вечера.","Noted: fewer activities, more Q4 review. I'll post the agenda by tonight."),
+    ]}),
+  ]},
+  { id:'dev', type:'ch', name:['разработка','dev'], desc:['8 участников · Код и релизы','8 members · Code & releases'], un:0, msgs:[
+    cm('chaitanya','09:50',"Релиз 4.12 вышел на прод, откатов нет. Следим за очередью воркеров.","Release 4.12 is live, no rollbacks. Keeping an eye on the worker queue.",{ replies:[
+      cr('timofey','09:52',"Метрики в норме, p95 по синку 380 мс.","Metrics look fine, sync p95 is 380 ms."),
+      cr('chaitanya','09:55',"Отлично. Посмотрим ещё раз после ночного импорта.","Great. We'll check again after the nightly import."),
+    ]}),
+    cm('timofey','11:15',"PR #482 влил: ретраи для вебхука тарифов. Кто посмотрит #487?","Merged PR #482: retries for the pricing webhook. Who can review #487?",{ replies:[
+      cr('chaitanya','11:22',"Беру #487 после обеда.","I'll take #487 after lunch."),
+      cr('timofey','11:23',"Спасибо. Основная логика в billing/retry.ts, остальное тесты.","Thanks. Main logic is in billing/retry.ts, the rest is tests."),
+      cr('chaitanya','13:40',"Посмотрел: два комментария по таймаутам, остальное ок.","Reviewed: two comments on timeouts, the rest is fine."),
+    ]}),
+    cm('chaitanya','14:05',"Лимиты воркеров подняли до 24. Если синк снова просядет — пишите сюда.","Worker limits are now 24. If sync dips again, post here.",{ obj:{ type:'task', id:'t6', label:['GAR-128 · Лимиты на воркеры синхронизации','GAR-128 · Sync worker limits'], meta:['В ревью','In review'] } }),
   ]},
   { id:'support', type:'ch', name:['поддержка','support'], desc:['6 участников · Клиенты','6 members · Customers'], un:1, msgs:[
-    { p:'ravi', time:'14:11', text:['У нашей команды с утра перестал синкаться календарь — дублирую сюда из почты.','Our team\'s calendar sync stopped this morning — cross-posting here from email.'], obj:{ type:'mail', id:'ravi', label:['Письмо · Синк календаря остановился','Email · Calendar sync stopped'], meta:['Рави Мехта · 14:10','Ravi Mehta · 14:10'] } },
-    { p:'chaitanya', time:'14:16', text:['Поднял лимиты на воркерах, проверяю логи. Отпишусь через 15 минут.','Bumped worker limits, checking logs. Will report back in 15 min.'] },
+    cm('yulia','10:05',"Клиент спрашивает про экспорт отчётов в CSV — он уже выкатился?","A customer is asking about CSV report export — has it shipped yet?",{ replies:[
+      cr('timofey','10:09',"Нет, в этом релизе его нет, в бэклоге на декабрь.","No, it's not in this release, it's in the December backlog."),
+      cr('yulia','10:10',"Поняла, отвечу, что в планах.","Got it, I'll tell them it's planned."),
+    ]}),
+    cm('ravi','14:11',"У нашей команды с утра перестал синкаться календарь — дублирую сюда из почты.","Our team's calendar sync stopped this morning — cross-posting here from email.",{ obj:{ type:'mail', id:'ravi', label:['Письмо · Синк календаря остановился','Email · Calendar sync stopped'], meta:['Рави Мехта · 14:10','Ravi Mehta · 14:10'] }, replies:[
+      cr('yakov','14:13',"Рави, привет! У скольких пользователей воспроизводится?","Hi Ravi! How many users does it affect?"),
+      cr('ravi','14:14',"У всех шестерых из нашей команды. Последняя успешная синхронизация — вчера в 22:40.","All six on our team. Last successful sync was yesterday at 10:40pm."),
+      cr('chaitanya','14:15',"Вижу в логах очередь на воркерах — забилась после ночного импорта. Разбираю.","I see a queue backlog on the workers in the logs — it clogged after the nightly import. On it."),
+    ]}),
+    cm('chaitanya','14:16',"Поднял лимиты на воркерах, проверяю логи. Отпишусь через 15 минут.","Bumped worker limits, checking logs. Will report back in 15 min.",{ replies:[
+      cr('yakov','14:17',"Стоит ли написать клиенту, что мы в курсе?","Should we tell the customer we're aware?"),
+      cr('chaitanya','14:18',"Да, лучше сейчас. Коротко: знаем, чиним, вернёмся до 15:00.","Yes, do it now. Short: we know, we're fixing it, back by 3pm."),
+      cr('yakov','14:19',"Напишу сам.","I'll write it myself."),
+    ]}),
+    cm('yakov','14:20',"Ответил Рави, пообещал апдейт до 15:00. Задача GAR-139 в ревью.","Replied to Ravi, promised an update by 3pm. GAR-139 is in review.",{ obj:{ type:'task', id:'t2', label:['GAR-139 · Исправить синк календаря','GAR-139 · Fix calendar sync'], meta:['Срочный · В ревью','Urgent · In review'] } }),
   ]},
   { id:'northpeak', type:'ch', name:['northpeak-пилот','northpeak-pilot'], desc:['3 участника · Пилот','3 members · Pilot'], un:0, msgs:[
-    { p:'yakov', time:'11:05', text:['Фиксируем: старт пилота в понедельник, стенд сдаём в четверг.','Locked in: pilot kicks off Monday, sandbox ships Thursday.'], obj:{ type:'call', ts:69, label:['Звонок · Утренний стендап (1:09)','Call · Morning standup (1:09)'], meta:['3 ноября · 4 спикера','Nov 3 · 4 speakers'] } },
+    cm('yakov','11:05',"Фиксируем: старт пилота в понедельник, стенд сдаём в четверг.","Locked in: pilot kicks off Monday, sandbox ships Thursday.",{ obj:{ type:'call', ts:69, label:['Звонок · Утренний стендап (1:09)','Call · Morning standup (1:09)'], meta:['3 ноября · 4 спикера','Nov 3 · 4 speakers'] }, replies:[
+      cr('timofey','11:07',"Подтверждаю. Доступы отправлю в четверг утром, как только юристы дадут добро.","Confirmed. I'll send access Thursday morning as soon as legal gives the go-ahead."),
+      cr('yakov','11:09',"Если юристы затянут — сдвинем сдачу на пятницу, но старт в понедельник держим.","If legal drags, we move handoff to Friday, but keep the Monday start."),
+      cr('timofey','11:12',"Окей, это реально.","OK, that's doable."),
+    ]}),
+    cm('timofey','11:40',"Выложил список, что войдёт в пилот: SSO, импорт календаря, общие папки. Отчёты — позже.","Posted what's in the pilot: SSO, calendar import, shared folders. Reports come later.",{ replies:[
+      cr('yakov','11:44',"Для Даны ключевое — календарь и папки, отчётов она не просила.","For Dana the key parts are calendar and folders, she didn't ask for reports."),
+      cr('timofey','11:45',"Тогда всё совпадает.","Then it all matches."),
+    ]}),
+    cm('dana','12:20',"Коллеги, спасибо за быстрые ответы! До пятницы нужны подтверждения по дате анонса, смете и спикерам — детали пришлю на почту.","Thanks for the quick replies! By Friday I need confirmation on the announcement date, estimate and speakers — details coming by email.",{ replies:[
+      cr('yakov','12:25',"Принято, Дана. Дату и смету подтвердим сегодня, по спикерам — после ответа Валентины.","Got it, Dana. We'll confirm date and estimate today, speakers after Valentina replies."),
+      cr('dana','12:27',"Отлично, этого достаточно.","Great, that's enough."),
+    ]}),
+    cm('yakov','13:30',"Дана подтвердила слот на пятницу 11:00 — презентуем план и смету.","Dana confirmed the Friday 11:00 slot — we present the plan and estimate.",{ replies:[
+      cr('timofey','13:33',"Я подключусь на техническую часть, минут 10 про стенд расскажу.","I'll join for the technical part, ten minutes on the sandbox."),
+    ]}),
+  ]},
+  { id:'legal', type:'ch', name:['юристы','legal'], desc:['4 участника · NDA и договоры','4 members · NDAs & contracts'], un:0, msgs:[
+    cm('sam','10:05',"Коллеги, пришлю правки по NDA сегодня до 15:00. Остаются два пункта — 7.2 и 9.1.","Colleagues, I'll send NDA edits today by 3pm. Two clauses remain — 7.2 and 9.1.",{ obj:{ type:'doc', id:'d-nda', label:['Документ · NDA и согласование юристов','Doc · NDA & legal sign-off'], meta:['Northpeak','Northpeak'] }, replies:[
+      cr('yakov','10:10',"Что именно по 7.2?","What exactly is in 7.2?"),
+      cr('sam','10:14',"Срок хранения данных после пилота. Предлагаем 12 месяцев вместо бессрочно.","Data retention after the pilot. We propose 12 months instead of indefinite."),
+      cr('yakov','10:17',"Для Northpeak нормально, они сами просили ограничить.","Fine for Northpeak, they asked to limit it themselves."),
+      cr('sam','10:20',"Тогда закрываем, оформлю в правках.","Then we close it, I'll put it in the edits."),
+      cr('timofey','10:22',"А 9.1 — про подрядчиков? Мне надо знать, можно ли подключать внешнего инженера.","And 9.1 is about contractors? I need to know if I can bring in an external engineer."),
+      cr('sam','10:25',"Да. Можно с письменного согласия, без отдельного апрува каждый раз.","Yes. Allowed with written consent, no separate approval each time."),
+    ]}),
+    cm('yakov','12:30',"Сэм, как продвигаемся? Апрув нужен до пятницы, иначе пилот не стартует.","Sam, how are we doing? We need sign-off by Friday or the pilot won't start.",{ replies:[
+      cr('sam','12:40',"Понял, приоритет. До конца дня отправлю финальную версию.","Understood, it's a priority. I'll send the final version by end of day."),
+    ]}),
+  ]},
+  { id:'marketing', type:'ch', name:['маркетинг','marketing'], desc:['5 участников · Анонс и PR','5 members · Announcement & PR'], un:0, msgs:[
+    cm('yulia','10:00',"Утверждаем заголовок пресс-релиза: «Garry — рабочее пространство, которое всё понимает»?","Do we approve the press release headline: “Garry — the workspace that understands everything”?",{ replies:[
+      cr('yakov','10:05',"Нравится, но «всё понимает» звучит громко. Может, «понимает контекст»?","I like it, but “understands everything” is a bold claim. Maybe “understands context”?"),
+      cr('yulia','10:08',"Ок, оставлю «контекст», а «всё» уберу.","OK, I'll go with “context” and drop “everything”."),
+      cr('valentina','10:15',"Мне вариант с «контекстом» тоже ближе.","I like the “context” version better too."),
+    ]}),
+    cm('yulia','13:50',"Пресс-релиз выходит 18-го в 10:00. Тексты пойдут на вычитку в четверг.","The press release goes out on the 18th at 10:00. Texts go to proofreading on Thursday.",{ obj:{ type:'task', id:'t5', label:['GAR-136 · Финальная вычитка пресс-кита','GAR-136 · Final proofread of the press kit'], meta:['Высокий · 7 ноя','High · Nov 7'] } }),
+  ]},
+  { id:'offsite', type:'ch', name:['выезд','offsite'], desc:['6 участников · Ноябрьский выезд','6 members · November offsite'], un:0, msgs:[
+    cm('valentina','10:30',"Выезд 21–22 ноября, база «Сосновка». Кто едет — ставьте + в треде, для брони нужно знать до пятницы.","Offsite is Nov 21–22 at “Sosnovka”. If you're coming, add a + in the thread, I need the headcount by Friday.",{ replies:[
+      cr('yulia','10:32',"Я еду!","I'm in!"),
+      cr('timofey','10:40',"Я тоже, но смогу только в субботу утром — в пятницу сдача.","Me too, but only Saturday morning — Friday is a handoff."),
+      cr('valentina','10:42',"Тогда отмечу, подберём трансфер.","Noted, we'll sort out a transfer."),
+      cr('lena','11:00',"Еду, с двумя клиентами.","I'm coming, with two clients."),
+    ]}),
+    cm('lena','14:00',"Сколько комнат бронировать? Список нужен до завтра.","How many rooms to book? We need the list by tomorrow.",{ replies:[
+      cr('valentina','14:05',"Пока 9 человек, скорее 10. Бронирую 5 двухместных.","9 people so far, probably 10. Booking 5 doubles."),
+      cr('lena','14:08',"Окей, плюс одну одноместную для клиента.","OK, plus one single for the client."),
+    ]}),
   ]},
   { id:'dm-timofey', type:'dm', p:'timofey', status:'on', msgs:[
-    { p:'timofey', time:'13:41', text:['Как юристы отпишутся по Northpeak, сразу кину сюда и обновлю задачу.','As soon as legal signs off on Northpeak, I\'ll ping you here and update the task.'] },
+    cm('timofey','13:41',"Как юристы отпишутся по Northpeak, сразу кину сюда и обновлю задачу.","As soon as legal signs off on Northpeak, I'll ping you here and update the task."),
+    cm('yakov','13:44',"Договорились. Кстати, по SSO для пилота что-то осталось?","Deal. By the way, anything left on SSO for the pilot?"),
+    cm('timofey','13:46',"Только тест на их тенанте, это минут 20 после доступов.","Only a test on their tenant, about 20 minutes after access."),
+    cm('yakov','13:47',"Супер, жду.","Great, waiting."),
   ]},
   { id:'dm-yulia', type:'dm', p:'yulia', status:'on', msgs:[
-    { p:'yulia', time:'12:30', text:['Смету на видеозаставку отправила Тимофею, 280 тыс. ₽ укладываемся.','Sent the video intro estimate to Timofey — ₽280k fits the budget.'], obj:{ type:'doc', id:'d-budget', label:['Таблица · Смета Q4.xlsx','Sheet · Q4 Estimate.xlsx'], meta:['510 000 ₽ итого','₽510k total'] } },
+    cm('yulia','12:30',"Смету на видеозаставку отправила Тимофею, 280 тыс. ₽ укладываемся.","Sent the video intro estimate to Timofey — ₽280k fits the budget.",{ obj:{ type:'doc', id:'d-budget', label:['Таблица · Смета Q4.xlsx','Sheet · Q4 Estimate.xlsx'], meta:['510 000 ₽ итого','₽510k total'] } }),
+    cm('yakov','12:34',"Спасибо! Значит, в плане оставляем 510 итого?","Thanks! So we keep 510 total in the plan?"),
+    cm('yulia','12:35',"Да, 510. Если Дана попросит скидку — запас около 20 тысяч.","Yes, 510. If Dana asks for a discount, there's about ₽20k of room."),
   ]},
   { id:'dm-valentina', type:'dm', p:'valentina', status:'away', msgs:[
-    { p:'valentina', time:'11:48', text:['Повестка ноябрьского выезда почти готова, глянешь до вечера?','November offsite agenda is almost ready — can you review before tonight?'], obj:{ type:'doc', id:'d-agenda', label:['Документ · Повестка выезда','Doc · Offsite agenda'], meta:['Выезд команды','Team Offsite'] } },
+    cm('valentina','11:48',"Повестка ноябрьского выезда почти готова, глянешь до вечера?","November offsite agenda is almost ready — can you review before tonight?",{ obj:{ type:'doc', id:'d-agenda', label:['Документ · Повестка выезда','Doc · Offsite agenda'], meta:['Выезд команды','Team Offsite'] } }),
+    cm('yakov','12:02',"Посмотрел — второй день перегружен, давай перенесём разбор Q4 на утро.","Looked — day two is overloaded, let's move the Q4 review to the morning."),
+    cm('valentina','12:06',"Да, согласна. Передвину и обновлю документ.","Agreed. I'll shift it and update the doc."),
   ]},
   { id:'dm-dana', type:'dm', p:'dana', status:'on', msgs:[
-    { p:'dana', time:'14:25', text:['Отправила на почту план запуска Q4 и смету — если всё ок, давай заберём слот у Тимофея завтра.','Emailed the Q4 launch plan and estimate — if it looks good, let\'s grab Timofey\'s slot tomorrow.'], obj:{ type:'mail', id:'dana', label:['Письмо · План запуска Q4','Email · Q4 launch plan'], meta:['Дана Уитфилд · 14:24','Dana Whitfield · 14:24'] } },
+    cm('dana','13:50',"Яков, привет! Уточню: смета на заставку — это включая озвучку?","Hi Yakov! Quick check: does the intro estimate include voice-over?"),
+    cm('yakov','13:55',"Привет, Дана! Да, 280 тыс. включает озвучку и два раунда правок.","Hi Dana! Yes, ₽280k covers voice-over and two rounds of edits."),
+    cm('dana','14:25',"Отправила на почту план запуска Q4 и смету — если всё ок, давай заберём слот у Тимофея завтра.","Emailed the Q4 launch plan and estimate — if it looks good, let's grab Timofey's slot tomorrow.",{ obj:{ type:'mail', id:'dana', label:['Письмо · План запуска Q4','Email · Q4 launch plan'], meta:['Дана Уитфилд · 14:24','Dana Whitfield · 14:24'] } }),
+  ]},
+  { id:'dm-sam', type:'dm', p:'sam', status:'on', msgs:[
+    cm('sam','11:20',"Яков, держи в голове: без п. 9.1 доступы пилоту выдавать нельзя.","Yakov, keep in mind: no access for the pilot until clause 9.1 is closed."),
+    cm('yakov','11:22',"Понял, передам Тимофею.","Got it, I'll tell Timofey."),
+  ]},
+  { id:'dm-ravi', type:'dm', p:'ravi', status:'away', msgs:[
+    cm('ravi','14:22',"Яков, спасибо, что быстро ответили. Синк пока не вернулся — жду апдейт.","Yakov, thanks for the quick reply. Sync hasn't come back yet — waiting for an update."),
+    cm('yakov','14:23',"Ребята правят, обещали до 15:00.","The team is on it, promised by 3pm."),
+  ]},
+  { id:'dm-chaitanya', type:'dm', p:'chaitanya', status:'on', msgs:[
+    cm('chaitanya','14:12',"По синку: причина — очередь забилась после ночного импорта. Добавил воркеров, пересчитываем.","On sync: the cause is a queue clog after the nightly import. Added workers, recomputing."),
+    cm('yakov','14:13',"Спасибо! Клиенту сообщил.","Thanks! Told the customer."),
+    cm('chaitanya','14:18',"Через 15 минут подтвержу, что всё ожило.","I'll confirm it's back in 15 minutes."),
+  ]},
+  { id:'dm-lena', type:'dm', p:'lena', status:'away', msgs:[
+    cm('lena','09:30',"Яков, по выезду — подтвердишь двух клиентов от нас до пятницы?","Yakov, about the offsite — can you confirm two clients from us by Friday?"),
+    cm('yakov','09:35',"Да, Дана и ещё один, согласую сегодня.","Yes, Dana and one more, I'll confirm today."),
+    cm('lena','09:36',"Супер.","Great."),
   ]},
 ];
 
@@ -220,25 +379,34 @@ const S = {
   callTab:'transcript', callCreated:{}, callPicks:{}, trSearchOpen:false, trSearch:'',
   chatCall:[{ w:'u', text:['Какие сроки назвали?','What deadlines were mentioned?'] }, { w:'g', text:['Три срока: стенд для Northpeak — к четвергу, пресс-релиз — 18-го, лендинг на стейджинге — сегодня вечером.','Three deadlines: the Northpeak sandbox — by Thursday, the press release — the 18th, the landing page on staging — tonight.'], stamps:[21,38,52] }],
   chatGen:[], replies:{}, events:[], mailTaskDone:{}, sbOpen:window.innerWidth > 1020,
+  sbFind:false, sbQ:'', mailFind:false, mailQ:'',
+  taskView:'list', taskFind:false, taskQ:'', taskSort:{ k:'due', dir:1 },
+  profileOpen:false, homeBrief:'idle', phIdx:0,
 };
 if (MOD.ensureState) MOD.ensureState(S);
 const isMobileish = () => window.innerWidth <= 1020;
 const curCall = () => (MOD.CALLS_LIST && MOD.CALLS_LIST.find(c => c.id === S.callId)) || (MOD.CALLS_LIST && MOD.CALLS_LIST[0]) || { id:'standup', title:['Утренний стендап','Morning standup'], date:['3 ноября 2026','November 3, 2026'], time:'9:48', dur:1080, durLabel:['18 мин','18 min'], speakers:['timofey','yulia','valentina'], summary:[], tasks:CALL_TASKS, utt:UTT };
-const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead }, extra || {});
+function agentBtn() {
+  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" aria-label="Agent"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
+}
+const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn }, extra || {});
 
 /* history */
 const snap = () => JSON.stringify([S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter]);
 const apply = j => { [S.section, S.drawer, S.mailOpen, S.garryOpen, S.taskFilter, S.mailFolder, S.mailTab, S.chatId, S.folderId, S.fileId, S.calEvent, S.callId, S.projFilter] = JSON.parse(j); };
 let hist = [snap()], hi = 0;
 function nav(patch) {
+  const prevSec = S.section;
+  S.profileOpen = false;
   Object.assign(S, patch);
+  if (S.section !== prevSec) { S.sbFind = false; S.sbQ = ''; S.mailFind = false; S.mailQ = ''; S.taskFind = false; S.taskQ = ''; }
   if (S.section === 'tasks') S.badge = 0;
   if (!S.tabs.includes(S.section)) S.tabs = [...S.tabs, S.section].slice(-5);
   const n = snap();
   if (n !== hist[hi]) { hist = hist.slice(0, hi + 1); hist.push(n); hi++; }
   render();
 }
-function go(d) { const n = hi + d; if (n < 0 || n >= hist.length) return; hi = n; apply(hist[hi]); if (S.section === 'tasks') S.badge = 0; render(); }
+function go(d) { const n = hi + d; if (n < 0 || n >= hist.length) return; const prevSec = S.section; hi = n; apply(hist[hi]); if (S.section !== prevSec) { S.sbFind = false; S.sbQ = ''; S.mailFind = false; S.mailQ = ''; S.taskFind = false; S.taskQ = ''; } if (S.section === 'tasks') S.badge = 0; render(); }
 
 /* ---------- helpers ---------- */
 const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -282,14 +450,55 @@ function renderTb() {
     return `<div class="tab ${on ? '' : 'off'}" data-a="sec" data-d="${s}">${ic(icn, 14)}<span>${esc(lbl)}</span>${S.tabs.length > 1 ? `<button class="tx" data-a="tabx" data-d="${s}" aria-label="close tab">${ic('x', 11)}</button>` : ''}</div>`;
   }).join('');
   $('#tb').innerHTML = `
-    <div class="lights"><i></i><i></i><i></i></div>
+    <img class="brand" src="logo.png" alt="garry">
     <button class="ib sm" data-a="back" ${hi === 0 ? 'disabled' : ''} aria-label="back">${ic('chl', 14)}</button>
     <button class="ib sm" data-a="fwd" ${hi >= hist.length - 1 ? 'disabled' : ''} aria-label="forward">${ic('chr', 14)}</button>
     <div class="tabs">${tabHtml}</div>
     <button class="ib sm" data-a="spot" aria-label="new tab" title="${esc(t('Открыть или найти (⌘K)','Open or search (⌘K)'))}">${ic('plus', 14)}</button>
     <div class="sp"></div>
-    <button class="gbtn ${S.garryOpen ? 'on' : ''}" data-a="garry" aria-label="Garry">${ic('spark', 14)}<span>Garry</span></button>
-    <button class="ib ${S.sbOpen ? 'on' : ''}" data-a="sidebar" aria-label="sidebar">${ic('side', 15)}</button>`;
+    <button class="me ${S.profileOpen ? 'on' : ''}" data-a="profile" aria-label="${esc(t('Профиль','Profile'))}" title="${esc(pn('yakov'))}">${av('yakov', 26)}</button>`;
+}
+function renderProfile() {
+  const win = $('#win');
+  const el = $('#prof');
+  if (!el) return;
+  if (S.profileOpen) {
+    const open = S.tasks.filter(x => x.st !== 'done');
+    const urgent = open.filter(x => x.prio === 'urgent').length;
+    const row = (icon, k, v) => `<div class="prof-row"><span class="k">${ic(icon, 15)}${k}</span><span class="v">${v}</span></div>`;
+    const dept = (abbr, color, name, count, a, d) => `<button class="prof-dept" data-a="${a}" data-d="${d}"><span class="ab" style="--c:${color}">${abbr}</span><span class="nm">${name}</span><span class="ct">${count}</span>${ic('chr', 13)}</button>`;
+    const act = (icon, label, a, d) => `<button class="prof-act" data-a="${a}" data-d="${d}" title="${esc(label)}" aria-label="${esc(label)}">${ic(icon, 17)}</button>`;
+    el.innerHTML = `
+      <div class="prof-h"><span>${t('Профиль','Profile')}</span><button class="ib sm" data-a="profile-close" aria-label="${esc(t('Закрыть','Close'))}">${ic('x', 14)}</button></div>
+      <div class="prof-body" data-sc="prof">
+        <div class="prof-hero">
+          <span class="ph">${av('yakov', 72)}<i>${ic('check', 10, 'stroke-width="3"')}</i></span>
+          <b>${esc(pn('yakov'))}</b>
+          <div class="role"><span>${t('Руководитель продукта','Product lead')}</span><em>${t('На месте','Available')}</em></div>
+          <div class="prof-acts">
+            ${act('mail', t('Почта','Mail'), 'sec', 'mail')}
+            ${act('cal', t('Календарь','Calendar'), 'sec', 'cal')}
+            ${act('settings', t('Настройки','Settings'), 'ov', 'settings')}
+          </div>
+        </div>
+        <div class="prof-sec">${t('О себе','Bio')}</div>
+        <p class="prof-bio">${t('Веду запуск Q4: почта, звонки и задачи сходятся здесь. Сегодня на столе план для Даны и синк календаря.','I run the Q4 launch: mail, calls and tasks land here. Today that is Dana’s plan and the calendar sync.')}</p>
+        <div class="prof-facts">
+          ${row('globe', t('Язык','Language'), t('Русский, English','Russian, English'))}
+          ${row('mail', t('Почта','Email'), 'yakov@northpeak.com')}
+          ${row('clock', t('Часовой пояс','Timezone'), t('Москва, UTC+3','Moscow, UTC+3'))}
+          ${row('tasks', t('Задачи','Tasks'), `${urgent ? `<i class="bd">${urgent} ${t('срочных','urgent')}</i>` : ''}${open.length}`)}
+          ${row('box', t('Проекты','Projects'), Object.keys(PROJ).length)}
+        </div>
+        <div class="prof-sec">${t('Отдел','Department')}</div>
+        ${dept('ПР', '#4c8df6', t('Продукт','Product'), t('6 человек','6 members'), 'sec', 'tasks')}
+        ${dept('Q4', '#22c55e', t('Запуск Q4','Launch Q4'), t('9 человек','9 members'), 'chatopen', 'launch')}
+        <div class="prof-sec">${t('Подчиняется','Reports to')}</div>
+        <button class="prof-boss" data-a="mopen" data-d="lena">${av('lena', 32)}<span class="tx"><b>${esc(pn('lena'))}</b><span>${t('Операционный директор','Chief operating officer')}</span></span>${ic('chr', 13)}</button>
+      </div>
+      <div class="prof-f"><button class="prof-cta" data-a="ov" data-d="settings">${t('Редактировать профиль','Edit profile')}</button></div>`;
+  }
+  win.classList.toggle('prof-open', !!S.profileOpen);
 }
 function renderRail() {
   const it = (icn, sec, label, badge) => `<button class="ri ${sec && S.section === sec ? 'on' : ''}" data-a="sec" data-d="${sec}" title="${esc(label)}">${ic(icn, 17)}${badge ? `<span class="bd">${badge}</span>` : ''}</button>`;
@@ -310,7 +519,24 @@ function renderRail() {
 }
 
 /* ---------- sidebar ---------- */
-function sbHead(title) { return `<div class="sb-h"><b>${title}</b><button class="ib sm" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 14)}</button><button class="ib sm" data-a="sidebar">${ic('side', 14)}</button></div><button class="sb-create" data-a="ov" data-d="quick">${ic('plus', 14)}<span>${t('Создать','Create')}</span><span class="sp"></span>${ic('chd', 12)}</button>`; }
+function sbCreate() {
+  const spec = {
+    files: ['fnew', t('Новый файл','New file')],
+    mail: ['qm-mail', t('Написать письмо','Write email')],
+    chat: ['newchat', t('Создать чат','New chat')],
+    tasks: ['addtask', t('Создать задачу','New task')],
+    cal: ['calnew', t('Создать встречу','New meeting')],
+    calls: ['newcall', t('Начать звонок','Start a call')],
+  }[S.section];
+  if (!spec) return '';
+  return `<button class="sb-create" data-a="${spec[0]}">${ic('plus', 14)}<span>${spec[1]}</span></button>`;
+}
+function sbHead(title) {
+  const q = S.sbQ || '';
+  return `<div class="sb-h"><b>${title}</b><button class="ib sm ${S.sbFind ? 'on' : ''}" data-a="sbfind" title="${esc(t('Поиск','Search'))}">${ic('search', 14)}</button></div>` +
+    (S.sbFind ? `<div class="sb-find">${ic('search', 14)}<input id="sbq" data-in="sbq" value="${esc(q)}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="sbclear" ${q ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : '') +
+    sbCreate();
+}
 const sbItem = (icn, label, key, on, act, cnt) => `<button class="si ${on ? 'on' : ''}" data-a="${act}" data-d="${key}">${ic(icn, 14)}<span>${label}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}</button>`;
 function renderSb() {
   let h = '';
@@ -320,7 +546,6 @@ function renderSb() {
     const starCnt = Object.values(S.starred).filter(Boolean).length;
     h = sbHead(t('Главная','Home')) +
       sbItem('home', t('Сегодня','Today'), 'today', f === 'today', 'hf') +
-      sbItem('spark', t('Сводка Garry','Garry brief'), 'brief', f === 'brief', 'hf') +
       sbItem('tasks', t('На контроле','Focus'), 'focus', f === 'focus', 'hf', urgCnt || null) +
       sbItem('star', t('Закладки','Saved'), 'saved', f === 'saved', 'hf', starCnt || null) +
       `<div class="sl">${t('Недавние','Recent')}</div>` +
@@ -340,9 +565,9 @@ function renderSb() {
     h = sbHead(t('Чаты','Chats')) +
       sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatFilter === 'unread', 'chf', ur || null) +
       sbItem('chat', t('Все треды','All threads'), 'all', S.chatFilter === 'all', 'chf') +
-      `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="ov" data-d="quick">${ic('plus', 12)}</button></div>` +
+      `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
       chs.map(c => sbItem('hash', T(c.name), c.id, S.chatId === c.id, 'chatopen', c.un || null)).join('') +
-      `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="ov" data-d="quick">${ic('plus', 12)}</button></div>` +
+      `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="newchat">${ic('plus', 12)}</button></div>` +
       dms.map(c => `<button class="si ${S.chatId === c.id ? 'on' : ''}" data-a="chatopen" data-d="${c.id}"><span class="dm-dot ${c.status === 'away' ? 'away' : ''}">${av(c.p, 18)}<i></i></span><span>${esc(pn(c.p))}</span>${c.un ? `<span class="cnt">${c.un}</span>` : ''}</button>`).join('');
   } else if (S.section === 'calls') {
     const f = S.callFilter;
@@ -397,6 +622,103 @@ function renderSb() {
       `<div class="grow"></div><button class="acc" data-a="ov" data-d="settings"><span class="st"><img class="av s20" src="assets/av-acc1.jpg" alt=""><img class="av s20" src="assets/av-yakov.jpg" alt=""></span><span>${t('Аккаунты','Accounts')}</span><span class="sp"></span>${ic('chd', 12)}</button>`;
   }
   $('#sb').innerHTML = h;
+  filterSb();
+}
+function filterSb() {
+  const sb = $('#sb'); if (!sb) return;
+  const q = (S.sbQ || '').trim().toLowerCase();
+  const hit = el => (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().includes(q);
+  sb.querySelectorAll('.si,.gm-lay,.tag,.acc,.gm-node,.sl,.pills,.gm-tree,.sb-proj-sub,.gm-mini').forEach(el => { el.hidden = false; });
+  const empty = sb.querySelector('.sb-empty');
+  if (empty) empty.hidden = true;
+  const clr = sb.querySelector('.sb-find-x');
+  if (clr) clr.hidden = !q;
+  if (!S.sbFind || !q) return;
+  sb.querySelectorAll('.si').forEach(el => { if (!el.closest('.gm-tree')) el.hidden = !hit(el); });
+  sb.querySelectorAll('.gm-lay,.tag,.acc').forEach(el => { el.hidden = !hit(el); });
+  sb.querySelectorAll('.gm-tree').forEach(tree => {
+    const nodes = [...tree.querySelectorAll(':scope > .gm-node')];
+    const depth = nodes.map(n => parseInt(n.style.paddingLeft, 10) || 0);
+    const self = nodes.map(n => { const si = n.querySelector('.si'); return !!(si && hit(si)); });
+    const keep = self.slice();
+    self.forEach((ok, i) => {
+      if (!ok) return;
+      let d = depth[i];
+      for (let j = i - 1; j >= 0 && d > 0; j--) if (depth[j] < d) { keep[j] = true; d = depth[j]; }
+    });
+    nodes.forEach((n, i) => { n.hidden = !keep[i]; });
+  });
+  sb.querySelectorAll('.gm-mini').forEach(el => {
+    const head = el.querySelector('.gm-mini-h');
+    el.hidden = !(head && hit(head));
+  });
+  const kids = [...sb.children];
+  const visible = el => el && !el.hidden && !(el.parentElement && el.parentElement.closest('[hidden]'));
+  kids.forEach((el, i) => {
+    if (!el.classList.contains('sl') || !hit(el)) return;
+    for (let j = i + 1; j < kids.length && !kids[j].classList.contains('sl'); j++) {
+      if (kids[j].classList.contains('grow')) break;
+      const block = kids[j];
+      block.hidden = false;
+      block.querySelectorAll('.si,.gm-lay,.tag,.gm-node,.acc').forEach(c => { c.hidden = false; });
+    }
+  });
+  kids.forEach((el, i) => {
+    if (!el.classList.contains('sl')) return;
+    let any = false;
+    for (let j = i + 1; j < kids.length && !kids[j].classList.contains('sl'); j++) {
+      const block = kids[j];
+      if (block.classList.contains('grow')) break;
+      if (block.classList.contains('pills')) any = any || [...block.children].some(visible);
+      else if (block.classList.contains('gm-tree')) any = any || [...block.querySelectorAll('.gm-node')].some(visible);
+      else if (block.classList.contains('sb-proj-sub')) any = any || [...block.querySelectorAll('.si')].some(visible);
+      else any = any || visible(block);
+    }
+    el.hidden = !any;
+  });
+  sb.querySelectorAll('.pills').forEach(el => { el.hidden = ![...el.children].some(visible); });
+  sb.querySelectorAll('.gm-tree').forEach(el => { el.hidden = ![...el.querySelectorAll('.gm-node')].some(visible); });
+  sb.querySelectorAll('.sb-proj-sub').forEach(el => { el.hidden = ![...el.querySelectorAll('.si')].some(visible); });
+  const any = [...sb.querySelectorAll('.si,.gm-lay,.tag,.acc,.gm-mini')].some(visible);
+  let note = sb.querySelector('.sb-empty');
+  if (!any) {
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'sb-empty';
+      const anchor = sb.querySelector('.sb-create') || sb.querySelector('.sb-find');
+      if (anchor) anchor.insertAdjacentElement('afterend', note);
+      else sb.appendChild(note);
+    }
+    note.textContent = t('Ничего не найдено', 'Nothing found');
+    note.hidden = false;
+  }
+}
+function filterMail() {
+  const list = document.querySelector('.mlist .scroll');
+  if (!list) return;
+  const q = (S.mailQ || '').trim().toLowerCase();
+  const rows = list.querySelectorAll('.mrow,.mcard');
+  rows.forEach(el => { el.hidden = false; });
+  const clr = document.querySelector('.stage-find .sb-find-x');
+  if (clr) clr.hidden = !q;
+  let note = list.querySelector('.mail-empty');
+  if (note) note.hidden = true;
+  if (!S.mailFind || !q) return;
+  let any = false;
+  rows.forEach(el => {
+    const hit = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().includes(q);
+    el.hidden = !hit;
+    if (hit) any = true;
+  });
+  if (!any && rows.length) {
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'empty mail-empty';
+      list.appendChild(note);
+    }
+    note.textContent = t('Ничего не найдено', 'Nothing found');
+    note.hidden = false;
+  }
 }
 
 /* ---------- calls view ---------- */
@@ -461,9 +783,9 @@ function renderCalls() {
   const isSum = S.callTab === 'summary';
   return `
   <div class="topbar"><div class="crumb"><span>${t('Звонки','Calls')}</span>${ic('chr', 12)}<b>${esc(T(c.title))}</b></div>
-    <button class="gbtn ${S.garryOpen ? 'on' : ''}" data-a="garry">${ic('spark', 14)}<span>${t('Спросить Garry','Ask Garry')}</span></button>
     <button class="ib" data-a="ov" data-d="downloads" title="${esc(t('Загрузки','Downloads'))}">${ic('download', 15)}</button>
-    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" title="${esc(t('Скопировать ссылку','Copy link'))}">${ic('copy', 15)}</button></div>
+    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" title="${esc(t('Скопировать ссылку','Copy link'))}">${ic('copy', 15)}</button>
+    ${agentBtn()}</div>
   <div class="scroll" data-sc="call"><div class="callwrap">
     <h1 class="h1">${esc(T(c.title))}</h1>
     <div class="meta">${esc(T(c.date))}<s>·</s>${esc(c.time)}<s>·</s>${esc(T(c.durLabel))}<s>·</s>${c.speakers.length} ${t(c.speakers.length === 1 ? 'спикер' : 'спикера', 'speakers')}</div>
@@ -518,13 +840,38 @@ function ctxChip() {
   }
   if (S.section === 'calls') return `${T(curCall().title)} · ${T(curCall().date).split(' ').slice(0,2).join(' ')}`;
   if (S.section === 'tasks') return S.drawer ? taskById(S.drawer).key : (S.projFilter ? T(PROJ[S.projFilter]) : t('Все задачи','All tasks'));
-  const m = MAILS.find(x => x.id === S.mailOpen); return m ? T(m.subj) : t('Входящие','Inbox');
+  const m = MAILS.find(x => x.id === S.mailOpen);
+  if (m) return T(m.subj);
+  const dr = (S.drafts || []).find(x => x.id === S.mailOpen);
+  if (dr) return T(dr.subj) || t('Черновик','Draft');
+  return ({ drafts:t('Черновики','Drafts'), sent:t('Отправленные','Sent'), star:t('Избранное','Starred'), arch:t('Архив','Archive'), trash:t('Корзина','Trash'), spam:t('Спам','Spam'), all:t('Вся почта','All mail'), shared:t('Общий доступ','Shared'), sched:t('Запланированные','Scheduled') }[S.mailFolder]) || t('Входящие','Inbox');
 }
 function msgHtml(m) {
   if (m.w === 'u') return `<div class="msg-u">${esc(T(m.text))}</div>`;
   if (m.think) return `<div class="msg-g"><span class="think"><i></i><i></i><i></i></span></div>`;
   return `<div class="msg-g">${esc(T(m.text))}${m.stamps ? `<div class="stamps">${m.stamps.map(s => `<button class="stamp" data-a="stamp" data-d="${s}">${playIc(8)}${fmt(s)}</button>`).join('')}</div>` : ''}</div>`;
 }
+function phList() {
+  if (S.section === 'calls') return [t('Спросить о звонке…','Ask about the call…'), t('Какие договорились сроки?','What deadlines were agreed?'), t('Создай задачи из звонка','Create tasks from this call'), t('Что решили по Northpeak?','What was decided on Northpeak?')];
+  const by = {
+    home: [t('Что срочное на сегодня?','What is urgent today?'), t('Кто ждёт моего ответа?','Who is waiting for my reply?'), t('Составь план на день','Plan my day'), t('Сверить бюджет Q4','Check the Q4 budget')],
+    mail: [t('Кратко перескажи это письмо','Summarize this email'), t('Набросай ответ Дане','Draft a reply to Dana'), t('Какие письма требуют ответа?','Which emails need a reply?'), t('Создай задачу из письма','Create a task from this email')],
+    tasks: [t('Что горит на этой неделе?','What is due this week?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сгруппируй задачи по проектам','Group tasks by project'), t('Назначь задачу Тимофею','Assign a task to Timofey')],
+    chat: [t('Подведи итоги треда','Recap this thread'), t('О чём договорились в #запуск?','What was agreed in #launch?'), t('Создай задачу из обсуждения','Create a task from this discussion'), t('Что я пропустил за утро?','What did I miss this morning?')],
+    cal: [t('Найди свободный слот на завтра','Find a free slot tomorrow'), t('Подготовь повестку встречи','Draft a meeting agenda'), t('Что у меня в пятницу?','What do I have on Friday?'), t('Перенеси синк на после обеда','Move the sync to the afternoon')],
+    files: [t('Сделай выжимку документа','Summarize this document'), t('Сверь смету с планом','Check the estimate against the plan'), t('Найди файлы по Northpeak','Find files about Northpeak'), t('Создай задачу по документу','Create a task from this doc')],
+  };
+  return by[S.section] || [t('Спросить Agent…','Ask Agent…'), t('Что срочное на сегодня?','What is urgent today?'), t('Найди письма Даны','Find Dana’s emails')];
+}
+(function phRotate() {
+  setInterval(() => {
+    const el = document.getElementById('gph'); if (!el || document.hidden) return;
+    const inp = document.getElementById('gin'); if (inp && inp.value) return;
+    const list = phList(); S.phIdx = (S.phIdx || 0) + 1;
+    el.classList.add('out');
+    setTimeout(() => { const e2 = document.getElementById('gph'); if (!e2) return; e2.textContent = list[S.phIdx % list.length]; e2.classList.remove('out'); }, 260);
+  }, 3600);
+})();
 function renderGp() {
   const call = S.section === 'calls';
   const c = curCall();
@@ -544,6 +891,12 @@ function renderGp() {
       <div class="acts">${created
         ? `<button class="btn done" data-a="sec" data-d="tasks">${ic('check', 13, 'stroke-width="2"')}${t('Создано · Открыть задачи','Created · Open tasks')}${ic('arrow', 13)}</button>`
         : `<button class="btn pri" data-a="cmktasks" data-d="${c.id}" ${nPick ? '' : 'disabled'}>${ic('check', 13, 'stroke-width="2"')}${nPick ? createLabel(nPick) : createLabel(0)}</button><button class="btn" data-a="editpick">${t('Изменить','Edit')}</button>`}</div></div>` : ''}`;
+  } else if (S.section === 'home') {
+    const q = t('Что сегодня происходит?','What’s happening today?');
+    const thinking = S.homeBrief === 'think';
+    body = `<div class="msg-u">${esc(q)}</div>` + (thinking
+      ? `<div class="msg-g"><span class="think"><i></i><i></i><i></i></span></div>`
+      : `<div class="gp-brief"><div class="brief-by"><b>Agent</b><span>${t('сводка за сегодня · 14:25','today’s brief · 14:25')}</span></div>${briefHtml()}</div>${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`);
   } else {
     const helpTxt = S.section === 'files'
       ? t('Я вижу открытые документы и таблицы. Могу сделать выжимку, сверить смету или создать задачу по документу.','I can see your open documents and sheets. I can summarize, check the budget, or create a task.')
@@ -558,10 +911,10 @@ function renderGp() {
     ${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`;
   }
   $('#gpin').innerHTML = `
-    <div class="gp-h"><b>Garry</b><button class="ib sm" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 14)}</button><button class="ib sm" data-a="garry" aria-label="close">${ic('x', 14)}</button></div>
+    <div class="gp-h"><b>Agent</b><button class="ib sm" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 14)}</button><button class="ib sm" data-a="garry" aria-label="close">${ic('x', 14)}</button></div>
     <div class="gp-ctx">${t('Контекст','Context')}<span class="chip">${esc(ctxChip())}</span></div>
     <div class="gp-body" data-sc="gp" id="gpbody">${body}${chat.map(msgHtml).join('')}</div>
-    <div class="composer"><input id="gin" data-in="chat" placeholder="${call ? t('Спросить Garry о звонке','Ask Garry about the call') : t('Спросить Garry','Ask Garry')}" autocomplete="off"><div class="r"><span class="ctxpill">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+    <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" aria-label="send">${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 }
 function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
@@ -602,6 +955,69 @@ function assigneesCell(x) {
   if (x.as.length > 1) return `<span class="c"><span class="cnt2">${x.as.length}</span>${t(x.as.length + ' исполнителя', x.as.length + ' assignees')}</span>`;
   return `<span class="c">${av(x.as[0], 18)}${pn(x.as[0])}</span>`;
 }
+function updRank(x) {
+  const u = String(T(x.upd) || '');
+  if (/сейчас|now/i.test(u)) return 0;
+  const m = /^(\d{1,2}):(\d{2})$/.exec(u);
+  if (m) return 1000 - ((+m[1]) * 60 + (+m[2]));
+  if (/вчера|yesterday/i.test(u)) return 2000;
+  return 3000;
+}
+function sortTasks(list) {
+  const sort = S.taskSort || { k:'due', dir:1 };
+  const dir = sort.dir || 1;
+  const val = x => {
+    if (sort.k === 'name') return T(x.n).toLowerCase();
+    if (sort.k === 'proj') return (T(PROJ[x.proj]) || '').toLowerCase();
+    if (sort.k === 'as') return x.as.map(pn).join(' ').toLowerCase();
+    if (sort.k === 'upd') return updRank(x);
+    return x.day;
+  };
+  return list.slice().sort((a, b) => {
+    const va = val(a), vb = val(b);
+    if (va < vb) return -dir;
+    if (va > vb) return dir;
+    return String(a.key).localeCompare(String(b.key));
+  });
+}
+function visibleTasks() {
+  const list = sortTasks(filtered());
+  if (byProject()) return Object.keys(PROJ).flatMap(k => list.filter(x => x.proj === k));
+  return PRIOS.flatMap(([k]) => list.filter(x => x.prio === k));
+}
+function filterTasks() {
+  const list = document.querySelector('[data-sc="tasks"]');
+  if (!list) return;
+  const q = (S.taskQ || '').trim().toLowerCase();
+  const rows = list.querySelectorAll('.row,.tcard');
+  rows.forEach(el => { el.hidden = false; });
+  list.querySelectorAll('.tg-block').forEach(el => { el.hidden = false; });
+  const clr = document.querySelector('.stage-find .sb-find-x');
+  if (clr) clr.hidden = !q;
+  let note = list.querySelector('.task-empty');
+  if (note) note.hidden = true;
+  if (!S.taskFind || !q) return;
+  let any = false;
+  rows.forEach(el => {
+    const hit = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().includes(q);
+    el.hidden = !hit;
+    if (hit) any = true;
+  });
+  list.querySelectorAll('.tg-block').forEach(block => {
+    block.hidden = ![...block.querySelectorAll('.row,.tcard')].some(el => !el.hidden);
+  });
+  if (!any && rows.length) {
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'empty task-empty';
+      const add = list.querySelector('.addrow');
+      if (add) list.insertBefore(note, add);
+      else list.appendChild(note);
+    }
+    note.textContent = t('Ничего не найдено', 'Nothing found');
+    note.hidden = false;
+  }
+}
 function rowHtml(x) {
   const done = x.st === 'done'; const urgentDue = x.day === 4 && !done;
   const tg = x.tags.length <= 2 ? x.tags.map(tag).join('') : tag(x.tags[0]) + `<span class="tag more">${t('+' + (x.tags.length - 1) + ' тега', '+' + (x.tags.length - 1) + ' tags')}</span>`;
@@ -612,8 +1028,20 @@ function rowHtml(x) {
     ${assigneesCell(x)}
     <span class="up">${T(x.upd)}</span>${av(x.as[0], 20)}</div>`;
 }
+function cardHtml(x) {
+  const done = x.st === 'done';
+  const urgentDue = x.day === 4 && !done;
+  const tg = x.tags.slice(0, 2).map(tag).join('');
+  return `<div class="tcard ${done ? 'done' : ''} ${S.drawer === x.id ? 'sel' : ''} ${S.fresh.has(x.id) ? 'fresh' : ''}" data-a="open" data-d="${x.id}">
+    <div class="tcard-top">${prioIc(x.prio)}<button class="stc-w" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</button><span class="k">${esc(x.key)}</span></div>
+    <div class="nm">${esc(T(x.n))}</div>
+    <div class="tg">${tg}</div>
+    <div class="tcard-f"><span class="dd ${urgentDue ? 'warn' : ''}">${ic('cal', 13)}${dueLabel(x.day, done)}</span><span class="pj">${ic('box', 13)}<span>${esc(T(PROJ[x.proj]))}</span></span><span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span></div>
+  </div>`;
+}
 function renderTasks() {
-  const list = filtered().slice().sort((a, b) => a.day - b.day);
+  const list = sortTasks(filtered());
+  const cards = S.taskView === 'cards';
   const title = S.projFilter
     ? `<span style="color:var(--t3);font-weight:500;cursor:pointer" data-a="tf" data-d="all">${t('Проекты','Projects')}</span><span style="color:var(--t4);margin:0 4px">/</span><span>${esc(T(PROJ[S.projFilter]))}</span>`
     : ({ all:t('Все задачи','All tasks'), mine:t('Мои задачи','My tasks'), created:t('Созданные мной','Created by me'), pmine:t('Мои проекты','My projects'), pall:t('Все проекты','All projects'), pcreated:t('Проекты: созданные мной','Projects: created by me') }[S.taskFilter]);
@@ -624,22 +1052,27 @@ function renderTasks() {
   groups.forEach(g => {
     if (!g.items.length) return;
     const col = S.collapsed[g.k];
-    body += `<div class="grp ${col ? 'col' : ''}" data-a="grp" data-d="${g.k}"><span class="chv">${ic('chd', 12)}</span>${g.icon === 'box' ? ic('box', 14) : prioIc(g.icon)}<span>${g.name}</span><em>${g.items.length}</em></div>`;
-    if (!col) body += g.items.map(rowHtml).join('');
+    const items = col ? '' : (cards ? `<div class="tgrid">${g.items.map(cardHtml).join('')}</div>` : g.items.map(rowHtml).join(''));
+    body += `<div class="tg-block"><div class="grp ${col ? 'col' : ''}" data-a="grp" data-d="${g.k}"><span class="chv">${ic('chd', 12)}</span>${g.icon === 'box' ? ic('box', 14) : prioIc(g.icon)}<span>${g.name}</span><em>${g.items.length}</em></div>${items}</div>`;
   });
   if (!list.length) body = `<div class="empty">${t('Нет задач в этом виде','No tasks in this view')}</div>`;
   const add = S.adding
     ? `<div class="addrow">${ic('plus', 14)}<input id="newtask" data-in="newtask" placeholder="${t('Название задачи и Enter','Task name, then Enter')}" autocomplete="off"></div>`
     : `<button class="addrow" data-a="addtask" style="width:calc(100% - 16px)">${ic('plus', 14)}${t('Добавить задачу','Add task')}</button>`;
+  const sort = S.taskSort || { k:'due', dir:1 };
+  const col = (key, label, extra) => {
+    const on = sort.k === key;
+    return `<button class="colh ${on ? 'on' : ''} ${extra || ''}" data-a="tsort" data-d="${key}">${label}${on ? `<i>${sort.dir < 0 ? '↑' : '↓'}</i>` : ''}</button>`;
+  };
   return `
   <div class="th-bar"><b>${title}</b>
     ${S.projFilter ? `<button class="btn" data-a="tf" data-d="all" style="height:26px">${ic('x', 12)}${t('Сбросить проект','All projects')}</button>` : ''}
-    <button class="ib on" data-a="tf" data-d="all" title="${esc(t('Список','List'))}">${ic('list', 15)}</button>
-    <button class="ib" data-a="tf" data-d="pall" title="${esc(t('По проектам','By project'))}">${ic('stack', 15)}</button>
-    <button class="gbtn ${S.garryOpen ? 'on' : ''}" data-a="garry">${ic('spark', 14)}<span>Garry</span></button>
-    <button class="btn" data-a="addtask">${ic('plus', 13)}${t('Создать','Create')}</button>
-    <button class="ib" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 15)}</button></div>
-  <div class="cols"><span>${t('Название','Name')}</span><span>${t('Срок','Due')} ↓</span><span>${t('Проект','Project')}</span><span>${t('Исполнители','Assignees')}</span><span>${t('Обновлено','Updated')}</span><span>${ic('user', 14)}</span></div>
+    <button class="ib ${cards ? '' : 'on'}" data-a="tview" data-d="list" title="${esc(t('Список','List'))}">${ic('list', 15)}</button>
+    <button class="ib ${cards ? 'on' : ''}" data-a="tview" data-d="cards" title="${esc(t('Карточки','Cards'))}">${ic('stack', 15)}</button>
+    <button class="ib ${S.taskFind ? 'on' : ''}" data-a="taskfind" title="${esc(t('Поиск','Search'))}">${ic('search', 15)}</button>
+    ${agentBtn()}</div>
+  ${S.taskFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="taskq" data-in="taskq" value="${esc(S.taskQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="taskclear" ${S.taskQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
+  <div class="cols">${col('name', t('Название','Name'))}${col('due', t('Срок','Due'))}${col('proj', t('Проект','Project'))}${col('as', t('Исполнители','Assignees'))}${col('upd', t('Обновлено','Updated'), 'end')}<span>${ic('user', 14)}</span></div>
   <div class="scroll" data-sc="tasks" style="padding-bottom:70px">${body}${add}</div>`;
 }
 
@@ -733,7 +1166,10 @@ function renderDrawer() {
 
 /* ---------- mail ---------- */
 function mailList() {
-  const open = !!S.mailOpen;
+  const star = id => id
+    ? `<button class="mstar ${S.starred[id] ? 'on' : ''}" data-a="mstar" data-d="${id}" title="${esc(t('В избранное','Star'))}">${ic('star', 14)}</button>`
+    : `<span class="mstar">${ic('star', 14)}</span>`;
+  const who = (ava, name) => `<span class="fr">${ava}<span>${name}</span></span>`;
   if (S.mailFolder === 'sent') {
     const items = [
       ...(S.sentMsgs || []).map(x => ({ synthetic:true, to:x.to, subj:x.subj, body:x.body, time:x.time })),
@@ -741,15 +1177,15 @@ function mailList() {
     ];
     if (!items.length) return `<div class="empty">${t('Отправленных писем пока нет — напишите письмо через «Создать»','No sent emails yet — click Compose to send one')}</div>`;
     return items.map(it => it.synthetic
-      ? `<div class="mrow"><span class="ud"></span><span class="fr">${t('Кому: ','To: ')}${esc(it.to)}</span>${av('yakov', 20)}<span class="tx"><span class="sj">${esc(it.subj)}</span>${esc(it.body.slice(0, 80))}</span><span></span><span class="tm">${esc(it.time)}</span></div>`
-      : `<div class="mrow" data-a="mopen" data-d="${it.id}"><span class="ud"></span><span class="fr">${t('Кому: ','To: ')}${mfrom(it.m)}</span>${mavatar(it.m, 20)}<span class="tx"><span class="sj">${esc(T(it.m.subj))}</span>${esc(it.r.text.slice(0, 80))}</span><span></span><span class="tm">${t('сейчас','now')}</span></div>`).join('');
+      ? `<div class="mrow"><span class="ud"></span>${star()}${who(av('yakov', 20), t('Кому: ','To: ') + esc(it.to))}<span class="tx"><span class="sj">${esc(it.subj)}</span><span class="pv">${esc(it.body.slice(0, 80))}</span></span><span class="tg-w"></span><span class="tm">${esc(it.time)}</span></div>`
+      : `<div class="mrow" data-a="mopen" data-d="${it.id}"><span class="ud"></span>${star(it.id)}${who(mavatar(it.m, 20), t('Кому: ','To: ') + mfrom(it.m))}<span class="tx"><span class="sj">${esc(T(it.m.subj))}</span><span class="pv">${esc(it.r.text.slice(0, 80))}</span></span><span class="tg-w"></span><span class="tm">${t('сейчас','now')}</span></div>`).join('');
   }
   if (S.mailFolder === 'drafts') {
     if (!S.drafts.length) return `<div class="empty">${t('Черновиков нет','No drafts yet')}</div>`;
-    return S.drafts.map(dr => `<div class="mrow" data-a="ov" data-d="compose"><span class="ud"></span><span class="fr" style="color:var(--amb)">${t('Черновик','Draft')}</span>${av('yakov', 20)}<span class="tx"><span class="sj">${esc(T(dr.subj) || t('(без темы)','(no subject)'))}</span>${esc((dr.to || '') + ' — ' + T(dr.body).slice(0, 70))}</span><span></span><span class="tm">${esc(T(dr.time))}</span></div>`).join('');
+    return S.drafts.map(dr => `<div class="mrow ${S.mailOpen === dr.id ? 'sel' : ''}" data-a="mopen" data-d="${dr.id}"><span class="ud"></span>${star()}${who(av('yakov', 20), t('Черновик','Draft'))}<span class="tx"><span class="sj">${esc(T(dr.subj) || t('(без темы)','(no subject)'))}</span><span class="pv">${esc((dr.to ? dr.to + ' — ' : '') + T(dr.body).slice(0, 70))}</span></span><span class="tg-w"></span><span class="tm">${esc(T(dr.time))}</span></div>`).join('');
   }
   if (S.mailFolder === 'sched') {
-    return `<div class="mrow" data-a="mopen" data-d="dana"><span class="ud"></span><span class="fr">${t('Дане Уитфилд','To Dana Whitfield')}</span>${av('dana', 20)}<span class="tx"><span class="sj">${t('Подтверждение: анонс Q4 18 ноября','Confirmed: Q4 announcement Nov 18')}</span>${t('Запланировано на завтра, 09:00 · можно открыть оригинал переписки','Scheduled for tomorrow, 09:00 · open original thread')}</span><span></span><span class="tm">${t('Завтра 9:00','Tom 9:00')}</span></div>`;
+    return `<div class="mrow" data-a="mopen" data-d="dana"><span class="ud"></span>${star()}${who(av('dana', 20), t('Дане Уитфилд','To Dana Whitfield'))}<span class="tx"><span class="sj">${t('Подтверждение: анонс Q4 18 ноября','Confirmed: Q4 announcement Nov 18')}</span><span class="pv">${t('Запланировано на завтра, 09:00 · можно открыть оригинал переписки','Scheduled for tomorrow, 09:00 · open original thread')}</span></span><span class="tg-w"></span><span class="tm">${t('Завтра 9:00','Tom 9:00')}</span></div>`;
   }
   if (S.mailFolder === 'spam') {
     return `<div class="empty">${t('В спаме чисто — Garry отфильтровал 14 рассылок за неделю','Spam is clean — Garry filtered 14 promos this week')}</div>`;
@@ -761,14 +1197,40 @@ function mailList() {
   else if (S.mailFolder === 'trash') items = MAILS.filter(m => !!S.trashed[m.id]);
   else if (S.mailFolder === 'shared') items = items.filter(m => ['dana','ravi','marcus'].includes(m.id));
   if (!items.length) return `<div class="empty">${t('Здесь пока пусто','Nothing here yet')}</div>`;
-  if (open) return items.map(m => `<div class="mcard ${m.un ? 'un' : ''} ${S.mailOpen === m.id ? 'sel' : ''}" data-a="mopen" data-d="${m.id}">${m.un ? '<span class="ud"></span>' : ''}${mavatar(m, 32)}<div style="min-width:0"><div class="l1"><b>${mfrom(m)}</b><span>${T(m.time)}</span></div><div class="l2">${esc(T(m.subj))}</div><div class="l3">${esc(T(m.prev))}</div></div></div>`).join('');
   return items.map(m => {
     const tg = m.tags.map(tag).join('') + (m.more ? `<span class="tag more">${t('+' + m.more + ' тег', '+' + m.more + ' tag')}</span>` : '');
-    const st = S.starred[m.id] ? `<span style="color:var(--amb);margin-right:4px">★</span>` : '';
-    return `<div class="mrow ${m.un ? 'un' : ''}" data-a="mopen" data-d="${m.id}"><span class="ud"></span><span class="fr">${st}${mfrom(m)}</span>${mavatar(m, 20)}<span class="tx"><span class="sj">${esc(T(m.subj))}</span>${esc(T(m.prev))}</span><span class="tg-w"><span class="tgs">${tg}</span></span><span class="tm">${T(m.time)}</span></div>`;
+    return `<div class="mrow ${m.un ? 'un' : ''} ${S.mailOpen === m.id ? 'sel' : ''}" data-a="mopen" data-d="${m.id}"><span class="ud"></span>${star(m.id)}${who(mavatar(m, 20), mfrom(m))}<span class="tx"><span class="sj">${esc(T(m.subj))}</span><span class="pv">${esc(T(m.prev))}</span></span><span class="tg-w"><span class="tgs">${tg}</span></span><span class="tm">${T(m.time)}</span></div>`;
   }).join('');
 }
+const DRAFT_FILES = {
+  'd-plan': { icon:'doc', name:['План запуска Q4','Q4 Launch Plan'] },
+  'd-budget': { icon:'xls', name:['Смета Q4.xlsx','Q4 Estimate.xlsx'] },
+  'd-nda': { icon:'doc', name:['NDA Northpeak','Northpeak NDA'] },
+  'd-press': { icon:'doc', name:['Пресс-релиз','Press release'] },
+};
+function draftDetail(dr) {
+  const subj = T(dr.subj) || t('Без темы','No subject');
+  const body = T(dr.body) || t('Пустой черновик.','Empty draft.');
+  const to = dr.to || t('не указан','not set');
+  const files = (dr.files || []).filter(id => DRAFT_FILES[id]);
+  const atts = files.length ? `<div class="atts">${files.map(id => `<div class="att" data-a="fdoc" data-d="${id}"><span class="ic">${ic(DRAFT_FILES[id].icon, 16)}</span><div><b>${esc(T(DRAFT_FILES[id].name))}</b><span>${t('Открыть в Файлах','Open in Files')}</span></div></div>`).join('')}</div>` : '';
+  return `
+  <div class="mdt">
+    <span class="sp" style="flex:1"></span>
+    <button class="ib sm" data-a="mclose" aria-label="close">${ic('x', 14)}</button>
+  </div>
+  <div class="mdb" data-sc="mdb"><div class="in">
+    <h2 class="mh1">${esc(subj)}</h2>
+    <div class="mtg"><span class="tag">${t('Черновик','Draft')}</span></div>
+    <div class="who">${av('yakov', 32)}<div class="i"><b>${t('Вы','You')}<span>yakov@northpeak.com</span></b><small>${t('кому: ','to: ')}${esc(to)}</small></div><span class="dt">${esc(T(dr.time))}</span></div>
+    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Garry','Garry\'s summary')}</div><p>${esc(body.split('\n')[0])}</p></div>
+    <div class="body-t">${esc(body)}</div>
+    ${atts}
+  </div></div>`;
+}
 function mailDetail() {
+  const dr = (S.drafts || []).find(x => x.id === S.mailOpen);
+  if (dr) return draftDetail(dr);
   const m = MAILS.find(x => x.id === S.mailOpen); if (!m) return '';
   const dana = m.id === 'dana';
   const body = dana ? T(DANA_BODY) : (t('Привет!\n\n', 'Hi!\n\n') + T(m.prev) + t('\n\nДайте знать, если нужно что-то уточнить.\n\n', '\n\nLet me know if you need anything clarified.\n\n') + mfrom(m).split(' ')[0]);
@@ -811,14 +1273,51 @@ function renderMail() {
     ${S.mailFolder === 'inbox'
       ? `<div class="seg"><button class="${S.mailTab === 'imp' ? 'on' : ''}" data-a="mtab" data-d="imp">${t('Важные','Important')}</button><button class="${S.mailTab === 'oth' ? 'on' : ''}" data-a="mtab" data-d="oth">${t('Прочие','Other')}</button></div>`
       : `<b style="font-size:15px;font-weight:600;padding-left:4px">${folderTitles[S.mailFolder] || ''}</b>`}
-    <span style="flex:1"></span><span class="stack" style="margin-right:8px"><img class="av s20" src="assets/av-acc1.jpg" alt=""><img class="av s20" src="assets/av-yakov.jpg" alt=""></span>
-    <button class="gbtn ${S.garryOpen ? 'on' : ''}" data-a="garry">${ic('spark', 14)}<span>Garry</span></button>
-    <button class="btn" data-a="ov" data-d="compose" style="background:var(--s3)">${ic('plus', 13)}${t('Создать','Compose')}</button>
-    <button class="ib" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 15)}</button></div>
+    <span style="flex:1"></span>
+    <button class="ib ${S.mailFind ? 'on' : ''}" data-a="mailfind" title="${esc(t('Поиск','Search'))}">${ic('search', 15)}</button>
+    ${agentBtn()}</div>
+  ${S.mailFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="mailq" data-in="mailq" value="${esc(S.mailQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="mailclear" ${S.mailQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
   <div class="mail-main"><div class="mlist"><div class="scroll" data-sc="mlist" style="padding-bottom:70px">${mailList()}</div></div><div class="mdet" id="mdet">${mailDetail()}</div></div>`;
 }
 
 /* ---------- home view (stacked 2-column narrative) ---------- */
+function briefHtml() {
+    const mn = (a, d, html) => `<button class="mn" data-a="${a}" data-d="${d}">${html}</button>`;
+    const who = (id, a, d) => mn(a, d, `${av(id, 16)}<span>${esc(pn(id))}</span>`);
+    const fileCard = (icon, a, d, title, meta) => `<button class="brief-card" data-a="${a}" data-d="${d}"><span class="ic">${ic(icon, 16)}</span><span class="tx"><b>${title}</b><span>${meta}</span></span>${ic('arrow', 13)}</button>`;
+    const nxIc = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v3.5A2.5 2.5 0 0 0 5.5 9H13"/><path d="M10 6l3 3-3 3"/></svg>';
+    const act = (n, title, text, a, d) => `<button class="nx" data-a="${a}" data-d="${d}"><span class="nx-ar">${nxIc}</span><span class="nx-tx"><b>${title}</b> ${text}</span></button>`;
+    return `
+      <article class="brief">
+                <p>${t(
+          `Сегодня всё сходится к одному письму. Пять минут назад ${who('dana','mopen','dana')} написала из Northpeak: до ${mn('calev','ev-dana', t('пятничного ревью','Friday’s review'))} ей нужны три подтверждения — анонс <b>18 ноября</b>, смета видеозаставки ${mn('fdoc','d-budget','<b>280 тыс. ₽</b>')} и состав выступающих. Я связал письмо с ${mn('opentask','t1','GAR-142')} и достал оба файла из папки запуска.`,
+          `Today comes down to one email. Five minutes ago ${who('dana','mopen','dana')} wrote from Northpeak: before ${mn('calev','ev-dana','Friday’s review')} she needs three confirmations — the <b>November 18</b> announcement, the video-intro budget ${mn('fdoc','d-budget','<b>₽280k</b>')}, and the presenters. I linked the email to ${mn('opentask','t1','GAR-142')} and pulled both files from the launch folder.`
+        )}</p>
+        <div class="brief-cards">
+          ${fileCard('doc','fdoc','d-plan', t('План запуска Q4','Q4 Launch Plan'), t('2 из 3 этапов готовы · Презентация и PR','2 of 3 milestones done · Launch & PR'))}
+          ${fileCard('xls','fdoc','d-budget', t('Смета Q4.xlsx','Q4 Estimate.xlsx'), t('Итого 510 000 ₽ · заставка 280 000 ₽','Total ₽510,000 · intro ₽280,000'))}
+        </div>
+        <p>${t(
+          `По смете цифра сходится: итог <b>510 000 ₽</b>, и 280 тысяч на заставку — ровно то, что ${who('yulia','chatopen','dm-yulia')} уже называла ${who('timofey','chatopen','dm-timofey')}. В плане готовы два этапа из трёх. Открыт только состав спикеров: ${who('valentina','chatopen','dm-valentina')} обещала закрыть его сегодня, вместе со стейджингом лендинга в <b>19:00</b>.`,
+          `The estimate holds: <b>₽510,000</b> total, and ₽280k for the intro — the same number ${who('yulia','chatopen','dm-yulia')} already gave ${who('timofey','chatopen','dm-timofey')}. Two of three plan milestones are done. The open one is the presenter list: ${who('valentina','chatopen','dm-valentina')} said she’d close it today, along with the landing-page staging at <b>19:00</b>.`
+        )}</p>
+        <p>${t(
+          `Утро это уже зафиксировало. На ${mn('callsum','standup', ic('phone', 12) + '<span>' + t('стендапе','standup') + '</span>')} в 9:48 договорились о трёх треках: песочница Northpeak к четвергу, пресс-релиз на 18-е, лендинг на стейджинг вечером. Я бы не отправлял ответ Дане, пока не закрыты два пункта NDA — ${mn('fdoc','d-nda','п. 7.2 и п. 9.1')}. Без них ${who('sam','mopen','sam')} не отдаст доступы, и дата анонса повиснет.`,
+          `The morning already locked this in. On the ${mn('callsum','standup', ic('phone', 12) + '<span>standup</span>')} at 9:48 the team agreed three tracks: Northpeak sandbox by Thursday, press release on the 18th, landing page to staging tonight. I wouldn’t send Dana a reply until the two NDA clauses are closed — ${mn('fdoc','d-nda','7.2 and 9.1')}. Without them ${who('sam','mopen','sam')} won’t release access, and the announcement date stalls.`
+        )}</p>
+        <p>${t(
+          `Отдельно, в 15:00, ${mn('calev','ev-sync', t('разбор синка календаря','calendar sync review'))} с ${who('ravi','mopen','ravi')} и ${who('chaitanya','calev','ev-sync')}. Это не про запуск, но слот стоит прямо перед окном, в котором ещё можно ответить Дане сегодня, а не тащить вопрос на пятницу. В ${mn('chatopen','launch','#' + t('запуск','launch'))} Валентина уже написала, что текст лендинга финальный.`,
+          `Separately, at 15:00, the ${mn('calev','ev-sync','calendar sync review')} with ${who('ravi','mopen','ravi')} and ${who('chaitanya','calev','ev-sync')}. It isn’t the launch, but it sits right before the window where you can still answer Dana today instead of carrying it to Friday. In ${mn('chatopen','launch','#' + t('launch','launch'))} Valentina already said the landing copy is final.`
+        )}</p>
+        <p class="nx-lead">${t('Что я бы сделал дальше — нажмите, и я открою нужное:','What I’d do next — click and I’ll open it:')}</p>
+        <div class="nx-list">
+        ${act('1', t('Ответить Дане сегодня','Reply to Dana today'), t('18 ноября, 280 тыс. ₽, спикеры — после ответа Валентины.','Nov 18, ₽280k, presenters — after Valentina replies.'), 'mopen','dana')}
+        ${act('2', t('Закрыть два пункта NDA','Close the two NDA clauses'), t('п. 7.2 и п. 9.1. Без них песочницу в четверг не сдать.','Clauses 7.2 and 9.1. Without them Thursday’s sandbox slips.'), 'fdoc','d-nda')}
+        ${act('3', t('Не смешать синк с запуском','Keep the sync review separate'), t('15:00 с Рави и Чайтаньей — логи, не план Даны.','15:00 with Ravi and Chaitanya — logs, not Dana’s plan.'), 'calev','ev-sync')}
+        ${act('4', t('В 19:00 посмотреть стейджинг','Review staging at 19:00'), t('Лендинг и список выступающих — в канале запуска.','Landing page and the presenter list — in the launch channel.'), 'chatopen','launch')}
+        </div>
+      </article>`;
+}
 function renderHome() {
   const focusTasks = S.tasks.filter(x => x.st !== 'done' && x.id !== 't1' && (x.prio === 'urgent' || x.prio === 'high')).slice(0, 3);
   const urgCount = S.tasks.filter(x => x.prio === 'urgent' && x.st !== 'done').length;
@@ -827,7 +1326,7 @@ function renderHome() {
   const mDana = MAILS.find(m => m.id === 'dana');
   const mRavi = MAILS.find(m => m.id === 'ravi');
   const hf = S.homeFilter || 'today';
-  const subTitle = { today:t('Сегодня','Today'), brief:t('Сводка Garry','Garry brief'), focus:t('На контроле','In focus'), saved:t('Закладки','Saved') }[hf];
+  const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Закладки','Saved') }[hf];
   const taskRow = x => `
     <div class="hrow" data-a="opentask" data-d="${x.id}">
       <span class="hrow-st" data-a="tstat" data-d="${x.id}">${stIc(x.st)}</span>
@@ -835,31 +1334,7 @@ function renderHome() {
       <span class="hm ${x.day <= 4 && x.st !== 'done' ? 'soon' : ''}">${dueLabel(x.day, x.st === 'done')}</span>
     </div>`;
   let inner = '';
-  if (hf === 'brief') {
-    inner = `
-      <div class="home-head">
-        <div>
-          <div class="home-kicker"><i></i><span>${t('Сводка Garry · обновлено 2 мин назад','Garry brief · updated 2m ago')}</span></div>
-          <h1>${t('Три решения до вечера','Three decisions before tonight')}</h1>
-        </div>
-        <div class="sub">${t('Сжатая выжимка по 3 звонкам, 11 задачам, почте, чатам и документам запуска Q4 — без переключения между разделами.','A tight synthesis across 3 calls, 11 tasks, mail, chats, and Q4 launch docs — without switching views.')}</div>
-      </div>
-      <div class="home-stack">
-        <section class="hband">
-          <div class="hb-story">
-            <div class="hb-k">${ic('spark', 13)}<span>${t('Главное за день','Today in short')}</span></div>
-            <h2>${t('Запуск Q4, песочница и лендинг','Q4 launch, sandbox & landing')}</h2>
-            <p>${t('1. Подтвердить Дане дату анонса (<b>18 ноября</b>) и смету видеозаставки (<b>280 тыс. ₽</b>).\n2. Сверить с Тимофеем песочницу Northpeak до четверга и закрыть два пункта NDA.\n3. Посмотреть стейджинг лендинга с Валентиной сегодня в 19:00.', '1. Confirm announcement date (<b>Nov 18</b>) and video intro budget (<b>₽280k</b>) with Dana.\n2. Check Northpeak sandbox with Timofey before Thursday and close two NDA clauses.\n3. Review landing staging with Valentina tonight at 19:00.')}</p>
-          </div>
-          <div class="hb-info">
-            <div class="hb-info-h"><b>${t('Материалы к решениям','Linked materials')}</b><span>3</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-plan"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('План запуска Q4','Q4 Launch Plan')}</b><span>${t('Запуск Q4 / Презентация и PR','Q4 Launch / Launch & PR')}</span></div><span class="hm">${t('Файлы','Files')}</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-budget"><span class="hrow-ic">${ic('xls', 14)}</span><div class="ht"><b>${t('Смета Q4.xlsx','Q4 Estimate.xlsx')}</b><span>${t('Итого 510 000 ₽','Total ₽510,000')}</span></div><span class="hm">${t('Таблица','Sheet')}</span></div>
-            <div class="hrow" data-a="calev" data-d="ev-dana"><span class="hrow-dot" style="background:#22c55e"></span><div class="ht"><b>${t('Ревью плана запуска Q4','Q4 launch plan review')}</b><span>${t('Дана, Яков, Тимофей','Dana, Yakov, Timofey')}</span></div><span class="hm soon">${t('Пт 11:00','Fri 11:00')}</span></div>
-          </div>
-        </section>
-      </div>`;
-  } else if (hf === 'focus') {
+  if (hf === 'focus') {
     const allUrg = S.tasks.filter(x => x.st !== 'done');
     inner = `
       <div class="home-head">
@@ -1020,7 +1495,7 @@ function renderHome() {
   return `
   <div class="topbar">
     <div class="crumb"><b>${t('Главная','Home')}</b>${hf !== 'today' ? `<span style="color:var(--t4)">/</span><span style="color:var(--t2)">${subTitle}</span>` : ''}</div>
-    <button class="btn" data-a="spot" style="background:var(--s3);height:28px;color:var(--t2)">${ic('search', 13)}<span>${t('Поиск','Search')}</span><span class="spot-kbd" style="margin-left:6px;height:18px;font-size:10px">⌘K</span></button>
+    ${agentBtn()}
   </div>
   <div class="scroll" data-sc="home"><div class="homewrap">${inner}</div></div>`;
 }
@@ -1069,8 +1544,8 @@ function renderChats() {
       <b>${ch.type === 'ch' ? ic('hash', 15) : av(ch.p, 22)}<span>${esc(ch.type === 'ch' ? T(ch.name) : pn(ch.p))}</span></b>
       <span class="ch-meta">${esc(sub)}</span>
       <span class="sp"></span>
-      <button class="gbtn ${S.garryOpen ? 'on' : ''}" data-a="garry">${ic('spark', 14)}<span>${t('Выжимка треда','Thread recap')}</span></button>
       <button class="ib" data-a="spot" title="${esc(t('Поиск (⌘K)','Search (⌘K)'))}">${ic('search', 15)}</button>
+      ${agentBtn()}
     </div>
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
       <div class="chat-main">
@@ -1089,7 +1564,7 @@ function renderChats() {
                 ${renderObj(m.obj)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
                 <div class="c-th-row">
-                  <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${rcnt === 1 ? 'ответ в треде' : 'ответа в треде'}`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
+                  <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${(rcnt % 10 === 1 && rcnt % 100 !== 11) ? 'ответ' : (rcnt % 10 >= 2 && rcnt % 10 <= 4 && (rcnt % 100 < 12 || rcnt % 100 > 14)) ? 'ответа' : 'ответов'} в треде`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
                 </div>
               </div>
             </div>`;
@@ -1256,7 +1731,7 @@ function openChat(id) {
 function openDoc(id) {
   const f = MOD.findNode && MOD.findNode(S, id);
   const patch = { section:'files', fileId:id, drawer:null, mailOpen:null, calEvent:null, overlay:null };
-  if (f && f.parent) { patch.folderId = f.parent.id; S.openFolders[f.parent.id] = true; }
+  if (f && f.parent) { patch.folderId = f.parent.id; if (MOD.pathTo) MOD.pathTo(S, f.parent.id).forEach(n => { if (n.type === 'folder') S.openFolders[n.id] = true; }); }
   nav(patch);
 }
 function openEvent(id) {
@@ -1305,9 +1780,11 @@ function render() {
     renderMail();
   if (S.drawer && S.section === 'tasks') renderDrawer();
   else if (S.calEvent && S.section === 'cal' && MOD.renderEventDrawer) MOD.renderEventDrawer(modCtx({ el:$('#drawer') }));
-  renderGp(); renderSpot(); renderOverlay();
+  renderGp(); renderSpot(); renderOverlay(); renderProfile();
   if (S.section === 'calls') updatePlayer();
   restoreScroll(sc); lastSec = S.section;
+  if (S.section === 'mail') filterMail();
+  if (S.section === 'tasks') filterTasks();
   if (S.garryOpen) scrollGp();
   if (S.adding) { const i = $('#newtask'); if (i) i.focus(); }
   if (S.addingSub) { const i = $('#newsub'); if (i) i.focus(); }
@@ -1351,7 +1828,8 @@ function mailAction(kind) {
 function openMail(id) { const m = MAILS.find(x => x.id === id); if (m) m.un = false; nav({ section:'mail', mailOpen:id, drawer:null, calEvent:null, garryOpen:false }); }
 function sec(s) {
   S.overlay = null;
-  nav({ section:s, drawer:null, calEvent:null, mailOpen:s === 'mail' ? S.mailOpen : null, garryOpen:s === 'calls' ? (S.garryOpen || (S.settings && S.settings.auto)) : false });
+  if (s === 'files' && S.openFolders) Object.keys(S.openFolders).forEach(k => { S.openFolders[k] = false; });
+  nav({ section:s, drawer:null, calEvent:null, mailOpen:s === 'mail' ? S.mailOpen : null, garryOpen:s === 'calls' ? (S.garryOpen || (S.settings && S.settings.auto)) : false, ...(s === 'files' ? { folderId:null, fileId:null } : {}) });
   if (isMobileish()) S.sbOpen = false;
   render();
 }
@@ -1373,11 +1851,14 @@ function sendComment(v) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, d = el.dataset.d;
+  const keepAgent = S.garryOpen && !!el.closest('#gp') && ['mopen','opentask','fdoc','calev','chatopen','callsum'].includes(a);
   switch (a) {
     case 'back': go(-1); break;
     case 'fwd': go(1); break;
     case 'stub': toast(t('Готово','Done')); break;
-    case 'sec': sec(d); break;
+    case 'sec': if (S._tabDragged && el.classList.contains('tab')) break; sec(d); break;
+    case 'profile': S.profileOpen = !S.profileOpen; render(); break;
+    case 'profile-close': S.profileOpen = false; render(); break;
     case 'tabx': {
       e.stopPropagation();
       if (S.tabs.length <= 1) break;
@@ -1385,8 +1866,28 @@ document.addEventListener('click', e => {
       if (S.section === d) sec(S.tabs[S.tabs.length - 1]); else renderTb();
       break;
     }
-    case 'garry': nav({ garryOpen:!S.garryOpen }); if (S.garryOpen) setTimeout(() => { const i = $('#gin'); if (i) i.focus(); }, 340); break;
+    case 'garry':
+      if (!S.garryOpen && S.section === 'home' && S.homeBrief !== 'done') {
+        S.homeBrief = 'think';
+        setTimeout(() => { S.homeBrief = 'done'; renderGp(); const b = $('#gpbody'); if (b) b.scrollTop = 0; }, 900);
+      }
+      nav({ garryOpen:!S.garryOpen });
+      if (S.garryOpen) setTimeout(() => { const i = $('#gin'); if (i) i.focus(); }, 340);
+      break;
     case 'sidebar': S.sbOpen = !S.sbOpen; render(); break;
+    case 'sbfind': S.sbFind = !S.sbFind; if (!S.sbFind) S.sbQ = ''; render(); if (S.sbFind) { const i = $('#sbq'); if (i) i.focus(); } break;
+    case 'sbclear': S.sbQ = ''; renderSb(); { const i = $('#sbq'); if (i) i.focus(); } break;
+    case 'mailfind': S.mailFind = !S.mailFind; if (!S.mailFind) S.mailQ = ''; render(); if (S.mailFind) { const i = $('#mailq'); if (i) i.focus(); } break;
+    case 'mailclear': S.mailQ = ''; render(); { const i = $('#mailq'); if (i) i.focus(); } break;
+    case 'taskfind': S.taskFind = !S.taskFind; if (!S.taskFind) S.taskQ = ''; render(); if (S.taskFind) { const i = $('#taskq'); if (i) i.focus(); } break;
+    case 'taskclear': S.taskQ = ''; render(); { const i = $('#taskq'); if (i) i.focus(); } break;
+    case 'tview': S.taskView = d === 'cards' ? 'cards' : 'list'; render(); break;
+    case 'tsort': {
+      const cur = S.taskSort || { k:'due', dir:1 };
+      S.taskSort = cur.k === d ? { k:d, dir:cur.dir * -1 } : { k:d, dir:1 };
+      render();
+      break;
+    }
     case 'cf': S.callFilter = d; renderSb(); break;
     case 'callpick': S.trSearch = ''; S.trSearchOpen = false; openCall(d); break;
     case 'ctab': S.callTab = d; render(); break;
@@ -1414,7 +1915,7 @@ document.addEventListener('click', e => {
     case 'tstat': { e.stopPropagation(); const x = taskById(d); x.st = x.st === 'done' ? 'todo' : 'done'; S.fresh.delete(d); render(); if (x.st === 'done') toast(t('Готово: ' + T(x.n), 'Done: ' + T(x.n))); break; }
     case 'open': S.addingSub = false; S.drPop = null; nav({ drawer:d, garryOpen:false }); break;
     case 'drawer-close': S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null }); break;
-    case 'dnav': { S.drPop = null; const l = filtered().slice().sort((p, q) => p.day - q.day); const i = l.findIndex(x => x.id === S.drawer) + (+d); if (l[i]) nav({ drawer:l[i].id }); break; }
+    case 'dnav': { S.drPop = null; const l = visibleTasks(); const i = l.findIndex(x => x.id === S.drawer) + (+d); if (l[i]) nav({ drawer:l[i].id }); break; }
     case 'dpick': S.drPop = S.drPop === d ? null : d; renderDrawer(); break;
     case 'dset': {
       const x = taskById(S.drawer); if (!x) break;
@@ -1461,17 +1962,17 @@ document.addEventListener('click', e => {
     case 'reply': { const i = $('#rep'); sendReply(i.value); break; }
     /* files */
     case 'ftoggle': e.stopPropagation(); S.openFolders[d] = !S.openFolders[d]; renderSb(); break;
-    case 'fopen': S.openFolders[d] = true; nav({ section:'files', folderId:d, fileId:null, drawer:null, calEvent:null, overlay:null }); break;
+    case 'fopen': if (MOD.pathTo) MOD.pathTo(S, d).forEach(n => { if (n.type === 'folder') S.openFolders[n.id] = true; }); else S.openFolders[d] = true; nav({ section:'files', folderId:d, fileId:null, drawer:null, calEvent:null, overlay:null }); break;
     case 'fdoc': openDoc(d); break;
-    case 'fhome': nav({ section:'files', folderId:'f-q4', fileId:null }); break;
+    case 'fhome': if (S.openFolders) Object.keys(S.openFolders).forEach(k => { S.openFolders[k] = false; }); nav({ section:'files', folderId:null, fileId:null }); break;
     case 'fback': nav({ section:'files', fileId:null }); break;
     case 'fnew': {
       S.overlay = null;
       if (MOD.createDoc) {
-        const docId = MOD.createDoc(S, S.folderId || 'f-pr');
+        const docId = MOD.createDoc(S, S.folderId);
         const found = MOD.findNode && MOD.findNode(S, docId);
-        nav({ section:'files', fileId:docId, drawer:null, calEvent:null });
-        toast(t('Создана заметка: ' + (found ? T(found.node.name) : ''), 'Created note: ' + (found ? T(found.node.name) : '')));
+        nav({ section:'files', fileId:docId, folderId:S.folderId, drawer:null, calEvent:null });
+        toast(t('Файл создан: ' + (found ? T(found.node.name) : ''), 'File created: ' + (found ? T(found.node.name) : '')));
       }
       break;
     }
@@ -1480,6 +1981,27 @@ document.addEventListener('click', e => {
     case 'calday': nav({ section:'cal', calDay:+d }); break;
     case 'callayer': S.calLayers[d] = !S.calLayers[d]; render(); break;
     case 'calev': openEvent(d); break;
+    case 'newchat': {
+      const n = S.chats.filter(c => String(c.id).startsWith('ch-new')).length + 1;
+      const id = 'ch-new' + n;
+      S.chats.unshift({ id, type:'ch', name:['новый-' + n, 'new-' + n], desc:['Только что · вы','Just now · you'], un:0, msgs:[] });
+      openChat(id);
+      toast(t('Чат создан','Chat created'));
+      break;
+    }
+    case 'newcall': {
+      const list = MOD.CALLS_LIST; if (!list) break;
+      const n = list.filter(c => String(c.id).startsWith('call-new')).length + 1;
+      const id = 'call-new' + n;
+      list.unshift({
+        id, title:['Новый звонок','New call'], date:['3 ноября 2026','November 3, 2026'], time:'14:25', dur:60,
+        durLabel:['только что','just now'], speakers:['yakov'], sbIcon:'phone', chan:'int', proj:'q4',
+        summary:[], tasks:[], files:[], mentions:[], utt:[]
+      });
+      openCall(id);
+      toast(t('Звонок начат','Call started'));
+      break;
+    }
     case 'calnew': {
       S.overlay = null;
       const day = Math.max(2, Math.min(6, S.calDay || 3));
@@ -1500,6 +2022,14 @@ document.addEventListener('click', e => {
     case 'ov': S.overlay = S.overlay === d ? null : d; renderOverlay(); renderRail(); break;
     case 'ovclose': if (el.tagName === 'BUTTON' || e.target === el) { S.overlay = null; renderOverlay(); renderRail(); } break;
     case 'cmpclose': S.overlay = null; renderOverlay(); renderRail(); break;
+    case 'cmpclip': S.compose.pick = !S.compose.pick; renderOverlay(); break;
+    case 'cmpatt': {
+      const files = S.compose.files || (S.compose.files = []);
+      S.compose.files = files.includes(d) ? files.filter(id => id !== d) : files.concat(d);
+      renderOverlay();
+      break;
+    }
+    case 'cmpx': S.compose.files = (S.compose.files || []).filter(id => id !== d); renderOverlay(); break;
     case 'setopt': {
       const [k, v] = (d || '').split(':');
       if (k === 'lang') { lang = v; document.documentElement.lang = lang; render(); toast(lang === 'en' ? 'Language switched to English' : 'Язык переключён на русский'); }
@@ -1514,8 +2044,8 @@ document.addEventListener('click', e => {
       const subj = (S.compose.subj || '').trim() || t('Без темы','No subject');
       const body = (S.compose.body || '').trim();
       const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-      S.sentMsgs.unshift({ to, subj, body, time:now });
-      S.compose = { to:'', subj:'', body:'' };
+      S.sentMsgs.unshift({ to, subj, body, time:now, files:(S.compose.files || []).slice() });
+      S.compose = { to:'', subj:'', body:'', files:[] };
       S.overlay = null;
       nav({ section:'mail', mailFolder:'sent', mailOpen:null });
       toast(t('Письмо отправлено · ' + to, 'Email sent · ' + to));
@@ -1523,8 +2053,8 @@ document.addEventListener('click', e => {
     }
     case 'cmpdraft': {
       const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-      S.drafts.unshift({ id:'dr' + Date.now(), to:S.compose.to || '', subj:[S.compose.subj || 'Без темы', S.compose.subj || 'No subject'], body:[S.compose.body || '', S.compose.body || ''], time:[now, now] });
-      S.compose = { to:'', subj:'', body:'' };
+      S.drafts.unshift({ id:'dr' + Date.now(), to:S.compose.to || '', subj:[S.compose.subj || 'Без темы', S.compose.subj || 'No subject'], body:[S.compose.body || '', S.compose.body || ''], time:[now, now], files:(S.compose.files || []).slice() });
+      S.compose = { to:'', subj:'', body:'', files:[] };
       S.overlay = null;
       nav({ section:'mail', mailFolder:'drafts', mailOpen:null });
       toast(t('Сохранено в черновиках','Saved to drafts'));
@@ -1544,6 +2074,7 @@ document.addEventListener('click', e => {
     case 'thsend': { const i = $('#thin'); if (i) sendThreadMsg(i.value); break; }
     case 'callsum': S.callTab = 'summary'; nav({ section:'calls', callId:d || 'standup', drawer:null, mailOpen:null, calEvent:null }); break;
   }
+  if (keepAgent && !S.garryOpen) { S.garryOpen = true; render(); }
 });
 document.addEventListener('click', e => {
   if (S.spotOpen && e.target.id === 'spot') openSpot(false);
@@ -1558,6 +2089,9 @@ document.addEventListener('input', e => {
   else if (k === 'cmpbody') S.compose.body = e.target.value;
   else if (k === 'drtitle') { const x = taskById(S.drawer); if (x) { x.n = [e.target.value, e.target.value]; const row = document.querySelector(`.row[data-d="${x.id}"] .nm`); if (row) row.textContent = e.target.value; } }
   else if (k === 'drdesc') { const x = taskById(S.drawer); if (x) x.desc = [e.target.value, e.target.value]; }
+  else if (k === 'sbq') { S.sbQ = e.target.value; filterSb(); }
+  else if (k === 'mailq') { S.mailQ = e.target.value; filterMail(); }
+  else if (k === 'taskq') { S.taskQ = e.target.value; filterTasks(); }
   else if (k === 'trsearch') {
     S.trSearch = e.target.value;
     const c = curCall(), q = S.trSearch.trim().toLowerCase();
@@ -1591,8 +2125,14 @@ document.addEventListener('keydown', e => {
     else if (k === 'newsub') { v.trim() && taskById(S.drawer).sub.push({ n:[v.trim(), v.trim()], d:['сегодня','today'], p:'yakov', done:false }); S.addingSub = false; render(); }
     else if (k === 'cmt') sendComment(v);
     else if (k === 'reply') sendReply(v);
+  } else if (e.key === 'Escape' && e.target && (e.target.id === 'sbq' || e.target.id === 'mailq' || e.target.id === 'taskq')) {
+    if (e.target.id === 'mailq') { S.mailFind = false; S.mailQ = ''; }
+    else if (e.target.id === 'taskq') { S.taskFind = false; S.taskQ = ''; }
+    else { S.sbFind = false; S.sbQ = ''; }
+    render();
   } else if (e.key === 'Escape') {
-    if (S.overlay) { S.overlay = null; renderOverlay(); renderRail(); }
+    if (S.profileOpen) { S.profileOpen = false; render(); }
+    else if (S.overlay) { S.overlay = null; renderOverlay(); renderRail(); }
     else if (S.drPop) { S.drPop = null; renderDrawer(); }
     else if (S.adding) { S.adding = false; render(); }
     else if (S.chatThread) { S.chatThread = null; render(); }
@@ -1602,6 +2142,131 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('focusout', e => { if (e.target.id === 'newtask' && S.adding && !e.target.value.trim()) { S.adding = false; setTimeout(render, 0); } });
 window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._m) { S._m = m; S.sbOpen = !m; render(); } });
+(function bindSbResize() {
+  const h = document.getElementById('sbres');
+  if (!h) return;
+  const win = document.getElementById('win');
+  let drag = null;
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    h.classList.remove('drag');
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  };
+  h.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !S.sbOpen) return;
+    e.preventDefault();
+    e.stopPropagation();
+    h.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, w: document.getElementById('sb').getBoundingClientRect().width };
+    h.classList.add('drag');
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  h.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const max = Math.max(260, Math.min(520, window.innerWidth - 480));
+    const next = Math.round(Math.min(max, Math.max(220, drag.w + (e.clientX - drag.x))));
+    win.style.setProperty('--sbw', next + 'px');
+  });
+  h.addEventListener('pointerup', end);
+  h.addEventListener('pointercancel', end);
+})();
+(function bindGpResize() {
+  const h = document.getElementById('gpres');
+  if (!h) return;
+  const win = document.getElementById('win');
+  let drag = null;
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    h.classList.remove('drag');
+    void document.getElementById('gp').offsetWidth;
+    win.classList.remove('gp-drag');
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  };
+  h.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !S.garryOpen) return;
+    e.preventDefault();
+    e.stopPropagation();
+    h.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, w: document.getElementById('gp').getBoundingClientRect().width };
+    h.classList.add('drag');
+    win.classList.add('gp-drag');
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  h.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const sb = document.getElementById('sb').getBoundingClientRect().width;
+    const max = Math.max(280, Math.min(560, window.innerWidth - 52 - sb - 280));
+    const next = Math.round(Math.min(max, Math.max(280, drag.w - (e.clientX - drag.x))));
+    win.style.setProperty('--gpw', next + 'px');
+  });
+  h.addEventListener('pointerup', end);
+  h.addEventListener('pointercancel', end);
+})();
+(function bindTabDrag() {
+  const tb = document.getElementById('tb');
+  if (!tb) return;
+  let drag = null;
+  const end = e => {
+    if (!drag || (e && e.pointerId !== drag.pointer)) return;
+    const { started, from, to } = drag;
+    drag = null;
+    tb.classList.remove('tab-drag');
+    if (!started) return;
+    S._tabDragged = true;
+    if (to !== from) {
+      const next = S.tabs.slice();
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      S.tabs = next;
+    }
+    renderTb();
+    setTimeout(() => { S._tabDragged = false; }, 0);
+  };
+  tb.addEventListener('pointerdown', e => {
+    const tab = e.target.closest('.tab');
+    if (!tab || e.button !== 0 || e.target.closest('.tx')) return;
+    const tabs = [...tb.querySelectorAll('.tab')];
+    const index = tabs.indexOf(tab);
+    if (index < 0) return;
+    drag = { tab, from: index, to: index, x: e.clientX, started: false, pointer: e.pointerId };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.started) {
+      if (Math.abs(dx) < 5) return;
+      drag.started = true;
+      drag.rects = [...tb.querySelectorAll('.tab')].map(el => el.getBoundingClientRect());
+      drag.tab.classList.add('dragging');
+      const wrap = tb.querySelector('.tabs');
+      if (wrap) wrap.classList.add('sorting');
+      tb.classList.add('tab-drag');
+      try { drag.tab.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const tabs = [...tb.querySelectorAll('.tab')];
+    const r = drag.rects;
+    const center = r[drag.from].left + r[drag.from].width / 2 + dx;
+    let to = 0;
+    for (let i = 0; i < r.length; i++) if (center > r[i].left + r[i].width / 2) to = i;
+    drag.to = to;
+    const w = r[drag.from].width + 4;
+    tabs.forEach((el, i) => {
+      if (i === drag.from) { el.style.transform = `translateX(${dx}px)`; return; }
+      let shift = 0;
+      if (drag.from < to && i > drag.from && i <= to) shift = -w;
+      else if (drag.from > to && i >= to && i < drag.from) shift = w;
+      el.style.transform = shift ? `translateX(${shift}px)` : '';
+    });
+  });
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+})();
 S._m = isMobileish();
 
 /* ---------- boot ---------- */
