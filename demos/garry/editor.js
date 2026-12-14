@@ -425,6 +425,11 @@ function bodyHtml(c, d) {
   if (S.edFocus === d.id) { S.edFocus = null; setTimeout(() => focusTitle(false), 40); }
   return `<div class="ed-body" id="edb" data-d="${d.id}">${bodyInner(bl)}</div><div class="ed-tail" id="edtail" aria-hidden="true"></div>`;
 }
+/* read-only body for previews (drawer): same blocks, nothing editable, no #edb so the editor handlers ignore it */
+function readHtml(c, d) {
+  init(c.S); const bl = ensureBody(c, d.id);
+  return `<div class="ed-body ed-ro" data-d="${esc(d.id)}">${bodyInner(bl).replace(/contenteditable="true"/g, 'contenteditable="false"').replace(/<button class="ed-cb/g, '<button disabled class="ed-cb')}</div>`;
+}
 const statusHtml = () => `<span class="ed-st" id="edst" role="status" aria-live="polite" data-s="${E.timer ? 'saving' : 'saved'}">${E.timer ? t('Сохраняется…', 'Saving…') : t('Сохранено', 'Saved')}</span>`;
 
 /* =====================================================================
@@ -908,6 +913,7 @@ document.addEventListener('mousedown', e => {
 document.addEventListener('click', e => {
   const tg = e.target; if (!tg || !tg.closest) return;
   const cb = tg.closest('.ed-cb');
+  if (cb && cb.closest('.ed-ro')) return;   /* read-only preview in a drawer */
   if (cb) {
     const bEl = cb.closest('.ed-b'), bl = model(), b = bl && bl[+bEl.dataset.i]; if (!b) return;
     b.c = !b.c; cb.classList.toggle('on', b.c); cb.setAttribute('aria-checked', b.c ? 'true' : 'false');
@@ -930,7 +936,7 @@ document.addEventListener('focusout', e => {
 /* =====================================================================
    7. EXPORTS
    ===================================================================== */
-window.GARRY_ED = { init, setName, recents, titleHtml, bodyHtml, statusHtml, recap, openNodeMenu, closePop, flush:flushNow, del:delNode };
+window.GARRY_ED = { init, setName, recents, titleHtml, bodyHtml, readHtml, statusHtml, recap, openNodeMenu, closePop, flush:flushNow, del:delNode };
 if (window.GARRY_MODS) window.GARRY_MODS.ED_init = f => { getCtx = f; };
 
 /* =====================================================================

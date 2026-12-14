@@ -732,7 +732,7 @@ function fxModel(h) {
   folders.forEach(r => { r.st = fstat(r.n); r.ts = r.st.ts; r.kb = r.st.kb; });
   return { folder, docs, folders, all, direct };
 }
-/* Bookmarked files, same predicate as the Favorites tab; Home «Закладки» (badge and page) reads it. */
+/* Bookmarked files, same predicate as the Favorites tab; Home «Избранное» (badge and page) reads it. */
 function favDocs(S) {
   ensureState(S);
   const all = []; fxCollect(fullTree(S), null, all, []);
