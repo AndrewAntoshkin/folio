@@ -725,12 +725,23 @@ img{display:block}
 .spot-in input{flex:1;min-width:0;font-size:16px;font-weight:400;color:var(--t1);background:none;border:0;outline:0}
 .spot-in input::placeholder{color:var(--t3)}
 .spot-kbd{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:var(--s5);color:var(--t3);font-size:11px;font-weight:500;letter-spacing:.02em;flex:none}
-.spot-tabs{display:flex;align-items:center;gap:4px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.05)}
-.spot-tabs button{height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;color:var(--t3);transition:all .12s}
+.spot-tabs{position:relative;display:flex;align-items:center;gap:4px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.05);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none}
+.spot-tabs::-webkit-scrollbar{display:none}
+/* one pill (.spot-ind) slides under the labels; the labels never change weight or box, so nothing around them moves */
+.spot-ind{position:absolute;left:0;top:9px;height:24px;width:0;border-radius:999px;background:var(--s5);pointer-events:none;will-change:transform,width;transition:transform .18s cubic-bezier(.2,.8,.2,1),width .18s cubic-bezier(.2,.8,.2,1)}
+.spot-ind.still{transition:none}
+.spot-tabs button{position:relative;z-index:1;flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;color:var(--t3);transition:color .12s,background-color .12s}
+.spot-tabs button::after{content:attr(data-l);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:500;pointer-events:none}   /* reserves the semibold width */
 .spot-tabs button:hover{color:var(--t1);background:var(--s4)}
-.spot-tabs button.on{background:var(--s5);color:var(--t1);font-weight:500}
+.spot-tabs button.on,.spot-tabs button.on:hover{background:transparent;color:var(--t1);font-weight:500}
+@media (prefers-reduced-motion:reduce){.spot-ind{transition:none}}
 .spot-list{max-height:360px;overflow:auto;padding:8px}
-#spot .spot-list{min-height:216px;scrollbar-gutter:stable;overflow-anchor:none;contain:content}   /* a steady height while results come and go; no width jump when the scrollbar appears */
+#spot .spot-list{flex:1 1 0;min-height:0;max-height:none;scrollbar-gutter:stable;overflow-anchor:none;contain:content}   /* the list fills a fixed-height dialog and scrolls inside it: 0, 1 or many results never resize the window; no width jump when the scrollbar appears */
+#spot .spot{display:flex;flex-direction:column;height:min(493px,100%)}
+#spot .spot-in,#spot .spot-foot{flex:none}
+#spot .spot-item{transition:none}   /* a row that becomes the selected one (new list after a tab switch) must not fade in */
+#spot .spot-bm{transition:color .1s,background .1s}
+#spot .spot-empty{padding-top:28px}
 #spot .spot-item:not(.sel):hover{background:transparent}   /* one highlighted row: the pointer moves the selection (app.js), so hover never doubles it */
 #spot .spot-item:not(.sel):hover .spot-bm:not(.on){opacity:0}
 .spot-grp{font-size:10.5px;font-weight:500;color:var(--t3);padding:8px 10px 4px;letter-spacing:.02em}
