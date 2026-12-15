@@ -2137,7 +2137,7 @@ function thRefresh(keepScroll = true) {
   recount(); renderRail(); renderSb(); renderTb();
   if (S.section !== 'chat' || S.chatView !== 'threads') return;
   const all = threadsAll(), list = thFiltered(all);
-  const L = $('#thlist'); if (L) { const st = L.scrollTop; L.innerHTML = `<div class="thv-list">${thListHtml(all, list)}</div>`; if (keepScroll) L.scrollTop = st; }
+  const L = $('#thlist'); if (L) { const st = L.scrollTop; L.innerHTML = `<div class="thv-list">${thListHtml(all, list)}</div>`; L.scrollTop = keepScroll ? st : 0; }
   const F = $('#thfilters'); if (F) F.innerHTML = thFiltersHtml(all);
   const C = $('#thcount'); if (C) C.textContent = countLbl(list.length);
   const X = $('#thqx'); if (X) X.hidden = !S.thQ;
@@ -2459,10 +2459,27 @@ function spotSetSel(idx, scroll) {
   else if (top < lr.top + 8) list.scrollTop += top - lr.top - 8;
   else if (r.bottom > lr.bottom - 8) list.scrollTop += r.bottom - lr.bottom + 8;
 }
+/* the single pill under the active tab: transform + width only (no layout), instant on open / resize, a short slide on a switch */
+function spotPlaceInd(still) {
+  const row = $('.spot-tabs'), ind = row && row.querySelector('.spot-ind'), b = row && row.querySelector('button.on');
+  if (!ind || !b || !b.offsetWidth) return;
+  if (still) ind.classList.add('still');
+  ind.style.transform = `translateX(${b.offsetLeft}px)`; ind.style.width = b.offsetWidth + 'px';
+  /* a narrow row scrolls sideways to keep the active tab in view: instant, never the page, never the dialog */
+  const l = b.offsetLeft - 6, r = b.offsetLeft + b.offsetWidth + 6;
+  if (l < row.scrollLeft) row.scrollLeft = Math.max(0, l); else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth;
+  if (still) { void ind.offsetWidth; ind.classList.remove('still'); }
+}
+function spotSetTab(k) {
+  if (!k || k === S.spotTab) return;
+  S.spotTab = k; S.spotIdx = 0; renderSpot();
+  const l = $('#spotlist'); if (l) l.scrollTop = 0;
+}
+window.addEventListener('resize', () => { if (S.spotOpen) spotPlaceInd(true); });
 function renderSpot() {
   const wrap = $('#spot'); if (!wrap) return;
   wrap.classList.toggle('open', S.spotOpen);
-  wrap.setAttribute('aria-hidden', String(!S.spotOpen));
+  if (wrap.getAttribute('aria-hidden') !== String(!S.spotOpen)) wrap.setAttribute('aria-hidden', String(!S.spotOpen));
   if (!S.spotOpen) { if (wrap.firstChild) wrap.innerHTML = ''; spotNow = []; return; }
   const items = spotNow = spotItems();
   S.spotIdx = Math.max(0, Math.min(S.spotIdx, Math.max(0, items.length - 1)));
@@ -2477,7 +2494,7 @@ function renderSpot() {
         <input id="spotin" value="${esc(S.spotQ)}" placeholder="${esc(t('Поиск по звонкам, задачам, файлам, календарю, почте и чатам...','Search calls, tasks, files, calendar, mail, chats...'))}" autocomplete="off">
         <span class="spot-kbd">ESC</span>
       </div>
-      <div class="spot-tabs">${tabs.map(([k, l]) => `<button data-a="spottab" data-d="${k}">${l}</button>`).join('')}</div>
+      <div class="spot-tabs"><i class="spot-ind still"></i>${tabs.map(([k, l]) => `<button data-a="spottab" data-d="${k}" data-l="${esc(l)}" tabindex="-1">${l}</button>`).join('')}</div>
       <div class="spot-list" id="spotlist"></div>
       <div class="spot-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> ${t('навигация','navigate')}</span>
@@ -2485,7 +2502,8 @@ function renderSpot() {
       </div>
     </div>`;
   }
-  wrap.querySelectorAll('.spot-tabs button').forEach(b => b.classList.toggle('on', b.dataset.d === S.spotTab));
+  wrap.querySelectorAll('.spot-tabs button').forEach(b => { const on = b.dataset.d === S.spotTab; if (b.classList.contains('on') !== on) b.classList.toggle('on', on); });
+  spotPlaceInd(fresh);
   spotSyncList($('#spotlist'), items);
   spotSetSel(S.spotIdx, false);
   const inp = $('#spotin');
@@ -3122,7 +3140,7 @@ document.addEventListener('click', e => {
     /* spotlight, home, chats & threads */
     case 'spot': openSpot(!S.spotOpen); break;
     case 'tour': S.overlay = null; renderOverlay(); renderRail(); setTimeout(() => { if (window.GARRY_TOUR) window.GARRY_TOUR.start(); }, 60); break;
-    case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); { const l = $('#spotlist'); if (l) l.scrollTop = 0; } break;
+    case 'spottab': spotSetTab(d); break;
     case 'spotpick': { const it = (spotNow.length ? spotNow : spotItems())[+d]; if (it) it.run(); break; }
     /* bookmarks */
     case 'bm': { const i = (d || '').indexOf('|'); bmToggle(d.slice(0, i), d.slice(i + 1), { quiet:S.overlay === 'bmpick' || S.spotOpen }); break; }
@@ -3201,6 +3219,12 @@ document.addEventListener('keydown', e => {
     const items = spotNow.length ? spotNow : spotItems();
     if (e.key === 'Escape') { e.preventDefault(); openSpot(false); return; }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); const it = items[S.spotIdx]; if (it && it.bm) bmToggle(it.bm[0], it.bm[1], { quiet:true }); return; }
+    /* tabs: Tab / Shift+Tab cycle (focus stays in the input); ←/→ step along them while the field is empty (otherwise they move the caret) */
+    const tk = ['all', 'tasks', 'files', 'cal', 'mail', 'chat', 'calls'], ti = tk.indexOf(S.spotTab);
+    if (e.key === 'Tab' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); spotSetTab(tk[(ti + (e.shiftKey ? -1 : 1) + tk.length) % tk.length]); return; }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && !(e.target && e.target.id === 'spotin' && e.target.value)) {
+      e.preventDefault(); spotSetTab(tk[Math.max(0, Math.min(tk.length - 1, ti + (e.key === 'ArrowRight' ? 1 : -1)))]); return;
+    }
     if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) spotSetSel((S.spotIdx + 1) % items.length, true); return; }
     if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) spotSetSel((S.spotIdx - 1 + items.length) % items.length, true); return; }
     if (e.key === 'Enter') { e.preventDefault(); if (items[S.spotIdx]) items[S.spotIdx].run(); return; }
