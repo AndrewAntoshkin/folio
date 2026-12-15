@@ -47,7 +47,7 @@ const STEPS = [
   { id: 'calls', nav: 'calls', target: '#rail [data-a="sec"][data-d="calls"]', side: 'right',
     title: ['Звонки', 'Calls'],
     body: ['Записи с транскриптом и саммари. Agent находит задачи в разговоре — создайте их одним кликом.', 'Recordings with a transcript and summary. Agent finds tasks in the conversation, and you create them in one click.'] },
-  { id: 'agent', nav: 'home', target: '#view .agent', side: 'bottom',
+  { id: 'agent', nav: 'home', target: '#tb .agent', side: 'bottom',
     title: ['Agent в шапке', 'Agent in the top bar'],
     body: ['Спросите про раздел, в котором вы находитесь. Ответ приходит связным текстом, а предложенные шаги выполняются кликом.', 'Ask about the section you are in. The answer comes as a short narrative, and suggested steps run with one click.'] },
   { id: 'search', target: '#rail [data-a="spot"]', side: 'right',

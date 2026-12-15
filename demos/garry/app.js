@@ -439,7 +439,7 @@ if (MOD.ensureState) MOD.ensureState(S);
 const isMobileish = () => window.innerWidth <= 1020;
 const curCall = () => (MOD.CALLS_LIST && MOD.CALLS_LIST.find(c => c.id === S.callId)) || (MOD.CALLS_LIST && MOD.CALLS_LIST[0]) || { id:'standup', title:['Утренний стендап','Morning standup'], date:['3 ноября 2026','November 3, 2026'], time:'9:48', dur:1080, durLabel:['18 мин','18 min'], speakers:['timofey','yulia','valentina'], summary:[], tasks:CALL_TASKS, utt:UTT };
 function agentBtn() {
-  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" ${tipA('Спросить Agent','Ask Agent')}><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
+  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" data-tip-pos="bottom" aria-pressed="${!!S.garryOpen}" ${tipA('Спросить Agent','Ask Agent')}><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
 }
 const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn, bmBtn }, extra || {});
 /* editor.js (Files menu + page editor) pulls the live helpers through this factory */
@@ -521,6 +521,7 @@ function renderTb() {
     <div class="tabs">${tabHtml}</div>
     <button class="ib sm" data-a="spot" ${tipA('Открыть или найти','Open or search','⌘ K')}>${ic('plus', 14)}</button>
     <div class="sp"></div>
+    ${agentBtn()}
     <button class="me ${S.profileOpen ? 'on' : ''}" data-a="profile" aria-label="${esc(t('Профиль','Profile'))}" data-tip="${esc(t('Профиль','Profile') + ': ' + pn('yakov'))}" data-tip-pos="bottom">${av('yakov', 26)}</button>`;
 }
 function renderProfile() {
@@ -586,6 +587,7 @@ function renderRail() {
 /* ---------- sidebar ---------- */
 function sbCreate() {
   const spec = {
+    home: ['ov', t('Создать','Create')],
     files: ['fcreate', t('Создать','Create')],
     mail: ['qm-mail', t('Написать письмо','Write email')],
     chat: ['newchat', t('Создать чат','New chat')],
@@ -594,7 +596,7 @@ function sbCreate() {
     calls: ['newcall', t('Начать звонок','Start a call')],
   }[S.section];
   if (!spec) return '';
-  return `<button class="sb-create" data-a="${spec[0]}"${spec[0] === 'fcreate' ? ' aria-haspopup="menu"' : ''}>${ic('plus', 14)}<span>${spec[1]}</span></button>`;
+  return `<button class="sb-create" data-a="${spec[0]}"${spec[0] === 'ov' ? ' data-d="quick"' : ''}${spec[0] === 'fcreate' || spec[0] === 'ov' ? ' aria-haspopup="menu"' : ''}>${ic('plus', 14)}<span>${spec[1]}</span></button>`;
 }
 function sbHead(title) {
   const q = S.sbQ || '';
@@ -851,8 +853,7 @@ function renderCalls() {
   <div class="topbar"><div class="crumb"><span>${t('Звонки','Calls')}</span>${ic('chr', 12)}<b>${esc(T(c.title))}</b></div>
     ${bmBtn('call', c.id, 'ib', 15)}
     <button class="ib" data-a="ov" data-d="downloads" ${tipA('Загрузки','Downloads')}>${ic('download', 15)}</button>
-    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" ${tipA('Скопировать ссылку','Copy link')}>${ic('copy', 15)}</button>
-    ${agentBtn()}</div>
+    <button class="ib" data-a="copylink" data-d="${esc(T(c.title))}" ${tipA('Скопировать ссылку','Copy link')}>${ic('copy', 15)}</button></div>
   <div class="scroll" data-sc="call"><div class="callwrap">
     <h1 class="h1">${esc(T(c.title))}</h1>
     <div class="meta">${esc(T(c.date))}<s>·</s>${esc(c.time)}<s>·</s>${esc(T(c.durLabel))}<s>·</s>${c.speakers.length} ${t(c.speakers.length === 1 ? 'спикер' : 'спикера', 'speakers')}</div>
@@ -1006,6 +1007,30 @@ function renderGp() {
 }
 function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
+  if (S.section === 'cal' && MOD.dayIndex && MOD.NOW) {
+    /* calendar questions read the live data: today, tomorrow, Friday, free slots, month totals */
+    const dl = n => { const r = MOD.dayIndex(S).days.get(n); return (r ? r.list : []).filter(e => !(S.rsvp && S.rsvp[e.id] === 'no')); };
+    const dn = /пятниц|friday/.test(s) ? 6 : /завтра|tomorrow/.test(s) ? HOME_DAY + 1 : /сегодня|today|сейчас/.test(s) ? HOME_DAY : null;
+    const dname = n => n === HOME_DAY ? ['Сегодня', 'Today'] : n === HOME_DAY + 1 ? ['Завтра', 'Tomorrow'] : [MOD.dTxt(MOD.dFromNum(n), 'wd'), MOD.dTxt(MOD.dFromNum(n), 'wd')];
+    const line = e => hclock(e.s) + ' ' + T(e.title);
+    if (/свобод|слот|окно|free|slot/.test(s)) {
+      const n = dn === null ? HOME_DAY + 1 : dn, tm = dl(n).filter(e => !e.all).sort((a, b) => a.s - b.s), gaps = []; let cur = 9;
+      tm.concat([{ s:19, e:19 }]).forEach(e => { if (e.s - cur >= 0.75) gaps.push(hclock(cur) + '–' + hclock(e.s)); cur = Math.max(cur, e.e); });
+      const dd = dname(n);
+      return A(gaps.length ? `${dd[0]} свободные окна: ${gaps.slice(0, 3).join(', ')}. Встреч в этот день — ${tm.length}.` : `${dd[0]} всё занято: встреч — ${tm.length}.`, gaps.length ? `${dd[1]} free windows: ${gaps.slice(0, 3).join(', ')}. Meetings that day: ${tm.length}.` : `${dd[1]} is fully booked: ${tm.length} meetings.`);
+    }
+    if (dn !== null) {
+      const all = dl(dn), tm = all.filter(e => !e.all).sort((a, b) => a.s - b.s), left = dn === HOME_DAY ? tm.filter(e => evAbs(e) > HOME_ABS) : tm, dd = dname(dn);
+      if (!tm.length) return A(`${dd[0]} встреч нет.`, `${dd[1]}: no meetings.`);
+      const shown = left.slice(0, 5).map(line).join('; '), more = left.length > 5 ? left.length - 5 : 0;
+      return A(`${dd[0]}: ${tm.length} ${hplural(tm.length, 'встреча', 'встречи', 'встреч')}${dn === HOME_DAY ? `, осталось ${left.length}` : ''}. ${left.length ? shown + (more ? ` и ещё ${more}` : '') + '.' : 'Дальше сегодня свободно.'}`,
+        `${dd[1]}: ${tm.length} ${tm.length === 1 ? 'meeting' : 'meetings'}${dn === HOME_DAY ? `, ${left.length} left` : ''}. ${left.length ? shown + (more ? ` and ${more} more` : '') + '.' : 'The rest of today is free.'}`);
+    }
+    if (/сколько|how many|ноябр|месяц|november|month/.test(s)) {
+      let n = 0, busy = [0, 0]; for (let d = 1; d <= 30; d++) { const c = dl(d).filter(e => !e.all).length; n += c; if (c > busy[1]) busy = [d, c]; }
+      return A(`В ноябре ${n} ${hplural(n, 'встреча', 'встречи', 'встреч')}. Самый плотный день — ${busy[0]} ноября, ${busy[1]} ${hplural(busy[1], 'встреча', 'встречи', 'встреч')}. 12–14 ноября — выезд команды.`, `November has ${n} meetings. The busiest day is November ${busy[0]} with ${busy[1]}. November 12–14 is the team offsite.`);
+    }
+  }
   if (S.section !== 'calls') {
     if (/срочн|urgent|сегодня|today/.test(s)) return A('Срочных две задачи: «Отправить Дане план запуска» (завтра) и «Исправить синк календаря». В почте — письма Рави и Лены.','Two urgent tasks: "Send Dana the launch plan" (tomorrow) and "Fix calendar sync". In your inbox: emails from Ravi and Lena.');
     if (/итог|кратко|summary|recap|резюме|сводк|brief|overview/.test(s)) return A('Коротко: Дана ждёт план запуска Q4 до пятницы — по задаче GAR-142 готово 2 из 4 шагов. В 15:00 разбор синка календаря, по NDA Northpeak открыты п. 7.2 и 9.1.','In short: Dana needs the Q4 launch plan by Friday — GAR-142 is 2 of 4 steps done. At 15:00 is the calendar sync review, and NDA clauses 7.2 and 9.1 for Northpeak are still open.');
@@ -1160,8 +1185,7 @@ function renderTasks() {
     ${S.projFilter ? `<button class="btn" data-a="tf" data-d="all" style="height:26px">${ic('x', 12)}${t('Сбросить проект','All projects')}</button>` : ''}
     <button class="ib ${cards ? '' : 'on'}" data-a="tview" data-d="list" ${tipA('Список','List')} aria-pressed="${!cards}">${ic('list', 15)}</button>
     <button class="ib ${cards ? 'on' : ''}" data-a="tview" data-d="cards" ${tipA('Карточки','Cards')} aria-pressed="${!!cards}">${ic('stack', 15)}</button>
-    <button class="ib ${S.taskFind ? 'on' : ''}" data-a="taskfind" ${tipA('Поиск в задачах','Search tasks')}>${ic('search', 15)}</button>
-    ${agentBtn()}</div>
+    <button class="ib ${S.taskFind ? 'on' : ''}" data-a="taskfind" ${tipA('Поиск в задачах','Search tasks')}>${ic('search', 15)}</button></div>
   ${S.taskFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="taskq" data-in="taskq" value="${esc(S.taskQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="taskclear" ${S.taskQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
   <div class="cols">${col('name', t('Название','Name'))}${col('due', t('Срок','Due'))}${col('proj', t('Проект','Project'))}${col('as', t('Исполнители','Assignees'))}${col('upd', t('Обновлено','Updated'), 'end')}<span data-tip="${esc(t('Исполнитель','Assignee'))}">${ic('user', 14)}</span></div>
   <div class="scroll" data-sc="tasks" style="padding-bottom:70px">${body}${add}</div>`;
@@ -1375,10 +1399,9 @@ function renderMail() {
   <div class="mtop">
     ${S.mailFolder === 'inbox'
       ? `<div class="seg"><button class="${S.mailTab === 'imp' ? 'on' : ''}" data-a="mtab" data-d="imp">${t('Важные','Important')}</button><button class="${S.mailTab === 'oth' ? 'on' : ''}" data-a="mtab" data-d="oth">${t('Прочие','Other')}</button></div>`
-      : `<b style="font-size:15px;font-weight:600;padding-left:4px">${folderTitles[S.mailFolder] || ''}</b>`}
+      : `<b style="font-size:var(--ph-title);font-weight:600;padding-left:4px">${folderTitles[S.mailFolder] || ''}</b>`}
     <span style="flex:1"></span>
-    <button class="ib ${S.mailFind ? 'on' : ''}" data-a="mailfind" ${tipA('Поиск в письмах','Search mail')}>${ic('search', 15)}</button>
-    ${agentBtn()}</div>
+    <button class="ib ${S.mailFind ? 'on' : ''}" data-a="mailfind" ${tipA('Поиск в письмах','Search mail')}>${ic('search', 15)}</button></div>
   ${S.mailFind ? `<div class="sb-find stage-find">${ic('search', 14)}<input id="mailq" data-in="mailq" value="${esc(S.mailQ || '')}" placeholder="${esc(t('Поиск','Search'))}" autocomplete="off"><button class="ib sm sb-find-x" data-a="mailclear" ${S.mailQ ? '' : 'hidden'} aria-label="${esc(t('Очистить','Clear'))}">${ic('x', 12)}</button></div>` : ''}
   <div class="mail-main"><div class="mlist"><div class="scroll" data-sc="mlist" style="padding-bottom:70px">${mailList()}</div></div><div class="mdet" id="mdet">${mailDetail()}</div></div>`;
 }
@@ -1524,7 +1547,7 @@ function bmRow(b) {
   if (b.type === 'ev') {
     const e = (MOD.EVENTS0 || []).concat(S.userEvents || []).find(z => z.id === b.id); if (!e) return null;
     const day = e.d === HOME_DAY ? t('Сегодня', 'Today') : e.d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ', ' : '') + t(e.d + ' нояб.', 'Nov ' + e.d));
-    const when = typeof e.s === 'number' ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
+    const when = typeof e.s === 'number' && !e.all ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
     return Object.assign(o, { icon:'cal', title:T(e.title), sub:day + (when ? ' · ' + when : '') });
   }
   if (b.type === 'call') {
@@ -1690,7 +1713,7 @@ function bmPickerHtml() {
   </div></div>`;
 }
 const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
-const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
+const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && !e.all && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
 const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
 const homeNext = () => homeEvents().filter(e => evAbs(e) > HOME_ABS).sort((a, b) => evAbs(a) - evAbs(b))[0] || null;
 const evClock = e => (e.d === HOME_DAY ? '' : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ' ' : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') + ' ' : ''))) + hclock(e.s);
@@ -1882,7 +1905,8 @@ function renderHome() {
       lmsg ? `<div class="hrow" data-a="chatopen" data-d="launch">${av(lmsg.p, 26)}<div class="ht"><b>#${t('запуск','launch')} · ${esc(pn(lmsg.p))}</b><span>${esc(T(lmsg.text))}</span></div><span class="hm">${esc(lmsg.time)}</span></div>` : '',
       `<div class="hrow" data-a="fdoc" data-d="d-nda"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('NDA и согласование юристов','NDA & legal sign-off')}</b><span>${t('Открыты п. 7.2 и п. 9.1 · доступы ждут согласования','Clauses 7.2 & 9.1 open · access waits for sign-off')}</span></div><span class="hm">${t('На согласовании','In review')}</span></div>`
     ].filter(Boolean);
-    const weekEvs = homeEvents().filter(e => e.d > HOME_DAY).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
+    /* the rest of the week through Friday: the key meetings (series and routine slots in the larger calendar stay out of this short list) */
+    const weekEvs = homeEvents().filter(e => e.d > HOME_DAY && e.d <= HOME_DAY + 3 && !e.gen).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
     const wd = weekEvs.map(e => e.d), weekRange = wd.length ? `${Math.min(...wd)}–${Math.max(...wd)} ноября` : 'ноябрь', weekRangeEn = wd.length ? `Nov ${Math.min(...wd)}–${Math.max(...wd)}` : 'November';
     inner = `
       <div class="home-head">
@@ -1974,7 +1998,6 @@ function renderHome() {
   return `
   <div class="topbar">
     <div class="crumb"><b>${t('Главная','Home')}</b>${hf !== 'today' ? `<span style="color:var(--t4)">/</span><span style="color:var(--t2)">${subTitle}</span>` : ''}</div>
-    ${agentBtn()}
   </div>
   <div class="scroll" data-sc="home"><div class="homewrap">${inner}</div></div>`;
 }
@@ -2120,7 +2143,6 @@ function renderThreadsView() {
       <b>${ic('chat', 15)}<span>${t('Все треды','All threads')}</span></b>
       <span class="ch-meta" id="thcount">${countLbl(list.length)}</span>
       <span class="sp"></span>
-      ${agentBtn()}
     </div>
     <div class="thv-body">
       <section class="thv-feed">
@@ -2210,7 +2232,6 @@ function renderUnreadView() {
       <span class="ch-meta">${total ? msgLbl(total) : t('Новых нет','Nothing new')}</span>
       <span class="sp"></span>
       ${total ? `<button class="btn" data-a="ugread" data-d="*">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button>` : ''}
-      ${agentBtn()}
     </div>
     <div class="unv-scroll" data-sc="unv"><div class="unv-in">${body}</div></div>
   </div>`;
@@ -2266,7 +2287,6 @@ function renderChats() {
       <span class="ch-meta">${esc(sub)}</span>
       <span class="sp"></span>
       <button class="ib" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 15)}</button>
-      ${agentBtn()}
     </div>
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
       <div class="chat-main">
@@ -2357,10 +2377,13 @@ function spotItems() {
     walkDocs(MOD.fullTree(S), []);
   }
   if ((tab === 'all' || tab === 'cal') && MOD.EVENTS0) {
-    MOD.EVENTS0.concat(S.userEvents || []).forEach(ev => {
+    /* nearest first: what is next, then the latest past meetings */
+    let calN = 0;
+    MOD.EVENTS0.concat(S.userEvents || []).sort((a, b) => { const x = evAbs(a) - HOME_ABS, y = evAbs(b) - HOME_ABS; return (x < 0) - (y < 0) || (x < 0 ? y - x : x - y); }).forEach(ev => {
       const dl = MOD.dTxt ? MOD.dTxt(MOD.evKey(ev), 'short') : t(ev.d + ' нояб.', 'Nov ' + ev.d);
       const title = T(ev.title), sub = `${dl} · ${T(ev.agenda || ['',''])}`;
-      if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
+      if ((!q || (title + ' ' + sub).toLowerCase().includes(q)) && (tab !== 'all' || calN < 5)) {   /* in «Все» the calendar shows its five nearest matches so other groups keep their room */
+        calN++;
         items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:dl, bm:['ev', ev.id], pk:['ev', ev.id] });
       }
     });
@@ -3126,7 +3149,7 @@ document.addEventListener('click', e => {
     case 'calnew': {
       S.overlay = null;
       const key = S.calDate, dn = MOD.dNum(key), isToday = dn === MOD.NOW.d;
-      const same = (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(x => x.d === dn);
+      const same = (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(x => x.d === dn && !x.all);
       let st = isToday ? Math.min(19, Math.max(9, Math.ceil(MOD.NOW.h + 0.25))) : 16;   /* the first free hour on the selected date */
       while (st < 19 && same.some(x => x.s < st + 1 && x.e > st)) st++;
       const id = 'ev-u' + (S.userEvents.length + 1);

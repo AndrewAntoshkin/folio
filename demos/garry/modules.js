@@ -68,10 +68,10 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-mini-h>.ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gm-mini-h .tdy{flex:none;height:24px;padding:0 8px;margin-right:2px;border-radius:7px;font-size:12px;font-weight:500;color:var(--t2,#d4d4d4);background:transparent}
 .gm-mini-h .tdy:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
-.gm-mini-g{display:block;width:100%;height:calc(25px + 6 * 33px)}
+.gm-mini-g{display:block;width:100%;height:calc(25px + 6 * 35px)}
 .gm-mini-g .r{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;margin-bottom:1px}
 .gm-mini-g .w{height:24px;display:grid;place-items:center;font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.01em}
-.gm-mini-g .c{height:32px;width:100%;min-width:0;padding:1px 0 0;margin:0;display:grid;place-items:start center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--t2,#d4d4d4);border-radius:0;background:transparent;text-align:center;position:relative;outline:none}
+.gm-mini-g .c{height:34px;width:100%;min-width:0;padding:1px 0 0;margin:0;display:grid;place-items:start center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--t2,#d4d4d4);border-radius:0;background:transparent;text-align:center;position:relative;outline:none}
 .gm-mini-g .c>span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
 .gm-mini-g .c.out{color:var(--t3);opacity:.7}
 .gm-mini-g .c.td:not(.sel){color:var(--blue,#4c8df6);font-weight:600;opacity:1}
@@ -80,8 +80,10 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-mini-g .c:hover>span{background:var(--s5,#262626)}
 .gm-mini-g .c.sel:hover>span{background:var(--blue,#4c8df6)}
 .gm-mini-g .c:focus-visible>span{box-shadow:0 0 0 2px var(--s1,#0f0f0f),0 0 0 3.5px var(--blue,#4c8df6)}
-.gm-mini-g .c .dt{position:absolute;left:50%;bottom:1px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--t3);z-index:2}
-.gm-mini-g .c.sel .dt{background:var(--t2,#d4d4d4)}
+.gm-mini-g .c .dts{position:absolute;left:0;right:0;bottom:2px;height:4px;display:flex;justify-content:center;align-items:center;gap:3px;pointer-events:none;z-index:2}
+.gm-mini-g .c .dts u{display:block;flex:none;width:4px;height:4px;border-radius:50%;background:var(--c);text-decoration:none}
+.gm-mini-g .c .dts u.m{opacity:.6}
+.gm-mini-g .c.pa .dts{opacity:.62}
 .gm-lay{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--t2,#d4d4d4);text-align:left}
 .gm-lay>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm-lay:hover{background:var(--s4,#202020)}
@@ -126,8 +128,9 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .mch:hover{background:var(--s5,#262626)}.mch i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .mch em{flex:none;font-style:normal;color:var(--t3);font-variant-numeric:tabular-nums}.mch span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mch.past{opacity:.6}
+@media (max-width:700px){.gm-mc .mch em{display:none}.gm-mc{padding:6px 3px 4px}.mch{padding:0 4px;gap:4px}}
 .mmore{align-self:flex-start;height:18px;padding:0 6px;border-radius:6px;font-size:11px;color:var(--t3)}.mmore:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
-.gm-rsvp{display:flex;gap:8px}.gm-rsvp .btn.ok{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
+.gm-rsvp{display:flex;align-items:center;gap:8px;min-height:calc(var(--dr-foot-h,62px) - var(--dr-foot-pb,18px))}.gm-rsvp .btn.ok{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
 .gm-ppl-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--t1,#f2f2f2);line-height:1.45}
 .gm-ppl-inline .stack{display:inline-flex;align-items:center;flex:none}
 .gm-ppl-inline .stack .av{box-shadow:0 0 0 2px var(--s2,#171717)}
@@ -135,7 +138,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .gm-ov.clear{background:transparent;align-items:flex-start;justify-content:flex-start}
 .gm-modal{width:min(480px,92vw);border-radius:16px;background:var(--s2,#171717);box-shadow:0 28px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
-.gm-mh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--hair);font-weight:500;color:var(--t1,#f2f2f2)}.gm-mh .sp{flex:1}
+.gm-mh{display:flex;align-items:center;gap:10px;height:var(--ph-h,48px);flex:none;padding:0 var(--ph-pr,16px) 0 var(--dr-px,24px);border-bottom:1px solid var(--hair);font-weight:500;color:var(--t1,#f2f2f2)}.gm-mh .sp{flex:1}.gm-mh .ib,.gm-mh .ib.sm{width:var(--ctl,28px);height:var(--ctl,28px)}
 .gm-mb{padding:6px 16px 14px}.gm-mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--hair)}
 .gm-set{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px;color:var(--t1,#f2f2f2)}.gm-set:last-child{border:0}
 .gm-set .sp{flex:1}.gm-set small{display:block;color:var(--t3);font-size:12px;margin-top:2px}
@@ -156,9 +159,9 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-pi:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}.gm-pi:hover .ic{color:var(--t1,#f2f2f2)}.gm-pi .ic{color:var(--t3);display:grid;place-items:center}.gm-pi .tx{flex:1;min-width:0}.gm-pi .tx span{display:block;font-size:11.5px;color:var(--t3)}
 .gm-pi kbd{font:inherit;font-size:10.5px;color:var(--t3);background:var(--s4,#202020);border-radius:4px;padding:1px 5px}
 .gm-call-pick{display:flex;flex-direction:column;gap:2px}
-.fx-tb{height:28px}
+.fx-tb{height:var(--ctl,28px)}
 .topbar .fx-tb{margin-left:4px}
-.fx-tools{display:flex;align-items:center;gap:8px;padding:2px 24px 12px;flex:none}
+.fx-tools{display:flex;align-items:center;gap:8px;padding:2px var(--pg-x,24px) 12px;flex:none}
 .fx-tools .sp{flex:1}
 .fx-search{flex:1 1 auto;max-width:440px;min-width:0;display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 11px;border-radius:10px;background:var(--s3);color:var(--t3);cursor:text;transition:background .15s,box-shadow .15s}
 .fx-search:hover{background:var(--s4)}.fx-search:focus-within{background:var(--s4);box-shadow:var(--ring-in);color:var(--t2)}
@@ -178,10 +181,10 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-mi.danger,.fx-mi.danger svg{color:#f87171}
 .fx-sep{height:1px;background:var(--hair);margin:5px 4px}
 .fx-mh{font-size:11.5px;color:var(--t3);padding:6px 10px 4px}
-.fx-wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px;width:100%}
-.fx-wrap .gm-h1{margin-top:6px}
+.fx-wrap{max-width:calc(1040px + 2 * var(--pg-x,24px));margin:0 auto;padding:var(--pg-top,24px) var(--pg-x,24px) 96px;width:100%}
+.fx-wrap .gm-h1{margin-top:0}
 .fx-sec{display:flex;align-items:center;gap:8px;margin:24px 0 10px;font-size:12.5px;color:var(--t3);font-weight:500}
-.fx-wrap>#fres>.fx-sec:first-child{margin-top:6px}
+.fx-wrap>#fres>.fx-sec:first-child{margin-top:0}
 .fx-sec b{font-weight:500;color:var(--t2)}
 .fx-sec em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--t3);font-variant-numeric:tabular-nums}
 .fx-sec .sp{flex:1}
@@ -273,7 +276,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-empty .ico{width:42px;height:42px;border-radius:var(--r2,12px);background:var(--s3);color:var(--t2);display:grid;place-items:center;margin-bottom:4px}
 .fx-empty b{color:var(--t1);font-weight:500;font-size:14px}
 .fx-empty .bt{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
-.fx-wrap>.fx-sec:first-child{margin-top:6px}
+.fx-wrap>.fx-sec:first-child{margin-top:0}
 .fx-tabsbar{margin:26px 0 14px;overflow-x:auto;scrollbar-width:none}.fx-tabsbar::-webkit-scrollbar{display:none}
 .fx-tabs{background:var(--s3)}
 .fx-tabs .ctab{white-space:nowrap}
@@ -316,10 +319,9 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ev.short .ev-gj{position:static;flex:none}.gm-ev.short.hasj b{padding-right:0}
 .gm-ev .ev-gj.on{position:static;align-self:flex-start;height:18px;margin-top:2px;padding:0 7px;border-radius:9px;background:var(--blue,#4c8df6);color:#fff;font-size:11px;font-weight:500;opacity:1}
 .gm-ev .ev-gj.on:hover{filter:brightness(1.12)}.gm-ev.hasj:has(.ev-gj.on) b{padding-right:0}
-.ev-dr .dr-title{margin-bottom:14px}
 .ev-dr :focus-visible,.dr-f :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ev-dr .mg{gap:2px 20px}.ev-dr .mr.full{grid-column:1/-1}
-.ev-dr .mr .v.ro{cursor:default;height:auto;min-height:30px;padding:4px 8px;white-space:normal;flex-wrap:wrap;row-gap:0;column-gap:8px}
+.ev-dr .mr .v.ro{cursor:default;height:auto;min-height:30px;padding:4px 0;white-space:normal;flex-wrap:wrap;row-gap:0;column-gap:8px}
 .ev-dr .mr .v.ro .vt{white-space:normal;overflow:visible}
 .ev-dr .mr .v.ro:hover{background:none}.ev-dr .mr .v.ro .vt b{font-weight:500}
 .ev-d{width:7px;height:7px;border-radius:50%;flex:none}
@@ -459,7 +461,7 @@ function ensureState(S) {
   if (!S.calView) S.calView = 'week';
   if (!S.calMonth) S.calMonth = dMonthStart(S.calDate);
   if (!S.calFocus) S.calFocus = S.calDate;
-  if (!S.calLayers) S.calLayers = { work:true, q4:true, np:true, team:true };
+  if (!S.calLayers) S.calLayers = { work:true, q4:true, np:true, team:true, me:true };
   if (S.calEvent === undefined) S.calEvent = null;
   if (!S.rsvp) S.rsvp = {};
   if (!S.userEvents) S.userEvents = [];
@@ -1185,7 +1187,7 @@ function renderFilesView(ctx) {
     return `
     <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
       <button class="ib" data-a="fback" title="${esc(t('Назад к папке', 'Back to folder'))}">${ic('chl', 15)}</button>
-      <button class="ib" data-a="stub" title="${esc(t('Скачать', 'Download'))}" aria-label="${esc(t('Скачать', 'Download'))}">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
+      <button class="ib" data-a="stub" title="${esc(t('Скачать', 'Download'))}" aria-label="${esc(t('Скачать', 'Download'))}">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button></div>
     <div class="scroll" data-sc="files"><div class="gm-wrap ed-wrap">
       ${ED.titleHtml(h, d)}
       <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span id="ed-upd">${ic('clock', 13)}${T(d.upd)}</span><span id="ed-size">${ic(fIc(d), 13)}${T(d.size)}</span><span>${ic('folder', 13)}${parent ? esc(T(parent.name)) : t('Файлы', 'Files')}</span>${ED.statusHtml()}</div>
@@ -1208,7 +1210,7 @@ function renderFilesView(ctx) {
   <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
     <button class="btn pri fx-tb" data-a="fcreate" aria-haspopup="menu" title="${esc(t('Создать', 'Create'))}">${ic('plus', 13)}<span>${t('Создать', 'Create')}</span></button>
     ${folder ? `<button class="ib" data-a="fnodemenu" data-d="${folder.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>` : ''}
-    ${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
+    </div>
   ${folder ? `${tools}
   <div class="scroll" data-sc="files"><div class="fx-wrap">${head}<div id="fres">${filesBody(h)}</div></div></div>` : `
   <div class="scroll" data-sc="files"><div class="fx-wrap">${fxRecentHtml(h)}
@@ -1225,14 +1227,16 @@ const CAL_LAYERS = [
   { id:'q4', name:bi('Запуск Q4', 'Q4 Launch'), color:'#22c55e' },
   { id:'np', name:bi('Northpeak', 'Northpeak'), color:'#8b5cf6' },
   { id:'team', name:bi('Команда', 'Team'), color:'#f59e0b' },
+  { id:'me', name:bi('Личный', 'Personal'), color:'#d9779f' },
 ];
+const layOn = (S, id) => !S.calLayers || S.calLayers[id] !== false;   // a layer missing from the saved state counts as shown
 const layer = id => CAL_LAYERS.find(l => l.id === id) || CAL_LAYERS[0];
 /* d = November day (2..6), s/e = hours as decimals.
    Meeting model: org (organizer id) · who (invitees, organizer first) · rs {personId: yes|maybe|no|wait} ·
    join {prov:'app'|'zoom'|'tm', url, mid?, pass?, dial?} | room {name, floor} · desc · plan [{t, m(min), p?}] ·
    prep {talk[], open[], last[{t, a?, d?}]} · links [{k, id, l, pre?}] · rec {sum, notes[], call?, ts?, dur?, actions[{n, p, due, ts?, task?}]} ·
    rep (repeat label) · rem (reminder, minutes before). Past events (before NOW) read from rec. */
-const EVENTS0 = [
+const EVENTS_BASE = [
   { id:'ev-mon-plan', d:2, s:10, e:11, cal:'team', title:bi('Планёрка недели', 'Weekly kickoff'), org:'yakov',
     who:['yakov', 'timofey', 'yulia', 'valentina'], rs:{ yakov:'yes', timofey:'yes', yulia:'yes', valentina:'yes' },
     room:{ name:bi('Переговорная «Нева»', 'Meeting room Neva'), floor:bi('3 этаж, большой стол', '3rd floor, large table') },
@@ -1326,6 +1330,8 @@ const EVENTS0 = [
       last:[{ t:bi('Пилот на 40 человек подтверждён на звонке 30 октября.', 'The 40-seat pilot was confirmed on the October 30 call.'), a:'callsum', d:'client' }] },
     links:[{ k:'doc', id:'d-plan', pre:true, l:bi('План запуска Q4', 'Q4 Launch Plan') }, { k:'doc', id:'d-budget', pre:true, l:bi('Смета Q4.xlsx', 'Q4 Estimate.xlsx') }, { k:'task', id:'t1', l:bi('GAR-142 · Отправить Дане план', 'GAR-142 · Send Dana the plan') }, { k:'mail', id:'dana', l:bi('Письмо Даны', 'Dana\'s email') }, { k:'chat', id:'launch', l:bi('#запуск', '#launch') }] },
 ];
+/* Oct 2026 … Jan 2027 around the demo day: key events + expanded series (calseed.js). The base events above keep their ids, times and details. */
+const EVENTS0 = EVENTS_BASE.concat(window.GARRY_CALSEED ? window.GARRY_CALSEED.build(EVENTS_BASE) : []);
 /* ---------- calendar dates ----------
    One selected date: S.calDate ('YYYY-MM-DD'). S.calView = day | week | month. S.calMonth = first day of the month shown in the mini month,
    S.calFocus = the mini grid's roving-tabindex date. Event.d is a day number counted from Oct 31 (Nov 3 = 3), so it works across months. */
@@ -1373,7 +1379,31 @@ const calToday = S => calPatch(S, dFromNum(NOW.d));
 const evKey = e => dFromNum(e.d);
 const HOUR0 = 9, HOUR1 = 20, HH = 68, NOW = { d:3, h:14 + 25 / 60 };
 const hm = x => { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + String(m).padStart(2, '0'); };
-const allEvents = S => EVENTS0.concat(S.userEvents || []);
+/* Per-day index: one pass over every event, rebuilt only when the set of events changes (new or edited user events, or calInvalidate()).
+   days: Map(dayNumber -> { list: events sorted all-day first then by start, lay: {layerId: count} }). Mini month, month view and week view read it. */
+let _ix = null, _ixSig = '';
+const userSig = S => (S.userEvents || []).map(e => e.id + ':' + e.d + ':' + e.s + ':' + e.e + ':' + e.cal + ':' + (e.all ? 1 : 0)).join('|');
+function dayIndex(S) {
+  const sig = userSig(S || {});
+  if (_ix && sig === _ixSig) return _ix;
+  const days = new Map(), push = e => { let r = days.get(e.d); if (!r) days.set(e.d, r = { list:[], lay:{} }); r.list.push(e); r.lay[e.cal] = (r.lay[e.cal] || 0) + 1; };
+  EVENTS0.forEach(push); (S.userEvents || []).forEach(push);
+  days.forEach(r => r.list.sort((a, b) => (b.all ? 1 : 0) - (a.all ? 1 : 0) || a.s - b.s));
+  _ix = { days, all:EVENTS0.concat(S.userEvents || []) }; _ixSig = sig;
+  return _ix;
+}
+const calInvalidate = () => { _ix = null; };
+const allEvents = S => dayIndex(S).all;
+/* events of one day (number) on the layers that are switched on */
+const dayEvents = (S, n) => { const r = dayIndex(S).days.get(n); return r ? r.list.filter(e => layOn(S, e.cal)) : []; };
+/* dots under a date: one per shown layer present that day, at most three (more layers: the busiest three, the third one dimmed) */
+function dayDots(S, n) {
+  const r = dayIndex(S).days.get(n); if (!r) return null;
+  const vis = CAL_LAYERS.filter(l => r.lay[l.id] && layOn(S, l.id)); if (!vis.length) return null;
+  const count = vis.reduce((a, l) => a + r.lay[l.id], 0), ix = l => CAL_LAYERS.indexOf(l);
+  const top = vis.length > 3 ? vis.slice().sort((a, b) => r.lay[b.id] - r.lay[a.id] || ix(a) - ix(b)).slice(0, 3).sort((a, b) => ix(a) - ix(b)) : vis;
+  return { vis, top, count, more:vis.length > 3 };
+}
 
 /* ---------- meeting helpers: demo clock, phase, join info (also used by Home popovers) ---------- */
 { const m = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('now') || ''); if (m) NOW.h = +m[1] + m[2] / 60; }   // ?now=14:52 shifts the demo clock (testing)
@@ -1439,7 +1469,7 @@ function joinInfo(x, S) {
 }
 /* First meeting that has not ended yet (live or upcoming), with its joinInfo. */
 function nextMeeting(S) {
-  const n = nowMin(), list = allEvents(S || _S || {}).filter(e => endMin(e) > n).sort((a, b) => startMin(a) - startMin(b));
+  const n = nowMin(), list = allEvents(S || _S || {}).filter(e => !e.all && endMin(e) > n).sort((a, b) => startMin(a) - startMin(b));
   return list.length ? { event:list[0], join:joinInfo(list[0], S) } : null;
 }
 /* Text + toast copy for «copy» buttons: kind = link | mid | pass | dial */
@@ -1459,8 +1489,7 @@ const svg = (n, s = 16, extra = '') => `<svg width="${s}" height="${s}" viewBox=
 
 function renderCalSb(ctx) {
   const { S, t, T, esc, ic } = H(ctx); ensureState(S);
-  const mo = S.calMonth.slice(0, 7), today = dFromNum(NOW.d), sel = S.calDate, gs = dWeekStart(S.calMonth), cnt = {};
-  allEvents(S).filter(e => S.calLayers[e.cal]).forEach(e => { cnt[e.d] = (cnt[e.d] || 0) + 1; });
+  const mo = S.calMonth.slice(0, 7), today = dFromNum(NOW.d), sel = S.calDate, gs = dWeekStart(S.calMonth);
   /* roving tabindex: the focus date when it is in the shown month, else the selected date, today, or the 1st */
   const foc = S.calFocus && S.calFocus.slice(0, 7) === mo ? S.calFocus : sel.slice(0, 7) === mo ? sel : today.slice(0, 7) === mo ? today : S.calMonth;
   const mTitle = dTxt(S.calMonth, 'mon');
@@ -1469,9 +1498,10 @@ function renderCalSb(ctx) {
   for (let r = 0; r < 6; r++) {
     let cells = '';
     for (let c = 0; c < 7; c++) {
-      const k = dAdd(gs, r * 7 + c), n = cnt[dNum(k)] || 0, isT = k === today, isS = k === sel;
-      const lab = dTxt(k, 'full') + (isT ? t(', сегодня', ', today') : '') + (isS ? t(', выбрано', ', selected') : '') + (n ? t(', встреч: ' + n, ', ' + n + (n === 1 ? ' event' : ' events')) : '');
-      cells += `<button class="c ${k.slice(0, 7) !== mo ? 'out' : ''} ${isT ? 'td' : ''} ${isS ? 'sel' : ''}" role="gridcell" tabindex="${k === foc ? 0 : -1}" aria-selected="${isS}" ${isT ? 'aria-current="date"' : ''} data-a="calday" data-d="${k}" data-date="${k}" data-tip="${esc(dTxt(k, 'full'))}" aria-label="${esc(lab)}"><span>${+k.slice(8)}</span>${n ? '<i class="dt"></i>' : ''}</button>`;
+      const k = dAdd(gs, r * 7 + c), dn = dNum(k), dots = dayDots(S, dn), isT = k === today, isS = k === sel;
+      const cl = dots ? t(dots.count + ' ' + ruN(dots.count, 'событие', 'события', 'событий'), dots.count + (dots.count === 1 ? ' event' : ' events')) + ': ' + dots.vis.map(l => T(l.name)).join(', ') : '';
+      const lab = dTxt(k, 'full') + (isT ? t(', сегодня', ', today') : '') + (isS ? t(', выбрано', ', selected') : '') + (cl ? ', ' + cl : '');
+      cells += `<button class="c ${k.slice(0, 7) !== mo ? 'out' : ''} ${isT ? 'td' : ''} ${isS ? 'sel' : ''} ${dn < NOW.d ? 'pa' : ''}" role="gridcell" tabindex="${k === foc ? 0 : -1}" aria-selected="${isS}" ${isT ? 'aria-current="date"' : ''} data-a="calday" data-d="${k}" data-date="${k}" data-tip="${esc(dTxt(k, 'full') + (cl ? ' · ' + cl : ''))}" aria-label="${esc(lab)}"><span>${+k.slice(8)}</span>${dots ? `<i class="dts" aria-hidden="true">${dots.top.map((l, i) => `<u style="--c:${l.color}"${dots.more && i === 2 ? ' class="m"' : ''}></u>`).join('')}</i>` : ''}</button>`;
     }
     rows += `<div class="r" role="row">${cells}</div>`;
   }
@@ -1480,7 +1510,7 @@ function renderCalSb(ctx) {
     <div class="gm-mini"><div class="gm-mini-h"><span class="ttl">${esc(mTitle)}</span><button class="tdy" data-a="caltoday" data-tip="${esc(dTxt(today, 'full'))}" data-tip-kbd="T">${t('Сегодня', 'Today')}</button><button class="ib sm" data-a="calmon" data-d="-1" data-tip="${t('Предыдущий месяц', 'Previous month')}" aria-label="${t('Предыдущий месяц', 'Previous month')}">${ic('chl', 13)}</button><button class="ib sm" data-a="calmon" data-d="1" data-tip="${t('Следующий месяц', 'Next month')}" aria-label="${t('Следующий месяц', 'Next month')}">${ic('chr', 13)}</button></div>
       <div class="gm-mini-g" role="grid" aria-label="${esc(mTitle)}">${rows}</div></div>
     <div class="sl">${t('Календари', 'Calendars')}</div>
-    ${CAL_LAYERS.map(l => `<button class="gm-lay ${S.calLayers[l.id] ? 'on' : ''}" style="--c:${l.color}" data-a="callayer" data-d="${l.id}"><span class="bx">${ic('check', 10, 'stroke-width="3"')}</span><span>${esc(T(l.name))}</span></button>`).join('')}`;
+    ${CAL_LAYERS.map(l => `<button class="gm-lay ${layOn(S, l.id) ? 'on' : ''}" style="--c:${l.color}" data-a="callayer" data-d="${l.id}"><span class="bx">${ic('check', 10, 'stroke-width="3"')}</span><span>${esc(T(l.name))}</span></button>`).join('')}`;
 }
 
 /* overlap lanes inside one day: events that intersect share the column width */
@@ -1501,22 +1531,20 @@ function calAutoScroll(S) {
   const keys = calKeys(S), today = dFromNum(NOW.d);
   let h = 9;
   if (keys.includes(today)) h = NOW.h - 0.5;
-  else { const hs = allEvents(S).filter(e => S.calLayers[e.cal] && !e.all && keys.includes(evKey(e))).map(e => e.s); if (hs.length) h = Math.min(...hs); }
+  else { const hs = keys.flatMap(k => dayEvents(S, dNum(k))).filter(e => !e.all).map(e => e.s); if (hs.length) h = Math.min(...hs); }
   sc.scrollTop = Math.max(0, (h - HOUR0 - 1) * HH);
 }
 
 function renderCalView(ctx) {
   const { S, t, T, esc, ic } = H(ctx); ensureState(S);
   const v = S.calView, sel = S.calDate, today = dFromNum(NOW.d), en = LG() === 'en';
-  const evs = allEvents(S).filter(e => S.calLayers[e.cal]);
-  const on = (e, k) => e.d === dNum(k);
   const unit = v === 'day' ? [['день', 'day'], ['Предыдущий день', 'Previous day'], ['Следующий день', 'Next day']] : v === 'week' ? [['неделя', 'week'], ['Предыдущая неделя', 'Previous week'], ['Следующая неделя', 'Next week']] : [['месяц', 'month'], ['Предыдущий месяц', 'Previous month'], ['Следующий месяц', 'Next month']];
   const evBtn = (e, extra) => {
     const dur = e.e - e.s, isShort = dur < 0.7;
     const ph = evPhase(e), hasJ = !!e.join && ph !== 'past', jn = hasJ && (ph === 'live' || ph === 'soon');
     const gj = hasJ ? (jn && !isShort ? `<span class="ev-gj on" data-a="evjoin" data-d="${e.id}" title="${esc(t('Подключиться', 'Join'))}">${svg('vid', 12)}${t('Подключиться', 'Join')}</span>` : `<span class="ev-gj" title="${esc(Lx(JOIN_PROV[e.join.prov || 'app'].name))}">${svg('vid', 12)}</span>`) : '';
     const place = e.room && dur >= 0.9 ? ' · ' + esc(T(e.room.name).replace(/^Переговорная |^Meeting room /, '')) : '';
-    return `<button class="gm-ev ${isShort ? 'short' : ''} ${ph === 'past' ? 'past' : ''} ${hasJ ? 'hasj' : ''} ${S.calEvent === e.id ? 'sel' : ''} ${extra.cls || ''}" style="--c:${layer(e.cal).color};top:${(e.s - HOUR0) * HH}px;height:${Math.max(30, dur * HH - 3)}px${extra.st || ''}" data-a="calev" data-d="${e.id}"><b>${esc(T(e.title))}</b><span>${hm(e.s)}–${hm(e.e)}${place}</span>${gj}</button>`;
+    return `<button class="gm-ev ${isShort ? 'short' : ''} ${ph === 'past' ? 'past' : ''} ${hasJ ? 'hasj' : ''} ${S.calEvent === e.id ? 'sel' : ''} ${extra.cls || ''}" style="--c:${layer(e.cal).color};top:${(e.s - HOUR0) * HH}px;height:${Math.max(30, dur * HH - 3)}px${extra.st || ''}" title="${esc(T(e.title) + ' · ' + hm(e.s) + '–' + hm(e.e))}" data-a="calev" data-d="${e.id}"><b>${esc(T(e.title))}</b><span>${isShort ? hm(e.s) : hm(e.s) + '–' + hm(e.e) + place}</span>${gj}</button>`;
   };
   let main = '';
   if (v === 'month') {
@@ -1524,7 +1552,7 @@ function renderCalView(ctx) {
     const head = WD_RU_S.map((w, i) => `<span>${esc(en ? WD_EN_S[i] : w)}</span>`).join('');
     let cells = '';
     for (let i = 0; i < nRows * 7; i++) {
-      const k = dAdd(gs, i), list = evs.filter(e => on(e, k)).sort((a, b) => (b.all ? 1 : 0) - (a.all ? 1 : 0) || a.s - b.s), p = dParts(k);
+      const k = dAdd(gs, i), list = dayEvents(S, dNum(k)), p = dParts(k);
       const chips = list.slice(0, 3).map(e => `<button class="mch ${evPhase(e) === 'past' ? 'past' : ''}" style="--c:${layer(e.cal).color}" data-a="calev" data-d="${e.id}"><i></i>${e.all ? '' : `<em>${hm(e.s)}</em>`}<span>${esc(T(e.title))}</span></button>`).join('');
       const more = list.length > 3 ? `<button class="mmore" data-a="calopenday" data-d="${k}">${t('Ещё ' + (list.length - 3), '+' + (list.length - 3) + ' more')}</button>` : '';
       const lab = dTxt(k, 'full') + (k === today ? t(', сегодня', ', today') : '') + (k === sel ? t(', выбрано', ', selected') : '') + (list.length ? t(', встреч: ' + list.length, ', ' + list.length + (list.length === 1 ? ' event' : ' events')) : '');
@@ -1535,13 +1563,13 @@ function renderCalView(ctx) {
     const keys = calKeys(S), total = (HOUR1 - HOUR0) * HH;
     const hours = Array.from({ length: HOUR1 - HOUR0 + 1 }, (_, i) => `<span style="top:${i * HH}px">${String(HOUR0 + i).padStart(2, '0')}:00</span>`).join('');
     const cols = keys.map(k => {
-      const list = evs.filter(e => !e.all && on(e, k)), ln = calLanes(list);
+      const list = dayEvents(S, dNum(k)).filter(e => !e.all), ln = calLanes(list);
       const html = list.map(e => { const L = ln.get(e.id) || { l:0, k:1 }; return evBtn(e, L.k > 1 ? { cls:'ln', st:`;--l:${L.l};--k:${L.k}` } : {}); }).join('');
       const now = k === today && NOW.h >= HOUR0 && NOW.h <= HOUR1 ? `<div class="gm-now" style="top:${(NOW.h - HOUR0) * HH}px"></div>` : '';
       return `<div class="gm-col ${k === sel ? 'sel' : ''}" data-date="${k}" style="--hh:${HH}px;height:${total}px">${now}${html}</div>`;
     }).join('');
     const head = keys.map(k => { const p = dParts(k), w = dDow(k); return `<div class="${k === today ? 'td' : ''} ${k === sel ? 'sel' : ''}" ${v === 'day' ? '' : `data-a="calday" data-d="${k}"`} aria-label="${esc(dTxt(k, 'full'))}">${esc(en ? WD_EN_S[w] : WD_RU_S[w])}<b>${p.d}</b>${p.d === 1 && v === 'week' ? `<em>${esc(en ? MON_EN[p.m].slice(0, 3) : MON_RU_S[p.m])}</em>` : ''}</div>`; }).join('');
-    const ad = keys.map(k => evs.filter(e => e.all && on(e, k)));
+    const ad = keys.map(k => dayEvents(S, dNum(k)).filter(e => e.all));
     const allday = ad.some(a => a.length) ? `<div class="gm-allday"><div class="lb">${t('Весь день', 'All day')}</div>${ad.map(a => `<div>${a.map(e => `<button class="mch" style="--c:${layer(e.cal).color}" data-a="calev" data-d="${e.id}"><i></i><span>${esc(T(e.title))}</span></button>`).join('')}</div>`).join('')}</div>` : '';
     main = `<div class="gm-wk-h" style="--n:${keys.length}"><div></div>${head}</div>${allday ? allday.replace('class="gm-allday"', `class="gm-allday" style="--n:${keys.length}"`) : ''}
     <div class="gm-week-sc" data-sc="cal" style="--n:${keys.length}"><div class="gm-week" style="--n:${keys.length}"><div class="gm-hours" style="height:${total}px">${hours}</div>${cols}</div></div>`;
@@ -1577,7 +1605,8 @@ function renderEventDrawer(ctx) {
   const { S, t, T, esc, ic, av, pn } = H(ctx); ensureState(S); _S = S;
   const e = allEvents(S).find(x => x.id === S.calEvent);
   if (!e) return '';
-  const l = layer(e.cal), dayT = dTxt(evKey(e), 'wd'), ph = evPhase(e), past = ph === 'past', live = ph === 'live';
+  const l = layer(e.cal), dayT = dTxt(evKey(e), 'wd'), ph = evPhase(e), allDay = !!e.all, past = !allDay && ph === 'past', live = !allDay && ph === 'live';
+  const solo = (e.who || []).every(p => p === 'yakov'), plain = allDay || solo;   // all-day markers and personal events: no RSVP, agenda or prep
   const j = e.join || null, P = j ? (JOIN_PROV[j.prov] || JOIN_PROV.app) : null, ji = joinInfo(e, S), mine = myRs(e, S), rec = e.rec || null;
   const rsOf = p => p === 'yakov' ? mine : ((e.rs && e.rs[p]) || 'wait');
   const rsLab = st => ({ yes:past ? t('На встрече', 'Attended') : t('Идёт', 'Going'), maybe:past ? t('На встрече', 'Attended') : t('Под вопросом', 'Maybe'), no:past ? t('Не было', 'Absent') : t('Не сможет', 'Can\'t go'), wait:t('Нет ответа', 'No reply') }[st]);
@@ -1601,10 +1630,12 @@ function renderEventDrawer(ctx) {
   const stTxt = past ? [t('Записано', 'Recorded'), 'var(--green)'] : live ? [t('Идёт сейчас', 'In progress'), 'var(--red)'] : ph === 'soon' ? [t('Скоро начнётся', 'Starting soon'), 'var(--amber)']
     : ({ yes:[t('Вы идёте', 'You\'re going'), 'var(--green)'], maybe:[t('Под вопросом', 'Maybe'), 'var(--amber)'], no:[t('Вы отказались', 'Declined'), 'var(--red)'], wait:[t('Нужен ответ', 'Reply needed'), 'var(--t3)'] }[mine]);
   const rows = [];
-  rows.push(row(ic('clock', 14), t('Время', 'Time'), ro(`<span class="vt"><b>${esc(dayT)}</b> · ${hm(e.s)}–${hm(e.e)} · ${durText(e)}</span><span class="ev-rel ${past ? 'past' : ''}">${esc(ji.rel)}</span>`), 'full'));
-  rows.push(row(ic('timer', 14), t('Статус', 'Status'), ro(`<i class="ev-d" style="background:${stTxt[1]}"></i><span class="vt">${stTxt[0]}</span>`)));
+  const dd = e.d - NOW.d, relDay = dd === 0 ? t('сегодня', 'today') : dd === 1 ? t('завтра', 'tomorrow') : dd === -1 ? t('вчера', 'yesterday') : dd > 0 ? t('через ' + dd + ' ' + ruN(dd, 'день', 'дня', 'дней'), 'in ' + dd + ' days') : t(-dd + ' ' + ruN(-dd, 'день', 'дня', 'дней') + ' назад', -dd + ' days ago');
+  rows.push(row(ic('clock', 14), t('Время', 'Time'), allDay ? ro(`<span class="vt"><b>${esc(dayT)}</b> · ${t('весь день', 'all day')}</span><span class="ev-rel ${dd < 0 ? 'past' : ''}">${esc(relDay)}</span>`)
+    : ro(`<span class="vt"><b>${esc(dayT)}</b> · ${hm(e.s)}–${hm(e.e)} · ${durText(e)}</span><span class="ev-rel ${past ? 'past' : ''}">${esc(ji.rel)}</span>`), 'full'));
+  if (!plain) rows.push(row(ic('timer', 14), t('Статус', 'Status'), ro(`<i class="ev-d" style="background:${stTxt[1]}"></i><span class="vt">${stTxt[0]}</span>`)));
   rows.push(row(ic('cal', 14), t('Календарь', 'Calendar'), ro(`<i class="ev-d" style="background:${l.color}"></i><span class="vt">${esc(T(l.name))}</span>`)));
-  if (e.org) rows.push(row(ic('user', 14), t('Организатор', 'Organizer'), ro(`${av(e.org, 18)}<span class="vt">${esc(pn(e.org))}${e.org === 'yakov' ? t(' · вы', ' · you') : ''}</span>`)));
+  if (e.org && !(plain && e.org === 'yakov' && (e.who || []).length < 2)) rows.push(row(ic('user', 14), t('Организатор', 'Organizer'), ro(`${av(e.org, 18)}<span class="vt">${esc(pn(e.org))}${e.org === 'yakov' ? t(' · вы', ' · you') : ''}</span>`)));
   if (e.rep) rows.push(row(svg('rep', 14), t('Повтор', 'Repeats'), ro(`<span class="vt">${esc(T(e.rep))}</span>`)));
   if (e.rem && !past && e.rem <= 30) rows.push(row(svg('bell', 14), t('Напоминание', 'Reminder'), ro(`<span class="vt">${t('за ' + e.rem + ' мин', e.rem + ' min before')}</span>`)));
   if (j && !past) {
@@ -1633,7 +1664,7 @@ function renderEventDrawer(ctx) {
   /* ---- participants: avatar row + counts in the header, full list inside ---- */
   const cnt = st => people.filter(p => rsOf(p) === st).length;
   const sumTxt = [cnt('yes') ? (past ? t(cnt('yes') + ' на встрече', cnt('yes') + ' attended') : t(cnt('yes') + ' идут', cnt('yes') + ' going')) : '', cnt('maybe') && !past ? t(cnt('maybe') + ' под вопросом', cnt('maybe') + ' maybe') : '', cnt('no') ? t(cnt('no') + (past ? ' не было' : ' не сможет'), cnt('no') + (past ? ' absent' : ' can\'t go')) : '', cnt('wait') ? t(cnt('wait') + ' без ответа', cnt('wait') + ' no reply') : ''].filter(Boolean).join(' · ');
-  const att = fold('ppl', t('Участники', 'Participants') + ' · ' + people.length, esc(sumTxt), `<div class="ev-att">${people.map(p => { const st = rsOf(p), sub = p === e.org ? t('Организатор', 'Organizer') : (ext[p] || ''); return `<div class="ev-p">${av(p, 28)}<div class="n"><b>${esc(pn(p))}${p === 'yakov' ? t(' · вы', ' · you') : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><span class="ev-rs ${st}">${st === 'yes' ? ic('check', 11, 'stroke-width="2.4"') : '<i></i>'}${esc(rsLab(st))}</span></div>`; }).join('')}</div>`, false, '', `<span class="stack">${people.slice(0, 4).map(p => av(p, 18)).join('')}</span>`);
+  const att = (allDay || solo) && people.length < 2 ? '' : fold('ppl', t('Участники', 'Participants') + ' · ' + people.length, esc(sumTxt), `<div class="ev-att">${people.map(p => { const st = rsOf(p), sub = p === e.org ? t('Организатор', 'Organizer') : (ext[p] || ''); return `<div class="ev-p">${av(p, 28)}<div class="n"><b>${esc(pn(p))}${p === 'yakov' ? t(' · вы', ' · you') : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><span class="ev-rs ${st}">${st === 'yes' ? ic('check', 11, 'stroke-width="2.4"') : '<i></i>'}${esc(rsLab(st))}</span></div>`; }).join('')}</div>`, false, '', `<span class="stack">${people.slice(0, 4).map(p => av(p, 18)).join('')}</span>`);
 
   /* ---- Agent prep (upcoming) ---- */
   let prep = '';
@@ -1653,7 +1684,7 @@ function renderEventDrawer(ctx) {
   let summary = '', acts = '', recRow = '';
   if (past) {
     summary = fold('sum', t('Итоги', 'Summary'), t('заметки Agent', 'Agent notes'),
-      `<p class="ev-sum">${esc(rec ? T(rec.sum) : t('Заметок по этой встрече пока нет.', 'No notes for this meeting yet.'))}</p>`
+      `<p class="ev-sum">${esc(rec ? T(rec.sum) : t('Итогов нет: заметки по этой встрече не сохранились.', 'No summary: notes for this meeting were not saved.'))}</p>`
       + (rec && rec.notes && rec.notes.length ? lw('notes', rec.notes, (x, c) => `<li class="${c}">${esc(T(x))}</li>`, 2, 'ul', 'ev-notes') : ''), true);
     if (rec && rec.actions && rec.actions.length) acts = fold('acts', t('Задачи после встречи', 'Action items') + ' · ' + rec.actions.length, '', lw('acts', rec.actions, (a, c) => `<div class="ev-act ${c}">${av(a.p, 24)}<div class="tx"><b>${esc(T(a.n))}</b><small>${esc(pn(a.p))} · ${esc(T(a.due))}</small></div>${a.task ? `<button class="ev-src" data-a="opentask" data-d="${a.task}">${esc(TASK_KEYS[a.task] || a.task)}</button>` : ''}${a.ts !== undefined ? `<button class="ev-src" data-a="srccall" data-d="${a.ts}" title="${esc(t('Открыть в записи', 'Open in recording'))}">${svg('play', 10)}${fmtTs(a.ts)}</button>` : ''}</div>`, 3, 'div', 'ev-acts'), true);
     if (rec && rec.call) recRow = `<div class="ev-rec"><span class="ic">${svg('play', 14)}</span><div class="tx"><b>${t('Запись', 'Recording')} · ${esc(T(rec.dur))}</b><small>${t('Транскрипт и сводка', 'Transcript and summary')}</small></div><div class="bt"><button class="btn pri" data-a="srccall" data-d="14">${t('Открыть', 'Open')}</button><button class="btn" data-a="srccall" data-d="12">${t('Транскрипт', 'Transcript')}</button><button class="btn" data-a="callsum" data-d="${rec.call}">${t('Сводка', 'Summary')}</button></div></div>`;
@@ -1671,7 +1702,8 @@ function renderEventDrawer(ctx) {
   const mats = allLinks.length ? fold('mats', t('Материалы', 'Materials') + ' · ' + allLinks.length, '', lw('mats', allLinks, lk, 3, 'div', 'ev-lks'), !past) : '';
 
   const rs = (k, ru, en) => `<button class="btn ${mine === k ? 'ok' : ''}" data-a="rsvp" data-d="${k}" aria-pressed="${mine === k}">${mine === k ? ic('check', 13, 'stroke-width="2"') : ''}${t(ru, en)}</button>`;
-  const body = past ? [summary, acts, recRow, att, agenda, mats] : [joinData, agenda, att, prep, mats];
+  const descr = plain && e.agenda ? fold('desc', t('Описание', 'Details'), '', `<p class="ev-sum">${esc(T(e.agenda))}</p>`, true) : '';
+  const body = plain ? [descr, att, mats] : past ? [summary, acts, recRow, att, agenda, mats] : [joinData, agenda, att, prep, mats];
   const html = `
     <div class="dr-h"><div class="crumb">${ic('cal', 14)}<span>${t('Календарь', 'Calendar')}</span>${ic('chr', 11)}<span>${esc(dayT)}</span></div><span style="flex:1"></span>
       ${ctx.bmBtn ? ctx.bmBtn('ev', e.id) : ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
@@ -1680,7 +1712,7 @@ function renderEventDrawer(ctx) {
       ${meta}
       ${body.join('')}
     </div>
-    ${past ? '' : `<div class="dr-f"><div class="gm-rsvp" role="group" aria-label="${esc(t('Ответ на приглашение', 'Your response'))}">${rs('yes', 'Иду', 'Going')}${rs('maybe', 'Под вопросом', 'Maybe')}${rs('no', 'Не смогу', 'Can\'t go')}</div></div>`}`;
+    ${past || plain ? '' : `<div class="dr-f"><div class="gm-rsvp" role="group" aria-label="${esc(t('Ответ на приглашение', 'Your response'))}">${rs('yes', 'Иду', 'Going')}${rs('maybe', 'Под вопросом', 'Maybe')}${rs('no', 'Не смогу', 'Can\'t go')}</div></div>`}`;
   if (ctx.el) ctx.el.innerHTML = html;
   return html;
 }
@@ -1919,7 +1951,7 @@ function renderDownloadsPop(ctx) {
 window.GARRY_MODS = {
   ensureState, createDoc, createFolder, renderCreateMenu, findNode, pathTo, fullTree, docRecap, docHtml,
   FILES_TREE, favDocs, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
-  CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer,
+  CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer, dayIndex, dayEvents, dayDots, calInvalidate, layOn,
   /* calendar dates: calPatch(S, 'YYYY-MM-DD') -> state patch · calStep(S, ±1) · calToday(S) · calTitle(S) · calAutoScroll(S) · dTxt(key, short|long|full|wd|mon) · dNum/dFromNum (event.d <-> key) */
   calPatch, calStep, calToday, calTitle, calAutoScroll, calKeys, dTxt, dParse, dNum, dFromNum, dAdd, dDow, dMonthAdd, dMonthStart, dWeekStart, evKey,
   /* meetings API (Home popovers): eventById(id[,S]) · joinInfo(idOrEvent[,S]) -> {phase:'past|live|soon|future', canJoin, url, provider, providerName,
