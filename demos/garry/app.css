@@ -730,6 +730,9 @@ img{display:block}
 .spot-tabs button:hover{color:var(--t1);background:var(--s4)}
 .spot-tabs button.on{background:var(--s5);color:var(--t1);font-weight:500}
 .spot-list{max-height:360px;overflow:auto;padding:8px}
+#spot .spot-list{min-height:216px;scrollbar-gutter:stable;overflow-anchor:none;contain:content}   /* a steady height while results come and go; no width jump when the scrollbar appears */
+#spot .spot-item:not(.sel):hover{background:transparent}   /* one highlighted row: the pointer moves the selection (app.js), so hover never doubles it */
+#spot .spot-item:not(.sel):hover .spot-bm:not(.on){opacity:0}
 .spot-grp{font-size:10.5px;font-weight:500;color:var(--t3);padding:8px 10px 4px;letter-spacing:.02em}
 .spot-item{width:100%;display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;text-align:left;cursor:pointer;transition:background .1s}
 .spot-item:hover,.spot-item.sel{background:var(--s5)}

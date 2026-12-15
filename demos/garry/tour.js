@@ -320,11 +320,14 @@ function close(how) {
 }
 
 /* ---- auto-start on the very first visit ---- */
+/* the welcome hero is fetched ahead of the card, so it is ready when the tour opens instead of fading in late */
+function warmHero() { try { const im = new Image(); im.decoding = 'async'; im.src = 'tour-welcome.webp' + VQ; } catch (_) {} }
 function autoStart() {
   const Q = new URLSearchParams(location.search), q = Q.get('tour');
-  if (q === '1') { setTimeout(() => start(), 600); return; }
+  if (q === '1') { warmHero(); setTimeout(() => start(), 600); return; }
   if (q === '0' || Q.has('view') || Q.has('now')) return;
   if (store.get()) return;
+  warmHero();
   setTimeout(() => { const a = app(); if (a && !a.busy()) start(); }, 1200);
 }
 

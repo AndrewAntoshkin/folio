@@ -940,7 +940,22 @@ function phList() {
     setTimeout(() => { const e2 = document.getElementById('gph'); if (!e2) return; e2.textContent = list[S.phIdx % list.length]; e2.classList.remove('out'); }, 260);
   }, 3600);
 })();
+/* a re-render must not take the caret away: keep focus, text and selection of the field being typed in (composers, search, replies) */
+function focusSnap() {
+  const a = document.activeElement;
+  if (!a || !a.id || !a.dataset || !a.dataset.in || !(a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') || !a.closest('#view, #gp, #drawer, #sb')) return null;
+  return { id:a.id, el:a, v:a.value, s:a.selectionStart, e:a.selectionEnd };
+}
+function focusBack(f) {
+  if (!f) return;
+  const n = document.getElementById(f.id);
+  if (!n || n === f.el || (document.activeElement && document.activeElement !== document.body)) return;
+  if (n.value !== f.v) n.value = f.v;
+  n.focus({ preventScroll:true });
+  try { n.setSelectionRange(f.s, f.e); } catch (_) {}
+}
 function renderGp() {
+  const fs = focusSnap();
   const call = S.section === 'calls';
   const c = curCall();
   const chat = call ? S.chatCall.filter(m => !m.call || m.call === c.id) : S.chatGen;
@@ -986,6 +1001,7 @@ function renderGp() {
     <div class="gp-ctx">${t('Контекст','Context')}<span class="chip" data-tip="${esc(ctxChip())}">${esc(ctxChip())}</span></div>
     <div class="gp-body" data-sc="gp" id="gpbody">${body}${chat.map(msgHtml).join('')}</div>
     <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill" data-tip="${esc(call ? t('Транскрипт','Transcript') : ctxChip())}">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+  focusBack(fs);
 }
 function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
@@ -2399,44 +2415,117 @@ function spotItems() {
   }
   return out;
 }
+/* the dialog shell is built once per open; typing, ↑/↓, tabs and global re-renders only patch the tab states and diff the list by key,
+   so the input keeps focus, caret and IME composition, the list keeps its scroll, and nothing replays the pop animation */
+let spotNow = [], spotPrev = null, spotPtr = [-1, -1];
+const spotTpl = document.createElement('template');
+const spotKey = it => it.pk ? it.pk[0] + ':' + it.pk[1] + (it.pkTs != null ? '@' + it.pkTs : '') : it.grp + '|' + it.title;
+function spotRowHtml(it) {
+  return `<button class="spot-item" data-a="spotpick"><span class="sic">${ic(it.icn, 14)}</span><span class="stxt"><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><span class="sm">${esc(it.meta)}</span>${it.bm ? bmBtn(it.bm[0], it.bm[1], 'spot-bm', 14).replace('<button', '<span role="button" tabindex="-1"').replace('</button>', '</span>') : ''}</button>`;
+}
+function spotSyncList(list, items) {
+  const old = new Map();
+  for (const el of list.children) old.set(el.dataset.k, el);
+  const want = [], used = new Set();
+  const node = (key, html) => {
+    let k = key, n = 1; while (used.has(k)) k = key + '#' + (++n);
+    used.add(k);
+    let el = old.get(k);
+    if (!el || el._h !== html) { spotTpl.innerHTML = html; el = spotTpl.content.firstElementChild; el._h = html; el.dataset.k = k; }
+    want.push(el); return el;
+  };
+  let lastGrp = null;
+  items.forEach((it, idx) => {
+    if (it.grp !== lastGrp) { lastGrp = it.grp; node('g:' + it.grp, `<div class="spot-grp">${esc(it.grp)}</div>`); }
+    const el = node(spotKey(it), spotRowHtml(it));
+    if (el.dataset.d !== String(idx)) el.dataset.d = idx;
+  });
+  if (!items.length) node('empty', `<div class="spot-empty">${t('Ничего не найдено — попробуйте «Northpeak», «Дана», «Смета» или «GAR-142»','Nothing found — try "Northpeak", "Dana", "Estimate", or "GAR-142"')}</div>`);
+  const keep = new Set(want);
+  [...list.children].forEach(el => { if (!keep.has(el)) el.remove(); });   /* drop stale rows first so reused ones are not shuffled */
+  let ref = list.firstChild;
+  want.forEach(el => { if (el === ref) ref = ref.nextSibling; else list.insertBefore(el, ref); });
+}
+/* move the highlight without touching the markup; `scroll` keeps the row (and its group title) inside the list */
+function spotSetSel(idx, scroll) {
+  const list = $('#spotlist'); if (!list) return;
+  S.spotIdx = idx;
+  let row = null;
+  for (const el of list.children) { const on = el.dataset.d === String(idx); if (on) row = el; if (el.classList.contains('spot-item')) el.classList.toggle('sel', on); }
+  if (!row || !scroll) return;
+  const lr = list.getBoundingClientRect(), r = row.getBoundingClientRect(), p = row.previousElementSibling;
+  const top = p && p.classList.contains('spot-grp') ? p.getBoundingClientRect().top : r.top;
+  if (idx === 0) list.scrollTop = 0;
+  else if (top < lr.top + 8) list.scrollTop += top - lr.top - 8;
+  else if (r.bottom > lr.bottom - 8) list.scrollTop += r.bottom - lr.bottom + 8;
+}
 function renderSpot() {
   const wrap = $('#spot'); if (!wrap) return;
   wrap.classList.toggle('open', S.spotOpen);
   wrap.setAttribute('aria-hidden', String(!S.spotOpen));
-  if (!S.spotOpen) { wrap.innerHTML = ''; return; }
-  const items = spotItems();
+  if (!S.spotOpen) { if (wrap.firstChild) wrap.innerHTML = ''; spotNow = []; return; }
+  const items = spotNow = spotItems();
   S.spotIdx = Math.max(0, Math.min(S.spotIdx, Math.max(0, items.length - 1)));
   const tabs = [['all', t('Всё','All')], ['tasks', t('Задачи','Tasks')], ['files', t('Файлы','Files')], ['cal', t('Календарь','Calendar')], ['mail', t('Почта','Mail')], ['chat', t('Чаты','Chats')], ['calls', t('Звонки','Calls')]];
-  let lastGrp = '', listHtml = '';
-  items.forEach((it, idx) => {
-    if (it.grp !== lastGrp) { lastGrp = it.grp; listHtml += `<div class="spot-grp">${esc(it.grp)}</div>`; }
-    listHtml += `<button class="spot-item ${idx === S.spotIdx ? 'sel' : ''}" data-a="spotpick" data-d="${idx}"><span class="sic">${ic(it.icn, 14)}</span><span class="stxt"><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></span><span class="sm">${esc(it.meta)}</span>${it.bm ? bmBtn(it.bm[0], it.bm[1], 'spot-bm', 14).replace('<button', '<span role="button" tabindex="-1"').replace('</button>', '</span>') : ''}</button>`;
-  });
-  if (!items.length) listHtml = `<div class="spot-empty">${t('Ничего не найдено — попробуйте «Northpeak», «Дана», «Смета» или «GAR-142»','Nothing found — try "Northpeak", "Dana", "Estimate", or "GAR-142"')}</div>`;
-  wrap.innerHTML = `
+  let fresh = false;
+  if (!wrap.querySelector('#spotin')) {
+    fresh = true;
+    wrap.innerHTML = `
     <div class="spot" role="dialog" aria-label="${esc(t('Поиск','Search'))}">
       <div class="spot-in">
         ${ic('search', 18)}
         <input id="spotin" value="${esc(S.spotQ)}" placeholder="${esc(t('Поиск по звонкам, задачам, файлам, календарю, почте и чатам...','Search calls, tasks, files, calendar, mail, chats...'))}" autocomplete="off">
         <span class="spot-kbd">ESC</span>
       </div>
-      <div class="spot-tabs">${tabs.map(([k, l]) => `<button class="${S.spotTab === k ? 'on' : ''}" data-a="spottab" data-d="${k}">${l}</button>`).join('')}</div>
-      <div class="spot-list" id="spotlist">${listHtml}</div>
+      <div class="spot-tabs">${tabs.map(([k, l]) => `<button data-a="spottab" data-d="${k}">${l}</button>`).join('')}</div>
+      <div class="spot-list" id="spotlist"></div>
       <div class="spot-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> ${t('навигация','navigate')}</span>
         <span><kbd>↵</kbd> ${t('открыть','open')} · <kbd>⌘B</kbd> ${t('в избранное','favorite')} · <kbd>⌘K</kbd> ${t('поиск','search')}</span>
       </div>
     </div>`;
+  }
+  wrap.querySelectorAll('.spot-tabs button').forEach(b => b.classList.toggle('on', b.dataset.d === S.spotTab));
+  spotSyncList($('#spotlist'), items);
+  spotSetSel(S.spotIdx, false);
   const inp = $('#spotin');
-  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  if (inp && fresh) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+/* where focus returns to when the dialog closes (the rail button is re-rendered on open, so find it again by id / data-a) */
+function spotFocusBack() {
+  const p = spotPrev; spotPrev = null; if (!p) return;
+  let el = p.el;
+  if (!el.isConnected && p.sel) el = document.querySelector(p.sel);
+  if (el && el.isConnected && (!document.activeElement || document.activeElement === document.body)) el.focus({ preventScroll:true });
 }
 function openSpot(open) {
+  if (open && !S.spotOpen) {
+    const a = document.activeElement;
+    if (a && a !== document.body && a.closest) {
+      const host = a.closest('#rail, #tb, #sb, #gp, #view, #drawer'), a2 = a.dataset && a.dataset.a;
+      spotPrev = { el:a, sel:a.id ? '#' + a.id : host && a2 ? '#' + host.id + ' [data-a="' + a2 + '"]' : null };
+    } else spotPrev = null;
+  }
   S.spotOpen = open;
   if (open) { S.spotIdx = 0; S.overlay = null; }
   renderRail();
   renderSpot();
   renderOverlay();
+  if (!open) spotFocusBack();
 }
+(function spotPointer() {
+  const wrap = $('#spot'); if (!wrap) return;
+  /* clicks on rows and tabs keep focus in the input (typing continues, the caret stays) */
+  wrap.addEventListener('mousedown', e => { if (e.target.closest('.spot-item, .spot-tabs button')) e.preventDefault(); });
+  /* the pointer moves the highlight only when it really moves: a list that changes under a still cursor, or a scroll
+     driven by ↑/↓, does not steal the keyboard selection */
+  wrap.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || (e.clientX === spotPtr[0] && e.clientY === spotPtr[1])) return;
+    spotPtr = [e.clientX, e.clientY];
+    const row = e.target.closest && e.target.closest('.spot-item');
+    if (row && row.dataset.d !== String(S.spotIdx)) spotSetSel(+row.dataset.d, false);
+  });
+})();
 function openChat(id) {
   const ch = S.chats.find(c => c.id === id);
   if (ch) { ch.msgs.forEach(readThread); recount(); }
@@ -2699,6 +2788,7 @@ function saveScroll() { const o = {}; document.querySelectorAll('[data-sc]').for
 function restoreScroll(o) { document.querySelectorAll('[data-sc]').forEach(e => { if (o[e.dataset.sc]) e.scrollTop = o[e.dataset.sc]; }); }
 let lastSec = null;
 function render() {
+  const fs = focusSnap();
   if (S.section === 'chat') ensureChatView();
   const sc = lastSec === S.section ? saveScroll() : {};
   if (S._pkFresh) { delete sc.drawer; S._pkFresh = false; }
@@ -2709,6 +2799,9 @@ function render() {
   const hasDrawer = !!(S.drawer || S.calEvent || S.peek);
   const stage = $('#stage');
   stage.className = 'stage sec-' + S.section + (hasDrawer ? ' dr' : '') + (S.mailOpen && S.section === 'mail' ? ' mo' : '');
+  $('#prof').setAttribute('aria-label', t('Профиль', 'Profile'));
+  $('#sbres').setAttribute('aria-label', t('Изменить ширину боковой панели', 'Resize sidebar'));
+  $('#gpres').setAttribute('aria-label', t('Изменить ширину панели Agent', 'Resize Agent panel'));
   renderTb(); renderRail(); renderSb();
   $('#view').innerHTML =
     S.section === 'home' ? renderHome() :
@@ -2730,6 +2823,7 @@ function render() {
   if (S.section === 'mail') filterMail();
   if (S.section === 'tasks') filterTasks();
   if (S.garryOpen) scrollGp();
+  focusBack(fs);
   if (S.adding) { const i = $('#newtask'); if (i) i.focus(); }
   if (S.addingSub) { const i = $('#newsub'); if (i) i.focus(); }
 }
@@ -3028,8 +3122,8 @@ document.addEventListener('click', e => {
     /* spotlight, home, chats & threads */
     case 'spot': openSpot(!S.spotOpen); break;
     case 'tour': S.overlay = null; renderOverlay(); renderRail(); setTimeout(() => { if (window.GARRY_TOUR) window.GARRY_TOUR.start(); }, 60); break;
-    case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); break;
-    case 'spotpick': { const it = spotItems()[+d]; if (it) it.run(); break; }
+    case 'spottab': S.spotTab = d; S.spotIdx = 0; renderSpot(); { const l = $('#spotlist'); if (l) l.scrollTop = 0; } break;
+    case 'spotpick': { const it = (spotNow.length ? spotNow : spotItems())[+d]; if (it) it.run(); break; }
     /* bookmarks */
     case 'bm': { const i = (d || '').indexOf('|'); bmToggle(d.slice(0, i), d.slice(i + 1), { quiet:S.overlay === 'bmpick' || S.spotOpen }); break; }
     case 'bmundo': bmUndo(); break;
@@ -3068,7 +3162,7 @@ document.addEventListener('click', e => {
   if (S.drPop && !e.target.closest('.mr')) { S.drPop = null; renderDrawer(); }
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'spotin') { S.spotQ = e.target.value; S.spotIdx = 0; renderSpot(); return; }
+  if (e.target.id === 'spotin') { S.spotQ = e.target.value; S.spotIdx = 0; renderSpot(); const l = $('#spotlist'); if (l) l.scrollTop = 0; return; }
   if (e.target.id === 'bmq') { S.bmQ = e.target.value; bmFilterList(); return; }
   if (e.target.id === 'bmpq') { S.bmPQ = e.target.value; const L = $('#bmplist'); if (L) L.innerHTML = bmPickListHtml(); return; }
   const k = e.target.dataset && e.target.dataset.in;
@@ -3103,15 +3197,16 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (S.spotOpen) {
-    const items = spotItems();
+    if (e.isComposing || e.keyCode === 229) return;   /* IME composition: Enter / arrows belong to the input method */
+    const items = spotNow.length ? spotNow : spotItems();
     if (e.key === 'Escape') { e.preventDefault(); openSpot(false); return; }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); const it = items[S.spotIdx]; if (it && it.bm) bmToggle(it.bm[0], it.bm[1], { quiet:true }); return; }
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) { S.spotIdx = (S.spotIdx + 1) % items.length; renderSpot(); } return; }
-    if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) { S.spotIdx = (S.spotIdx - 1 + items.length) % items.length; renderSpot(); } return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) spotSetSel((S.spotIdx + 1) % items.length, true); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) spotSetSel((S.spotIdx - 1 + items.length) % items.length, true); return; }
     if (e.key === 'Enter') { e.preventDefault(); if (items[S.spotIdx]) items[S.spotIdx].run(); return; }
     return;
   }
-  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.in) {
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.in && !e.isComposing && e.keyCode !== 229) {
     const v = e.target.value, k = e.target.dataset.in;
     if (k === 'chat') { e.target.value = ''; ask(v); }
     else if (k === 'chatmsg') { e.target.value = ''; sendChatMsg(v); }
