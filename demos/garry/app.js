@@ -1007,6 +1007,30 @@ function renderGp() {
 }
 function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
+  if (S.section === 'cal' && MOD.dayIndex && MOD.NOW) {
+    /* calendar questions read the live data: today, tomorrow, Friday, free slots, month totals */
+    const dl = n => { const r = MOD.dayIndex(S).days.get(n); return (r ? r.list : []).filter(e => !(S.rsvp && S.rsvp[e.id] === 'no')); };
+    const dn = /пятниц|friday/.test(s) ? 6 : /завтра|tomorrow/.test(s) ? HOME_DAY + 1 : /сегодня|today|сейчас/.test(s) ? HOME_DAY : null;
+    const dname = n => n === HOME_DAY ? ['Сегодня', 'Today'] : n === HOME_DAY + 1 ? ['Завтра', 'Tomorrow'] : [MOD.dTxt(MOD.dFromNum(n), 'wd'), MOD.dTxt(MOD.dFromNum(n), 'wd')];
+    const line = e => hclock(e.s) + ' ' + T(e.title);
+    if (/свобод|слот|окно|free|slot/.test(s)) {
+      const n = dn === null ? HOME_DAY + 1 : dn, tm = dl(n).filter(e => !e.all).sort((a, b) => a.s - b.s), gaps = []; let cur = 9;
+      tm.concat([{ s:19, e:19 }]).forEach(e => { if (e.s - cur >= 0.75) gaps.push(hclock(cur) + '–' + hclock(e.s)); cur = Math.max(cur, e.e); });
+      const dd = dname(n);
+      return A(gaps.length ? `${dd[0]} свободные окна: ${gaps.slice(0, 3).join(', ')}. Встреч в этот день — ${tm.length}.` : `${dd[0]} всё занято: встреч — ${tm.length}.`, gaps.length ? `${dd[1]} free windows: ${gaps.slice(0, 3).join(', ')}. Meetings that day: ${tm.length}.` : `${dd[1]} is fully booked: ${tm.length} meetings.`);
+    }
+    if (dn !== null) {
+      const all = dl(dn), tm = all.filter(e => !e.all).sort((a, b) => a.s - b.s), left = dn === HOME_DAY ? tm.filter(e => evAbs(e) > HOME_ABS) : tm, dd = dname(dn);
+      if (!tm.length) return A(`${dd[0]} встреч нет.`, `${dd[1]}: no meetings.`);
+      const shown = left.slice(0, 5).map(line).join('; '), more = left.length > 5 ? left.length - 5 : 0;
+      return A(`${dd[0]}: ${tm.length} ${hplural(tm.length, 'встреча', 'встречи', 'встреч')}${dn === HOME_DAY ? `, осталось ${left.length}` : ''}. ${left.length ? shown + (more ? ` и ещё ${more}` : '') + '.' : 'Дальше сегодня свободно.'}`,
+        `${dd[1]}: ${tm.length} ${tm.length === 1 ? 'meeting' : 'meetings'}${dn === HOME_DAY ? `, ${left.length} left` : ''}. ${left.length ? shown + (more ? ` and ${more} more` : '') + '.' : 'The rest of today is free.'}`);
+    }
+    if (/сколько|how many|ноябр|месяц|november|month/.test(s)) {
+      let n = 0, busy = [0, 0]; for (let d = 1; d <= 30; d++) { const c = dl(d).filter(e => !e.all).length; n += c; if (c > busy[1]) busy = [d, c]; }
+      return A(`В ноябре ${n} ${hplural(n, 'встреча', 'встречи', 'встреч')}. Самый плотный день — ${busy[0]} ноября, ${busy[1]} ${hplural(busy[1], 'встреча', 'встречи', 'встреч')}. 12–14 ноября — выезд команды.`, `November has ${n} meetings. The busiest day is November ${busy[0]} with ${busy[1]}. November 12–14 is the team offsite.`);
+    }
+  }
   if (S.section !== 'calls') {
     if (/срочн|urgent|сегодня|today/.test(s)) return A('Срочных две задачи: «Отправить Дане план запуска» (завтра) и «Исправить синк календаря». В почте — письма Рави и Лены.','Two urgent tasks: "Send Dana the launch plan" (tomorrow) and "Fix calendar sync". In your inbox: emails from Ravi and Lena.');
     if (/итог|кратко|summary|recap|резюме|сводк|brief|overview/.test(s)) return A('Коротко: Дана ждёт план запуска Q4 до пятницы — по задаче GAR-142 готово 2 из 4 шагов. В 15:00 разбор синка календаря, по NDA Northpeak открыты п. 7.2 и 9.1.','In short: Dana needs the Q4 launch plan by Friday — GAR-142 is 2 of 4 steps done. At 15:00 is the calendar sync review, and NDA clauses 7.2 and 9.1 for Northpeak are still open.');
@@ -1523,7 +1547,7 @@ function bmRow(b) {
   if (b.type === 'ev') {
     const e = (MOD.EVENTS0 || []).concat(S.userEvents || []).find(z => z.id === b.id); if (!e) return null;
     const day = e.d === HOME_DAY ? t('Сегодня', 'Today') : e.d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ', ' : '') + t(e.d + ' нояб.', 'Nov ' + e.d));
-    const when = typeof e.s === 'number' ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
+    const when = typeof e.s === 'number' && !e.all ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
     return Object.assign(o, { icon:'cal', title:T(e.title), sub:day + (when ? ' · ' + when : '') });
   }
   if (b.type === 'call') {
@@ -1689,7 +1713,7 @@ function bmPickerHtml() {
   </div></div>`;
 }
 const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
-const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
+const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && !e.all && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
 const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
 const homeNext = () => homeEvents().filter(e => evAbs(e) > HOME_ABS).sort((a, b) => evAbs(a) - evAbs(b))[0] || null;
 const evClock = e => (e.d === HOME_DAY ? '' : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ' ' : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') + ' ' : ''))) + hclock(e.s);
@@ -1881,7 +1905,8 @@ function renderHome() {
       lmsg ? `<div class="hrow" data-a="chatopen" data-d="launch">${av(lmsg.p, 26)}<div class="ht"><b>#${t('запуск','launch')} · ${esc(pn(lmsg.p))}</b><span>${esc(T(lmsg.text))}</span></div><span class="hm">${esc(lmsg.time)}</span></div>` : '',
       `<div class="hrow" data-a="fdoc" data-d="d-nda"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('NDA и согласование юристов','NDA & legal sign-off')}</b><span>${t('Открыты п. 7.2 и п. 9.1 · доступы ждут согласования','Clauses 7.2 & 9.1 open · access waits for sign-off')}</span></div><span class="hm">${t('На согласовании','In review')}</span></div>`
     ].filter(Boolean);
-    const weekEvs = homeEvents().filter(e => e.d > HOME_DAY).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
+    /* the rest of the week through Friday: the key meetings (series and routine slots in the larger calendar stay out of this short list) */
+    const weekEvs = homeEvents().filter(e => e.d > HOME_DAY && e.d <= HOME_DAY + 3 && !e.gen).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
     const wd = weekEvs.map(e => e.d), weekRange = wd.length ? `${Math.min(...wd)}–${Math.max(...wd)} ноября` : 'ноябрь', weekRangeEn = wd.length ? `Nov ${Math.min(...wd)}–${Math.max(...wd)}` : 'November';
     inner = `
       <div class="home-head">
@@ -2352,10 +2377,13 @@ function spotItems() {
     walkDocs(MOD.fullTree(S), []);
   }
   if ((tab === 'all' || tab === 'cal') && MOD.EVENTS0) {
-    MOD.EVENTS0.concat(S.userEvents || []).forEach(ev => {
+    /* nearest first: what is next, then the latest past meetings */
+    let calN = 0;
+    MOD.EVENTS0.concat(S.userEvents || []).sort((a, b) => { const x = evAbs(a) - HOME_ABS, y = evAbs(b) - HOME_ABS; return (x < 0) - (y < 0) || (x < 0 ? y - x : x - y); }).forEach(ev => {
       const dl = MOD.dTxt ? MOD.dTxt(MOD.evKey(ev), 'short') : t(ev.d + ' нояб.', 'Nov ' + ev.d);
       const title = T(ev.title), sub = `${dl} · ${T(ev.agenda || ['',''])}`;
-      if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
+      if ((!q || (title + ' ' + sub).toLowerCase().includes(q)) && (tab !== 'all' || calN < 5)) {   /* in «Все» the calendar shows its five nearest matches so other groups keep their room */
+        calN++;
         items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:dl, bm:['ev', ev.id], pk:['ev', ev.id] });
       }
     });
@@ -3121,7 +3149,7 @@ document.addEventListener('click', e => {
     case 'calnew': {
       S.overlay = null;
       const key = S.calDate, dn = MOD.dNum(key), isToday = dn === MOD.NOW.d;
-      const same = (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(x => x.d === dn);
+      const same = (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(x => x.d === dn && !x.all);
       let st = isToday ? Math.min(19, Math.max(9, Math.ceil(MOD.NOW.h + 0.25))) : 16;   /* the first free hour on the selected date */
       while (st < 19 && same.some(x => x.s < st + 1 && x.e > st)) st++;
       const id = 'ev-u' + (S.userEvents.length + 1);
