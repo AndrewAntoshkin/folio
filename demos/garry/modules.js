@@ -1584,7 +1584,7 @@ const CALLS_LIST = [
       { id:'d-press', icon:'doc', label:bi('Пресс-кит · v3', 'Press kit · v3'), meta:bi('Обновлён сегодня · Юлия', 'Updated today · Yulia') },
     ],
     mentions:[
-      { k:'mail', id:'dana', label:bi('Письмо Даны «План запуска Q4»', 'Dana\'s email "Q4 launch plan"'), meta:bi('Почта · вчера 14:24', 'Mail · yesterday 14:24') },
+      { k:'mail', id:'dana', label:bi('Письмо Даны «План запуска Q4»', 'Dana\'s email "Q4 launch plan"'), meta:bi('Почта · сегодня 14:24', 'Mail · today 14:24') },
       { k:'chat', id:'launch', label:bi('#запуск', '#launch'), meta:bi('Канал · 2 новых', 'Channel · 2 unread') },
       { k:'task', id:'t1', label:bi('GAR-142 · Отправить Дане план запуска', 'GAR-142 · Send Dana the launch plan'), meta:bi('Срочный · Завтра', 'Urgent · Tomorrow') },
       { k:'cal', id:'ev-sandbox', label:bi('Сдача песочницы Northpeak', 'Northpeak sandbox handoff'), meta:bi('Чт, 5 нояб. · 14:00', 'Thu, Nov 5 · 14:00') },
@@ -1775,7 +1775,7 @@ function renderComposeModal(ctx) {
       ${chips ? `<div class="cmp-atts">${chips}</div>` : ''}
       ${pick}
     </div>
-    <div class="gm-mf"><button class="ib ${c.pick ? 'on' : ''}" data-a="cmpclip" title="${esc(t('Прикрепить файл', 'Attach a file'))}">${ic('clip', 15)}</button><span class="sp"></span><button class="btn" data-a="cmpdraft">${t('В черновики', 'Save draft')}</button><button class="btn" data-a="cmpsend" style="background:var(--blue,#4c8df6);color:#fff">${ic('send', 13)}${t('Отправить', 'Send')}</button></div>
+    <div class="gm-mf"><button class="ib ${c.pick ? 'on' : ''}" data-a="cmpclip" title="${esc(t('Прикрепить файл', 'Attach a file'))}">${ic('clip', 15)}</button><span class="sp"></span><button class="btn" data-a="cmpdraft">${t('В черновики', 'Save draft')}</button><button class="btn pri" data-a="cmpsend">${ic('send', 13)}${t('Отправить', 'Send')}</button></div>
   </div></div>`;
 }
 

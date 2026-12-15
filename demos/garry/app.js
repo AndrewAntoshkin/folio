@@ -162,7 +162,7 @@ const MAILS = [
   M('darya','x:Д',['Приглашение на Product Camp','Invitation to Product Camp'],['Зовёт выступить с докладом про ассистентов, нужна тема до пятницы','Invites you to speak about assistants, topic needed by Friday'],['partners'],['29 окт.','Oct 29'],false,0,{ name:['Дарья Ким','Darya Kim'] }),
   M('timofey2','timofey',['Новые макеты онбординга','New onboarding mockups'],['Выложил обновлённые экраны, посмотри на выходных','Uploaded the updated screens, take a look over the weekend'],['design'],['29 окт.','Oct 29'],false),
   M('ellen2','ellen',['Вопрос по интеграции с Slack','Question about the Slack integration'],['Подскажите, как подключить несколько рабочих пространств?','How do we connect multiple workspaces?'],['support'],['28 окт.','Oct 28'],false),
-  M('valentina3','valentina',['Опрос пользователей: итоги','User survey: results'],['Собрала ответы 42 человек, главное во вложении','Collected 42 responses, the highlights are attached'],['design','product'],['28 окт.','Oct 28'],false),
+  M('valentina3','valentina',['Опрос пользователей: итоги','User survey: results'],['Собрала 42 ответа, главное во вложении','Collected 42 responses, the highlights are attached'],['design','product'],['28 окт.','Oct 28'],false),
   M('gh','x:GH',['[folio] Pull request #482 merged','[folio] Pull request #482 merged'],['Тимофей влил «Fix pricing webhook retries» в main','Timofey merged "Fix pricing webhook retries" into main'],['news'],'13:40',true,0,{ tab:'oth', name:['GitHub','GitHub'], sq:1 }),
   M('figma','x:F',['Новый комментарий в «Тарифы v3»','New comment on "Pricing v3"'],['Юлия: «Можно сделать кнопку чуть заметнее?»','Yulia: "Could we make the button a bit more prominent?"'],['news'],'12:15',true,0,{ tab:'oth', name:['Figma','Figma'], sq:1 }),
   M('stripe','x:S',['Выплата 4 820 $ отправлена','Payout of $4,820 sent'],['Деньги поступят на счёт в течение 2 рабочих дней','The funds will arrive within 2 business days'],['news','finance'],'11:02',false,0,{ tab:'oth', name:['Stripe','Stripe'], sq:1 }),
@@ -422,7 +422,7 @@ const S = {
   projOpen:true, projFilter:null, tabs:['home'],
   starred:{ dana:true, ravi:true }, archived:{}, trashed:{},
   drafts:[{ id:'dr1', to:'timofey@northpeak.com', subj:['NDA Northpeak — финальные правки','Northpeak NDA — final edits'], body:['Тимофей, пришли статус от юристов до 16:00, чтобы мы успели сдать песочницу в четверг.','Timofey, send the legal update by 16:00 so we ship the sandbox on Thursday.'], time:['13:15','13:15'] }],
-  sentMsgs:[{ id:'s1', to:'Дана Уитфилд', subj:['Re: Слот на презентацию для партнёров','Re: Partner presentation slot'], body:['Дана, держим слот в пятницу 11:00, план и смету дособерём до четверга.','Dana, holding Friday 11:00, we will finish the plan and estimate by Thursday.'], time:['Вчера','Yesterday'] }],
+  sentMsgs:[{ id:'s1', to:['Дана Уитфилд','Dana Whitfield'], subj:['Re: Слот на презентацию для партнёров','Re: Partner presentation slot'], body:['Дана, держим слот в пятницу 11:00, план и смету дособерём до четверга.','Dana, holding Friday 11:00, we will finish the plan and estimate by Thursday.'], time:['Вчера','Yesterday'] }],
   spotOpen:false, spotQ:'', spotTab:'all', spotIdx:0,
   cur:14, playing:false, picks:[true,true,true], created:false, badge:0,
   tasks:TASKS0.map(x => ({ ...x, sub:x.sub.map(s => ({ ...s })), act:[...x.act] })),
@@ -473,6 +473,7 @@ const dueLabel = (d, done) => {
   if (!done) { if (d === 3) return t('Сегодня','Today'); if (d === 4) return t('Завтра','Tomorrow'); }
   return t(d + ' нояб.', 'Nov ' + d);
 };
+const asN = n => lang === 'en' ? n + ' assignees' : n + (n >= 5 ? ' исполнителей' : ' исполнителя');
 const plural = n => lang === 'en' ? (n === 1 ? 'task' : 'tasks') : (n === 1 ? 'задачу' : (n >= 2 && n <= 4 ? 'задачи' : 'задач'));
 const createLabel = n => lang === 'en' ? `Create ${n} ${plural(n)}` : `Создать ${n} ${plural(n)}`;
 const taskById = id => S.tasks.find(x => x.id === id);
@@ -1007,6 +1008,7 @@ function answer(q) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
   if (S.section !== 'calls') {
     if (/срочн|urgent|сегодня|today/.test(s)) return A('Срочных две задачи: «Отправить Дане план запуска» (завтра) и «Исправить синк календаря». В почте — письма Рави и Лены.','Two urgent tasks: "Send Dana the launch plan" (tomorrow) and "Fix calendar sync". In your inbox: emails from Ravi and Lena.');
+    if (/итог|кратко|summary|recap|резюме|сводк|brief|overview/.test(s)) return A('Коротко: Дана ждёт план запуска Q4 до пятницы — по задаче GAR-142 готово 2 из 4 шагов. В 15:00 разбор синка календаря, по NDA Northpeak открыты п. 7.2 и 9.1.','In short: Dana needs the Q4 launch plan by Friday — GAR-142 is 2 of 4 steps done. At 15:00 is the calendar sync review, and NDA clauses 7.2 and 9.1 for Northpeak are still open.');
     if (/142|дан|dana|откуда|where|письм|email/.test(s)) return A('GAR-142 создана Agent из письма Даны «План запуска Q4»: она просит подтвердить дату анонса, бюджет и выступающих до пятницы.','GAR-142 was created by Agent from Dana\'s email "Q4 launch plan": she asks you to confirm the announcement date, budget and presenters by Friday.');
     return A('Могу найти связанные письма, задачи и звонки. Уточните, что именно интересует.','I can find related emails, tasks and calls. Tell me what you\'re after.');
   }
@@ -1041,7 +1043,7 @@ const prioIc = (p, tp) => p === 'urgent' ? `<span class="pr u"${tp ? ` data-tip=
 const stTip = x => t(stName(x.st) + ' · ' + (x.st === 'done' ? 'вернуть в работу' : 'отметить выполненной'), stName(x.st) + ' · ' + (x.st === 'done' ? 'reopen' : 'mark as done'));
 const stIc = s => `<span class="stc ${s}">${s === 'done' ? ic('check', 11, 'stroke-width="2.6"') : s === 'prog' ? `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="#f59e0b" stroke-width="1.5"/><path d="M8 4a4 4 0 0 1 0 8z" fill="#f59e0b"/></svg>` : ''}</span>`;
 function assigneesCell(x) {
-  if (x.as.length > 1) return `<span class="c"><span class="cnt2">${x.as.length}</span>${t(x.as.length + ' исполнителя', x.as.length + ' assignees')}</span>`;
+  if (x.as.length > 1) return `<span class="c"><span class="cnt2">${x.as.length}</span>${asN(x.as.length)}</span>`;
   return `<span class="c">${av(x.as[0], 18)}${pn(x.as[0])}</span>`;
 }
 function updRank(x) {
@@ -1217,12 +1219,12 @@ function renderDrawer() {
   const srcMail = x.src && x.src.type === 'mail', srcCall = x.src && x.src.type === 'call';
   const asBtn = x.as.length === 1
     ? `${av(x.as[0], 18)}<span class="vt">${pn(x.as[0])}</span>`
-    : `<span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span><span class="vt">${x.as.length} ${t('исп.','ppl')}</span>`;
+    : `<span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span><span class="vt">${asN(x.as.length)}</span>`;
   const acts = [];
-  if (srcMail) acts.push(`<div class="act sys">${av('dana', 20)}<span>${t('Дана Уитфилд попросила план в письме · вчера, 14:24','Dana Whitfield asked for the plan in an email · yesterday, 14:24')}</span></div>`);
+  if (srcMail) acts.push(`<div class="act sys">${av('dana', 20)}<span>${t('Дана Уитфилд попросила план в письме · сегодня, 14:24','Dana Whitfield asked for the plan in an email · today, 14:24')}</span></div>`);
   if (srcCall) acts.push(`<div class="act sys">${ic('spark', 16)}<span>${t('Agent создал задачу из звонка «Утренний стендап» · только что','Agent created this task from the call "Morning standup" · just now')}</span></div>`);
   x.act.forEach(a => acts.push(`<div class="act">${av(a.p, 22)}<div class="tx"><b>${pn(a.p)}<small>${a.time}</small></b><p>${esc(T(a.text))}</p></div></div>`));
-  const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, вчера в 14:24 · задачу создал Agent','Dana Whitfield, yesterday at 14:24 · task created by Agent')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
+  const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, сегодня в 14:24 · задачу создал Agent','Dana Whitfield, today at 14:24 · task created by Agent')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
     : srcCall ? `<div class="prov" data-a="srccall" data-d="${x.src.ts}"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Из звонка «Утренний стендап»','From the call "Morning standup"')}</b><span>${esc(x.srcText || '')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>` : '';
   const desc = x.desc ? T(x.desc) : '';
   const subs = x.sub.map((s, i) => `<div class="sub ${s.done ? 'done' : ''}" data-a="sub" data-d="${i}"><span class="cb">${ic('check', 10, 'stroke-width="2.6"')}</span><span class="tt">${esc(T(s.n))}</span><span class="dt">${T(s.d)}</span>${av(s.p, 18)}</div>`).join('');
@@ -1277,7 +1279,7 @@ function mailList() {
     ];
     if (!items.length) return `<div class="empty">${t('Отправленных писем пока нет — напишите письмо через «Создать»','No sent emails yet — click Compose to send one')}</div>`;
     return items.map(it => it.synthetic
-      ? `<div class="mrow"><span class="ud"></span>${star()}${who(av('yakov', 20), t('Кому: ','To: ') + esc(it.to))}<span class="tx"><span class="sj">${esc(it.subj)}</span><span class="pv">${esc(it.body.slice(0, 80))}</span></span><span class="tg-w"></span><span class="tm">${esc(it.time)}</span></div>`
+      ? `<div class="mrow"><span class="ud"></span>${star()}${who(av('yakov', 20), t('Кому: ','To: ') + esc(T(it.to)))}<span class="tx"><span class="sj">${esc(T(it.subj))}</span><span class="pv">${esc(T(it.body).slice(0, 80))}</span></span><span class="tg-w"></span><span class="tm">${esc(T(it.time))}</span></div>`
       : `<div class="mrow" data-a="mopen" data-d="${it.id}"><span class="ud"></span>${star(it.id)}${who(mavatar(it.m, 20), t('Кому: ','To: ') + mfrom(it.m))}<span class="tx"><span class="sj">${esc(T(it.m.subj))}</span><span class="pv">${esc(it.r.text.slice(0, 80))}</span></span><span class="tg-w"></span><span class="tm">${t('сейчас','now')}</span></div>`).join('');
   }
   if (S.mailFolder === 'drafts') {
@@ -1285,7 +1287,7 @@ function mailList() {
     return S.drafts.map(dr => `<div class="mrow ${S.mailOpen === dr.id ? 'sel' : ''}" data-a="mopen" data-d="${dr.id}"><span class="ud"></span>${star()}${who(av('yakov', 20), t('Черновик','Draft'))}<span class="tx"><span class="sj">${esc(T(dr.subj) || t('(без темы)','(no subject)'))}</span><span class="pv">${esc((dr.to ? dr.to + ' — ' : '') + T(dr.body).slice(0, 70))}</span></span><span class="tg-w"></span><span class="tm">${esc(T(dr.time))}</span></div>`).join('');
   }
   if (S.mailFolder === 'sched') {
-    return `<div class="mrow" data-a="mopen" data-d="dana"><span class="ud"></span>${star()}${who(av('dana', 20), t('Дане Уитфилд','To Dana Whitfield'))}<span class="tx"><span class="sj">${t('Подтверждение: анонс Q4 18 ноября','Confirmed: Q4 announcement Nov 18')}</span><span class="pv">${t('Запланировано на завтра, 09:00 · можно открыть оригинал переписки','Scheduled for tomorrow, 09:00 · open original thread')}</span></span><span class="tg-w"></span><span class="tm">${t('Завтра 9:00','Tom 9:00')}</span></div>`;
+    return `<div class="mrow" data-a="mopen" data-d="dana"><span class="ud"></span>${star()}${who(av('dana', 20), t('Дане Уитфилд','To Dana Whitfield'))}<span class="tx"><span class="sj">${t('Подтверждение: анонс Q4 18 ноября','Confirmed: Q4 announcement Nov 18')}</span><span class="pv">${t('Запланировано на завтра, 09:00 · можно открыть оригинал переписки','Scheduled for tomorrow, 09:00 · open original thread')}</span></span><span class="tg-w"></span><span class="tm">${t('Завтра 9:00','Tomorrow 9:00')}</span></div>`;
   }
   if (S.mailFolder === 'spam') {
     return `<div class="empty">${t('В спаме чисто — Agent отфильтровал 14 рассылок за неделю','Spam is clean — Agent filtered 14 promos this week')}</div>`;
@@ -1346,7 +1348,7 @@ function mailDetail() {
   <div class="mdt">
     <button class="ib sm" data-a="march" data-d="${m.id}" ${tipA('В архив','Archive')}>${ic('archive', 14)}</button>
     <button class="ib sm" data-a="mtrash" data-d="${m.id}" ${tipA('В корзину','Move to trash')}>${ic('trash', 14)}</button>
-    <button class="ib sm ${starred ? 'on' : ''}" data-a="mstar" data-d="${m.id}" ${tipA(starred ? 'Убрать из избранного' : 'В избранное', starred ? 'Unstar' : 'Star')} aria-pressed="${starred}" style="${starred ? 'color:var(--amb)' : ''}">${ic('star', 14)}</button>
+    <button class="ib sm ${starred ? 'on' : ''}" data-a="mstar" data-d="${m.id}" ${tipA(starred ? 'Убрать из избранного' : 'В избранное', starred ? 'Unstar' : 'Star')} aria-pressed="${starred}" style="${starred ? 'color:var(--amber)' : ''}">${ic('star', 14)}</button>
     <span class="sp" style="flex:1"></span>
     <button class="btn" data-a="replyfocus">${ic('reply', 14)}${t('Ответить','Reply')}</button>
     <button class="btn" data-a="ov" data-d="compose">${ic('fwd', 14)}${t('Переслать','Forward')}</button>
@@ -2900,7 +2902,7 @@ function sendReply(v) {
 }
 function sendComment(v) {
   v = v.trim(); const x = taskById(S.drawer); if (!v || !x) return;
-  x.act.push({ p:'yakov', time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), text:[v, v] }); render();
+  x.act.push({ p:'yakov', time:hhmm(nextAt()), text:[v, v] }); render();
   const b = document.querySelector('.dr-body'); if (b) b.scrollTop = b.scrollHeight;
 }
 
@@ -3120,7 +3122,7 @@ document.addEventListener('click', e => {
       const to = (S.compose.to || '').trim() || 'dana@northpeak.com';
       const subj = (S.compose.subj || '').trim() || t('Без темы','No subject');
       const body = (S.compose.body || '').trim();
-      const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+      const now = hhmm(nextAt());
       S.sentMsgs.unshift({ to, subj, body, time:now, files:(S.compose.files || []).slice() });
       S.compose = { to:'', subj:'', body:'', files:[] };
       S.overlay = null;
@@ -3129,7 +3131,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'cmpdraft': {
-      const now = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+      const now = hhmm(nextAt());
       S.drafts.unshift({ id:'dr' + Date.now(), to:S.compose.to || '', subj:[S.compose.subj || 'Без темы', S.compose.subj || 'No subject'], body:[S.compose.body || '', S.compose.body || ''], time:[now, now], files:(S.compose.files || []).slice() });
       S.compose = { to:'', subj:'', body:'', files:[] };
       S.overlay = null;
