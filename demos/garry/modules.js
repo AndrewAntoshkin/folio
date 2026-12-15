@@ -127,7 +127,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .mch em{flex:none;font-style:normal;color:var(--t3);font-variant-numeric:tabular-nums}.mch span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mch.past{opacity:.6}
 .mmore{align-self:flex-start;height:18px;padding:0 6px;border-radius:6px;font-size:11px;color:var(--t3)}.mmore:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
-.gm-rsvp{display:flex;gap:8px}.gm-rsvp .btn.ok{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
+.gm-rsvp{display:flex;align-items:center;gap:8px;min-height:calc(var(--dr-foot-h,62px) - var(--dr-foot-pb,18px))}.gm-rsvp .btn.ok{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
 .gm-ppl-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--t1,#f2f2f2);line-height:1.45}
 .gm-ppl-inline .stack{display:inline-flex;align-items:center;flex:none}
 .gm-ppl-inline .stack .av{box-shadow:0 0 0 2px var(--s2,#171717)}
@@ -135,7 +135,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .gm-ov.clear{background:transparent;align-items:flex-start;justify-content:flex-start}
 .gm-modal{width:min(480px,92vw);border-radius:16px;background:var(--s2,#171717);box-shadow:0 28px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
-.gm-mh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--hair);font-weight:500;color:var(--t1,#f2f2f2)}.gm-mh .sp{flex:1}
+.gm-mh{display:flex;align-items:center;gap:10px;height:var(--ph-h,48px);flex:none;padding:0 var(--ph-pr,16px) 0 var(--dr-px,24px);border-bottom:1px solid var(--hair);font-weight:500;color:var(--t1,#f2f2f2)}.gm-mh .sp{flex:1}.gm-mh .ib,.gm-mh .ib.sm{width:var(--ctl,28px);height:var(--ctl,28px)}
 .gm-mb{padding:6px 16px 14px}.gm-mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--hair)}
 .gm-set{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px;color:var(--t1,#f2f2f2)}.gm-set:last-child{border:0}
 .gm-set .sp{flex:1}.gm-set small{display:block;color:var(--t3);font-size:12px;margin-top:2px}
@@ -156,9 +156,9 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-pi:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}.gm-pi:hover .ic{color:var(--t1,#f2f2f2)}.gm-pi .ic{color:var(--t3);display:grid;place-items:center}.gm-pi .tx{flex:1;min-width:0}.gm-pi .tx span{display:block;font-size:11.5px;color:var(--t3)}
 .gm-pi kbd{font:inherit;font-size:10.5px;color:var(--t3);background:var(--s4,#202020);border-radius:4px;padding:1px 5px}
 .gm-call-pick{display:flex;flex-direction:column;gap:2px}
-.fx-tb{height:28px}
+.fx-tb{height:var(--ctl,28px)}
 .topbar .fx-tb{margin-left:4px}
-.fx-tools{display:flex;align-items:center;gap:8px;padding:2px 24px 12px;flex:none}
+.fx-tools{display:flex;align-items:center;gap:8px;padding:2px var(--pg-x,24px) 12px;flex:none}
 .fx-tools .sp{flex:1}
 .fx-search{flex:1 1 auto;max-width:440px;min-width:0;display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 11px;border-radius:10px;background:var(--s3);color:var(--t3);cursor:text;transition:background .15s,box-shadow .15s}
 .fx-search:hover{background:var(--s4)}.fx-search:focus-within{background:var(--s4);box-shadow:var(--ring-in);color:var(--t2)}
@@ -178,10 +178,10 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-mi.danger,.fx-mi.danger svg{color:#f87171}
 .fx-sep{height:1px;background:var(--hair);margin:5px 4px}
 .fx-mh{font-size:11.5px;color:var(--t3);padding:6px 10px 4px}
-.fx-wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px;width:100%}
-.fx-wrap .gm-h1{margin-top:6px}
+.fx-wrap{max-width:calc(1040px + 2 * var(--pg-x,24px));margin:0 auto;padding:var(--pg-top,24px) var(--pg-x,24px) 96px;width:100%}
+.fx-wrap .gm-h1{margin-top:0}
 .fx-sec{display:flex;align-items:center;gap:8px;margin:24px 0 10px;font-size:12.5px;color:var(--t3);font-weight:500}
-.fx-wrap>#fres>.fx-sec:first-child{margin-top:6px}
+.fx-wrap>#fres>.fx-sec:first-child{margin-top:0}
 .fx-sec b{font-weight:500;color:var(--t2)}
 .fx-sec em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--t3);font-variant-numeric:tabular-nums}
 .fx-sec .sp{flex:1}
@@ -273,7 +273,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-empty .ico{width:42px;height:42px;border-radius:var(--r2,12px);background:var(--s3);color:var(--t2);display:grid;place-items:center;margin-bottom:4px}
 .fx-empty b{color:var(--t1);font-weight:500;font-size:14px}
 .fx-empty .bt{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
-.fx-wrap>.fx-sec:first-child{margin-top:6px}
+.fx-wrap>.fx-sec:first-child{margin-top:0}
 .fx-tabsbar{margin:26px 0 14px;overflow-x:auto;scrollbar-width:none}.fx-tabsbar::-webkit-scrollbar{display:none}
 .fx-tabs{background:var(--s3)}
 .fx-tabs .ctab{white-space:nowrap}
@@ -316,10 +316,9 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ev.short .ev-gj{position:static;flex:none}.gm-ev.short.hasj b{padding-right:0}
 .gm-ev .ev-gj.on{position:static;align-self:flex-start;height:18px;margin-top:2px;padding:0 7px;border-radius:9px;background:var(--blue,#4c8df6);color:#fff;font-size:11px;font-weight:500;opacity:1}
 .gm-ev .ev-gj.on:hover{filter:brightness(1.12)}.gm-ev.hasj:has(.ev-gj.on) b{padding-right:0}
-.ev-dr .dr-title{margin-bottom:14px}
 .ev-dr :focus-visible,.dr-f :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ev-dr .mg{gap:2px 20px}.ev-dr .mr.full{grid-column:1/-1}
-.ev-dr .mr .v.ro{cursor:default;height:auto;min-height:30px;padding:4px 8px;white-space:normal;flex-wrap:wrap;row-gap:0;column-gap:8px}
+.ev-dr .mr .v.ro{cursor:default;height:auto;min-height:30px;padding:4px 0;white-space:normal;flex-wrap:wrap;row-gap:0;column-gap:8px}
 .ev-dr .mr .v.ro .vt{white-space:normal;overflow:visible}
 .ev-dr .mr .v.ro:hover{background:none}.ev-dr .mr .v.ro .vt b{font-weight:500}
 .ev-d{width:7px;height:7px;border-radius:50%;flex:none}
@@ -1185,7 +1184,7 @@ function renderFilesView(ctx) {
     return `
     <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
       <button class="ib" data-a="fback" title="${esc(t('Назад к папке', 'Back to folder'))}">${ic('chl', 15)}</button>
-      <button class="ib" data-a="stub" title="${esc(t('Скачать', 'Download'))}" aria-label="${esc(t('Скачать', 'Download'))}">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
+      <button class="ib" data-a="stub" title="${esc(t('Скачать', 'Download'))}" aria-label="${esc(t('Скачать', 'Download'))}">${ic('download', 15)}</button><button class="ib" data-a="fnodemenu" data-d="${d.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button></div>
     <div class="scroll" data-sc="files"><div class="gm-wrap ed-wrap">
       ${ED.titleHtml(h, d)}
       <div class="gm-meta"><span class="gm-badge" style="--c:${stat[1]}"><i></i>${stat[0]}</span><span>${av(d.owner, 18)}${pn(d.owner)}</span><span id="ed-upd">${ic('clock', 13)}${T(d.upd)}</span><span id="ed-size">${ic(fIc(d), 13)}${T(d.size)}</span><span>${ic('folder', 13)}${parent ? esc(T(parent.name)) : t('Файлы', 'Files')}</span>${ED.statusHtml()}</div>
@@ -1208,7 +1207,7 @@ function renderFilesView(ctx) {
   <div class="topbar"><div class="gm-crumbs">${crumbs(S, h)}</div>
     <button class="btn pri fx-tb" data-a="fcreate" aria-haspopup="menu" title="${esc(t('Создать', 'Create'))}">${ic('plus', 13)}<span>${t('Создать', 'Create')}</span></button>
     ${folder ? `<button class="ib" data-a="fnodemenu" data-d="${folder.id}" aria-haspopup="menu" title="${esc(t('Действия', 'Actions'))}" aria-label="${esc(t('Действия', 'Actions'))}">${ic('dots', 15)}</button>` : ''}
-    ${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
+    </div>
   ${folder ? `${tools}
   <div class="scroll" data-sc="files"><div class="fx-wrap">${head}<div id="fres">${filesBody(h)}</div></div></div>` : `
   <div class="scroll" data-sc="files"><div class="fx-wrap">${fxRecentHtml(h)}
