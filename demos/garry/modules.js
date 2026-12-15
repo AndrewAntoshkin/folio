@@ -64,36 +64,42 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-cm .gm-pi .ic{width:20px;justify-content:center}
 .gm-cm .gm-sep{height:1px;background:var(--hair);margin:4px 6px}
 .gm-mini{width:100%;box-sizing:border-box;padding:2px 2px 12px}
-.gm-mini-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--t1,#f2f2f2);padding:2px 6px 10px}
-.gm-mini-h>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gm-mini-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;row-gap:1px}
+.gm-mini-h{display:flex;align-items:center;gap:2px;min-width:0;font-size:14px;font-weight:600;color:var(--t1,#f2f2f2);padding:2px 0 8px 6px}
+.gm-mini-h>.ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gm-mini-h .tdy{flex:none;height:24px;padding:0 8px;margin-right:2px;border-radius:7px;font-size:12px;font-weight:500;color:var(--t2,#d4d4d4);background:transparent}
+.gm-mini-h .tdy:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
+.gm-mini-g{display:block;width:100%;height:calc(25px + 6 * 33px)}
+.gm-mini-g .r{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;margin-bottom:1px}
 .gm-mini-g .w{height:24px;display:grid;place-items:center;font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.01em}
-.gm-mini-g .e{height:32px;pointer-events:none}
-.gm-mini-g button{height:32px;width:100%;min-width:0;padding:0;margin:0;display:grid;place-items:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--t2,#d4d4d4);border-radius:0;background:transparent;text-align:center;position:relative}
-.gm-mini-g button>span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
-.gm-mini-g button.wk{background:rgba(255,255,255,.055)}
-.gm-mini-g button.wk.f{border-radius:9px 0 0 9px}
-.gm-mini-g button.wk.l{border-radius:0 9px 9px 0}
-.gm-mini-g button.td:not(.sel){color:var(--blue,#4c8df6);font-weight:600}
-.gm-mini-g button.sel>span{background:var(--blue,#4c8df6);color:#fff;font-weight:600}
-.gm-mini-g button:hover>span{background:var(--s5,#262626)}
-.gm-mini-g button.sel:hover>span{background:var(--blue,#4c8df6)}
+.gm-mini-g .c{height:32px;width:100%;min-width:0;padding:1px 0 0;margin:0;display:grid;place-items:start center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--t2,#d4d4d4);border-radius:0;background:transparent;text-align:center;position:relative;outline:none}
+.gm-mini-g .c>span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;position:relative;z-index:1}
+.gm-mini-g .c.out{color:var(--t3);opacity:.7}
+.gm-mini-g .c.td:not(.sel){color:var(--blue,#4c8df6);font-weight:600;opacity:1}
+.gm-mini-g .c.sel>span{background:var(--blue,#4c8df6);color:#fff;font-weight:600}
+.gm-mini-g .c.sel{opacity:1}
+.gm-mini-g .c:hover>span{background:var(--s5,#262626)}
+.gm-mini-g .c.sel:hover>span{background:var(--blue,#4c8df6)}
+.gm-mini-g .c:focus-visible>span{box-shadow:0 0 0 2px var(--s1,#0f0f0f),0 0 0 3.5px var(--blue,#4c8df6)}
+.gm-mini-g .c .dt{position:absolute;left:50%;bottom:1px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--t3);z-index:2}
+.gm-mini-g .c.sel .dt{background:var(--t2,#d4d4d4)}
 .gm-lay{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--t2,#d4d4d4);text-align:left}
 .gm-lay>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm-lay:hover{background:var(--s4,#202020)}
 .gm-lay .bx{width:15px;height:15px;border-radius:5px;border:1.5px solid var(--c);display:grid;place-items:center;color:#fff;flex:none}
 .gm-lay.on .bx{background:var(--c)}.gm-lay:not(.on) .bx svg{display:none}.gm-lay:not(.on){color:var(--t3)}
-.gm-cal-shell{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.gm-wk-h{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));padding:0 16px 0 0;border-bottom:1px solid var(--s5,#262626);background:var(--s2,#171717);flex:none}
+.gm-cal-shell{flex:1;min-height:0;display:flex;flex-direction:column;overflow-x:auto;overflow-y:hidden}
+.gm-cal-shell>.gm-wk-h,.gm-cal-shell>.gm-allday,.gm-cal-shell>.gm-week-sc{min-width:calc(58px + var(--n,7) * 84px)}
+.gm-wk-h{display:grid;grid-template-columns:58px repeat(var(--n,7),minmax(0,1fr));padding:0 16px 0 0;border-bottom:1px solid var(--s5,#262626);background:var(--s2,#171717);flex:none}
 .gm-wk-h>div{padding:10px 10px;font-size:12.5px;color:var(--t3);display:flex;align-items:center;gap:6px;cursor:pointer}
 .gm-wk-h>div:first-child{cursor:default}
 .gm-wk-h>div b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;font-weight:500;color:var(--t1,#f2f2f2)}
-.gm-wk-h>div.td b{background:var(--blue,#4c8df6);color:#fff}.gm-wk-h>div.sel{color:var(--t1,#f2f2f2)}
-.gm-week-sc{flex:1;min-height:0;overflow:auto}
-.gm-week{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));padding:14px 16px 48px 0;min-height:100%;position:relative}
+.gm-wk-h>div.td b{background:var(--blue,#4c8df6);color:#fff}.gm-wk-h>div.td{color:var(--blue,#4c8df6)}.gm-wk-h>div.sel{color:var(--t1,#f2f2f2);background:rgba(255,255,255,.035)}.gm-wk-h>div.sel.td{color:var(--blue,#4c8df6)}
+.gm-wk-h>div em{font-style:normal;font-size:11.5px;color:var(--t3)}
+.gm-week-sc{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable}
+.gm-week{display:grid;grid-template-columns:58px repeat(var(--n,7),minmax(0,1fr));padding:14px 16px 48px 0;min-height:100%;position:relative}
 .gm-hours{position:relative}.gm-hours span{position:absolute;right:10px;font-size:11px;color:var(--t3);transform:translateY(-50%);font-variant-numeric:tabular-nums}
 .gm-col{position:relative;border-left:1px solid var(--s4,#202020);background-image:linear-gradient(var(--s4,#202020) 1px,transparent 1px);background-size:100% var(--hh)}
-.gm-col.sel{background-color:rgba(76,141,246,.04)}
+.gm-col.sel{background-color:rgba(255,255,255,.025)}
 .gm-ev{position:absolute;left:5px;right:7px;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.3;overflow:hidden;text-align:left;color:var(--t1,#f2f2f2);background:color-mix(in srgb,var(--c) 14%,var(--s2,#171717));border-left:3px solid var(--c);z-index:2;display:flex;flex-direction:column;gap:2px;transition:background .12s}
 .gm-ev:hover,.gm-ev.sel{background:color-mix(in srgb,var(--c) 22%,var(--s2,#171717))}
 .gm-ev b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gm-ev span{color:var(--t2,#d4d4d4);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -102,6 +108,25 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ev.short span{flex:none;opacity:.85}
 .gm-now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid var(--red,#ef4444);z-index:4;pointer-events:none}
 .gm-now::before{content:'';position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--red,#ef4444)}
+.topbar:has([data-a=calview]) .crumb b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.topbar:has([data-a=calview]) .crumb>span,.topbar:has([data-a=calview]) .crumb>svg{display:none}.topbar:has([data-a=calview]) .seg button{padding:0 8px}}
+.gm-ev.ln{left:calc(5px + (100% - 12px) * var(--l,0) / var(--k,1));right:auto;width:calc((100% - 12px) / var(--k,1) - 2px)}
+.gm-allday{display:grid;grid-template-columns:58px repeat(var(--n,7),minmax(0,1fr));padding:4px 16px 4px 0;background:var(--s2,#171717);flex:none}
+.gm-allday>div{min-width:0;padding:0 5px;display:flex;flex-direction:column;gap:2px}.gm-allday .lb{padding:4px 10px 0 0;text-align:right;font-size:11px;color:var(--t3)}
+.gm-month{flex:1;min-height:0;min-width:560px;display:flex;flex-direction:column}
+.gm-mo-h{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:10px 16px 6px;flex:none;font-size:12px;color:var(--t3)}
+.gm-mo-h span{padding:0 10px}
+.gm-mo-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--rows,6),minmax(88px,1fr));gap:2px;padding:0 16px 16px;overflow:auto;scrollbar-gutter:stable}
+.gm-mc{min-width:0;min-height:0;overflow:hidden;padding:6px 6px 4px;border-radius:10px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.gm-mc:hover{background:var(--s3,#1c1c1c)}.gm-mc.out{background:transparent;opacity:.62}.gm-mc.out:hover{opacity:1}
+.gm-mc.sel{background:var(--s4,#202020);opacity:1}
+.gm-mc .n{align-self:flex-start;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;font-size:12px;font-weight:500;color:var(--t2,#d4d4d4);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm-mc.td .n{background:var(--blue,#4c8df6);color:#fff;font-weight:600}.gm-mc.sel:not(.td) .n{color:var(--t1,#f2f2f2)}
+.mch{display:flex;align-items:center;gap:5px;width:100%;min-width:0;height:20px;padding:0 6px;border-radius:6px;font-size:11.5px;color:var(--t1,#f2f2f2);text-align:left;background:transparent}
+.mch:hover{background:var(--s5,#262626)}.mch i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.mch em{flex:none;font-style:normal;color:var(--t3);font-variant-numeric:tabular-nums}.mch span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mch.past{opacity:.6}
+.mmore{align-self:flex-start;height:18px;padding:0 6px;border-radius:6px;font-size:11px;color:var(--t3)}.mmore:hover{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
 .gm-rsvp{display:flex;gap:8px}.gm-rsvp .btn.ok{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
 .gm-ppl-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--t1,#f2f2f2);line-height:1.45}
 .gm-ppl-inline .stack{display:inline-flex;align-items:center;flex:none}
@@ -430,7 +455,10 @@ function ensureState(S) {
   if (S.frename === undefined) S.frename = null;
   if (!S.docNotes) S.docNotes = {};
   if (!S.docChecks) S.docChecks = { 'd-plan:0':true, 'd-plan:1':true };
-  if (S.calDay === undefined) S.calDay = 3;
+  if (!S.calDate) { const q = new URLSearchParams(location.search); S.calDate = dParse(q.get('date')) !== null ? q.get('date') : dFromNum(NOW.d); if (/^(day|week|month)$/.test(q.get('calview') || '')) S.calView = q.get('calview'); }
+  if (!S.calView) S.calView = 'week';
+  if (!S.calMonth) S.calMonth = dMonthStart(S.calDate);
+  if (!S.calFocus) S.calFocus = S.calDate;
   if (!S.calLayers) S.calLayers = { work:true, q4:true, np:true, team:true };
   if (S.calEvent === undefined) S.calEvent = null;
   if (!S.rsvp) S.rsvp = {};
@@ -1298,7 +1326,51 @@ const EVENTS0 = [
       last:[{ t:bi('Пилот на 40 человек подтверждён на звонке 30 октября.', 'The 40-seat pilot was confirmed on the October 30 call.'), a:'callsum', d:'client' }] },
     links:[{ k:'doc', id:'d-plan', pre:true, l:bi('План запуска Q4', 'Q4 Launch Plan') }, { k:'doc', id:'d-budget', pre:true, l:bi('Смета Q4.xlsx', 'Q4 Estimate.xlsx') }, { k:'task', id:'t1', l:bi('GAR-142 · Отправить Дане план', 'GAR-142 · Send Dana the plan') }, { k:'mail', id:'dana', l:bi('Письмо Даны', 'Dana\'s email') }, { k:'chat', id:'launch', l:bi('#запуск', '#launch') }] },
 ];
-const DAYS = [[2, 'Пн', 'Mon'], [3, 'Вт', 'Tue'], [4, 'Ср', 'Wed'], [5, 'Чт', 'Thu'], [6, 'Пт', 'Fri']];
+/* ---------- calendar dates ----------
+   One selected date: S.calDate ('YYYY-MM-DD'). S.calView = day | week | month. S.calMonth = first day of the month shown in the mini month,
+   S.calFocus = the mini grid's roving-tabindex date. Event.d is a day number counted from Oct 31 (Nov 3 = 3), so it works across months. */
+const DAY_MS = 86400000, P2 = n => String(n).padStart(2, '0');
+const dKey = ms => { const x = new Date(ms); return x.getUTCFullYear() + '-' + P2(x.getUTCMonth() + 1) + '-' + P2(x.getUTCDate()); };
+const dParse = k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || ''); if (!m) return null; const ms = Date.UTC(+m[1], +m[2] - 1, +m[3]); return dKey(ms) === k ? ms : null; };
+const D_EPOCH = Date.UTC(2026, 9, 31);
+const dNum = k => Math.round((dParse(k) - D_EPOCH) / DAY_MS);
+const dFromNum = n => dKey(D_EPOCH + n * DAY_MS);
+const dAdd = (k, n) => dKey(dParse(k) + n * DAY_MS);
+const dDow = k => (new Date(dParse(k)).getUTCDay() + 6) % 7;   // Monday = 0, in RU and EN
+const dWeekStart = k => dAdd(k, -dDow(k));
+const dMonthStart = k => k.slice(0, 8) + '01';
+const dMonthAdd = (k, n) => { const x = new Date(dParse(k)), y = x.getUTCFullYear(), m = x.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return dKey(Date.UTC(y, m, Math.min(x.getUTCDate(), last))); };
+const dDays = k => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate();
+const dParts = k => ({ y:+k.slice(0, 4), m:+k.slice(5, 7) - 1, d:+k.slice(8, 10) });
+const MON_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const MON_RU_G = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MON_RU_S = ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'];
+const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WD_RU_S = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], WD_EN_S = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WD_RU = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
+const WD_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+/* f: short «3 нояб.» · long «3 ноября 2026» · full «вторник, 3 ноября 2026» · wd «Вт, 3 нояб.» · mon «Ноябрь 2026» */
+function dTxt(k, f) {
+  const p = dParts(k), w = dDow(k), en = LG() === 'en';
+  if (f === 'short') return en ? MON_EN[p.m].slice(0, 3) + ' ' + p.d : p.d + ' ' + MON_RU_S[p.m];
+  if (f === 'long') return en ? MON_EN[p.m] + ' ' + p.d + ', ' + p.y : p.d + ' ' + MON_RU_G[p.m] + ' ' + p.y;
+  if (f === 'full') return (en ? WD_EN[w] : WD_RU[w]) + ', ' + dTxt(k, 'long');
+  if (f === 'wd') return (en ? WD_EN_S[w] : WD_RU_S[w]) + ', ' + dTxt(k, 'short');
+  return (en ? MON_EN[p.m] : MON_RU[p.m]) + ' ' + p.y;
+}
+function dRange(a, b) {
+  const pa = dParts(a), pb = dParts(b), en = LG() === 'en';
+  if (pa.y !== pb.y) return dTxt(a, 'long') + ' – ' + dTxt(b, 'long');
+  if (pa.m !== pb.m) return dTxt(a, 'short') + ' – ' + dTxt(b, 'short') + (en ? ', ' : ' ') + pa.y;
+  return en ? MON_EN[pa.m] + ' ' + pa.d + '–' + pb.d + ', ' + pa.y : pa.d + '–' + pb.d + ' ' + MON_RU_G[pa.m] + ' ' + pa.y;
+}
+const calKeys = S => S.calView === 'day' ? [S.calDate] : Array.from({ length:7 }, (_, i) => dAdd(dWeekStart(S.calDate), i));
+const calTitle = S => S.calView === 'day' ? dTxt(S.calDate, 'long') : S.calView === 'month' ? dTxt(S.calDate, 'mon') : dRange(dWeekStart(S.calDate), dAdd(dWeekStart(S.calDate), 6));
+/* every date change goes through this patch: the mini month, the main view and the roving focus follow the one date */
+const calPatch = (S, k) => dParse(k) === null ? {} : { calDate:k, calMonth:dMonthStart(k), calFocus:k };
+const calStep = (S, n) => calPatch(S, S.calView === 'month' ? dMonthAdd(S.calDate, n) : dAdd(S.calDate, n * (S.calView === 'day' ? 1 : 7)));
+const calToday = S => calPatch(S, dFromNum(NOW.d));
+const evKey = e => dFromNum(e.d);
 const HOUR0 = 9, HOUR1 = 20, HH = 68, NOW = { d:3, h:14 + 25 / 60 };
 const hm = x => { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + String(m).padStart(2, '0'); };
 const allEvents = S => EVENTS0.concat(S.userEvents || []);
@@ -1314,7 +1386,7 @@ const nowMin = () => NOW.d * 1440 + Math.round(NOW.h * 60);
 const startMin = e => e.d * 1440 + Math.round(e.s * 60);
 const endMin = e => e.d * 1440 + Math.round(e.e * 60);
 const ruN = (n, a, b, c) => { const m = n % 100, k = n % 10; return (m > 10 && m < 15) ? c : k === 1 ? a : (k >= 2 && k <= 4) ? b : c; };
-const dayShort = d => { const x = DAYS.find(v => v[0] === d) || DAYS[1]; return LG() === 'en' ? x[2] : x[1].toLowerCase(); };
+const dayShort = d => { const w = dDow(dFromNum(d)); return LG() === 'en' ? WD_EN_S[w] : WD_RU_S[w].toLowerCase(); };
 const JOIN_PROV = {
   app:{ name:bi('Видеозвонок', 'Video call'), c:'#4c8df6' },
   zoom:{ name:bi('Zoom', 'Zoom'), c:'#2d8cff' },
@@ -1387,50 +1459,101 @@ const svg = (n, s = 16, extra = '') => `<svg width="${s}" height="${s}" viewBox=
 
 function renderCalSb(ctx) {
   const { S, t, T, esc, ic } = H(ctx); ensureState(S);
-  const wd = [['Пн', 'Mon'], ['Вт', 'Tue'], ['Ср', 'Wed'], ['Чт', 'Thu'], ['Пт', 'Fri'], ['Сб', 'Sat'], ['Вс', 'Sun']];
-  // 1 Nov 2026 is a Sunday -> 6 leading blanks in a Monday-first grid
-  let cells = '<span class="e"></span>'.repeat(6);
-  for (let d = 1; d <= 30; d++) {
-    const wk = d >= 2 && d <= 6, cls = [wk ? 'wk' : '', d === 2 ? 'f' : '', d === 6 ? 'l' : '', d === 3 ? 'td' : '', d === S.calDay ? 'sel' : ''].join(' ');
-    const dl = T(wd[(d + 5) % 7]) + ', ' + t(d + ' ноября', 'Nov ' + d);
-    cells += `<button class="${cls}" data-a="calday" data-d="${d}" data-tip="${esc(dl)}" aria-label="${esc(dl)}"><span>${d}</span></button>`;
+  const mo = S.calMonth.slice(0, 7), today = dFromNum(NOW.d), sel = S.calDate, gs = dWeekStart(S.calMonth), cnt = {};
+  allEvents(S).filter(e => S.calLayers[e.cal]).forEach(e => { cnt[e.d] = (cnt[e.d] || 0) + 1; });
+  /* roving tabindex: the focus date when it is in the shown month, else the selected date, today, or the 1st */
+  const foc = S.calFocus && S.calFocus.slice(0, 7) === mo ? S.calFocus : sel.slice(0, 7) === mo ? sel : today.slice(0, 7) === mo ? today : S.calMonth;
+  const mTitle = dTxt(S.calMonth, 'mon');
+  const wdh = WD_RU_S.map((w, i) => `<span class="w" role="columnheader" aria-label="${esc(LG() === 'en' ? WD_EN[i] : WD_RU[i])}">${esc(LG() === 'en' ? WD_EN_S[i] : w)}</span>`).join('');
+  let rows = `<div class="r" role="row">${wdh}</div>`;
+  for (let r = 0; r < 6; r++) {
+    let cells = '';
+    for (let c = 0; c < 7; c++) {
+      const k = dAdd(gs, r * 7 + c), n = cnt[dNum(k)] || 0, isT = k === today, isS = k === sel;
+      const lab = dTxt(k, 'full') + (isT ? t(', сегодня', ', today') : '') + (isS ? t(', выбрано', ', selected') : '') + (n ? t(', встреч: ' + n, ', ' + n + (n === 1 ? ' event' : ' events')) : '');
+      cells += `<button class="c ${k.slice(0, 7) !== mo ? 'out' : ''} ${isT ? 'td' : ''} ${isS ? 'sel' : ''}" role="gridcell" tabindex="${k === foc ? 0 : -1}" aria-selected="${isS}" ${isT ? 'aria-current="date"' : ''} data-a="calday" data-d="${k}" data-date="${k}" data-tip="${esc(dTxt(k, 'full'))}" aria-label="${esc(lab)}"><span>${+k.slice(8)}</span>${n ? '<i class="dt"></i>' : ''}</button>`;
+    }
+    rows += `<div class="r" role="row">${cells}</div>`;
   }
   const sbh = ctx.sbHead ? ctx.sbHead(t('Календарь', 'Calendar')) : `<div class="sb-h"><b>${t('Календарь', 'Calendar')}</b></div>`;
   return sbh + `
-    <div class="gm-mini"><div class="gm-mini-h"><span>${t('Ноябрь 2026', 'November 2026')}</span><span style="display:flex;gap:2px"><button class="ib sm" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}" title="${t('Предыдущий день', 'Previous day')}" aria-label="${t('Предыдущий день', 'Previous day')}">${ic('chl', 13)}</button><button class="ib sm" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}" title="${t('Следующий день', 'Next day')}" aria-label="${t('Следующий день', 'Next day')}">${ic('chr', 13)}</button></span></div>
-      <div class="gm-mini-g">${wd.map(w => `<span class="w">${T(w)}</span>`).join('')}${cells}</div></div>
+    <div class="gm-mini"><div class="gm-mini-h"><span class="ttl">${esc(mTitle)}</span><button class="tdy" data-a="caltoday" data-tip="${esc(dTxt(today, 'full'))}" data-tip-kbd="T">${t('Сегодня', 'Today')}</button><button class="ib sm" data-a="calmon" data-d="-1" data-tip="${t('Предыдущий месяц', 'Previous month')}" aria-label="${t('Предыдущий месяц', 'Previous month')}">${ic('chl', 13)}</button><button class="ib sm" data-a="calmon" data-d="1" data-tip="${t('Следующий месяц', 'Next month')}" aria-label="${t('Следующий месяц', 'Next month')}">${ic('chr', 13)}</button></div>
+      <div class="gm-mini-g" role="grid" aria-label="${esc(mTitle)}">${rows}</div></div>
     <div class="sl">${t('Календари', 'Calendars')}</div>
     ${CAL_LAYERS.map(l => `<button class="gm-lay ${S.calLayers[l.id] ? 'on' : ''}" style="--c:${l.color}" data-a="callayer" data-d="${l.id}"><span class="bx">${ic('check', 10, 'stroke-width="3"')}</span><span>${esc(T(l.name))}</span></button>`).join('')}`;
 }
 
+/* overlap lanes inside one day: events that intersect share the column width */
+function calLanes(list) {
+  const out = new Map(); let cl = [], end = -1;
+  const flush = () => { const k = Math.max(...cl.map(x => x.l)) + 1; cl.forEach(x => out.set(x.e.id, { l:x.l, k })); cl = []; end = -1; };
+  list.slice().sort((a, b) => a.s - b.s || b.e - a.e).forEach(e => {
+    if (cl.length && e.s >= end) flush();
+    const used = cl.filter(x => x.e.e > e.s).map(x => x.l); let l = 0; while (used.includes(l)) l++;
+    cl.push({ e, l }); end = Math.max(end, e.e);
+  });
+  if (cl.length) flush();
+  return out;
+}
+/* where the time grid starts: a bit above «now» when today is shown, else a bit above the first meeting */
+function calAutoScroll(S) {
+  const sc = document.querySelector('.gm-week-sc'); if (!sc || !S) return;
+  const keys = calKeys(S), today = dFromNum(NOW.d);
+  let h = 9;
+  if (keys.includes(today)) h = NOW.h - 0.5;
+  else { const hs = allEvents(S).filter(e => S.calLayers[e.cal] && !e.all && keys.includes(evKey(e))).map(e => e.s); if (hs.length) h = Math.min(...hs); }
+  sc.scrollTop = Math.max(0, (h - HOUR0 - 1) * HH);
+}
+
 function renderCalView(ctx) {
   const { S, t, T, esc, ic } = H(ctx); ensureState(S);
-  const total = (HOUR1 - HOUR0) * HH;
-  const hours = Array.from({ length: HOUR1 - HOUR0 + 1 }, (_, i) => `<span style="top:${i * HH}px">${String(HOUR0 + i).padStart(2, '0')}:00</span>`).join('');
+  const v = S.calView, sel = S.calDate, today = dFromNum(NOW.d), en = LG() === 'en';
   const evs = allEvents(S).filter(e => S.calLayers[e.cal]);
-  const cols = DAYS.map(([d]) => {
-    const html = evs.filter(e => e.d === d).map(e => {
-      const dur = e.e - e.s;
-      const top = (e.s - HOUR0) * HH, hgt = Math.max(30, dur * HH - 3);
-      const isShort = dur < 0.7;
-      const ph = evPhase(e), hasJ = !!e.join && ph !== 'past', jn = hasJ && (ph === 'live' || ph === 'soon');
-      const gj = hasJ ? (jn && !isShort ? `<span class="ev-gj on" data-a="evjoin" data-d="${e.id}" title="${esc(t('Подключиться', 'Join'))}">${svg('vid', 12)}${t('Подключиться', 'Join')}</span>` : `<span class="ev-gj" title="${esc(Lx(JOIN_PROV[e.join.prov || 'app'].name))}">${svg('vid', 12)}</span>`) : '';
-      const place = e.room && dur >= 0.9 ? ' · ' + esc(T(e.room.name).replace(/^Переговорная |^Meeting room /, '')) : '';
-      return `<button class="gm-ev ${isShort ? 'short' : ''} ${ph === 'past' ? 'past' : ''} ${hasJ ? 'hasj' : ''} ${S.calEvent === e.id ? 'sel' : ''}" style="--c:${layer(e.cal).color};top:${top}px;height:${hgt}px" data-a="calev" data-d="${e.id}"><b>${esc(T(e.title))}</b><span>${hm(e.s)}–${hm(e.e)}${place}</span>${gj}</button>`;
+  const on = (e, k) => e.d === dNum(k);
+  const unit = v === 'day' ? [['день', 'day'], ['Предыдущий день', 'Previous day'], ['Следующий день', 'Next day']] : v === 'week' ? [['неделя', 'week'], ['Предыдущая неделя', 'Previous week'], ['Следующая неделя', 'Next week']] : [['месяц', 'month'], ['Предыдущий месяц', 'Previous month'], ['Следующий месяц', 'Next month']];
+  const evBtn = (e, extra) => {
+    const dur = e.e - e.s, isShort = dur < 0.7;
+    const ph = evPhase(e), hasJ = !!e.join && ph !== 'past', jn = hasJ && (ph === 'live' || ph === 'soon');
+    const gj = hasJ ? (jn && !isShort ? `<span class="ev-gj on" data-a="evjoin" data-d="${e.id}" title="${esc(t('Подключиться', 'Join'))}">${svg('vid', 12)}${t('Подключиться', 'Join')}</span>` : `<span class="ev-gj" title="${esc(Lx(JOIN_PROV[e.join.prov || 'app'].name))}">${svg('vid', 12)}</span>`) : '';
+    const place = e.room && dur >= 0.9 ? ' · ' + esc(T(e.room.name).replace(/^Переговорная |^Meeting room /, '')) : '';
+    return `<button class="gm-ev ${isShort ? 'short' : ''} ${ph === 'past' ? 'past' : ''} ${hasJ ? 'hasj' : ''} ${S.calEvent === e.id ? 'sel' : ''} ${extra.cls || ''}" style="--c:${layer(e.cal).color};top:${(e.s - HOUR0) * HH}px;height:${Math.max(30, dur * HH - 3)}px${extra.st || ''}" data-a="calev" data-d="${e.id}"><b>${esc(T(e.title))}</b><span>${hm(e.s)}–${hm(e.e)}${place}</span>${gj}</button>`;
+  };
+  let main = '';
+  if (v === 'month') {
+    const ms = dMonthStart(sel), gs = dWeekStart(ms), nRows = Math.ceil((dDow(ms) + dDays(ms)) / 7), mo = ms.slice(0, 7);
+    const head = WD_RU_S.map((w, i) => `<span>${esc(en ? WD_EN_S[i] : w)}</span>`).join('');
+    let cells = '';
+    for (let i = 0; i < nRows * 7; i++) {
+      const k = dAdd(gs, i), list = evs.filter(e => on(e, k)).sort((a, b) => (b.all ? 1 : 0) - (a.all ? 1 : 0) || a.s - b.s), p = dParts(k);
+      const chips = list.slice(0, 3).map(e => `<button class="mch ${evPhase(e) === 'past' ? 'past' : ''}" style="--c:${layer(e.cal).color}" data-a="calev" data-d="${e.id}"><i></i>${e.all ? '' : `<em>${hm(e.s)}</em>`}<span>${esc(T(e.title))}</span></button>`).join('');
+      const more = list.length > 3 ? `<button class="mmore" data-a="calopenday" data-d="${k}">${t('Ещё ' + (list.length - 3), '+' + (list.length - 3) + ' more')}</button>` : '';
+      const lab = dTxt(k, 'full') + (k === today ? t(', сегодня', ', today') : '') + (k === sel ? t(', выбрано', ', selected') : '') + (list.length ? t(', встреч: ' + list.length, ', ' + list.length + (list.length === 1 ? ' event' : ' events')) : '');
+      cells += `<div class="gm-mc ${k.slice(0, 7) !== mo ? 'out' : ''} ${k === today ? 'td' : ''} ${k === sel ? 'sel' : ''}" role="gridcell" aria-selected="${k === sel}" data-a="calday" data-d="${k}" aria-label="${esc(lab)}"><b class="n">${p.d === 1 ? (en ? MON_EN[p.m].slice(0, 3) + ' 1' : '1 ' + MON_RU_S[p.m]) : p.d}</b>${chips}${more}</div>`;
+    }
+    main = `<div class="gm-month" style="--rows:${nRows}"><div class="gm-mo-h" aria-hidden="true">${head}</div><div class="gm-mo-g" role="grid" aria-label="${esc(dTxt(ms, 'mon'))}" data-sc="calm">${cells}</div></div>`;
+  } else {
+    const keys = calKeys(S), total = (HOUR1 - HOUR0) * HH;
+    const hours = Array.from({ length: HOUR1 - HOUR0 + 1 }, (_, i) => `<span style="top:${i * HH}px">${String(HOUR0 + i).padStart(2, '0')}:00</span>`).join('');
+    const cols = keys.map(k => {
+      const list = evs.filter(e => !e.all && on(e, k)), ln = calLanes(list);
+      const html = list.map(e => { const L = ln.get(e.id) || { l:0, k:1 }; return evBtn(e, L.k > 1 ? { cls:'ln', st:`;--l:${L.l};--k:${L.k}` } : {}); }).join('');
+      const now = k === today && NOW.h >= HOUR0 && NOW.h <= HOUR1 ? `<div class="gm-now" style="top:${(NOW.h - HOUR0) * HH}px"></div>` : '';
+      return `<div class="gm-col ${k === sel ? 'sel' : ''}" data-date="${k}" style="--hh:${HH}px;height:${total}px">${now}${html}</div>`;
     }).join('');
-    const now = d === NOW.d ? `<div class="gm-now" style="top:${(NOW.h - HOUR0) * HH}px"></div>` : '';
-    return `<div class="gm-col ${d === S.calDay ? 'sel' : ''}" style="--hh:${HH}px;height:${total}px">${now}${html}</div>`;
-  }).join('');
-  const head = DAYS.map(([d, ru, en]) => `<div class="${d === 3 ? 'td' : ''} ${d === S.calDay ? 'sel' : ''}" data-a="calday" data-d="${d}">${t(ru, en)}<b>${d}</b></div>`).join('');
+    const head = keys.map(k => { const p = dParts(k), w = dDow(k); return `<div class="${k === today ? 'td' : ''} ${k === sel ? 'sel' : ''}" ${v === 'day' ? '' : `data-a="calday" data-d="${k}"`} aria-label="${esc(dTxt(k, 'full'))}">${esc(en ? WD_EN_S[w] : WD_RU_S[w])}<b>${p.d}</b>${p.d === 1 && v === 'week' ? `<em>${esc(en ? MON_EN[p.m].slice(0, 3) : MON_RU_S[p.m])}</em>` : ''}</div>`; }).join('');
+    const ad = keys.map(k => evs.filter(e => e.all && on(e, k)));
+    const allday = ad.some(a => a.length) ? `<div class="gm-allday"><div class="lb">${t('Весь день', 'All day')}</div>${ad.map(a => `<div>${a.map(e => `<button class="mch" style="--c:${layer(e.cal).color}" data-a="calev" data-d="${e.id}"><i></i><span>${esc(T(e.title))}</span></button>`).join('')}</div>`).join('')}</div>` : '';
+    main = `<div class="gm-wk-h" style="--n:${keys.length}"><div></div>${head}</div>${allday ? allday.replace('class="gm-allday"', `class="gm-allday" style="--n:${keys.length}"`) : ''}
+    <div class="gm-week-sc" data-sc="cal" style="--n:${keys.length}"><div class="gm-week" style="--n:${keys.length}"><div class="gm-hours" style="height:${total}px">${hours}</div>${cols}</div></div>`;
+  }
+  const seg = [['day', 'День', 'Day'], ['week', 'Неделя', 'Week'], ['month', 'Месяц', 'Month']].map(([k, ru, e]) => `<button class="${v === k ? 'on' : ''}" data-a="calview" data-d="${k}" aria-pressed="${v === k}">${t(ru, e)}</button>`).join('');
   return `
-  <div class="topbar"><div class="crumb"><span>${t('Календарь', 'Calendar')}</span>${ic('chr', 12)}<b>${t('2–6 ноября 2026', 'Nov 2–6, 2026')}</b></div>
-    <button class="btn" data-a="calday" data-d="3" style="background:var(--s3);height:28px">${t('Сегодня', 'Today')}</button>
-    <button class="ib" data-a="calday" data-d="${Math.max(2, (S.calDay || 3) - 1)}" title="${t('Предыдущий день', 'Previous day')}" aria-label="${t('Предыдущий день', 'Previous day')}">${ic('chl', 15)}</button><button class="ib" data-a="calday" data-d="${Math.min(6, (S.calDay || 3) + 1)}" title="${t('Следующий день', 'Next day')}" aria-label="${t('Следующий день', 'Next day')}">${ic('chr', 15)}</button>
-    <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button>${ctx.agentBtn ? ctx.agentBtn() : ''}</div>
-  <div class="gm-cal-shell">
-    <div class="gm-wk-h"><div></div>${head}</div>
-    <div class="gm-week-sc" data-sc="cal"><div class="gm-week"><div class="gm-hours" style="height:${total}px">${hours}</div>${cols}</div></div>
-  </div>`;
+  <div class="topbar"><div class="crumb"><span>${t('Календарь', 'Calendar')}</span>${ic('chr', 12)}<b>${esc(calTitle(S))}</b></div>
+    <div class="seg" role="group" aria-label="${t('Вид календаря', 'Calendar view')}">${seg}</div>
+    <button class="btn" data-a="caltoday" data-tip="${esc(dTxt(today, 'full'))}" style="background:var(--s3);height:28px">${t('Сегодня', 'Today')}</button>
+    <button class="ib" data-a="calstep" data-d="-1" data-tip="${t(unit[1][0], unit[1][1])}" aria-label="${t(unit[1][0], unit[1][1])}">${ic('chl', 15)}</button><button class="ib" data-a="calstep" data-d="1" data-tip="${t(unit[2][0], unit[2][1])}" aria-label="${t(unit[2][0], unit[2][1])}">${ic('chr', 15)}</button>
+    <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button></div>
+  <div class="gm-cal-shell gm-v-${v}">${main}</div>`;
 }
 
 /* Fold / «Показать ещё» state per event: survives re-render (RSVP etc.). Toggled by [data-a="evtog"] below. */
@@ -1454,7 +1577,7 @@ function renderEventDrawer(ctx) {
   const { S, t, T, esc, ic, av, pn } = H(ctx); ensureState(S); _S = S;
   const e = allEvents(S).find(x => x.id === S.calEvent);
   if (!e) return '';
-  const l = layer(e.cal), day = DAYS.find(d => d[0] === e.d) || DAYS[1], ph = evPhase(e), past = ph === 'past', live = ph === 'live';
+  const l = layer(e.cal), dayT = dTxt(evKey(e), 'wd'), ph = evPhase(e), past = ph === 'past', live = ph === 'live';
   const j = e.join || null, P = j ? (JOIN_PROV[j.prov] || JOIN_PROV.app) : null, ji = joinInfo(e, S), mine = myRs(e, S), rec = e.rec || null;
   const rsOf = p => p === 'yakov' ? mine : ((e.rs && e.rs[p]) || 'wait');
   const rsLab = st => ({ yes:past ? t('На встрече', 'Attended') : t('Идёт', 'Going'), maybe:past ? t('На встрече', 'Attended') : t('Под вопросом', 'Maybe'), no:past ? t('Не было', 'Absent') : t('Не сможет', 'Can\'t go'), wait:t('Нет ответа', 'No reply') }[st]);
@@ -1478,7 +1601,7 @@ function renderEventDrawer(ctx) {
   const stTxt = past ? [t('Записано', 'Recorded'), 'var(--green)'] : live ? [t('Идёт сейчас', 'In progress'), 'var(--red)'] : ph === 'soon' ? [t('Скоро начнётся', 'Starting soon'), 'var(--amber)']
     : ({ yes:[t('Вы идёте', 'You\'re going'), 'var(--green)'], maybe:[t('Под вопросом', 'Maybe'), 'var(--amber)'], no:[t('Вы отказались', 'Declined'), 'var(--red)'], wait:[t('Нужен ответ', 'Reply needed'), 'var(--t3)'] }[mine]);
   const rows = [];
-  rows.push(row(ic('clock', 14), t('Время', 'Time'), ro(`<span class="vt"><b>${t(day[1], day[2])}, ${e.d} ${t('нояб.', 'Nov')}</b> · ${hm(e.s)}–${hm(e.e)} · ${durText(e)}</span><span class="ev-rel ${past ? 'past' : ''}">${esc(ji.rel)}</span>`), 'full'));
+  rows.push(row(ic('clock', 14), t('Время', 'Time'), ro(`<span class="vt"><b>${esc(dayT)}</b> · ${hm(e.s)}–${hm(e.e)} · ${durText(e)}</span><span class="ev-rel ${past ? 'past' : ''}">${esc(ji.rel)}</span>`), 'full'));
   rows.push(row(ic('timer', 14), t('Статус', 'Status'), ro(`<i class="ev-d" style="background:${stTxt[1]}"></i><span class="vt">${stTxt[0]}</span>`)));
   rows.push(row(ic('cal', 14), t('Календарь', 'Calendar'), ro(`<i class="ev-d" style="background:${l.color}"></i><span class="vt">${esc(T(l.name))}</span>`)));
   if (e.org) rows.push(row(ic('user', 14), t('Организатор', 'Organizer'), ro(`${av(e.org, 18)}<span class="vt">${esc(pn(e.org))}${e.org === 'yakov' ? t(' · вы', ' · you') : ''}</span>`)));
@@ -1550,7 +1673,7 @@ function renderEventDrawer(ctx) {
   const rs = (k, ru, en) => `<button class="btn ${mine === k ? 'ok' : ''}" data-a="rsvp" data-d="${k}" aria-pressed="${mine === k}">${mine === k ? ic('check', 13, 'stroke-width="2"') : ''}${t(ru, en)}</button>`;
   const body = past ? [summary, acts, recRow, att, agenda, mats] : [joinData, agenda, att, prep, mats];
   const html = `
-    <div class="dr-h"><div class="crumb">${ic('cal', 14)}<span>${t('Календарь', 'Calendar')}</span>${ic('chr', 11)}<span>${t(day[1], day[2])} ${e.d} ${t('нояб.', 'Nov')}</span></div><span style="flex:1"></span>
+    <div class="dr-h"><div class="crumb">${ic('cal', 14)}<span>${t('Календарь', 'Calendar')}</span>${ic('chr', 11)}<span>${esc(dayT)}</span></div><span style="flex:1"></span>
       ${ctx.bmBtn ? ctx.bmBtn('ev', e.id) : ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
     <div class="dr-body ev-dr" data-sc="drawer">
       <h2 class="dr-title">${esc(T(e.title))}</h2>
@@ -1797,6 +1920,8 @@ window.GARRY_MODS = {
   ensureState, createDoc, createFolder, renderCreateMenu, findNode, pathTo, fullTree, docRecap, docHtml,
   FILES_TREE, favDocs, renderFilesSb, renderFilesView, filesAction, filesSearch, focusFilesSearch,
   CAL_LAYERS, EVENTS0, renderCalSb, renderCalView, renderEventDrawer,
+  /* calendar dates: calPatch(S, 'YYYY-MM-DD') -> state patch · calStep(S, ±1) · calToday(S) · calTitle(S) · calAutoScroll(S) · dTxt(key, short|long|full|wd|mon) · dNum/dFromNum (event.d <-> key) */
+  calPatch, calStep, calToday, calTitle, calAutoScroll, calKeys, dTxt, dParse, dNum, dFromNum, dAdd, dDow, dMonthAdd, dMonthStart, dWeekStart, evKey,
   /* meetings API (Home popovers): eventById(id[,S]) · joinInfo(idOrEvent[,S]) -> {phase:'past|live|soon|future', canJoin, url, provider, providerName,
      meetingId, passcode, dial, room, rel, startsText, minsToStart, time, ...} · nextMeeting([S]) -> {event, join} · copyField(S,id,kind) · NOW · JOIN_BEFORE */
   eventById, joinInfo, nextMeeting, copyField, evPhase, relLabel, NOW, JOIN_BEFORE,
@@ -1807,13 +1932,13 @@ window.GARRY_MODS = {
 /* ---------------------------------------------------------------------
    WIRING CONTRACT (for app.js)
    State (via ensureState): fileId, folderId, openFolders{}, userDocs[], docNotes{}, docChecks{},
-     calDay, calLayers{}, calEvent, rsvp{}, userEvents[], callId, settings{density,auto,scen},
+     calDate, calView, calMonth, calFocus, calLayers{}, calEvent, rsvp{}, userEvents[], callId, settings{density,auto,scen},
      compose{to,subj,body}, overlay (null|'quick'|'settings'|'compose'|'downloads').
    data-a actions emitted:
      files:  ftoggle d=folderId | fopen d=folderId (sets folderId, fileId=null) | fdoc d=docId (sets fileId, folderId=parent)
              fhome (fileId=null, folderId='f-q4') | fback (fileId=null) | fnew (createDoc(S,S.folderId)) | fcheck d="docId:idx"
              fcreate (opens overlay 'fcreate': Файл=fnew · Папка=fnewfolder → createFolder + inline rename · Загрузить=fupload)
-     cal:    calday d=day | callayer d=layerId | calev d=eventId (S.calEvent=id; open #drawer via renderEventDrawer({...,el}))
+     cal:    calday d=YYYY-MM-DD | caltoday | calstep d=±1 | calmon d=±1 | calview d=day|week|month | calopenday d=key | callayer d=layerId | calev d=eventId (S.calEvent=id; open #drawer via renderEventDrawer({...,el}))
              calnew (quick-add) | rsvp d=yes|maybe|no (S.rsvp[S.calEvent]=d)
      overlays: ovclose | setopt d="lang|density|auto|scen:value" | qm-task | qm-mail | cmpsend | cmpdraft | cmpclose
      reused existing: opentask, mopen, srccall, drawer-close, spot, stub

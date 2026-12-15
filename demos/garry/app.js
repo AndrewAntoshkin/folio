@@ -900,7 +900,7 @@ function ctxChip() {
     const f = MOD.findNode && (S.fileId ? MOD.findNode(S, S.fileId) : MOD.findNode(S, S.folderId));
     return f && f.node ? T(f.node.name) : t('Файлы','Files');
   }
-  if (S.section === 'cal') return t('Неделя 2–6 нояб.','Week Nov 2–6');
+  if (S.section === 'cal') return MOD.calTitle ? MOD.calTitle(S) : t('Неделя 2–6 нояб.','Week Nov 2–6');
   if (S.section === 'chat') {
     const ch = S.chats.find(c => c.id === S.chatId);
     if (S.chatView === 'threads') return t('Все треды','All threads');
@@ -1523,7 +1523,7 @@ function bmRow(b) {
   }
   if (b.type === 'ev') {
     const e = (MOD.EVENTS0 || []).concat(S.userEvents || []).find(z => z.id === b.id); if (!e) return null;
-    const day = e.d === HOME_DAY ? t('Сегодня', 'Today') : e.d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ', ' : '') + t(e.d + ' нояб.', 'Nov ' + e.d);
+    const day = e.d === HOME_DAY ? t('Сегодня', 'Today') : e.d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ', ' : '') + t(e.d + ' нояб.', 'Nov ' + e.d));
     const when = typeof e.s === 'number' ? hclock(e.s) + (typeof e.e === 'number' ? '–' + hclock(e.e) : '') : '';
     return Object.assign(o, { icon:'cal', title:T(e.title), sub:day + (when ? ' · ' + when : '') });
   }
@@ -1693,7 +1693,7 @@ const mailClock = m => typeof m.time === 'string' ? m.time : T(m.time);
 const homeEvents = () => (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(e => e && typeof e.d === 'number' && typeof e.s === 'number' && !(S.rsvp && S.rsvp[e.id] === 'no'));
 const evAbs = e => e.d * 1440 + Math.round(e.s * 60);
 const homeNext = () => homeEvents().filter(e => evAbs(e) > HOME_ABS).sort((a, b) => evAbs(a) - evAbs(b))[0] || null;
-const evClock = e => (e.d === HOME_DAY ? '' : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ' ' : '')) + hclock(e.s);
+const evClock = e => (e.d === HOME_DAY ? '' : (HOME_DOW[e.d] ? T(HOME_DOW[e.d]) + ' ' : (MOD.dTxt ? MOD.dTxt(MOD.evKey(e), 'wd') + ' ' : ''))) + hclock(e.s);
 const evIn = e => {
   const m = evAbs(e) - HOME_ABS;
   if (m < 60) return t(`через ${m} мин`, `in ${m} min`);
@@ -2358,9 +2358,10 @@ function spotItems() {
   }
   if ((tab === 'all' || tab === 'cal') && MOD.EVENTS0) {
     MOD.EVENTS0.concat(S.userEvents || []).forEach(ev => {
-      const title = T(ev.title), sub = `${t(ev.d + ' нояб.', 'Nov ' + ev.d)} · ${T(ev.agenda || ['',''])}`;
+      const dl = MOD.dTxt ? MOD.dTxt(MOD.evKey(ev), 'short') : t(ev.d + ' нояб.', 'Nov ' + ev.d);
+      const title = T(ev.title), sub = `${dl} · ${T(ev.agenda || ['',''])}`;
       if (!q || (title + ' ' + sub).toLowerCase().includes(q)) {
-        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:t(ev.d + ' нояб.', 'Nov ' + ev.d), bm:['ev', ev.id], pk:['ev', ev.id] });
+        items.push({ grp:t('Календарь','Calendar'), icn:'cal', title, sub, meta:dl, bm:['ev', ev.id], pk:['ev', ev.id] });
       }
     });
   }
@@ -2562,7 +2563,7 @@ function openDoc(id) {
 }
 function openEvent(id) {
   const ev = MOD.EVENTS0 && MOD.EVENTS0.concat(S.userEvents || []).find(e => e.id === id);
-  nav({ section:'cal', calEvent:id, calDay:ev ? ev.d : S.calDay, drawer:null, mailOpen:null, garryOpen:false, overlay:null });
+  nav(Object.assign({ section:'cal', calEvent:id, drawer:null, mailOpen:null, garryOpen:false, overlay:null }, ev && MOD.calPatch ? MOD.calPatch(S, MOD.evKey(ev)) : {}));
 }
 function openCall(id) {
   setPlay(false);
@@ -2594,7 +2595,7 @@ const pkCur = () => S.drawer ? { type:'task', id:S.drawer } : S.calEvent ? { typ
 function pkSet(c) {
   S.drawer = null; S.calEvent = null; S.peek = null;
   if (c.type === 'task') S.drawer = c.id;
-  else if (c.type === 'ev') S.calEvent = c.id;
+  else if (c.type === 'ev') { S.calEvent = c.id; const ce = pkEvent(c.id); if (ce && MOD.calPatch) Object.assign(S, MOD.calPatch(S, MOD.evKey(ce))); }   /* the meeting's date becomes the selected date; the section and view stay */
   else S.peek = { type:c.type, id:c.id, ts:c.ts == null ? null : c.ts, sum:!!c.sum };
   S.pkScope = c.scope || null; S.drPop = null; S.addingSub = false; S._pkFresh = true;
 }
@@ -2645,6 +2646,36 @@ function pkGo(type, id, o) {
   } else if (type === 'msg' || type === 'thr') { const r = pkChatRef(id); if (r) openAt(r.c.id, r.idx, type === 'thr'); }
   else if (type === 'chan') openChat(id);
 }
+/* after a mini-month control re-renders the sidebar, keep keyboard focus on the same control */
+function calRefocus(el, fn) {
+  const host = el && el.closest ? el.closest('#sb,#view') : null;
+  if (!host) { fn(); return; }
+  const q = '#' + host.id + (el.dataset.date ? ' .gm-mini-g [data-date="' + el.dataset.date + '"]' : ' [data-a="' + el.dataset.a + '"]' + (el.dataset.d !== undefined ? '[data-d="' + el.dataset.d + '"]' : ''));
+  fn();
+  const n = document.querySelector(q); if (n && n.tabIndex >= -1) n.focus({ preventScroll:true });
+}
+/* mini month = ARIA grid with roving tabindex: arrows move by day/week, Home/End by week, PageUp/PageDown by month (Shift: year), T = today; Enter/Space select (native click) */
+document.addEventListener('keydown', e => {
+  const c = e.target && e.target.closest ? e.target.closest('.gm-mini-g .c') : null;
+  if (!c || e.metaKey || e.ctrlKey || e.altKey || !MOD.dAdd) return;
+  const cur = c.dataset.date; let k = null;
+  switch (e.key) {
+    case 'ArrowLeft': k = MOD.dAdd(cur, -1); break;
+    case 'ArrowRight': k = MOD.dAdd(cur, 1); break;
+    case 'ArrowUp': k = MOD.dAdd(cur, -7); break;
+    case 'ArrowDown': k = MOD.dAdd(cur, 7); break;
+    case 'Home': k = MOD.dWeekStart(cur); break;
+    case 'End': k = MOD.dAdd(MOD.dWeekStart(cur), 6); break;
+    case 'PageUp': k = MOD.dMonthAdd(cur, e.shiftKey ? -12 : -1); break;
+    case 'PageDown': k = MOD.dMonthAdd(cur, e.shiftKey ? 12 : 1); break;
+    case 't': case 'T': case 'е': case 'Е': k = MOD.dFromNum(MOD.NOW.d); break;
+    default: return;
+  }
+  e.preventDefault();
+  if (['t', 'T', 'е', 'Е'].includes(e.key)) nav(Object.assign({ section:'cal' }, MOD.calToday(S)));
+  else nav({ section:'cal', calFocus:k, calMonth:MOD.dMonthStart(k) });
+  const n = document.querySelector('.gm-mini-g [data-date="' + k + '"]'); if (n) n.focus({ preventScroll:true });
+});
 function pkClose() { S.pkStack = []; S.pkScope = null; S.addingSub = false; S.drPop = null; nav({ drawer:null, calEvent:null, peek:null }); }
 function pkBack() { const p = (S.pkStack || []).pop(); if (!p) return; pkSet(p); nav({}); }
 function pkNav(dir) {
@@ -2839,6 +2870,7 @@ function render() {
   renderGp(); renderSpot(); renderOverlay(); renderProfile();
   if (S.section === 'calls') updatePlayer();
   restoreScroll(sc); lastSec = S.section;
+  if (S.section === 'cal' && sc.cal === undefined && MOD.calAutoScroll) MOD.calAutoScroll(S);   /* time grid opens near «now» / the first meeting, then keeps its position */
   syncThRes();
   if (S.section === 'mail') filterMail();
   if (S.section === 'tasks') filterTasks();
@@ -2914,7 +2946,13 @@ document.addEventListener('click', e => {
     case 'back': go(-1); break;
     case 'fwd': go(1); break;
     case 'stub': toast(t('Готово','Done')); break;
-    case 'sec': if (S._tabDragged && el.classList.contains('tab')) break; sec(d); break;
+    case 'sec': {
+      if (S._tabDragged && el.classList.contains('tab')) break;
+      /* «Открыть календарь» from Home: show the date of the next meeting */
+      const nm = d === 'cal' && S.section === 'home' && !el.closest('#rail,.tab,#prof,.prof-body') && MOD.nextMeeting ? MOD.nextMeeting(S) : null;
+      if (nm && nm.event && MOD.calPatch) Object.assign(S, MOD.calPatch(S, MOD.evKey(nm.event)));
+      sec(d); break;
+    }
     case 'profile': S.profileOpen = !S.profileOpen; render(); break;
     case 'profile-close': S.profileOpen = false; render(); break;
     case 'tabx': {
@@ -3052,7 +3090,16 @@ document.addEventListener('click', e => {
     case 'fsortmenu': case 'fsort': case 'fsortdir': case 'fcol': case 'fview': case 'ffilter': case 'fstar': case 'fcopy': case 'fmore': case 'fask': case 'fdel': case 'fupload': case 'fclear': case 'freset': case 'fcreate': case 'fnewfolder': case 'ftab': case 'fundo':
       if (MOD.filesAction) MOD.filesAction(modCtx({ render, renderOverlay, toast, nav, ask }), a, d, el); break;
     /* calendar */
-    case 'calday': nav({ section:'cal', calDay:+d }); break;
+    case 'calday': calRefocus(el, () => nav(Object.assign({ section:'cal' }, MOD.calPatch(S, d)))); break;
+    case 'caltoday': calRefocus(el, () => nav(Object.assign({ section:'cal' }, MOD.calToday(S)))); break;
+    case 'calstep': calRefocus(el, () => nav(Object.assign({ section:'cal' }, MOD.calStep(S, +d)))); break;
+    case 'calmon': {   /* the mini month's arrows turn the shown month only; the selected date stays */
+      let base = S.calFocus || S.calDate; if (base.slice(0, 7) !== S.calMonth.slice(0, 7)) base = S.calMonth;
+      const f = MOD.dMonthAdd(base, +d);
+      calRefocus(el, () => nav({ section:'cal', calMonth:MOD.dMonthStart(f), calFocus:f })); break;
+    }
+    case 'calview': if (/^(day|week|month)$/.test(d)) calRefocus(el, () => nav({ section:'cal', calView:d })); break;
+    case 'calopenday': nav(Object.assign({ section:'cal', calView:'day' }, MOD.calPatch(S, d))); break;
     case 'callayer': S.calLayers[d] = !S.calLayers[d]; render(); break;
     case 'calev': viewObj('ev', d, { scope:pkScopeOf(el) }); break;
     case 'newchat': {
@@ -3078,10 +3125,13 @@ document.addEventListener('click', e => {
     }
     case 'calnew': {
       S.overlay = null;
-      const day = Math.max(3, Math.min(6, S.calDay || 3));
+      const key = S.calDate, dn = MOD.dNum(key), isToday = dn === MOD.NOW.d;
+      const same = (MOD.EVENTS0 || []).concat(S.userEvents || []).filter(x => x.d === dn);
+      let st = isToday ? Math.min(19, Math.max(9, Math.ceil(MOD.NOW.h + 0.25))) : 16;   /* the first free hour on the selected date */
+      while (st < 19 && same.some(x => x.s < st + 1 && x.e > st)) st++;
       const id = 'ev-u' + (S.userEvents.length + 1);
       S.userEvents.push({
-        id, d:day, s:16, e:17, cal:'q4',
+        id, d:dn, s:st, e:st + 1, cal:'q4',
         title:['Синк по запуску Q4','Q4 launch sync'],
         who:['yakov','timofey','valentina'], org:'yakov', rs:{ yakov:'yes', timofey:'wait', valentina:'wait' }, rem:10,
         join:{ prov:'app', url:'https://meet.garry.app/new-' + id.slice(3) + '-q4s' },
@@ -3090,8 +3140,8 @@ document.addEventListener('click', e => {
         agenda:['Короткая сверка статусов перед отправкой финального плана Дане.','Quick status check before sending the final plan to Dana.'],
         links:[{ k:'task', id:'t1', l:['GAR-142 · Отправить Дане план запуска','GAR-142 · Send Dana the launch plan'] }]
       });
-      nav({ section:'cal', calDay:day, calEvent:id, drawer:null, mailOpen:null });
-      toast(t('Встреча добавлена в календарь · 16:00','Meeting added to calendar · 16:00'));
+      nav(Object.assign({ section:'cal', calEvent:id, drawer:null, mailOpen:null }, MOD.calPatch(S, key)));
+      toast(t('Встреча добавлена в календарь · ' + st + ':00','Meeting added to calendar · ' + st + ':00'));
       break;
     }
     case 'rsvp': if (S.calEvent) { S.rsvp[S.calEvent] = d; render(); const rb = document.querySelector('.gm-rsvp [data-d="' + d + '"]'); if (rb) rb.focus(); toast(d === 'yes' ? t('Ответ: иду','RSVP: Going') : d === 'maybe' ? t('Ответ: под вопросом','RSVP: Maybe') : t('Ответ: не смогу','RSVP: Declined')); } break;
