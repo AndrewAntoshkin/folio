@@ -320,42 +320,35 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-ev .ev-gj.on{position:static;align-self:flex-start;height:18px;margin-top:2px;padding:0 7px;border-radius:9px;background:var(--blue,#4c8df6);color:#fff;font-size:11px;font-weight:500;opacity:1}
 .gm-ev .ev-gj.on:hover{filter:brightness(1.12)}.gm-ev.hasj:has(.ev-gj.on) b{padding-right:0}
 .ev-dr :focus-visible,.dr-f :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.ev-dr .mg{gap:2px 20px}.ev-dr .mr.full{grid-column:1/-1}
-.ev-dr .mr .v.ro{cursor:default;height:auto;min-height:30px;padding:4px 0;white-space:normal;flex-wrap:wrap;row-gap:0;column-gap:8px}
-.ev-dr .mr .v.ro .vt{white-space:normal;overflow:visible}
-.ev-dr .mr .v.ro:hover{background:none}.ev-dr .mr .v.ro .vt b{font-weight:500}
+.ev-dr .mg :focus-visible{outline-offset:-2px}
+/* meta = the task drawer block (.tk-dr in app.css); read-only rows keep the primary text colour */
+.ev-dr .mr.ro .v{color:var(--t1,#f2f2f2)}
+.ev-dr .mr .v .ev-live{color:var(--blue,#4c8df6)}
 .ev-d{width:7px;height:7px;border-radius:50%;flex:none}
-.ev-rel{color:var(--t1,#f2f2f2);font-weight:500}.ev-rel.past{color:var(--t3);font-weight:400}
-.ev-mut{color:var(--t3)}
-.ev-pt{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none;color:var(--t2,#d4d4d4);background:var(--s4,#202020)}
-.ev-sp{flex:1}.ev-jr{flex-wrap:wrap;row-gap:4px}
-.ev-joinbtn{text-decoration:none;cursor:pointer}
-.ev-joinbtn[disabled]{background:var(--s5,#262626);color:#9a9a9a;cursor:not-allowed;pointer-events:auto;opacity:1}
-.ev-fold{margin-top:4px}
-.ev-fh{display:flex;align-items:center;gap:8px;width:100%;margin:18px 0 6px;padding:0;font-size:12.5px;color:var(--t1,#f2f2f2);cursor:pointer;border-radius:6px;text-align:left}
-.ev-fh b{font-weight:600}.ev-fh .ch{display:grid;color:var(--t3);transition:transform .15s}.ev-fold.open>.ev-fh .ch{transform:rotate(90deg)}
+.ev-dr .ev-chv{display:grid;transition:transform .15s,opacity .12s}.ev-dr .ev-ppl.open .ev-chv{opacity:1;transform:rotate(180deg)}
+.ev-att{display:none;flex-direction:column;padding:0 8px 4px calc(var(--mr-k) + 16px)}.ev-ppl.open .ev-att{display:flex}
+.ev-p{display:flex;align-items:center;gap:8px;height:32px;min-width:0;font-size:12.5px}
+.ev-p .n{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap}
+.ev-p .n b{font-weight:400;color:var(--t1,#f2f2f2);overflow:hidden;text-overflow:ellipsis}
+.ev-p .n small{font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis}
+.ev-rs{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--t3)}
+.ev-rs i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.ev-rs.yes i{background:var(--green,#22c55e)}.ev-rs.maybe i{background:var(--amber,#f59e0b)}.ev-rs.no i{background:var(--red,#ef4444)}
+.ev-f{display:flex;align-items:center;gap:8px}
+.ev-joinbtn{text-decoration:none;cursor:pointer;flex:none;margin-left:auto}
+.ev-fold{margin:0}
+.ev-fh{display:flex;align-items:center;gap:8px;width:100%;min-height:26px;margin:var(--sec-mt) 0 var(--sec-mb);padding:0;font-size:12.5px;color:var(--t1,#f2f2f2);cursor:pointer;border-radius:6px;text-align:left}
+.ev-fh b{font-weight:500}.ev-fh .ch{display:grid;color:var(--t3);transition:transform .15s}.ev-fold.open>.ev-fh .ch{transform:rotate(90deg)}
 .ev-fh:hover .ch{color:var(--t1,#f2f2f2)}
 .ev-fh .m{margin-left:auto;font-weight:400;color:var(--t3);font-size:12px;white-space:nowrap}
-.ev-fh .stack{display:inline-flex;margin-left:2px}.ev-fh .stack .av{box-shadow:0 0 0 2px var(--s2,#171717)}
-.ev-fold.sm .ev-fh{margin:8px 0 2px}.ev-fold.sm .ev-fh b{font-weight:500;color:var(--t2,#d4d4d4)}
 .ev-fb{display:none}.ev-fold.open>.ev-fb{display:block}
 .ev-lw:not(.all) .ev-x{display:none}
 .ev-more{height:26px;padding:0 8px;margin:2px 0 0 -8px;border-radius:var(--r1,8px);font-size:12px;color:var(--t3)}
 .ev-more:hover{background:var(--s3,#1c1c1c);color:var(--t1,#f2f2f2)}
-.ev-kvr{display:flex;align-items:center;gap:8px;min-height:32px;font-size:12.5px}
-.ev-kvr small{width:110px;flex:none;font-size:12px;color:var(--t3)}
-.ev-kvr span{flex:1;min-width:0;color:var(--t1,#f2f2f2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ev-sum{font-size:12.5px;line-height:1.55;color:var(--t2,#d4d4d4);margin:0 0 6px}
 .ev-notes{margin:0;padding-left:16px;font-size:12.5px;line-height:1.5;color:var(--t2,#d4d4d4)}.ev-notes li+li{margin-top:3px}
-.ev-att{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 10px}
-.ev-p{display:flex;align-items:center;gap:10px;padding:6px 6px;border-radius:10px;min-width:0}
-.ev-p .n{flex:1;min-width:0}.ev-p .n b{display:block;font-weight:500;font-size:12.5px;color:var(--t1,#f2f2f2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev-p .n small{display:block;font-size:11.5px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev-rs{display:inline-flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 8px;border-radius:11px;font-size:11.5px;background:var(--s4,#202020);color:var(--t3)}
-.ev-rs i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.ev-rs.yes{color:var(--t2,#d4d4d4)}.ev-rs.yes i{background:var(--green,#22c55e)}.ev-rs.maybe{color:var(--t2,#d4d4d4)}.ev-rs.maybe i{background:var(--amber,#f59e0b)}.ev-rs.no{color:var(--t2,#d4d4d4)}.ev-rs.no i{background:var(--red,#ef4444)}
 .ev-plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.ev-plan li{display:grid;grid-template-columns:44px minmax(0,1fr) 20px 54px;gap:10px;align-items:center;padding:7px 6px;margin:0 -6px;border-radius:var(--r1,8px);font-size:12.5px;color:var(--t1,#f2f2f2)}
+.ev-plan li{display:grid;grid-template-columns:44px minmax(0,1fr) 20px 54px;gap:10px;align-items:center;min-height:32px;padding:0 8px;margin:0 -8px;border-radius:var(--r1,8px);font-size:12.5px;color:var(--t1,#f2f2f2)}
 .ev-plan li:hover{background:var(--s3,#1c1c1c)}
 .ev-plan .tm{font-size:12px;color:var(--t3)}.ev-plan .mn{font-size:12px;color:var(--t3);text-align:right}
 .ev-prep{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--s3,#1c1c1c)}
@@ -367,18 +360,17 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .ev-src{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;margin-left:4px;border-radius:6px;background:var(--s5,#262626);color:var(--t2,#d4d4d4);font-size:11px;vertical-align:1px;flex:none}
 .ev-src:hover{background:var(--s6,#2e2e2e);color:var(--t1,#f2f2f2)}
 .ev-acts{display:flex;flex-direction:column}
-.ev-act{display:flex;align-items:center;gap:10px;padding:7px 6px;margin:0 -6px;border-radius:var(--r1,8px)}.ev-act:hover{background:var(--s3,#1c1c1c)}
+.ev-act{display:flex;align-items:center;gap:10px;padding:6px 8px;margin:0 -8px;border-radius:var(--r1,8px)}.ev-act:hover{background:var(--s3,#1c1c1c)}
 .ev-act .tx{flex:1;min-width:0}.ev-act .tx b{display:block;font-weight:500;font-size:12.5px;color:var(--t1,#f2f2f2)}.ev-act .tx small{font-size:11.5px;color:var(--t3)}
 .ev-rec{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:18px;padding:10px 12px;border-radius:12px;background:var(--s3,#1c1c1c)}
 .ev-rec .ic{width:28px;height:28px;border-radius:var(--r1,8px);background:var(--s4,#202020);display:grid;place-items:center;color:var(--t2,#d4d4d4);flex:none}
 .ev-rec .tx{flex:1;min-width:120px}.ev-rec .tx b{display:block;font-weight:600;font-size:12.5px;color:var(--t1,#f2f2f2)}.ev-rec .tx small{font-size:11.5px;color:var(--t3)}
 .ev-rec .bt{display:flex;flex-wrap:wrap;gap:6px}.ev-rec .btn{height:28px;font-size:12px}.ev-rec .btn:not(.pri){background:var(--s5,#262626)}
-.ev-lks{display:flex;flex-direction:column;gap:6px}
-.ev-lk{padding:8px 6px;margin:0 -6px;width:calc(100% + 12px);background:transparent;border-color:transparent}.ev-lk:hover{background:var(--s3,#1c1c1c)}.ev-lk>div{min-width:0}.ev-lk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ev-lks{display:flex;flex-direction:column;gap:2px}
+.ev-lk{padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);background:transparent;border-color:transparent}.ev-lk:hover{background:var(--s3,#1c1c1c)}.ev-lk>div{min-width:0}.ev-lk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .gm-rsvp{flex-wrap:wrap}
 @media (max-width:700px){
   .ev-plan li{grid-template-columns:40px minmax(0,1fr) 48px}.ev-plan li>.av,.ev-plan li>span:empty{display:none}
-  .ev-kvr small{width:84px}
 }
 `;
 (function injectCss() {
@@ -1484,6 +1476,7 @@ const XI = {
   rep:'<path d="M17 4l3 3-3 3M4 11V9.5A2.5 2.5 0 0 1 6.5 7H20M7 20l-3-3 3-3M20 13v1.5a2.5 2.5 0 0 1-2.5 2.5H4"/>',
   bell:'<path d="M6 17v-5.5a6 6 0 0 1 12 0V17l1.5 2h-15zM10 21.5h4"/>',
   play:'<path d="M8.5 5.5v13l10-6.5z"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
 };
 const svg = (n, s = 16, extra = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ${extra}>${XI[n] || ''}</svg>`;
 
@@ -1593,6 +1586,9 @@ document.addEventListener('click', ev => {
     const w = b.closest('.ev-lw'); if (!w) return;
     const o = !w.classList.contains('all'); w.classList.toggle('all', o);
     b.textContent = o ? b.dataset.less : b.dataset.more; b.setAttribute('aria-expanded', o); EVOPEN.set(key, o);
+  } else if (b.classList.contains('mr-b')) {
+    const r = b.closest('.mr'); if (!r) return;
+    const o = !r.classList.contains('open'); r.classList.toggle('open', o); b.setAttribute('aria-expanded', o); EVOPEN.set(key, o);
   } else {
     const f = b.closest('.ev-fold'); if (!f) return;
     const o = !f.classList.contains('open'); f.classList.toggle('open', o); b.setAttribute('aria-expanded', o); EVOPEN.set(key, o);
@@ -1622,50 +1618,43 @@ function renderEventDrawer(ctx) {
     const o = isOpen(k, false), more = t('Показать ещё ' + (items.length - n), 'Show ' + (items.length - n) + ' more'), less = t('Свернуть', 'Show less');
     return `<div class="ev-lw ${o ? 'all' : ''}"><${tag || 'div'} class="${cls || ''}">${items.map((x, i) => fn(x, i >= n ? 'ev-x' : '', i)).join('')}</${tag || 'div'}>${items.length > n ? `<button class="ev-more" ${tog(k)} aria-expanded="${o}" data-more="${esc(more)}" data-less="${esc(less)}">${o ? less : more}</button>` : ''}</div>`;
   };
-  const cp = (k, lab) => `<button class="ib sm" data-a="evcopy" data-d="${k}:${e.id}" aria-label="${esc(lab)}" title="${esc(lab)}">${ic('copy', 14)}</button>`;
-
-  /* ---- meta block: every fact once ---- */
-  const row = (icn, k, v, cls) => `<div class="mr ${cls || ''}"><span class="k">${icn}${k}</span>${v}</div>`;
-  const ro = inner => `<span class="v ro">${inner}</span>`;
-  const stTxt = past ? [t('Записано', 'Recorded'), 'var(--green)'] : live ? [t('Идёт сейчас', 'In progress'), 'var(--red)'] : ph === 'soon' ? [t('Скоро начнётся', 'Starting soon'), 'var(--amber)']
-    : ({ yes:[t('Вы идёте', 'You\'re going'), 'var(--green)'], maybe:[t('Под вопросом', 'Maybe'), 'var(--amber)'], no:[t('Вы отказались', 'Declined'), 'var(--red)'], wait:[t('Нужен ответ', 'Reply needed'), 'var(--t3)'] }[mine]);
-  const rows = [];
+  /* ---- meta: the task drawer's one-column block (.tk-dr .mg-col), primary rows + «Ещё N полей» (S.drMore, shared with tasks) ----
+     Your RSVP lives only in the footer; joining lives in the footer once the link opens. */
+  const ro = (icn, k, v) => `<div class="mr ro"><span class="k">${icn}${k}</span><span class="v">${v}</span></div>`;
+  const cpRow = (icn, k, v, ck, lab) => `<div class="mr"><button class="mr-b" data-a="evcopy" data-d="${ck}:${e.id}" title="${esc(lab)}"><span class="k">${icn}${k}</span><span class="v">${v}<span class="v-add">${ic('copy', 13)}</span></span></button></div>`;
+  const vt = s => `<span class="vt">${s}</span>`, mut = (s, c) => `<span class="${c || 'mut'}">${s}</span>`;
   const dd = e.d - NOW.d, relDay = dd === 0 ? t('сегодня', 'today') : dd === 1 ? t('завтра', 'tomorrow') : dd === -1 ? t('вчера', 'yesterday') : dd > 0 ? t('через ' + dd + ' ' + ruN(dd, 'день', 'дня', 'дней'), 'in ' + dd + ' days') : t(-dd + ' ' + ruN(-dd, 'день', 'дня', 'дней') + ' назад', -dd + ' days ago');
-  rows.push(row(ic('clock', 14), t('Время', 'Time'), allDay ? ro(`<span class="vt"><b>${esc(dayT)}</b> · ${t('весь день', 'all day')}</span><span class="ev-rel ${dd < 0 ? 'past' : ''}">${esc(relDay)}</span>`)
-    : ro(`<span class="vt"><b>${esc(dayT)}</b> · ${hm(e.s)}–${hm(e.e)} · ${durText(e)}</span><span class="ev-rel ${past ? 'past' : ''}">${esc(ji.rel)}</span>`), 'full'));
-  if (!plain) rows.push(row(ic('timer', 14), t('Статус', 'Status'), ro(`<i class="ev-d" style="background:${stTxt[1]}"></i><span class="vt">${stTxt[0]}</span>`)));
-  rows.push(row(ic('cal', 14), t('Календарь', 'Calendar'), ro(`<i class="ev-d" style="background:${l.color}"></i><span class="vt">${esc(T(l.name))}</span>`)));
-  if (e.org && !(plain && e.org === 'yakov' && (e.who || []).length < 2)) rows.push(row(ic('user', 14), t('Организатор', 'Organizer'), ro(`${av(e.org, 18)}<span class="vt">${esc(pn(e.org))}${e.org === 'yakov' ? t(' · вы', ' · you') : ''}</span>`)));
-  if (e.rep) rows.push(row(svg('rep', 14), t('Повтор', 'Repeats'), ro(`<span class="vt">${esc(T(e.rep))}</span>`)));
-  if (e.rem && !past && e.rem <= 30) rows.push(row(svg('bell', 14), t('Напоминание', 'Reminder'), ro(`<span class="vt">${t('за ' + e.rem + ' мин', e.rem + ' min before')}</span>`)));
-  if (j && !past) {
-    const near = (startMin(e) - nowMin()) <= 120, can = ji.canJoin;
-    const lab = can || !near ? t('Подключиться', 'Join') : startsText(e);
-    const hint = can ? '' : t('Кнопка станет активной за ' + JOIN_BEFORE + ' мин до начала', 'The button activates ' + JOIN_BEFORE + ' min before the start');
-    rows.push(row(svg('vid', 14), t('Звонок', 'Call'), `${ro(`<span class="ev-pt" style="--pc:${P.c}">${svg('vid', 11)}</span><span class="vt">${esc(T(P.name))}</span>`)}${cp('link', t('Скопировать ссылку', 'Copy link'))}<span class="ev-sp"></span>`
-      + (can ? `<a class="btn pri ev-joinbtn" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">${svg('vid', 14)}${t('Подключиться', 'Join')}</a>`
-        : `<button class="btn pri ev-joinbtn" disabled aria-disabled="true" title="${esc(hint)}">${svg('vid', 14)}${esc(lab)}</button>`), 'full ev-jr'));
-  } else if (j) {
-    rows.push(row(svg('vid', 14), t('Звонок', 'Call'), ro(`<span class="ev-pt" style="--pc:${P.c}">${svg('vid', 11)}</span><span class="vt">${esc(T(P.name))}</span>`), 'full'));
+  const relTxt = allDay ? relDay : past ? t('прошла ', 'ended ') + ji.rel : ji.rel;
+  const main = [ro(ic('clock', 14), t('Время', 'Time'), vt(esc(dayT) + ' · ' + (allDay ? t('весь день', 'all day') : hm(e.s) + '–' + hm(e.e))) + mut(' · ' + esc(relTxt), live ? 'ev-live' : ph === 'soon' && !allDay ? 'warn' : 'mut'))];
+  main.push(ro(ic('cal', 14), t('Календарь', 'Calendar'), `<i class="ev-d" style="background:${l.color}"></i>` + vt(esc(T(l.name)))));
+  if (e.org && !(plain && e.org === 'yakov' && (e.who || []).length < 2)) main.push(ro(ic('user', 14), t('Организатор', 'Organizer'), av(e.org, 18) + vt(esc(pn(e.org)) + (e.org === 'yakov' ? t(' · вы', ' · you') : ''))));
+  if (!((allDay || solo) && people.length < 2)) {
+    const cnt = st => people.filter(p => rsOf(p) === st).length;
+    const sumTxt = [cnt('yes') ? (past ? t(cnt('yes') + ' на встрече', cnt('yes') + ' attended') : t(cnt('yes') + ' ' + ruN(cnt('yes'), 'идёт', 'идут', 'идут'), cnt('yes') + ' going')) : '', cnt('maybe') && !past ? t(cnt('maybe') + ' под вопросом', cnt('maybe') + ' maybe') : '', cnt('no') ? t(cnt('no') + (past ? ' не было' : ' не сможет'), cnt('no') + (past ? ' absent' : ' can\'t go')) : '', cnt('wait') ? t(cnt('wait') + ' без ответа', cnt('wait') + ' no reply') : ''].filter(Boolean).join(' · ');
+    const o = isOpen('ppl', false);
+    const list = people.map(p => { const st = rsOf(p), sub = p === e.org ? t('организатор', 'organizer') : (ext[p] || ''); return `<div class="ev-p">${av(p, 20)}<span class="n"><b>${esc(pn(p))}${p === 'yakov' ? t(' · вы', ' · you') : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ev-rs ${st}"><i></i>${esc(p === 'yakov' && !past && st !== 'wait' ? { yes:t('Иду', 'Going'), maybe:t('Под вопросом', 'Maybe'), no:t('Не смогу', 'Can\'t go') }[st] : rsLab(st))}</span></div>`; }).join('');
+    main.push(`<div class="mr ev-ppl ${o ? 'open' : ''}"><button class="mr-b" ${tog('ppl')} aria-expanded="${o}"><span class="k">${ic('users', 14)}${t('Участники', 'Participants')}</span><span class="v"><span class="stack">${people.slice(0, 4).map(p => av(p, 18)).join('')}</span>${vt(esc(sumTxt))}<span class="v-add ev-chv">${ic('chd', 12)}</span></span></button><div class="ev-att">${list}</div></div>`);
   }
-  if (e.room) rows.push(row(svg('pin', 14), t('Место', 'Place'), ro(`<span class="vt">${esc(T(e.room.name))}</span><span class="ev-mut">· ${esc(T(e.room.floor))}</span>`), 'full'));
-  const meta = `<div class="mg">${rows.join('')}</div>`;
-
-  /* ---- join details disclosure (upcoming) ---- */
-  const kvr = (k, lab, val, shown) => val ? `<div class="ev-kvr"><small>${lab}</small><span title="${esc(val)}">${esc(shown || val)}</span>${cp(k, t('Копировать', 'Copy') + ': ' + lab)}</div>` : '';
-  const joinData = (j && !past) ? fold('join', t('Данные для подключения', 'Connection details'), '', kvr('link', t('Ссылка', 'Link'), j.url, j.url.replace(/^https?:\/\//, ''))
-    + kvr('mid', t('ID встречи', 'Meeting ID'), j.mid) + kvr('pass', t('Пароль', 'Passcode'), j.pass) + kvr('dial', t('Телефон', 'Dial-in'), j.dial), false, 'sm') : '';
+  if (j) {
+    const hint = !past && !ji.canJoin && dd === 0 && ji.minsToStart <= 120 ? mut(' · ' + t('вход с ', 'join from ') + hm(e.s - JOIN_BEFORE / 60)) : '';
+    main.push(past ? ro(svg('vid', 14), t('Звонок', 'Call'), vt(esc(T(P.name))))
+      : cpRow(svg('vid', 14), t('Звонок', 'Call'), vt(esc(T(P.name))) + hint, 'link', t('Скопировать ссылку', 'Copy link')));
+  }
+  if (e.room) main.push(ro(svg('pin', 14), t('Место', 'Place'), vt(esc(T(e.room.name))) + (e.room.floor ? mut(' · ' + esc(T(e.room.floor))) : '')));
+  const remTxt = e.rem && !past ? (e.rem % 60 === 0 ? t('за ' + e.rem / 60 + ' ч', e.rem / 60 + ' h before') : t('за ' + e.rem + ' мин', e.rem + ' min before')) : '';
+  const more = [];
+  if (remTxt) more.push(ro(svg('bell', 14), t('Напоминание', 'Reminder'), vt(remTxt)));
+  if (e.rep) more.push(ro(svg('rep', 14), allDay ? t('Даты', 'Dates') : t('Повтор', 'Repeats'), vt(esc(T(e.rep)))));
+  if (j && !past) [['mid', ic('hash', 14), t('ID встречи', 'Meeting ID')], ['pass', svg('lock', 14), t('Пароль', 'Passcode')], ['dial', ic('phone', 14), t('Телефон', 'Dial-in')]]
+    .forEach(([k, icn, lab]) => { if (j[k]) more.push(cpRow(icn, lab, vt(esc(j[k])), k, t('Скопировать', 'Copy'))); });
+  const nM = more.length, moreTxt = t('Ещё ' + nM + ' ' + ruN(nM, 'поле', 'поля', 'полей'), nM + ' more ' + (nM === 1 ? 'field' : 'fields')), lessTxt = t('Свернуть', 'Show less');
+  const pv = [e.rep ? T(e.rep) : '', remTxt].filter(Boolean).join(' · ');
+  const meta = `<div class="mg mg-col">${main.join('')}${nM ? `<button class="mg-tog ${S.drMore ? 'open' : ''}" data-a="dmore" aria-expanded="${!!S.drMore}" aria-controls="mg-more" data-more="${esc(moreTxt)}" data-less="${esc(lessTxt)}"><span class="ch">${ic('chr', 12)}</span><span class="lb">${S.drMore ? lessTxt : moreTxt}</span>${pv ? `<span class="pv"><span class="pt">${esc(pv)}</span></span>` : ''}</button><div class="mg-more ${S.drMore ? 'open' : ''}" id="mg-more">${more.join('')}</div>` : ''}</div>`;
 
   /* ---- agenda ---- */
   let cur = e.s;
   const plan = (e.plan || []).map(it => { const o = { it, st:cur }; cur += it.m / 60; return o; });
   const agenda = plan.length ? fold('plan', t('Повестка', 'Agenda'), durText(e), lw('plan', plan, (o, x) => `<li class="${x}"><span class="tm">${hm(o.st)}</span><span class="tx">${esc(T(o.it.t))}</span>${o.it.p ? av(o.it.p, 20) : '<span></span>'}<span class="mn">${minsText(o.it.m)}</span></li>`, 3, 'ol', 'ev-plan'), !past) : '';
-
-  /* ---- participants: avatar row + counts in the header, full list inside ---- */
-  const cnt = st => people.filter(p => rsOf(p) === st).length;
-  const sumTxt = [cnt('yes') ? (past ? t(cnt('yes') + ' на встрече', cnt('yes') + ' attended') : t(cnt('yes') + ' идут', cnt('yes') + ' going')) : '', cnt('maybe') && !past ? t(cnt('maybe') + ' под вопросом', cnt('maybe') + ' maybe') : '', cnt('no') ? t(cnt('no') + (past ? ' не было' : ' не сможет'), cnt('no') + (past ? ' absent' : ' can\'t go')) : '', cnt('wait') ? t(cnt('wait') + ' без ответа', cnt('wait') + ' no reply') : ''].filter(Boolean).join(' · ');
-  const att = (allDay || solo) && people.length < 2 ? '' : fold('ppl', t('Участники', 'Participants') + ' · ' + people.length, esc(sumTxt), `<div class="ev-att">${people.map(p => { const st = rsOf(p), sub = p === e.org ? t('Организатор', 'Organizer') : (ext[p] || ''); return `<div class="ev-p">${av(p, 28)}<div class="n"><b>${esc(pn(p))}${p === 'yakov' ? t(' · вы', ' · you') : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><span class="ev-rs ${st}">${st === 'yes' ? ic('check', 11, 'stroke-width="2.4"') : '<i></i>'}${esc(rsLab(st))}</span></div>`; }).join('')}</div>`, false, '', `<span class="stack">${people.slice(0, 4).map(p => av(p, 18)).join('')}</span>`);
-
   /* ---- Agent prep (upcoming) ---- */
   let prep = '';
   if (!past) {
@@ -1703,16 +1692,18 @@ function renderEventDrawer(ctx) {
 
   const rs = (k, ru, en) => `<button class="btn ${mine === k ? 'ok' : ''}" data-a="rsvp" data-d="${k}" aria-pressed="${mine === k}">${mine === k ? ic('check', 13, 'stroke-width="2"') : ''}${t(ru, en)}</button>`;
   const descr = plain && e.agenda ? fold('desc', t('Описание', 'Details'), '', `<p class="ev-sum">${esc(T(e.agenda))}</p>`, true) : '';
-  const body = plain ? [descr, att, mats] : past ? [summary, acts, recRow, att, agenda, mats] : [joinData, agenda, att, prep, mats];
+  const body = plain ? [descr, mats] : past ? [summary, acts, recRow, agenda, mats] : [agenda, prep, mats];
+  const joinBtn = j && ji.canJoin ? `<a class="btn pri ev-joinbtn" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">${svg('vid', 14)}${t('Подключиться', 'Join')}</a>` : '';
+  const rsvp = past || plain ? '' : `<div class="gm-rsvp" role="group" aria-label="${esc(t('Ответ на приглашение', 'Your response'))}">${rs('yes', 'Иду', 'Going')}${rs('maybe', 'Под вопросом', 'Maybe')}${rs('no', 'Не смогу', 'Can\'t go')}</div>`;
   const html = `
     <div class="dr-h"><div class="crumb">${ic('cal', 14)}<span>${t('Календарь', 'Calendar')}</span>${ic('chr', 11)}<span>${esc(dayT)}</span></div><span style="flex:1"></span>
       ${ctx.bmBtn ? ctx.bmBtn('ev', e.id) : ''}<button class="ib sm" data-a="drawer-close" aria-label="${esc(t('Закрыть', 'Close'))}">${ic('x', 14)}</button></div>
-    <div class="dr-body ev-dr" data-sc="drawer">
+    <div class="dr-body tk-dr ev-dr" data-sc="drawer">
       <h2 class="dr-title">${esc(T(e.title))}</h2>
       ${meta}
       ${body.join('')}
     </div>
-    ${past || plain ? '' : `<div class="dr-f"><div class="gm-rsvp" role="group" aria-label="${esc(t('Ответ на приглашение', 'Your response'))}">${rs('yes', 'Иду', 'Going')}${rs('maybe', 'Под вопросом', 'Maybe')}${rs('no', 'Не смогу', 'Can\'t go')}</div></div>`}`;
+    ${rsvp || joinBtn ? `<div class="dr-f ev-f">${rsvp}${joinBtn}</div>` : ''}`;
   if (ctx.el) ctx.el.innerHTML = html;
   return html;
 }
