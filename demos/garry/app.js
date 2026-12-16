@@ -496,7 +496,7 @@ function toast(msg, action) {
 /* ---------- render: titlebar / rail ---------- */
 function tabMeta(s) {
   const ch = S.chats.find(c => c.id === S.chatId);
-  const chatTitle = S.chatView === 'threads' ? t('Все треды','All threads') : S.chatView === 'unread' ? t('Непрочитанные','Unread') : ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
+  const chatTitle = S.chatView === 'threads' ? t('Все треды','All threads') : S.chatView === 'unread' ? t('Непрочитанные','Unread') : S.chatView === 'rem' ? t('Напоминания','Reminders') : ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
   const fdoc = S.fileId && MOD.findNode ? MOD.findNode(S, S.fileId) : null;
   return {
     home:[t('Главная','Home'), 'home'],
@@ -633,6 +633,7 @@ function renderSb() {
     h = sbHead(t('Чаты','Chats')) +
       sbItem('inbox', t('Непрочитанные','Unread'), 'unread', S.chatView === 'unread', 'chf', ur || null, t('Непрочитанных сообщений: ' + ur, 'Unread messages: ' + ur)) +
       sbItem('chat', t('Все треды','All threads'), 'threads', S.chatView === 'threads', 'chf') +
+      (dueN => sbItem('clock', t('Напоминания','Reminders'), 'rem', S.chatView === 'rem', 'chf', dueN || null, t('Пора: ' + dueN, 'Due: ' + dueN)))(remDueN()) +
       `<div class="sl">${t('Каналы','Channels')}<button class="ib" data-a="newchat" ${tipA('Создать канал','New channel')}>${ic('plus', 12)}</button></div>` +
       chs.map(c => sbItem('hash', T(c.name), c.id, inCh && S.chatId === c.id, 'chatopen', c.un || null, t('Непрочитанных: ' + c.un, 'Unread: ' + c.un))).join('') +
       `<div class="sl">${t('Личные','Direct')}<button class="ib" data-a="newchat" ${tipA('Начать личный чат','New direct message')}>${ic('plus', 12)}</button></div>` +
@@ -906,6 +907,7 @@ function ctxChip() {
     const ch = S.chats.find(c => c.id === S.chatId);
     if (S.chatView === 'threads') return t('Все треды','All threads');
     if (S.chatView === 'unread') return t('Непрочитанные','Unread');
+    if (S.chatView === 'rem') return t('Напоминания','Reminders');
     return ch ? (ch.type === 'ch' ? '#' + T(ch.name) : pn(ch.p)) : t('Чаты','Chats');
   }
   if (S.section === 'calls') return `${T(curCall().title)} · ${T(curCall().date).split(' ').slice(0,2).join(' ')}`;
@@ -1249,7 +1251,8 @@ function renderDrawer() {
   if (srcCall) acts.push(`<div class="act sys">${ic('spark', 16)}<span>${t('Agent создал задачу из звонка «Утренний стендап» · только что','Agent created this task from the call "Morning standup" · just now')}</span></div>`);
   x.act.forEach(a => acts.push(`<div class="act">${av(a.p, 22)}<div class="tx"><b>${pn(a.p)}<small>${a.time}</small></b><p>${esc(T(a.text))}</p></div></div>`));
   const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, сегодня в 14:24 · задачу создал Agent','Dana Whitfield, today at 14:24 · task created by Agent')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
-    : srcCall ? `<div class="prov" data-a="srccall" data-d="${x.src.ts}"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Из звонка «Утренний стендап»','From the call "Morning standup"')}</b><span>${esc(x.srcText || '')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>` : '';
+    : srcCall ? `<div class="prov" data-a="srccall" data-d="${x.src.ts}"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Из звонка «Утренний стендап»','From the call "Morning standup"')}</b><span>${esc(x.srcText || '')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
+    : x.src && x.src.type === 'msg' && pkChatRef(x.src.id) ? (r => `<div class="prov" data-a="cxsrc" data-d="${esc(x.src.id)}"><span class="ic">${ic('chat', 15)}</span><div class="tx"><b>${esc(t('Из сообщения в ', 'From a message in ') + chLabel(r.c))}</b><span>${esc(who(r.c.msgs[r.idx]) + ' · ' + snip(T(r.c.msgs[r.idx].text), 90))}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`)(pkChatRef(x.src.id)) : '';
   const desc = x.desc ? T(x.desc) : '';
   const subs = x.sub.map((s, i) => `<div class="sub ${s.done ? 'done' : ''}" data-a="sub" data-d="${i}"><span class="cb">${ic('check', 10, 'stroke-width="2.6"')}</span><span class="tt">${esc(T(s.n))}</span><span class="dt">${T(s.d)}</span>${av(s.p, 18)}</div>`).join('');
   const subAdd = S.addingSub ? `<div class="sub"><span class="cb"></span><input id="newsub" data-in="newsub" placeholder="${t('Название подзадачи и Enter','Subtask name, then Enter')}" style="flex:1;font-size:12.5px" autocomplete="off"></div>` : '';
@@ -2261,6 +2264,7 @@ function renderUnreadView() {
     <section class="ug">
       <div class="ug-h">${chIcon(g.c, 14)}<b>${esc(chLabel(g.c).replace(/^#/, ''))}</b><span class="cnt" data-tip="${esc(t('Непрочитанных: ' + g.items.length, 'Unread: ' + g.items.length))}">${g.items.length}</span><span class="sp"></span>
         <button class="btn" data-a="ugread" data-d="${g.c.id}" data-tip="${esc(t('Отметить прочитанным','Mark as read'))}" aria-label="${esc(t('Прочитано: ', 'Mark read: ') + chLabel(g.c).replace(/^#/, ''))}">${ic('check', 13)}${t('Прочитано','Mark read')}</button></div>
+      ${cxGroupSum(g)}
       ${g.items.map(it => `<div class="ui" role="button" tabindex="0" data-a="unopen" data-d="${it.c.id}:${it.idx}:${it.rep}">
         <span class="thr-ud" aria-hidden="true" data-tip="${esc(t('Непрочитанное','Unread'))}"></span>${avx(it.x.p, 26)}
         <div class="b"><div class="h"><b>${esc(who(it.x))}</b><span>${esc(whenLbl(it.at))}</span></div>
@@ -2277,7 +2281,7 @@ function renderUnreadView() {
       <span class="sp"></span>
       ${total ? `<button class="btn" data-a="ugread" data-d="*">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button>` : ''}
     </div>
-    <div class="unv-scroll" data-sc="unv"><div class="unv-in">${body}</div></div>
+    <div class="unv-scroll" data-sc="unv"><div class="unv-in">${cxDigest(gs)}${body}</div></div>
   </div>`;
 }
 function markGroupRead(cid) {
@@ -2293,6 +2297,7 @@ function markGroupRead(cid) {
 function renderChats() {
   if (S.chatView === 'threads') return renderThreadsView();
   if (S.chatView === 'unread') return renderUnreadView();
+  if (S.chatView === 'rem') return renderRemView();
   const ch = S.chats.find(c => c.id === S.chatId) || S.chats[0];
   const title = ch.type === 'ch' ? `# ${T(ch.name)}` : pn(ch.p);
   const sub = ch.type === 'ch' ? T(ch.desc) : t('Личные сообщения','Direct message');
@@ -2303,17 +2308,18 @@ function renderChats() {
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
   const threadHtml = thMsg ? `
     <div class="chat-thread">${thResHtml()}
-      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
+      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${(thMsg.replies || []).length >= 4 ? `<button class="cx-sumb ${S.thSum === ch.id + ':' + thIdx ? 'on' : ''}" data-a="cxthsum" aria-pressed="${S.thSum === ch.id + ':' + thIdx}" ${tipA('Кратко от Agent', 'Agent recap')}>${ic('spark', 13)}<span>${t('Кратко', 'Recap')}</span></button>` : ''}${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
-          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${esc(T(thMsg.text))}</p></div>
+          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${cxFmt(T(thMsg.text))}</p></div>
         </div>
+        ${S.thSum === ch.id + ':' + thIdx ? cxThSumHtml(thMsg) : ''}
         <div class="ct-div">${t('Ответы в треде','Thread replies')}</div>
         ${(thMsg.replies || []).map(r => `
           <div class="cmsg">
             ${av(r.p, 24)}
-            <div class="cbod"><div class="ch"><b>${esc(pn(r.p))}</b><span>${esc(r.time)}</span></div><p>${esc(T(r.text))}</p></div>
+            <div class="cbod"><div class="ch"><b>${esc(pn(r.p))}</b><span>${esc(r.time)}</span></div><p>${cxFmt(T(r.text))}</p></div>
           </div>`).join('')}
         ${!(thMsg.replies || []).length ? `<div class="empty" style="padding:24px 0;font-size:12px">${t('Пока нет ответов — начните обсуждение','No replies yet — start the thread')}</div>` : ''}
       </div>
@@ -2327,9 +2333,7 @@ function renderChats() {
   return `
   <div class="chat-wrap ${thMsg ? 'th-open' : ''}">
     <div class="chat-head">
-      <b>${ch.type === 'ch' ? ic('hash', 15) : av(ch.p, 22)}<span>${esc(ch.type === 'ch' ? T(ch.name) : pn(ch.p))}</span></b>
-      <span class="ch-meta">${esc(sub)}</span>
-      <span class="sp"></span>
+      ${cxHeadHtml(ch)}
       <button class="ib" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 15)}</button>
     </div>
     <div class="chat-body ${thMsg ? 'th-open' : ''}">
@@ -2343,24 +2347,26 @@ function renderChats() {
             const ava = isG ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(m.p, 26);
             const rcnt = (m.replies || []).length;
             return `${dh}
-            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl}" data-mi="${idx}">
+            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl} ${S.cxEdit && S.cxEdit.cid === ch.id && S.cxEdit.idx === idx ? 'cx-editing' : ''}" data-mi="${idx}" tabindex="0" role="article" aria-label="${esc(who(m) + ', ' + m.time + ': ' + snip(T(m.text), 80))}">
               ${ava}
               <div class="cbod">
-                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span><span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span></div>
-                <p>${esc(T(m.text))}</p>
-                ${renderObj(m.obj)}
+                <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span>${m.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}<span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span>${cxFlags(ch, idx)}</div>
+                <p>${cxFmt(T(m.text))}</p>
+                ${renderObj(m.obj)}${cxLinksHtml(m)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
                 <div class="c-th-row">
                   <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${(rcnt % 10 === 1 && rcnt % 100 !== 11) ? 'ответ' : (rcnt % 10 >= 2 && rcnt % 10 <= 4 && (rcnt % 100 < 12 || rcnt % 100 > 14)) ? 'ответа' : 'ответов'} в треде`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
                 </div>
+                <div class="rx-slot">${cxRxRow(ch.id, idx, m)}</div>
               </div>
-              <div class="c-tb">${bmBtn('msg', ch.id + ':' + idx, 'bm-t', 13, true)}</div>
+              ${cxToolbar(ch, idx, m)}
             </div>`;
           }).join('')}
         </div></div>
         <div class="chat-foot">
-          <div class="cin">
-            <input id="chatin" data-in="chatmsg" placeholder="${t(`Написать в ${title} (или @Agent)...`, `Message ${title} (or @Agent)...`)}" autocomplete="off">
+          <div class="cin ${S.cxEdit && S.cxEdit.cid === ch.id ? 'editing' : ''}">
+            ${S.cxEdit && S.cxEdit.cid === ch.id ? `<div class="cx-editbar">${ic('draft', 12)}<span>${t('Изменение сообщения', 'Editing message')}</span><em>${t('Enter — сохранить · Esc — отмена', 'Enter to save · Esc to cancel')}</em></div>` : ''}
+            <input id="chatin" data-in="chatmsg" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="${t(`Написать в ${title} · @ упомянуть, / команды`, `Message ${title} · @ to mention, / for commands`)}" autocomplete="off">
             <button class="ib sm" data-a="chatgarry" ${tipA('Спросить Agent в чате','Ask Agent in chat')}>${ic('spark', 14)}</button>
             <button class="send" data-a="chatsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
           </div>
@@ -2371,7 +2377,7 @@ function renderChats() {
   </div>`;
 }
 function sendChatMsg(v) {
-  v = v.trim(); if (!v) return;
+  v = v.trim(); if (cxSubmit(v) || !v) return;
   const ch = S.chats.find(c => c.id === S.chatId); if (!ch) return;
   const at = nextAt(), now = hhmm(at);
   ch.msgs.push({ p:'yakov', time:now, at, text:[v, v] });
@@ -2379,7 +2385,7 @@ function sendChatMsg(v) {
     ch.msgs.push({
       p:'garry', time:now, at,
       text:['Зафиксировал в контексте канала. Если нужно, могу сразу создать задачу в «Запуск Q4» или подтянуть детали из письма Даны.', 'Noted in channel context. I can create a task in Q4 Launch or pull details from Dana\'s email if you\'d like.'],
-      acts:[{ a:'opentask', d:'t1', label:['Открыть GAR-142','Open GAR-142'] }, { a:'fdoc', d:'d-plan', label:['План запуска Q4','Q4 Launch Plan'] }]
+      acts:[{ a:'cxtask', d:ch.msgs.length - 1, label:['Сделать задачей','Make a task'] }, { a:'opentask', d:'t1', label:['Открыть GAR-142','Open GAR-142'] }, { a:'fdoc', d:'d-plan', label:['План запуска Q4','Q4 Launch Plan'] }]
     });
   }
   render();
@@ -2394,6 +2400,739 @@ function sendThreadMsg(v) {
   render();
   const box = $('#thmsgs'); if (box) box.scrollTop = box.scrollHeight;
 }
+
+/* ---------- chats+: hover toolbar and reactions, message → task / meeting, reminders, composer, channel header, Agent digest ----------
+   Message refs are `chatId:idx` (as in S.bm). Reactions live on the message (m.rx = { emoji:[people] }), created objects on m.links,
+   reminders in S.rem ({ id, c, idx, at, text?, done }), the demo clock is HOME_ABS (honours ?now=). One floating popover (#cxpop) at a time. */
+P.pin = '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>';
+P.smile = '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9.2 9.6h.01M14.8 9.6h.01"/>';
+const RX_QUICK = [['👍', 'Нравится', 'Like'], ['✅', 'Готово', 'Done'], ['👀', 'Смотрю', 'Looking'], ['🎉', 'Ура', 'Celebrate']];
+const RX_ALL = ['👍', '✅', '👀', '🎉', '❤️', '🙏', '🔥', '😂', '👏', '🤔', '💯', '🚀'];
+const CX_FMT = { KeyB:'*', KeyI:'_', KeyE:'`' };
+const firstName = p => p === 'garry' ? 'Agent' : pn(p).split(' ')[0];
+const joinNames = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + t(' и ', ' and ') + a[a.length - 1];
+const noTip = h => h.replace(/ data-tip="[^"]*"/, '');
+const cxDay = d => d === HOME_DAY ? t('Сегодня', 'Today') : d === HOME_DAY + 1 ? t('Завтра', 'Tomorrow') : (HOME_DOW[d] ? T(HOME_DOW[d]) + ', ' : '') + t(d + ' нояб.', 'Nov ' + d);
+const lcW = s => lang === 'en' && !/^(Today|Tomorrow)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+const cxWhen = at => { const d = Math.floor(at / 1440); return cxDay(d) + ', ' + hclock((at - d * 1440) / 60); };
+const cxChat = id => S.chats.find(c => c.id === id);
+const cxMsg = (cid, idx) => { const c = cxChat(cid); return c && idx >= 0 ? c.msgs[idx] || null : null; };
+/* both languages of a generated string (Agent notes, task descriptions) */
+const both = f => { const L = lang; try { lang = 'ru'; const a = f(); lang = 'en'; return [a, f()]; } finally { lang = L; } };
+const PRES = { yakov:'on', timofey:'on', yulia:'on', valentina:'away', dana:'on', ravi:'away', lena:'away', ellen:'off', marcus:'off', owen:'on', chaitanya:'on', sam:'on' };
+const presOf = p => { const dm = S.chats.find(c => c.type === 'dm' && c.p === p); return p === 'yakov' ? 'on' : (dm && dm.status) || PRES[p] || 'off'; };
+const presLbl = s => s === 'on' ? t('в сети', 'online') : s === 'away' ? t('нет на месте', 'away') : t('не в сети', 'offline');
+const TZ = { dana:[0, 'в Лондоне', 'in London'], owen:[0, 'в Лондоне', 'in London'], ravi:[5.5, 'в Бангалоре', 'in Bangalore'], sam:[1, 'в Берлине', 'in Berlin'], ellen:[-5, 'в Нью-Йорке', 'in New York'], marcus:[-8, 'в Сан-Франциско', 'in San Francisco'] };
+const localOf = p => { const z = TZ[p] || [3, 'в Москве', 'in Moscow'], m = ((HOME_NOW + Math.round((z[0] - 3) * 60)) % 1440 + 1440) % 1440; return { time:hclock(m / 60), where:t(z[1], z[2]), diff:z[0] - 3 }; };
+const diffLbl = d => { if (!d) return t('как у тебя', 'same as yours'); const h = String(Math.abs(d)).replace('.', lang === 'en' ? '.' : ','); return d < 0 ? t(`на ${h} ч раньше`, `${h} h behind`) : t(`на ${h} ч позже`, `${h} h ahead`); };
+/* channel meta: topic, members, pinned message indexes, files shared outside message cards ([id, who, time, day]) */
+const CH_META = {
+  launch:{ topic:['Запуск Q4 · ответ Дане сегодня до 17:00', 'Q4 launch · reply to Dana today by 5pm'], members:['yakov', 'valentina', 'yulia', 'timofey'], pins:[5, 3], files:[['d-plan', 'yakov', '09:30'], ['d-budget', 'yulia', '11:42']] },
+  design:{ topic:['Онбординг и тарифы · макет со скидкой к вечеру', 'Onboarding and pricing · discount mock by tonight'], members:['yakov', 'valentina', 'yulia', 'timofey', 'chaitanya'], pins:[4], files:[] },
+  general:{ topic:['Вся команда · квартальный созвон в пятницу в 16:00', 'Whole team · quarter review Friday at 4pm'], members:Object.keys(PEOPLE), pins:[1], files:[['d-agenda', 'valentina', '12:20']] },
+  dev:{ topic:['Релиз 4.13 · текст уведомления ждёт апрува', 'Release 4.13 · notification text awaits approval'], members:['yakov', 'timofey', 'chaitanya', 'yulia', 'valentina', 'owen', 'marcus', 'ellen'], pins:[0], files:[] },
+  support:{ topic:['Синк у Рави · апдейт клиенту до 15:00', 'Ravi’s sync · customer update by 3pm'], members:['yakov', 'yulia', 'ravi', 'chaitanya', 'lena', 'timofey'], pins:[2], files:[] },
+  northpeak:{ topic:['Пилот стартует в понедельник · стенд в четверг', 'Pilot starts Monday · sandbox on Thursday'], members:['yakov', 'timofey', 'dana'], pins:[0, 3], files:[['d-sandbox', 'timofey', '11:40'], ['d-plan', 'yakov', '13:30']] },
+  legal:{ topic:['NDA Northpeak · пункты 7.2 и 9.1', 'Northpeak NDA · clauses 7.2 and 9.1'], members:['yakov', 'sam', 'timofey', 'lena'], pins:[1], files:[] },
+  marketing:{ topic:['Пресс-релиз 18-го в 10:00', 'Press release on the 18th at 10:00'], members:['yakov', 'yulia', 'valentina', 'lena', 'owen'], pins:[2], files:[['d-press', 'yulia', '13:50']] },
+  offsite:{ topic:['21–22 ноября, «Сосновка» · список до пятницы', 'Nov 21–22, “Sosnovka” · headcount by Friday'], members:['valentina', 'yulia', 'timofey', 'lena', 'yakov', 'owen'], pins:[0], files:[['d-agenda', 'valentina', '10:30']] },
+};
+const chMeta = c => CH_META[c.id] || (CH_META[c.id] = { topic:null, members:c.type === 'dm' ? ['yakov', c.p] : ['yakov'], pins:[], files:[] });
+const CH_PROJ = { dev:'plat', support:'plat', offsite:'trip', 'dm-chaitanya':'plat', 'dm-ravi':'plat', 'dm-valentina':'trip', 'dm-lena':'trip' };
+const CH_TAGS = { launch:['launch', 'q4'], design:['design'], general:['team'], dev:['dev'], support:['support', 'clients'], northpeak:['clients'], legal:['contracts'], marketing:['press'], offsite:['team'] };
+/* Agent's titles for messages it has already read (anything else: the request sentence of the message) */
+const TK_SEED = {
+  'launch:2':['Выдать доступы к песочнице Northpeak', 'Grant Northpeak sandbox access'], 'launch:3':['Выложить лендинг на стейджинг', 'Push the landing page to staging'],
+  'launch:5':['Ответить Дане: дата, смета, спикеры', 'Reply to Dana: date, estimate, speakers'], 'launch:6':['Проверить абзац про Northpeak в пресс-ките', 'Check the Northpeak paragraph in the press kit'],
+  'launch:7':['Найти финальный логотип Northpeak', 'Find the final Northpeak logo'], 'design:4':['Макет карточки тарифов с годовой скидкой', 'Pricing card mock with the annual discount'],
+  'dev:0':['Согласовать текст уведомления о лимитах', 'Approve the sync limits notification text'], 'dev:2':['Ревью PR #487', 'Review PR #487'],
+  'support:1':['Ответить клиенту про экспорт в CSV', 'Reply to the customer about CSV export'], 'support:2':['Написать Рави апдейт по синку', 'Send Ravi a sync update'],
+  'legal:2':['Получить у Сэма финальную версию NDA', 'Get the final NDA from Sam'], 'marketing:1':['Утвердить заголовок пресс-релиза', 'Approve the press release headline'],
+  'offsite:1':['Забронировать комнаты на выезд', 'Book rooms for the offsite'], 'general:3':['Пожелания к повестке выезда', 'Offsite agenda wishes'],
+};
+const MT_SEED = {
+  'launch:5':['Ответ Дане: дата, смета, спикеры', 'Reply to Dana: date, estimate, speakers'], 'launch:3':['Лендинг перед стейджингом', 'Landing page before staging'],
+  'launch:2':['Доступы к песочнице Northpeak', 'Northpeak sandbox access'], 'design:4':['Карточка тарифов: бейдж или цена', 'Pricing card: badge or price'], 'dev:0':['Текст уведомления о лимитах', 'Limits notification text'],
+};
+(function cxSeed() {
+  const RX = {
+    'launch:0':{ '👍':['valentina', 'yulia', 'timofey'] }, 'launch:1':{ '🎉':['valentina', 'yakov'], '🔥':['timofey'] }, 'launch:2':{ '👀':['yakov', 'valentina'] },
+    'launch:3':{ '✅':['timofey'], '👍':['yulia'] }, 'launch:5':{ '👀':['valentina', 'yulia', 'timofey'] }, 'launch:6':{ '👀':['yakov'] },
+    'design:1':{ '🔥':['yulia', 'yakov'] }, 'design:4':{ '🤔':['timofey'], '👍':['yakov'] }, 'general:2':{ '🎉':['yulia', 'timofey', 'valentina', 'lena'], '😂':['ellen'] },
+    'dev:1':{ '🚀':['timofey', 'yakov'] }, 'dev:2':{ '👍':['chaitanya'] }, 'support:2':{ '👀':['chaitanya', 'yakov'] }, 'support:3':{ '🙏':['ravi'] },
+    'northpeak:2':{ '🙏':['yakov', 'timofey'] }, 'northpeak:3':{ '👍':['timofey'] }, 'marketing:2':{ '✅':['valentina'] }, 'offsite:0':{ '👍':['yulia', 'timofey', 'lena'] }, 'dm-yulia:0':{ '🙏':['yakov'] },
+  };
+  Object.keys(RX).forEach(k => { const i = k.lastIndexOf(':'), m = cxMsg(k.slice(0, i), +k.slice(i + 1)); if (m) m.rx = JSON.parse(JSON.stringify(RX[k])); });
+  /* what Agent read in the unread replies: k = ask (waits for you) · done (resolved); {p|doc|task:id:label} become chips */
+  const DG = {
+    'launch:2:4':{ k:'ask', ru:'ждёт твоего «ок», чтобы выдать доступы Northpeak: юристы закрыли {doc:d-nda:п. 7.2}', en:'needs your “ok” to grant Northpeak access: legal closed {doc:d-nda:clause 7.2}',
+      nx:[['Дать «ок» Тимофею', 'доступы Northpeak выйдут сразу после ответа.'], ['Give Timofey the “ok”', 'Northpeak access goes out right after your reply.']] },
+    'launch:5:3':{ k:'ask', ru:'спрашивает, отправлять ли {p:dana:Дане} план {task:t1} с плейсхолдером. Второй спикер ответит до 16:00', en:'asks whether to send {p:dana:Dana} the plan {task:t1} with a placeholder. The second speaker replies by 4pm',
+      nx:[['Решить про плейсхолдер', 'Дане нужен ответ до 17:00.'], ['Decide on the placeholder', 'Dana needs a reply by 5pm.']] },
+    'support:3:3':{ k:'done', ru:'синк у {p:ravi:Рави} вернулся, очередь воркеров разобрана', en:'sync is back for {p:ravi:Ravi}, the worker queue is cleared',
+      nx:[['Написать Рави', 'синк вернулся, апдейт обещали до 15:00.'], ['Message Ravi', 'sync is back, the update was promised by 3pm.']], a:'chatopen', d:'dm-ravi' },
+  };
+  Object.keys(DG).forEach(k => { const [cid, i, r] = k.split(':'), m = cxMsg(cid, +i), x = m && (m.replies || [])[+r]; if (x) x.dg = DG[k]; });
+  S.rem = [
+    { id:'r1', c:'support', idx:2, at:HOME_DAY * 1440 + 14 * 60 + 15 },
+    { id:'r2', c:'launch', idx:5, at:HOME_DAY * 1440 + 17 * 60 },
+    { id:'r3', c:'dm-valentina', idx:0, at:(HOME_DAY + 1) * 1440 + 9 * 60 },
+  ];
+  S.remSeq = 3;
+})();
+
+/* ---- message text: *bold*, _italic_, `code`, @mentions, #channels ---- */
+const PERSON_BY_NAME = {};
+Object.keys(PEOPLE).forEach(p => [PEOPLE[p][0], PEOPLE[p][1]].forEach(n => { PERSON_BY_NAME[n.split(' ')[0].toLowerCase()] = p; }));
+PERSON_BY_NAME['валь'] = 'valentina'; PERSON_BY_NAME['val'] = 'valentina';
+function cxFmt(s) {
+  let h = esc(s);
+  h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  h = h.replace(/(^|[\s(«“])\*([^*\n]+)\*(?=$|[\s.,!?;:)»”])/g, '$1<b>$2</b>');
+  h = h.replace(/(^|[\s(«“])_([^_\n]+)_(?=$|[\s.,!?;:)»”])/g, '$1<i>$2</i>');
+  h = h.replace(/@([A-Za-zА-Яа-яЁё]+)/g, (m0, n) => {
+    if (/^(agent|агент)$/i.test(n)) return `<span class="cx-at">@Agent</span>`;
+    const p = PERSON_BY_NAME[n.toLowerCase()]; return p ? `<span class="cx-at${p === 'yakov' ? ' me' : ''}">@${n}</span>` : m0;
+  });
+  h = h.replace(/(^|\s)#([\p{L}\d-]+)/gu, (m0, pre, n) => {
+    const c = S.chats.find(x => x.type === 'ch' && (x.name[0] === n || x.name[1] === n));
+    return c ? `${pre}<button class="cx-ch" data-a="chatopen" data-d="${c.id}">#${n}</button>` : m0;
+  });
+  return h;
+}
+const cxMentions = raw => {
+  const out = [];
+  String(raw).replace(/@([A-Za-zА-Яа-яЁё]+)/g, (m0, n) => { const p = PERSON_BY_NAME[n.toLowerCase()]; if (p && !out.includes(p)) out.push(p); return m0; });
+  const lead = /^\s*([А-ЯЁA-Z][а-яёa-z]+),\s/.exec(raw); if (lead) { const p = PERSON_BY_NAME[lead[1].toLowerCase()]; if (p && !out.includes(p)) out.push(p); }
+  return out;
+};
+
+/* ---- reactions ---- */
+const rxWho = a => { const o = a.filter(p => p !== 'yakov').map(firstName); return a.includes('yakov') ? (o.length ? joinNames(o.concat(t('ты', 'you'))) : t('Ты', 'You')) : joinNames(o); };
+function cxRxRow(cid, idx, m) {
+  const ks = Object.keys(m.rx || {}).filter(e => m.rx[e].length); if (!ks.length) return '';
+  return `<div class="rx-row">${ks.map(e => { const a = m.rx[e], me = a.includes('yakov'), w = rxWho(a);
+    return `<button class="rx ${me ? 'me' : ''}" data-a="cxrx" data-d="${idx}|${e}" aria-pressed="${me}" data-tip="${esc(w)}" aria-label="${esc(e + ' ' + a.length + ': ' + w)}"><span class="e">${e}</span><span class="n">${a.length}</span></button>`; }).join('')}<button class="rx-add" data-a="cxpick" data-d="${idx}" ${tipA('Добавить реакцию', 'Add reaction')}>${ic('smile', 14)}</button></div>`;
+}
+function cxReact(cid, idx, e) {
+  const m = cxMsg(cid, idx); if (!m) return;
+  const rx = m.rx || (m.rx = {}), a = rx[e] || (rx[e] = []), i = a.indexOf('yakov');
+  if (i >= 0) a.splice(i, 1); else a.push('yakov');
+  if (!a.length) delete rx[e];
+  const box = S.chatId === cid ? document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`) : null; if (!box) return;
+  const slot = box.querySelector('.rx-slot'), f = document.activeElement, fd = f && slot.contains(f) ? f.dataset.d : null;
+  slot.innerHTML = cxRxRow(cid, idx, m);
+  box.querySelectorAll('.c-tb .cx-q').forEach(b => { const on = !!(m.rx[b.dataset.d.split('|')[1]] || []).includes('yakov'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  if (fd) { const n = [...slot.querySelectorAll('[data-d]')].find(x => x.dataset.d === fd); (n || slot.querySelector('.rx-add') || box).focus({ preventScroll:true }); }
+}
+
+/* ---- hover toolbar, link chips, header flags ---- */
+function cxToolbar(c, idx, m) {
+  const mine = e => !!((m.rx || {})[e] || []).includes('yakov');
+  return `<div class="c-tb" role="toolbar" aria-label="${esc(t('Действия с сообщением', 'Message actions'))}">${RX_QUICK.map(([e, ru, en], i) => `<button class="cx-q ${mine(e) ? 'on' : ''}" data-a="cxrx" data-d="${idx}|${e}" aria-pressed="${mine(e)}" tabindex="${i ? -1 : 0}" ${tipA(ru, en)}>${e}</button>`).join('')}<i class="cx-gap"></i>`
+    + `<button class="ib sm" data-a="cxpick" data-d="${idx}" tabindex="-1" aria-haspopup="dialog" ${tipA('Добавить реакцию', 'Add reaction')}>${ic('smile', 15)}</button>`
+    + `<button class="ib sm" data-a="thopen" data-d="${idx}" tabindex="-1" ${tipA('Ответить в треде', 'Reply in thread')}>${ic('reply', 15)}</button>`
+    + bmBtn('msg', c.id + ':' + idx, 'ib sm', 15).replace('<button', '<button tabindex="-1"')
+    + `<button class="ib sm" data-a="cxrem" data-d="${idx}" tabindex="-1" aria-haspopup="menu" ${tipA('Напомнить', 'Remind me')}>${ic('clock', 15)}</button>`
+    + `<button class="ib sm" data-a="cxmore" data-d="${idx}" tabindex="-1" aria-haspopup="menu" ${tipA('Ещё', 'More')}>${ic('dots', 15)}</button></div>`;
+}
+function cxLinksHtml(m) {
+  const h = (m.links || []).map(l => {
+    if (l.k === 'task') { const x = taskById(l.id); return x ? `<button class="c-obj" data-a="opentask" data-d="${x.id}">${ic('tasks', 14)}<span><b>${esc(x.key)} · ${esc(T(x.n))}</b> · ${esc(stName(x.st))} · ${esc(homeDue(x))}</span>${ic('arrow', 12)}</button>` : ''; }
+    if (l.k === 'ev') { const e = pkEvent(l.id); return e ? `<button class="c-obj" data-a="calev" data-d="${e.id}">${ic('cal', 14)}<span><b>${esc(T(e.title))}</b> · ${esc(cxDay(e.d))}, ${hclock(e.s)}–${hclock(e.e)}</span>${ic('arrow', 12)}</button>` : ''; }
+    return '';
+  }).join('');
+  return h ? `<div class="cx-links">${h}</div>` : '';
+}
+function cxFlags(c, idx) {
+  const r = remList().find(x => x.c === c.id && x.idx === idx && !x.done);
+  return (chMeta(c).pins.includes(idx) ? `<span class="cx-flag" data-tip="${esc(t('Закреплено', 'Pinned'))}">${ic('pin', 12)}</span>` : '')
+    + (r ? `<span class="cx-flag ${remDue(r) ? 'due' : ''}" data-tip="${esc(t('Напомню: ', 'Reminder: ') + lcW(cxWhen(r.at)))}">${ic('clock', 12)}</span>` : '');
+}
+
+/* ---- channel header: topic, members, pins, files · DM: presence and local time ---- */
+function cxFiles(c) {
+  const out = [], seen = new Set();
+  c.msgs.forEach(m => { const o = m.obj; if (o && o.type === 'doc' && !seen.has(o.id)) { seen.add(o.id); out.push({ id:o.id, p:m.p, at:atOf(m) }); } });
+  (chMeta(c).files || []).forEach(([id, p, tm, d]) => { if (!seen.has(id)) { seen.add(id); out.push({ id, p, at:(d || 0) * 1440 + hmm(tm) }); } });
+  return out.filter(f => MOD.findNode && MOD.findNode(S, f.id)).sort((a, b) => b.at - a.at);
+}
+function cxHeadHtml(ch) {
+  if (ch.type !== 'ch') {
+    const st = presOf(ch.p), lo = localOf(ch.p);
+    return `<b>${av(ch.p, 22)}<span>${esc(pn(ch.p))}</span></b><span class="ch-meta cx-pres" data-tip="${esc(t('Местное время', 'Local time') + ' · ' + diffLbl(lo.diff))}"><i class="pd ${st}"></i>${esc(presLbl(st))} · ${esc(lo.time)} ${esc(lo.where)}</span><span class="sp"></span>`;
+  }
+  const meta = chMeta(ch), mem = meta.members, pins = meta.pins.filter(i => ch.msgs[i]), files = cxFiles(ch);
+  const topic = meta.topic ? T(meta.topic) : T(ch.desc || ['', '']);
+  return `<b>${ic('hash', 15)}<span>${esc(T(ch.name))}</span></b><span class="ch-meta cx-topic" data-tip="${esc(t('Тема: ', 'Topic: ') + topic)}">${esc(topic)}</span><span class="sp"></span>
+      <button class="cx-hb cx-mem" data-a="cxhdr" data-d="members" aria-haspopup="dialog" aria-expanded="false" data-tip="${esc(t('Участники', 'Members'))}" aria-label="${esc(t('Участники: ', 'Members: ') + mem.length)}"><span class="stack">${mem.slice(0, 3).map(p => noTip(av(p, 20))).join('')}</span><span>${mem.length}</span></button>
+      <button class="cx-hb cx-pinb" data-a="cxhdr" data-d="pins" aria-haspopup="dialog" aria-expanded="false" ${tipA('Закреплённые', 'Pinned')}>${ic('pin', 15)}${pins.length ? `<span>${pins.length}</span>` : ''}</button>
+      <button class="cx-hb cx-filesb" data-a="cxhdr" data-d="files" aria-haspopup="dialog" aria-expanded="false" ${tipA('Файлы канала', 'Channel files')}>${ic('doc', 15)}<span class="lb">${t('Файлы', 'Files')}</span>${files.length ? `<em>${files.length}</em>` : ''}</button>`;
+}
+
+/* ---- the floating popover ---- */
+const cxPop = document.createElement('div');
+cxPop.className = 'cx-pop'; cxPop.id = 'cxpop';
+document.getElementById('win').appendChild(cxPop);
+let CX = null;
+function cxSelOf(a) {
+  if (a.id) return '#' + a.id;
+  const q = `[data-a="${a.dataset.a}"]` + (a.dataset.d != null ? `[data-d="${CSS.escape(a.dataset.d)}"]` : '');
+  const msg = a.closest('#chatmsgs .cmsg[data-mi]'); if (msg) return `#chatmsgs .cmsg[data-mi="${msg.dataset.mi}"] ${q}`;
+  const row = a.closest('.rm-row'); if (row) return `.rm-row[data-d="${row.dataset.d}"] ${q}`;
+  return '#view ' + q;
+}
+function cxOpen(kind, anchor, data) {
+  if (!anchor) return;
+  if (CX && CX.kind === kind && CX.anchor === anchor) { cxClose(true); return; }
+  const ret = CX ? CX.ret : anchor;
+  cxClose(false);
+  CX = { kind, anchor, data:data || {}, sel:cxSelOf(anchor), ret };
+  const host = anchor.closest('.cmsg'); if (host) host.classList.add('cx-act');
+  if (anchor.hasAttribute('aria-haspopup')) anchor.setAttribute('aria-expanded', 'true');
+  cxFill(); cxPop.classList.add('open'); cxPlace();
+  const f = cxPop.querySelector('[data-cxf]') || cxPop.querySelector('button, input'); if (f) f.focus({ preventScroll:true });
+}
+function cxClose(refocus) {
+  if (!CX) return;
+  const a = CX.anchor, r = CX.ret, had = cxPop.contains(document.activeElement);
+  CX = null; cxPop.classList.remove('open');
+  if (a && a.hasAttribute('aria-haspopup')) a.setAttribute('aria-expanded', 'false');
+  const back = r && r.isConnected ? r : a;
+  if (refocus && had && back && back.isConnected) back.focus({ preventScroll:true });
+  document.querySelectorAll('.cmsg.cx-act').forEach(n => n.classList.remove('cx-act'));
+}
+function cxPlace() {
+  if (!CX) return;
+  const r = CX.anchor.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  const w = cxPop.offsetWidth, h = cxPop.offsetHeight;
+  let left = CX.data.alignLeft ? r.left : r.right - w;
+  left = Math.max(8, Math.min(left, vw - w - 8));
+  let top = r.bottom + 6;
+  if (CX.data.up || (top + h > vh - 8 && r.top - h - 6 > 8)) top = r.top - h - 6;
+  cxPop.style.left = left + 'px'; cxPop.style.top = Math.max(8, Math.min(top, vh - h - 8)) + 'px';
+}
+function cxFill() {
+  const k = CX.kind, d = CX.data;
+  const html = { rxpick:cxPickHtml, more:cxMoreHtml, rem:cxRemHtml, task:cxTaskHtml, meet:cxMeetHtml, members:cxMembersHtml, pins:cxPinsHtml, files:cxFilesHtml }[k](d);
+  const lbl = { rxpick:t('Реакции', 'Reactions'), more:t('Ещё', 'More'), rem:t('Напомнить', 'Remind me'), task:t('Новая задача', 'New task'), meet:t('Новая встреча', 'New meeting'), members:t('Участники', 'Members'), pins:t('Закреплённые', 'Pinned'), files:t('Файлы канала', 'Channel files') }[k];
+  cxPop.innerHTML = `<div class="cx-card cx-${k}" role="${k === 'more' || k === 'rem' ? 'menu' : 'dialog'}" aria-label="${esc(lbl)}">${html}</div>`;
+}
+function cxRefill(el) {
+  const k = el && el.dataset ? el.dataset.a + '|' + el.dataset.d : null;
+  cxFill(); cxPlace();
+  const n = k && [...cxPop.querySelectorAll('[data-a]')].find(x => x.dataset.a + '|' + x.dataset.d === k); if (n) n.focus({ preventScroll:true });
+}
+const cxPickHtml = d => `<div class="cx-rxg">${RX_ALL.map(e => `<button class="cx-rxb" data-a="cxrx" data-d="${d.idx}|${e}" aria-label="${e}">${e}</button>`).join('')}</div>`;
+function cxMoreHtml(d) {
+  const c = cxChat(d.c), m = c && c.msgs[d.idx]; if (!m) return '';
+  const it = (a, icn, l, kbd) => `<button class="cx-mi" role="menuitem" data-a="${a}" data-d="${d.idx}">${ic(icn, 14)}<span>${l}</span>${kbd ? `<em>${kbd}</em>` : ''}</button>`;
+  return it('cxtask', 'tasks', t('Сделать задачей', 'Make a task')) + it('cxmeet', 'cal', t('Запланировать встречу', 'Schedule a meeting')) + it('cxrem', 'clock', t('Напомнить', 'Remind me'))
+    + '<i class="cx-gap-h"></i>' + it('cxpin', 'pin', chMeta(c).pins.includes(d.idx) ? t('Открепить', 'Unpin') : t('Закрепить', 'Pin'))
+    + it('cxcopy', 'link', t('Копировать ссылку', 'Copy link')) + (m.p === 'yakov' ? it('cxedit', 'draft', t('Изменить', 'Edit'), m === cxLastMine(c) ? '↑' : '') : '');
+}
+const cxLastMine = c => { for (let i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].p === 'yakov') return c.msgs[i]; return null; };
+
+/* ---- reminders ---- */
+const remList = () => (S.rem || []).filter(r => cxChat(r.c));
+const remDue = r => !r.done && r.at <= HOME_ABS;
+const remDueN = () => remList().filter(remDue).length;
+function cxRemOpts() {
+  const now = HOME_ABS, out = [{ k:'h1', at:now + 60, label:t('Через час', 'In an hour'), sub:hclock(((now + 60) % 1440) / 60) }];
+  if (HOME_NOW < 18 * 60) out.push({ k:'e18', at:HOME_DAY * 1440 + 18 * 60, label:t('Сегодня в 18:00', 'Today at 18:00'), sub:'18:00' });
+  out.push({ k:'m9', at:(HOME_DAY + 1) * 1440 + 9 * 60, label:t('Завтра в 9:00', 'Tomorrow at 9:00'), sub:T(HOME_DOW[HOME_DAY + 1]) + ', 9:00' });
+  const ev = homeEvents().filter(e => (!e.who || e.who.includes('yakov')) && evAbs(e) - 10 > now).sort((a, b) => evAbs(a) - evAbs(b))[0];
+  if (ev) out.push({ k:'mt', at:evAbs(ev) - 10, label:t('Перед встречей «' + snip(T(ev.title), 26) + '»', 'Before “' + snip(T(ev.title), 26) + '”'), sub:cxWhen(evAbs(ev) - 10).replace(/^(Сегодня|Today), /, '') });
+  return out;
+}
+const cxRemHtml = d => `<div class="cx-h">${ic('clock', 13)}<span>${d.remId ? t('Отложить до', 'Snooze until') : t('Напомнить', 'Remind me')}</span></div>`
+  + cxRemOpts().map(o => `<button class="cx-mi" role="menuitem" data-a="cxremset" data-d="${o.k}"><span>${esc(o.label)}</span><em>${esc(o.sub)}</em></button>`).join('');
+function cxRemSet(k) {
+  const o = cxRemOpts().find(x => x.k === k), d = CX && CX.data; if (!o || !d) return;
+  cxClose(true);
+  if (d.remId) { const r = (S.rem || []).find(x => x.id === d.remId); if (!r) return; S.remLast = { k:'edit', r, at:r.at, done:r.done }; r.at = o.at; r.done = false; render(); toast(t('Отложено: ', 'Snoozed: ') + lcW(cxWhen(o.at)), { a:'cxremundo', label:t('Отменить', 'Undo') }); return; }
+  const r = { id:'r' + (++S.remSeq), c:d.c, idx:d.idx, at:o.at, text:d.text ? [d.text, d.text] : null };
+  S.rem.push(r); S.remLast = { k:'add', r };
+  render(); cxRefocus(d.idx);
+  toast(t('Напомню: ', 'Reminder: ') + lcW(cxWhen(o.at)), { a:'cxremundo', label:t('Отменить', 'Undo') });
+}
+function remRowHtml(r) {
+  const c = cxChat(r.c), m = r.idx >= 0 ? c.msgs[r.idx] : null, due = remDue(r);
+  const txt = m ? T(m.text) : r.text ? T(r.text) : '';
+  const b = (a, icn, ru, en) => `<button class="ib sm" data-a="${a}" data-d="${r.id}" ${tipA(ru, en)}>${ic(icn, 14)}</button>`;
+  return `<div class="rm-row ${due ? 'due' : ''} ${r.done ? 'done' : ''}" role="button" tabindex="0" data-a="cxremopen" data-d="${r.id}">
+      <span class="rm-ic">${ic(r.done ? 'check' : 'clock', 14)}</span>
+      <div class="b"><div class="h"><b>${esc(cxWhen(r.at))}</b>${due ? `<em>${t('пора', 'due')}</em>` : ''}<span>${esc(chLabel(c))}</span></div>
+        <div class="q">${m ? avx(m.p, 18) + (c.type === 'dm' && m.p === c.p ? '' : `<b>${esc(who(m))}</b>`) : ''}<span>${cxFmt(snip(txt, 160))}</span></div></div>
+      <div class="rm-acts">${r.done ? b('cxremdone', 'reply', 'Вернуть', 'Restore') : b('cxremdone', 'check', 'Готово', 'Done') + `<button class="ib sm" data-a="cxremsnooze" data-d="${r.id}" aria-haspopup="menu" ${tipA('Отложить', 'Snooze')}>${ic('clock', 14)}</button>`}${b('cxremdel', 'x', 'Удалить', 'Remove')}</div>
+    </div>`;
+}
+function renderRemView() {
+  const L = remList(), day = r => Math.floor(r.at / 1440), dueN = remDueN(), open = L.filter(r => !r.done).length;
+  const grp = [[t('Пора', 'Due'), r => remDue(r)], [t('Сегодня', 'Today'), r => !r.done && !remDue(r) && day(r) === HOME_DAY], [t('Завтра', 'Tomorrow'), r => !r.done && !remDue(r) && day(r) === HOME_DAY + 1], [t('Позже', 'Later'), r => !r.done && !remDue(r) && day(r) > HOME_DAY + 1], [t('Готово', 'Done'), r => r.done]];
+  const body = L.length ? grp.map(([name, fn]) => { const rows = L.filter(fn).sort((a, b) => a.at - b.at); return rows.length ? `<div class="thv-day">${name}<span>${rows.length}</span></div>` + rows.map(remRowHtml).join('') : ''; }).join('')
+    : `<div class="thv-empty big">${ic('clock', 26)}<b>${t('Всё под контролем', 'All clear')}</b><span>${t('Наведи на сообщение и нажми «Напомнить»', 'Hover a message and pick “Remind me”')}</span></div>`;
+  const meta = (dueN ? t(`Пора: ${dueN} · `, `Due: ${dueN} · `) : '') + t(`активных: ${open}`, `active: ${open}`);
+  return `
+  <div class="chat-wrap unv rmv">
+    <div class="chat-head"><b>${ic('clock', 15)}<span>${t('Напоминания', 'Reminders')}</span></b><span class="ch-meta">${meta}</span><span class="sp"></span></div>
+    <div class="unv-scroll" data-sc="rem"><div class="unv-in rm-list">${body}</div></div>
+  </div>`;
+}
+
+/* ---- message → task / meeting ---- */
+function cxParse(raw) {
+  const s = String(raw), labels = []; let day = null, time = null, m;
+  const at = re => { const x = re.exec(s); if (x) labels.push([x.index + x[0].length - x[1].length, x[1]]); return x; };
+  if ((m = at(/(?:^|[\s(«])((?:до|к|в|by|before|until|at)\s+(\d{1,2})[:.](\d{2}))/i))) time = String(+m[2]) + ':' + m[3];
+  else if ((m = at(/(?:^|[\s(«])((?:by|before|until|at)\s+(\d{1,2})\s*(am|pm))/i))) time = String((+m[2] % 12) + (m[3].toLowerCase() === 'pm' ? 12 : 0)) + ':00';
+  else if ((m = at(/(?:^|[\s(«])(([01]?\d|2[0-3]):([0-5]\d))(?![\d:])/))) time = String(+m[2]) + ':' + m[3];
+  if (at(/(?:^|[\s(«])(завтра|tomorrow)/i)) day = HOME_DAY + 1;
+  else if (at(/(?:^|[\s(«])(сегодня|today|tonight|вечером|до конца дня|end of day)/i)) day = HOME_DAY;
+  else if ((m = at(/(?:^|[\s(«])((?:до|к|в|во|by|on|before)\s+(понедельник|вторник|сред|четверг|пятниц|суббот|monday|tuesday|wednesday|thursday|friday|saturday)[\p{L}]*)/iu))) {
+    const st = m[2].toLowerCase().slice(0, 3); day = { пон:9, mon:9, вто:10, tue:10, сре:4, wed:4, чет:5, thu:5, пят:6, fri:6, суб:7, sat:7 }[st] || null;
+  } else if ((m = at(/(?:^|[\s(«])((?:на\s+|the\s+)?(\d{1,2})-?(?:го|е|th|st|nd|rd)\b)/i)) && +m[2] >= 1 && +m[2] <= 30) day = +m[2];
+  else if (time) day = HOME_DAY;
+  return { day, time, label:labels.sort((a, b) => a[0] - b[0]).map(x => x[1]).join(' ') };
+}
+function cxTitleOf(raw) {
+  let s = String(raw).replace(/@[\p{L}]+[,:]?\s*/gu, '').replace(/^\s*[\p{Lu}][\p{Ll}]+,\s+/u, '').trim();
+  const parts = s.split(/(?<=[.!?])\s+/); s = parts.find(p => /\?$/.test(p)) || parts[0] || '';
+  s = s.replace(/[.?!…]+$/, '').trim();
+  return snip(s.charAt(0).toUpperCase() + s.slice(1), 80);
+}
+function cxTaskDraft(c, idx, text) {
+  const m = idx >= 0 ? c.msgs[idx] : null, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
+  const due = cxParse(raw), ment = cxMentions(raw);
+  const as = ment.find(p => p !== 'yakov' || (m && m.p !== 'yakov')) || (!m || m.p === 'garry' || (m.p !== 'yakov' && /\?/.test(raw)) ? 'yakov' : m.p);
+  const day = due.day || HOME_DAY + 1;
+  const plain = due.label ? raw.replace(due.label, ' ').replace(/\s+([.,!?])/g, '$1').replace(/\s{2,}/g, ' ') : raw;
+  return { c:c.id, idx, raw, title:m && TK_SEED[key] ? T(TK_SEED[key]) : (raw ? cxTitleOf(plain) : ''), as, day, pday:due.day, dueT:due.time, found:due.label, proj:CH_PROJ[c.id] || 'q4',
+    prio:/срочн|urgent|asap/i.test(raw) ? 'urgent' : day <= HOME_DAY ? 'high' : 'med' };
+}
+const cxChip = (a, d, on, inner, tip) => `<button class="cx-chip ${on ? 'on' : ''}" data-a="${a}" data-d="${esc(d)}" aria-pressed="${on}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${inner}</button>`;
+const cxPersonChip = (a, d, p, on) => cxChip(a, d, on, noTip(av(p, 16)) + `<span>${esc(p === 'yakov' ? t('Я', 'Me') : firstName(p))}</span>`, pn(p));
+function cxSrcLbl(d) { const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null; return (m ? who(m) + ' · ' : '') + chLabel(c); }
+function cxTaskHtml(d) {
+  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null;
+  const ppl = [...new Set([d.as].concat(cxMentions(d.raw), m && m.p !== 'garry' ? [m.p] : [], ['yakov'], c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 5);
+  const days = [...new Set([HOME_DAY, HOME_DAY + 1, d.pday || HOME_DAY, HOME_DAY + 3])].sort((a, b) => a - b);
+  return `<div class="cx-h">${ic('spark', 13)}<span>${t('Agent подготовил задачу', 'Agent drafted a task')}</span></div>
+    <input class="cx-in" data-cxin="title" data-cxf value="${esc(d.title)}" placeholder="${esc(t('Что сделать', 'What needs doing'))}" aria-label="${esc(t('Название задачи', 'Task title'))}" autocomplete="off">
+    <div class="cx-f"><span class="k">${t('Исполнитель', 'Assignee')}</span><div class="v">${ppl.map(p => cxPersonChip('cxset', 'as:' + p, p, d.as === p)).join('')}</div></div>
+    <div class="cx-f"><span class="k">${t('Срок', 'Due')}</span><div class="v">${days.map(x => cxChip('cxset', 'day:' + x, d.day === x, `<span>${esc(cxDay(x))}${x === d.pday && d.dueT ? ', ' + d.dueT : ''}</span>`)).join('')}</div></div>
+    ${d.found ? `<div class="cx-hint">${ic('spark', 12)}<span>${esc(t(`Срок из текста: «${d.found}»`, `Due from the text: “${d.found}”`))}</span></div>` : ''}
+    <div class="cx-f"><span class="k">${t('Проект', 'Project')}</span><div class="v">${Object.keys(PROJ).map(k => cxChip('cxset', 'proj:' + k, d.proj === k, `<span>${esc(T(PROJ[k]))}</span>`)).join('')}</div></div>
+    <div class="cx-foot"><span class="cx-src">${esc(cxSrcLbl(d))}</span><button class="btn" data-a="cxclose">${t('Отмена', 'Cancel')}</button><button class="btn pri" data-a="cxtaskok">${t('Создать задачу', 'Create task')}</button></div>`;
+}
+function cxRefocus(idx) {
+  const n = idx >= 0 ? document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`) : $('#chatin');
+  if (n) n.focus({ preventScroll:true });
+}
+function cxAgentNote(c, text, links) {
+  const at = nextAt(), m = { p:'garry', time:hhmm(at), at, text, links };
+  c.msgs.push(m); return m;
+}
+function cxTaskCreate() {
+  const d = CX && CX.data; if (!d) return;
+  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null, title = (d.title || '').trim() || cxTitleOf(d.raw) || t('Задача из чата', 'Task from chat');
+  const dueT = d.day === d.pday ? d.dueT : null;
+  const desc = both(() => (m ? t(`Из сообщения ${who(m)} в ${chLabel(c)}: «${snip(T(m.text), 220)}»`, `From ${who(m)}’s message in ${chLabel(c)}: “${snip(T(m.text), 220)}”`) : t(`Создано командой в ${chLabel(c)}.`, `Created with a command in ${chLabel(c)}.`))
+    + (dueT ? t(` Срок: ${cxDay(d.day).toLowerCase()} до ${dueT}.`, ` Due ${cxDay(d.day).toLowerCase()} by ${dueT}.`) : ''));
+  const x = mk([title, title], { prio:d.prio, st:'todo', day:d.day, proj:d.proj, as:[d.as], tags:(CH_TAGS[c.id] || []).slice(), upd:['сейчас', 'now'], by:'yakov', desc,
+    src:m ? { type:'msg', id:c.id + ':' + d.idx } : null, watchers:m && m.p !== 'garry' && m.p !== d.as && m.p !== 'yakov' ? [m.p] : [], dueT });
+  S.tasks.push(x); S.fresh.add(x.id); S.badge++;
+  let note = null;
+  if (m) (m.links = m.links || []).push({ k:'task', id:x.id });
+  else note = cxAgentNote(c, both(() => t(`Создал задачу ${x.key} · ${cxDay(x.day)} · ${firstName(d.as)}.`, `Created ${x.key} · ${cxDay(x.day)} · ${firstName(d.as)}.`)), [{ k:'task', id:x.id }]);
+  S.cxLast = { k:'task', id:x.id, m, note, c:c.id };
+  cxClose(true); render(); cxRefocus(d.idx);
+  if (note) { const b = $('#chatmsgs'); if (b) b.scrollTop = b.scrollHeight; }
+  toast(t(`Задача ${x.key} создана`, `Task ${x.key} created`), { a:'cxundo', label:t('Отменить', 'Undo'), ms:6000 });
+}
+function cxSlots(due) {
+  const busy = (d, s, e) => homeEvents().some(x => x.d === d && x.s < e && x.e > s && (!x.who || x.who.includes('yakov')));
+  const find = (d, from, to) => { for (let s = from; s + 0.5 <= to; s += 0.5) if (!busy(d, s, s + 0.5)) return s; return null; };
+  const out = [], add = (d, s) => { if (s != null && !out.some(o => o.d === d && o.s === s)) out.push({ d, s }); };
+  add(HOME_DAY, find(HOME_DAY, Math.ceil((HOME_NOW / 60 + 0.25) * 2) / 2, 19));
+  const pref = due.day && due.day > HOME_DAY ? due.day : HOME_DAY + 1;
+  add(pref, find(pref, 10, 19));
+  const alt = pref === HOME_DAY + 1 ? HOME_DAY + 2 : HOME_DAY + 1;
+  add(alt, find(alt, 11, 19));
+  out.sort((a, b) => a.d - b.d || a.s - b.s);
+  return out.slice(0, 3);
+}
+function cxMeetDraft(c, idx, text) {
+  const m = idx >= 0 ? c.msgs[idx] : null, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
+  const base = m && TK_SEED[key] ? T(TK_SEED[key]) : raw ? cxTitleOf(raw) : '';
+  const title = m && MT_SEED[key] ? T(MT_SEED[key]) : base ? t('Обсудить: ', 'Discuss: ') + base.charAt(0).toLowerCase() + base.slice(1) : '';
+  const whoL = [...new Set(['yakov'].concat(m && m.p !== 'garry' ? [m.p] : [], cxMentions(raw), c.type === 'dm' ? [c.p] : []))];
+  const due = cxParse(raw), slots = cxSlots(due), pi = due.day > HOME_DAY ? slots.findIndex(s => s.d === due.day) : -1;
+  return { c:c.id, idx, raw, title, who:whoL, slots, slot:Math.max(0, pi), proj:CH_PROJ[c.id] || 'q4' };
+}
+function cxMeetHtml(d) {
+  const c = cxChat(d.c), ppl = [...new Set(d.who.concat(c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 6);
+  return `<div class="cx-h">${ic('spark', 13)}<span>${t('Agent подготовил встречу', 'Agent drafted a meeting')}</span></div>
+    <input class="cx-in" data-cxin="title" data-cxf value="${esc(d.title)}" placeholder="${esc(t('Тема встречи', 'Meeting topic'))}" aria-label="${esc(t('Тема встречи', 'Meeting topic'))}" autocomplete="off">
+    <div class="cx-f"><span class="k">${t('Участники', 'People')}</span><div class="v">${ppl.map(p => cxPersonChip('cxset', 'who:' + p, p, d.who.includes(p))).join('')}</div></div>
+    <div class="cx-f"><span class="k">${t('Когда', 'When')}</span><div class="v">${d.slots.length ? d.slots.map((s, i) => cxChip('cxset', 'slot:' + i, d.slot === i, `<span>${esc(cxDay(s.d))}, ${hclock(s.s)}</span>`)).join('') : `<span class="cx-none">${t('Свободные окна — после пятницы', 'Free slots open after Friday')}</span>`}</div></div>
+    <div class="cx-hint">${ic('spark', 12)}<span>${t('Свободно у всех · 30 мин · ссылка на звонок', 'Everyone is free · 30 min · call link')}</span></div>
+    <div class="cx-foot"><span class="cx-src">${esc(cxSrcLbl(d))}</span><button class="btn" data-a="cxclose">${t('Отмена', 'Cancel')}</button><button class="btn pri" data-a="cxmeetok" ${d.slots.length ? '' : 'disabled'}>${t('В календарь', 'Add to calendar')}</button></div>`;
+}
+function cxMeetCreate() {
+  const d = CX && CX.data, sl = d && d.slots[d.slot]; if (!sl) return;
+  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null, title = (d.title || '').trim() || t('Встреча из чата', 'Meeting from chat');
+  const n = (S.cxEvN = (S.cxEvN || 0) + 1), id = 'ev-cx' + n, rs = {};
+  d.who.forEach(p => { rs[p] = p === 'yakov' ? 'yes' : 'wait'; });
+  const src = both(() => m ? t(`Из сообщения ${who(m)} в ${chLabel(c)}: «${snip(T(m.text), 200)}»`, `From ${who(m)}’s message in ${chLabel(c)}: “${snip(T(m.text), 200)}”`) : t(`Создано командой в ${chLabel(c)}.`, `Created with a command in ${chLabel(c)}.`));
+  S.userEvents.push({ id, d:sl.d, s:sl.s, e:sl.s + 0.5, cal:d.proj === 'plat' ? 'work' : d.proj === 'trip' ? 'team' : 'q4', title:[title, title], who:d.who.slice(), org:'yakov', rs, rem:10,
+    join:{ prov:'app', url:'https://meet.garry.app/cx-' + n + '-' + c.id.replace(/[^a-z0-9]/gi, '') }, desc:src, agenda:src,
+    plan:[{ t:['Контекст из чата', 'Context from chat'], m:10 }, { t:['Решение и владелец', 'Decision and owner'], m:20 }],
+    links:[{ k:'chat', id:c.id, l:both(() => chLabel(c)) }].concat(m && m.obj && m.obj.type === 'task' ? [{ k:'task', id:m.obj.id, l:both(() => T(m.obj.label)) }] : []) });
+  let note = null;
+  if (m) (m.links = m.links || []).push({ k:'ev', id });
+  else note = cxAgentNote(c, both(() => t(`Поставил встречу «${title}» · ${cxDay(sl.d)}, ${hclock(sl.s)}.`, `Scheduled “${title}” · ${cxDay(sl.d)}, ${hclock(sl.s)}.`)), [{ k:'ev', id }]);
+  S.cxLast = { k:'ev', id, m, note, c:c.id };
+  cxClose(true); render(); cxRefocus(d.idx);
+  if (note) { const b = $('#chatmsgs'); if (b) b.scrollTop = b.scrollHeight; }
+  toast(t('Встреча в календаре: ', 'Meeting added: ') + lcW(cxDay(sl.d)) + ', ' + hclock(sl.s), { a:'cxundo', label:t('Отменить', 'Undo'), ms:6000 });
+}
+
+/* ---- header popovers ---- */
+function cxMembersHtml(d) {
+  const c = cxChat(d.c), ord = { on:0, away:1, off:2 };
+  const mem = chMeta(c).members.slice().sort((a, b) => (a === 'yakov') - (b === 'yakov') || ord[presOf(a)] - ord[presOf(b)]);
+  return `<div class="cx-h"><b>${t('Участники', 'Members')}</b><em>${mem.length}</em></div><div class="cx-list">${mem.map(p => {
+    const dm = S.chats.find(x => x.type === 'dm' && x.p === p), st = presOf(p), lo = localOf(p);
+    const inner = `<span class="cx-avp">${noTip(av(p, 24))}<i class="pd ${st}"></i></span><span class="tx"><b>${esc(pn(p))}${p === 'yakov' ? ` <small>${t('ты', 'you')}</small>` : ''}</b><span>${esc(presLbl(st))}${lo.diff ? ' · ' + esc(lo.time + ' ' + lo.where) : ''}</span></span>`;
+    return dm ? `<button class="cx-row" data-a="chatopen" data-d="${dm.id}">${inner}${ic('chat', 13)}</button>` : `<div class="cx-row ro">${inner}</div>`;
+  }).join('')}</div>`;
+}
+function cxPinsHtml(d) {
+  const c = cxChat(d.c), pins = chMeta(c).pins.filter(i => c.msgs[i]);
+  if (!pins.length) return `<div class="cx-h"><b>${t('Закреплённые', 'Pinned')}</b></div><div class="cx-e">${t('Закрепляй важное через «Ещё» у сообщения', 'Pin key messages from the “More” menu')}</div>`;
+  return `<div class="cx-h"><b>${t('Закреплённые', 'Pinned')}</b><em>${pins.length}</em></div><div class="cx-list">${pins.map(i => { const m = c.msgs[i];
+    return `<div class="cx-row pin"><button class="cx-rowm" data-a="cxopenmsg" data-d="${i}">${avx(m.p, 22)}<span class="tx"><b>${esc(who(m))} <small>${esc(whenLbl(atOf(m)))}</small></b><span class="cl">${esc(snip(T(m.text), 140))}</span></span></button><button class="ib sm" data-a="cxpin" data-d="${i}" ${tipA('Открепить', 'Unpin')}>${ic('x', 13)}</button></div>`; }).join('')}</div>`;
+}
+function cxFilesHtml(d) {
+  const c = cxChat(d.c), fs = cxFiles(c);
+  if (!fs.length) return `<div class="cx-h"><b>${t('Файлы', 'Files')}</b></div><div class="cx-e">${t('Файлы из сообщений появятся здесь', 'Files shared in messages show up here')}</div>`;
+  return `<div class="cx-h"><b>${t('Файлы', 'Files')}</b><em>${fs.length}</em></div><div class="cx-list" data-pkscope>${fs.map(f => { const n = MOD.findNode(S, f.id).node, xls = n.kind === 'xls' || n.kind === 'sheet';
+    return `<button class="cx-row" data-a="fdoc" data-d="${f.id}"><span class="cx-fi">${ic(xls ? 'xls' : 'doc', 14)}</span><span class="tx"><b>${esc(T(n.name))}</b><span>${esc(firstName(f.p))} · ${esc(whenLbl(f.at))}</span></span></button>`; }).join('')}</div>`;
+}
+
+/* ---- Agent: unread digest, per-channel line, thread and channel recaps ---- */
+const NX_IC = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v3.5A2.5 2.5 0 0 0 5.5 9H13"/><path d="M10 6l3 3-3 3"/></svg>';
+const itKey = it => `${it.c.id}:${it.idx}:${it.rep}`;
+const docName = id => { const f = MOD.findNode && MOD.findNode(S, id); return f ? T(f.node.name) : id; };
+const DG_TOK = /\{(p|doc|task):([\w-]+)(?::([^}]+))?\}/g;
+function cxTok(s, it) {
+  return esc(s).replace(DG_TOK, (_, k, id, lbl) => {
+    if (k === 'p') { const dm = S.chats.find(c => c.type === 'dm' && c.p === id); return `<button class="mn" data-a="${dm ? 'chatopen' : 'unopen'}" data-d="${dm ? dm.id : itKey(it)}">${noTip(av(id, 16))}<span>${lbl || esc(firstName(id))}</span></button>`; }
+    if (k === 'doc') return `<button class="mn" data-a="fdoc" data-d="${id}">${ic('doc', 12)}<span>${lbl || esc(docName(id))}</span></button>`;
+    const x = taskById(id); return `<button class="mn" data-a="opentask" data-d="${id}">${ic('tasks', 12)}<span>${lbl || esc(x ? x.key : id)}</span></button>`;
+  });
+}
+const cxPlain = s => s.replace(DG_TOK, (_, k, id, lbl) => lbl || (k === 'p' ? firstName(id) : k === 'task' ? ((taskById(id) || {}).key || id) : docName(id)));
+const dgOf = it => it.x.dg ? { k:it.x.dg.k, s:t(it.x.dg.ru, it.x.dg.en), nx:it.x.dg.nx ? T(it.x.dg.nx) : null, a:it.x.dg.a, d:it.x.dg.d } : null;
+const cxWhoChip = it => `<button class="mn" data-a="unopen" data-d="${itKey(it)}">${it.x.p === 'garry' ? ic('spark', 12) : noTip(av(it.x.p, 16))}<span>${esc(firstName(it.x.p))}</span></button>`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function cxDigest(gs) {
+  const items = gs.flatMap(g => g.items); if (!items.length) return '';
+  const asks = items.filter(it => it.x.dg && it.x.dg.k === 'ask'), dones = items.filter(it => it.x.dg && it.x.dg.k === 'done'), rest = items.filter(it => !it.x.dg);
+  const ap = [...new Set(asks.map(it => it.x.p))], n = ap.length, ps = [];
+  if (asks.length) ps.push(t(`Пока тебя не было, ответа ${n === 1 ? 'ждёт один человек' : `ждут ${n} ${hplural(n, 'человек', 'человека', 'человек')}`}.`, `While you were away, ${n === 1 ? 'one person is' : n + ' people are'} waiting for your reply.`)
+    + ' ' + asks.map(it => `${cxWhoChip(it)} ${cxTok(dgOf(it).s, it)}.`).join(' '));
+  else ps.push(t('Пока тебя не было, команда двигалась сама.', 'While you were away, the team kept moving.'));
+  if (dones.length) ps.push(t('Решилось: ', 'Resolved: ') + dones.map(it => cxTok(dgOf(it).s, it)).join('; ') + '.');
+  if (rest.length) {
+    const byC = []; rest.forEach(it => { if (!byC.includes(it.c)) byC.push(it.c); });
+    ps.push(t(`Ещё ${rest.length} ${hplural(rest.length, 'новое', 'новых', 'новых')}: `, `${rest.length} more new in `) + byC.map(c => `<button class="mn" data-a="chatopen" data-d="${c.id}">${c.type === 'ch' ? ic('hash', 12) : noTip(av(c.p, 16))}<span>${esc(chLabel(c).replace(/^#/, ''))}</span></button>`).join(', ') + '.');
+  }
+  const nx = asks.concat(dones).map(it => { const g = dgOf(it); return g.nx ? { a:g.a || 'unopen', d:g.d || itKey(it), b:g.nx[0], s:g.nx[1] } : null; }).filter(Boolean);
+  if (!nx.length && rest.length) nx.push({ a:'unopen', d:itKey(rest[rest.length - 1]), b:t('Открыть последнее', 'Open the latest'), s:snip(T(rest[rest.length - 1].x.text), 60) });
+  const total = items.length;
+  return `<section class="ag-dig" aria-label="${esc(t('Сводка Agent', 'Agent digest'))}">
+      <div class="ag-dig-k">${ic('spark', 13)}<span>${t('Agent · сводка', 'Agent · digest')}</span><em>${t(`${total} ${hplural(total, 'сообщение', 'сообщения', 'сообщений')}`, `${total} ${total === 1 ? 'message' : 'messages'}`)}</em></div>
+      ${ps.map(p => `<p>${p}</p>`).join('')}
+      ${nx.length ? `<div class="nx-list" data-pkscope>${nx.slice(0, 2).map(x => `<button class="nx" data-a="${x.a}" data-d="${esc(x.d)}"><span class="nx-ar">${NX_IC}</span><span class="nx-tx"><b>${esc(x.b)}</b> ${esc(x.s)}</span></button>`).join('')}</div>` : ''}
+    </section>`;
+}
+function cxGroupSum(g) {
+  const asks = g.items.filter(it => it.x.dg && it.x.dg.k === 'ask'), dones = g.items.filter(it => it.x.dg && it.x.dg.k === 'done'), rest = g.items.filter(it => !it.x.dg);
+  const out = [], ap = [...new Set(asks.map(it => it.x.p))].map(firstName), rp = [...new Set(rest.map(it => it.x.p))].map(firstName);
+  if (ap.length) out.push(t(`${joinNames(ap)} ${ap.length === 1 ? 'ждёт' : 'ждут'} твоего ответа`, `${joinNames(ap)} ${ap.length === 1 ? 'is' : 'are'} waiting for your reply`));
+  dones.forEach(it => out.push(cxPlain(dgOf(it).s)));
+  if (rp.length) out.push(t(`${rp.length === 1 ? 'пишет' : 'пишут'} ${joinNames(rp)}`, `new from ${joinNames(rp)}`));
+  return out.length ? `<div class="ug-sum">${ic('spark', 12)}<span>${esc(cap(out.join('; ')))}.</span></div>` : '';
+}
+function cxThSumHtml(m) {
+  const reps = m.replies || [], n = reps.length, last = reps[n - 1];
+  const ppl = [...new Set(reps.map(r => r.p))].map(p => p === 'yakov' ? t('ты', 'you') : firstName(p));
+  const lines = [t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}, участвуют ${joinNames(ppl)}.`, `${n} ${n === 1 ? 'reply' : 'replies'} from ${joinNames(ppl)}.`)];
+  if (m.agent) lines.push(T(m.agent));
+  if (last) lines.push(t(`Последнее — ${firstName(last.p)}: «${snip(T(last.text), 110)}»`, `Latest — ${firstName(last.p)}: “${snip(T(last.text), 110)}”`));
+  return `<div class="cx-thsum">${ic('spark', 13)}<div><b>${t('Agent · кратко', 'Agent · recap')}</b>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>`;
+}
+function cxChanSum(c) {
+  const today = c.msgs.filter(m => (m.d || 0) === 0 && m.p !== 'garry');
+  const reps = c.msgs.flatMap(m => (m.replies || []).filter(r => (r.d != null ? r.d : (m.d || 0)) === 0));
+  const ppl = [...new Set(today.concat(reps).map(x => x.p))];
+  const asks = [...new Set(c.msgs.flatMap(flagsOf).filter(x => x.nw && x.dg && x.dg.k === 'ask').map(x => x.p))];
+  const tasks = [...new Set(c.msgs.map(m => m.obj && m.obj.type === 'task' ? m.obj.id : null).filter(Boolean))].map(taskById).filter(Boolean);
+  const notes = c.msgs.filter(m => m.agent && (m.d || 0) >= -1);
+  const text = both(() => {
+    const names = ppl.filter(p => p !== 'yakov').map(firstName).concat(ppl.includes('yakov') ? [t('ты', 'you')] : []);
+    return [t(`Кратко по ${chLabel(c)} за сегодня: ${today.length} ${hplural(today.length, 'сообщение', 'сообщения', 'сообщений')} и ${reps.length} ${hplural(reps.length, 'ответ', 'ответа', 'ответов')}. Писали: ${joinNames(names)}.`,
+      `${chLabel(c)} today: ${today.length} ${today.length === 1 ? 'message' : 'messages'} and ${reps.length} ${reps.length === 1 ? 'reply' : 'replies'} from ${joinNames(names)}.`)]
+      .concat(asks.length ? [t(`Ждут твоего ответа: ${joinNames(asks.map(firstName))}.`, `Waiting for your reply: ${joinNames(asks.map(firstName))}.`)] : [])
+      .concat(notes.map(m => '• ' + T(m.agent)))
+      .concat(tasks.length ? [t('Связано: ', 'Linked: ') + tasks.map(x => x.key).join(', ') + '.'] : []).join('\n');
+  });
+  const at = nextAt();
+  c.msgs.push({ p:'garry', time:hhmm(at), at, text, acts:tasks.slice(0, 2).map(x => ({ a:'opentask', d:x.id, label:[x.key + ' · ' + T(x.n), x.key] })) });
+}
+
+/* ---- composer: @ / # / slash autocomplete, formatting, edit last ---- */
+const AC_INS = { chatmsg:1, threadreply:1, thvreply:1 };
+const CMDS = [
+  { k:'task', ru:'задача', en:'task', icon:'tasks', d:['Сделать задачу из текста', 'Turn text into a task'] },
+  { k:'meet', ru:'встреча', en:'meeting', icon:'cal', d:['Запланировать встречу', 'Schedule a meeting'] },
+  { k:'rem', ru:'напомнить', en:'remind', icon:'clock', d:['Напомнить позже', 'Remind me later'] },
+  { k:'sum', ru:'кратко', en:'summary', icon:'spark', d:['Кратко о канале за сегодня', 'Channel recap for today'] },
+];
+let AC = null;
+function acItems(kind, q) {
+  q = q.toLowerCase();
+  const c = cxChat(S.chatId), mem = c ? (c.type === 'ch' ? chMeta(c).members : [c.p]) : [];
+  if (kind === '@') {
+    const hit = names => !q || names.some(n => n.toLowerCase().split(/\s+/).some(w => w.startsWith(q)));
+    const ppl = Object.keys(PEOPLE).filter(p => p !== 'yakov' && hit([PEOPLE[p][0], PEOPLE[p][1]])).sort((a, b) => mem.includes(b) - mem.includes(a));
+    return (hit(['Agent', 'Агент']) ? [{ ins:'@Agent ', lead:`<span class="ci">${ic('spark', 12)}</span>`, label:'Agent', sub:t('ассистент', 'assistant') }] : [])
+      .concat(ppl.map(p => ({ ins:'@' + firstName(p) + ' ', lead:`<span class="cx-avp">${noTip(av(p, 20))}<i class="pd ${presOf(p)}"></i></span>`, label:pn(p), sub:presLbl(presOf(p)) + (c && c.type === 'ch' && !mem.includes(p) ? t(' · вне канала', ' · outside channel') : '') }))).slice(0, 7);
+  }
+  if (kind === '#') return S.chats.filter(x => x.type === 'ch' && (!q || x.name.some(n => n.toLowerCase().startsWith(q)))).slice(0, 7)
+    .map(x => ({ ins:'#' + T(x.name) + ' ', lead:`<span class="ci">${ic('hash', 12)}</span>`, label:T(x.name), sub:chMeta(x).topic ? T(chMeta(x).topic) : T(x.desc || ['', '']) }));
+  return CMDS.filter(x => !q || x.ru.startsWith(q) || x.en.startsWith(q)).map(x => ({ cmd:x.k, ins:'/' + t(x.ru, x.en) + ' ', lead:`<span class="ci">${ic(x.icon, 12)}</span>`, label:'/' + t(x.ru, x.en), sub:T(x.d) }));
+}
+function acRender() {
+  let box = document.getElementById('cxac');
+  if (!AC || !AC.items.length) { if (box) box.remove(); if (AC) { AC.el.setAttribute('aria-expanded', 'false'); AC.el.removeAttribute('aria-activedescendant'); } return; }
+  const host = AC.el.closest('.cin'); if (!host) return;
+  if (!box || box.parentElement !== host) { if (box) box.remove(); box = document.createElement('div'); box.id = 'cxac'; box.className = 'cx-ac'; box.setAttribute('role', 'listbox'); host.appendChild(box); }
+  const head = { '@':t('Упомянуть', 'Mention'), '#':t('Канал', 'Channel'), '/':t('Команды', 'Commands') }[AC.kind];
+  box.setAttribute('aria-label', head);
+  box.innerHTML = `<div class="cx-ac-h">${head}<span>↑↓ · Enter</span></div>` + AC.items.map((it, i) => `<button class="cx-ac-it ${i === AC.sel ? 'on' : ''}" id="cxac-${i}" role="option" aria-selected="${i === AC.sel}" data-a="cxac" data-d="${i}" tabindex="-1">${it.lead}<b>${esc(it.label)}</b><span>${esc(it.sub)}</span></button>`).join('');
+  AC.el.setAttribute('aria-expanded', 'true'); AC.el.setAttribute('aria-controls', 'cxac'); AC.el.setAttribute('aria-activedescendant', 'cxac-' + AC.sel);
+  const on = box.querySelector('.on'); if (on) on.scrollIntoView({ block:'nearest' });
+}
+function acUpdate(el) {
+  const v = el.value, pos = el.selectionStart == null ? v.length : el.selectionStart, before = v.slice(0, pos);
+  let m, kind = null, q = '';
+  if ((m = /(?:^|\s)@([\p{L}\d_-]{0,24})$/u.exec(before))) { kind = '@'; q = m[1]; }
+  else if ((m = /(?:^|\s)#([\p{L}\d_-]{0,24})$/u.exec(before))) { kind = '#'; q = m[1]; }
+  else if (el.dataset.in === 'chatmsg' && (m = /^\/([\p{L}]{0,16})$/u.exec(before))) { kind = '/'; q = m[1]; }
+  if (!kind) { acClose(); return; }
+  const same = AC && AC.el === el && AC.kind === kind && AC.q === q;
+  const items = acItems(kind, q);
+  AC = { el, kind, q, start:pos - q.length - 1, end:pos, items, sel:same ? Math.min(AC.sel, Math.max(0, items.length - 1)) : 0 };
+  acRender();
+}
+function acClose() {
+  if (AC) { AC.el.setAttribute('aria-expanded', 'false'); AC.el.removeAttribute('aria-activedescendant'); }
+  AC = null; const b = document.getElementById('cxac'); if (b) b.remove();
+}
+function acPick(i) {
+  const it = AC && AC.items[i]; if (!it) return;
+  const el = AC.el, v = el.value, st = AC.start, en = AC.end;
+  acClose();
+  if (it.cmd === 'sum') { el.value = ''; cxCommand('sum', ''); return; }
+  el.value = v.slice(0, st) + it.ins + v.slice(en);
+  const p = st + it.ins.length; el.focus(); el.setSelectionRange(p, p);
+}
+function cxWrap(el, mk0) {
+  const s = el.selectionStart, e = el.selectionEnd, v = el.value, sel = v.slice(s, e);
+  el.value = v.slice(0, s) + mk0 + sel + mk0 + v.slice(e);
+  if (sel) el.setSelectionRange(s, e + 2); else el.setSelectionRange(s + 1, s + 1);
+}
+function cxEditStart(idx) {
+  const c = cxChat(S.chatId), m = c && c.msgs[idx]; if (!m || m.p !== 'yakov') return;
+  S.cxEdit = { cid:c.id, idx };
+  render();
+  const i = $('#chatin'); if (!i) return;
+  i.value = T(m.text); i.focus(); i.setSelectionRange(i.value.length, i.value.length);
+  const row = document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`); if (row) row.scrollIntoView({ block:'nearest' });
+}
+function cxCommand(k, text) {
+  const c = cxChat(S.chatId), anchor = $('#chatin'); if (!c || !anchor) return;
+  const at = { up:true, alignLeft:true };
+  if (k === 'task') cxOpen('task', anchor, Object.assign(cxTaskDraft(c, -1, text), at));
+  else if (k === 'meet') cxOpen('meet', anchor, Object.assign(cxMeetDraft(c, -1, text), at));
+  else if (k === 'rem') cxOpen('rem', anchor, Object.assign({ c:c.id, idx:-1, text:text || T(c.type === 'ch' ? ['Вернуться в ' + chLabel(c), 'Get back to ' + chLabel(c)] : ['Ответить: ' + pn(c.p), 'Reply to ' + pn(c.p)]) }, at));
+  else if (k === 'sum') { cxChanSum(c); render(); const b = $('#chatmsgs'); if (b) b.scrollTop = b.scrollHeight; const i = $('#chatin'); if (i) i.focus(); }
+}
+/* the channel composer submit: edit mode saves, a known slash command runs; anything else is a regular message */
+function cxSubmit(v) {
+  if (S.cxEdit && S.cxEdit.cid !== S.chatId) S.cxEdit = null;
+  if (S.cxEdit) {
+    const m = cxMsg(S.cxEdit.cid, S.cxEdit.idx); S.cxEdit = null;
+    if (m && v && v !== T(m.text)) { m.text = [v, v]; m.edited = true; }
+    render(); return true;
+  }
+  const mm = /^\/(\S+)\s*([\s\S]*)$/.exec(v);
+  const cmd = mm && CMDS.find(x => x.ru === mm[1].toLowerCase() || x.en === mm[1].toLowerCase());
+  if (cmd) { cxCommand(cmd.k, mm[2].trim()); return true; }
+  return false;
+}
+
+/* ---- events ---- */
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest && e.target.closest('.cx-ac')) e.preventDefault();
+  if (CX && !cxPop.contains(e.target) && !(CX.anchor && CX.anchor.contains(e.target))) cxClose(false);
+}, true);
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, d = el.dataset.d;
+  if (CX && cxPop.contains(el) && !a.startsWith('cx')) { cxClose(false); return; }
+  if (!a.startsWith('cx')) return;
+  const c = cxChat(S.chatId), anchor = CX && cxPop.contains(el) ? CX.anchor : el;
+  switch (a) {
+    case 'cxrx': { const [i, em] = d.split('|'); const from = CX && CX.kind === 'rxpick'; if (from) cxClose(true); cxReact(S.chatId, +i, em); break; }
+    case 'cxpick': cxOpen('rxpick', el, { c:S.chatId, idx:+d }); break;
+    case 'cxmore': cxOpen('more', el, { c:S.chatId, idx:+d }); break;
+    case 'cxrem': if (c) cxOpen('rem', anchor, { c:c.id, idx:+d }); break;
+    case 'cxtask': if (c && c.msgs[+d]) cxOpen('task', anchor, cxTaskDraft(c, +d)); break;
+    case 'cxmeet': if (c && c.msgs[+d]) cxOpen('meet', anchor, cxMeetDraft(c, +d)); break;
+    case 'cxset': {
+      if (!CX) break;
+      const i = d.indexOf(':'), k = d.slice(0, i), v = d.slice(i + 1);
+      if (k === 'who') { const w = CX.data.who, j = w.indexOf(v); if (v !== 'yakov') { if (j >= 0) w.splice(j, 1); else w.push(v); } }
+      else CX.data[k] = k === 'day' || k === 'slot' ? +v : v;
+      cxRefill(el); break;
+    }
+    case 'cxclose': cxClose(true); break;
+    case 'cxtaskok': cxTaskCreate(); break;
+    case 'cxmeetok': cxMeetCreate(); break;
+    case 'cxpin': {
+      if (!c) break;
+      const pins = chMeta(c).pins, i = +d, j = pins.indexOf(i), inPop = CX && CX.kind === 'pins';
+      if (j >= 0) pins.splice(j, 1); else pins.unshift(i);
+      if (!inPop) cxClose(true);
+      render(); if (inPop && CX) cxRefill(null);
+      toast(j >= 0 ? t('Откреплено', 'Unpinned') : t('Закреплено в канале', 'Pinned to the channel'));
+      break;
+    }
+    case 'cxcopy': cxClose(true); copyText('https://garry.app/c/' + S.chatId + '/' + d); toast(t('Ссылка на сообщение скопирована', 'Message link copied')); break;
+    case 'cxedit': cxClose(false); cxEditStart(+d); break;
+    case 'cxhdr': if (c) cxOpen(d, el, { c:c.id }); break;
+    case 'cxopenmsg': cxClose(false); openAt(S.chatId, +d, false); break;
+    case 'cxthsum': { const k = S.chatThread ? S.chatThread.chatId + ':' + S.chatThread.idx : null; S.thSum = S.thSum === k ? null : k; render(); break; }
+    case 'cxsrc': { const r = pkChatRef(d); if (r) openAt(r.c.id, r.idx, false); break; }
+    case 'cxac': acPick(+d); break;
+    case 'cxremset': cxRemSet(d); break;
+    case 'cxremsnooze': cxOpen('rem', el, { remId:d }); break;
+    case 'cxremdone': { const r = S.rem.find(x => x.id === d); if (!r) break; S.remLast = { k:'edit', r, at:r.at, done:r.done }; r.done = !r.done; render(); toast(r.done ? t('Напоминание выполнено', 'Reminder done') : t('Напоминание вернулось', 'Reminder restored'), { a:'cxremundo', label:t('Отменить', 'Undo') }); break; }
+    case 'cxremdel': { const i = S.rem.findIndex(x => x.id === d); if (i < 0) break; S.remLast = { k:'del', r:S.rem[i], i }; S.rem.splice(i, 1); render(); toast(t('Напоминание удалено', 'Reminder removed'), { a:'cxremundo', label:t('Отменить', 'Undo') }); break; }
+    case 'cxremopen': { const r = S.rem.find(x => x.id === d); if (!r) break; if (r.idx >= 0) openAt(r.c, r.idx, false); else openChat(r.c); break; }
+    case 'cxremundo': {
+      const u = S.remLast; S.remLast = null; if (!u) break;
+      if (u.k === 'add') S.rem = S.rem.filter(x => x !== u.r);
+      else if (u.k === 'del') S.rem.splice(Math.min(u.i, S.rem.length), 0, u.r);
+      else { u.r.at = u.at; u.r.done = u.done; }
+      $('#toast').classList.remove('show'); render(); break;
+    }
+    case 'cxundo': {
+      const u = S.cxLast; S.cxLast = null; if (!u) break;
+      if (u.k === 'task') { S.tasks = S.tasks.filter(x => x.id !== u.id); S.fresh.delete(u.id); S.badge = Math.max(0, S.badge - 1); }
+      else S.userEvents = S.userEvents.filter(x => x.id !== u.id);
+      if (u.m) u.m.links = (u.m.links || []).filter(l => l.id !== u.id);
+      if (u.note) { const c2 = cxChat(u.c); if (c2) c2.msgs = c2.msgs.filter(x => x !== u.note); }
+      if (S.drawer === u.id || S.calEvent === u.id) { S.drawer = null; S.calEvent = null; }
+      $('#toast').classList.remove('show'); render(); break;
+    }
+  }
+});
+document.addEventListener('keydown', e => {
+  const tg = e.target;
+  if (e.isComposing || e.keyCode === 229) return;
+  if (CX) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cxClose(true); return; }
+    if (cxPop.contains(tg)) { cxPopKeys(e); return; }
+  }
+  if (AC && tg === AC.el && AC.items.length) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopImmediatePropagation(); AC.sel = (AC.sel + (e.key === 'ArrowDown' ? 1 : -1) + AC.items.length) % AC.items.length; acRender(); return; }
+    if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey) { e.preventDefault(); e.stopImmediatePropagation(); acPick(AC.sel); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); acClose(); return; }
+  }
+  const field = tg && tg.dataset && AC_INS[tg.dataset.in];
+  if (field && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && CX_FMT[e.code]) { e.preventDefault(); e.stopImmediatePropagation(); cxWrap(tg, CX_FMT[e.code]); return; }
+  if (tg && tg.id === 'chatin') {
+    if (e.key === 'ArrowUp' && !tg.value && !S.cxEdit && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      const c = cxChat(S.chatId), m = c && cxLastMine(c);
+      if (m) { e.preventDefault(); cxEditStart(c.msgs.indexOf(m)); }
+      return;
+    }
+    if (e.key === 'Escape' && S.cxEdit) { e.preventDefault(); e.stopImmediatePropagation(); S.cxEdit = null; tg.value = ''; render(); return; }
+  }
+  if (!tg || !tg.closest) return;
+  if (tg.classList.contains('cmsg') && tg.closest('#chatmsgs') && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.metaKey && !e.ctrlKey) {
+    const all = [...document.querySelectorAll('#chatmsgs .cmsg')], n = all[all.indexOf(tg) + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (n) { e.preventDefault(); n.focus(); n.scrollIntoView({ block:'nearest' }); }
+    return;
+  }
+  if (tg.classList.contains('cmsg') && tg.closest('#chatmsgs') && e.key === 'Tab' && !e.shiftKey) {
+    const f = tg.querySelector('.c-tb [tabindex="0"]'); if (f) { e.preventDefault(); f.focus(); }
+    return;
+  }
+  const bar = tg.closest('.c-tb');
+  if (bar && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
+    const bs = [...bar.querySelectorAll('button')], i = bs.indexOf(tg);
+    const n = e.key === 'Home' ? bs[0] : e.key === 'End' ? bs[bs.length - 1] : bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length];
+    e.preventDefault(); if (n) n.focus(); return;
+  }
+  if (bar && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); tg.closest('.cmsg').focus(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && tg.classList.contains('rm-row')) { e.preventDefault(); tg.click(); }
+}, true);
+function cxPopKeys(e) {
+  const tg = e.target, k = e.key;
+  const fs = [...cxPop.querySelectorAll('button:not([disabled]), input')];
+  if (k === 'Tab') { const i = fs.indexOf(tg); if (e.shiftKey && i <= 0) { e.preventDefault(); fs[fs.length - 1].focus(); } else if (!e.shiftKey && i === fs.length - 1) { e.preventDefault(); fs[0].focus(); } e.stopImmediatePropagation(); return; }
+  if (k === 'Enter' && tg.tagName === 'INPUT') { e.preventDefault(); e.stopImmediatePropagation(); const p = cxPop.querySelector('.btn.pri'); if (p && !p.disabled) p.click(); return; }
+  if (!/^Arrow/.test(k)) return;
+  const grid = tg.closest('.cx-rxg');
+  let n = null;
+  if (grid) { const g = [...grid.children], i = g.indexOf(tg); n = g[i + ({ ArrowRight:1, ArrowLeft:-1, ArrowDown:6, ArrowUp:-6 })[k]]; }
+  else if (tg.classList.contains('cx-chip') && (k === 'ArrowRight' || k === 'ArrowLeft')) { const g = [...tg.parentElement.children], i = g.indexOf(tg); n = g[i + (k === 'ArrowRight' ? 1 : -1)]; }
+  else if (k === 'ArrowDown' || k === 'ArrowUp') { const g = [...cxPop.querySelectorAll('.cx-mi, .cx-row[data-a], .cx-rowm')], i = g.indexOf(tg); n = g[(i + (k === 'ArrowDown' ? 1 : -1) + g.length) % g.length]; }
+  if (n) { e.preventDefault(); e.stopImmediatePropagation(); n.focus(); }
+}
+document.addEventListener('input', e => {
+  const tg = e.target; if (!tg.dataset) return;
+  if (tg.dataset.cxin && CX) { CX.data[tg.dataset.cxin] = tg.value; return; }
+  if (AC_INS[tg.dataset.in]) acUpdate(tg);
+});
+/* the toolbar sits above the message; near the top edge of the scroller it drops inside so it never gets clipped */
+const cxTbFit = e => {
+  const m = e.target.closest && e.target.closest('#chatmsgs .cmsg'); if (!m) return;
+  const sc = m.closest('#chatmsgs'); m.classList.toggle('tb-in', m.getBoundingClientRect().top - sc.getBoundingClientRect().top < 20);
+};
+document.addEventListener('pointerover', cxTbFit);
+/* a message focused after a mouse action keeps its toolbar only while hovered; keyboard focus always shows it */
+document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'mouse'; }, true);
+document.addEventListener('keydown', e => { if (!['Meta', 'Control', 'Alt', 'Shift'].includes(e.key)) document.documentElement.dataset.input = 'kb'; }, true);
+document.addEventListener('focusin', cxTbFit);
+document.addEventListener('compositionend', e => { if (e.target.dataset && AC_INS[e.target.dataset.in]) acUpdate(e.target); });
+document.addEventListener('focusout', e => { if (AC && e.target === AC.el) setTimeout(() => { if (AC && document.activeElement !== AC.el) acClose(); }, 0); });
+document.addEventListener('scroll', e => { if (CX && !cxPop.contains(e.target)) cxPlace(); }, true);
+window.addEventListener('resize', () => { if (CX) cxPlace(); });
+/* render() replaces #view: re-anchor the popover to the fresh control or close it */
+new MutationObserver(() => {
+  if (!CX) return;
+  const n = document.querySelector(CX.sel); if (!n) { cxClose(false); return; }
+  CX.anchor = n; const h = n.closest('.cmsg'); if (h) h.classList.add('cx-act');
+  if (n.hasAttribute('aria-haspopup')) n.setAttribute('aria-expanded', 'true');
+  cxPlace();
+}).observe(document.getElementById('view'), { childList:true });
 
 /* ---------- macOS Spotlight Search ---------- */
 function spotItems() {
