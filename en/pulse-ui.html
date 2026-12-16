@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://antoshkin.tech/en/pulse-ui">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=91">
+  <link rel="stylesheet" href="/style.css?v=92">
 </head>
 <body class="has-art">
 <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +72,7 @@
       <span class="pui-gy-canon"><i></i>Save</span>
     </div>
   </div>
-  <figcaption class="pui-fx-cap" data-gy-cap>6 local copies across services — different radii, greens, heights</figcaption>
+  <figcaption class="pui-fx-cap" data-gy-cap>6 local copies across services — different radii, shades, heights</figcaption>
 </figure>
 
 <h2 id="structure">The structure</h2>
@@ -88,37 +88,6 @@
 <h2 id="tokens">Tokens &amp; theming</h2>
 <p>When the business asked for light, dark, and multi-brand theming without rebuilding screens, we rebuilt colour from scratch. We separated the <strong>base palette</strong> (10 ramps on a <code>10–100</code> scale plus gradients) from <strong>semantic tokens</strong> like <code>--bg-surface</code> and <code>--accent-primary</code>.</p>
 <p>Switching a theme or brand now means swapping the semantic mapping rather than touching hundreds of screens. With a step-by-step migration guide and hands-on core support, 50+ teams migrated to the new tokens in 4 months.</p>
-
-<figure class="pui-fx" data-pui-tokens>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Live semantic tokens — switch a theme</span>
-    <div class="pui-tabs">
-      <button class="pui-pill-btn on" type="button" data-theme-id="pulseLight">Pulse Light</button>
-      <button class="pui-pill-btn" type="button" data-theme-id="pulseDark">Pulse Dark</button>
-      <button class="pui-pill-btn" type="button" data-theme-id="brandBlue">Brand B</button>
-      <button class="pui-pill-btn" type="button" data-theme-id="compact">Compact</button>
-    </div>
-  </div>
-  <div class="pui-tk-grid">
-    <div class="pui-tk-list" data-token-list></div>
-    <div class="pui-tk-card" data-token-card>
-      <div class="pui-tk-top">
-        <span class="pui-tk-av">AS</span>
-        <div class="pui-tk-person">
-          <b>Anna Smirnova</b>
-          <span>Time off · May 12–19</span>
-        </div>
-        <span class="pui-tk-badge">Pending</span>
-      </div>
-      <div class="pui-tk-meta">14 days remaining · Backup assigned</div>
-      <div class="pui-tk-actions">
-        <button class="pui-tk-primary" type="button">Approve</button>
-        <button class="pui-tk-sec" type="button">Comment</button>
-      </div>
-    </div>
-  </div>
-  <figcaption class="pui-fx-cap">Token names inside the component never change — only how they resolve for the active theme.</figcaption>
-</figure>
 
 <figure class="case-fig">
   <img src="/img/pulse-ui/slide-8.jpg" alt="Pulse UI semantic token architecture and base palette for light and dark themes" loading="lazy">
@@ -163,7 +132,7 @@
     <div class="foot-r"><a class="lang" href="/pulse-ui" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
   </div>
 </footer>
-<script src="/demos/pulse-ui/widgets.js?v=2" defer></script>
+<script src="/demos/pulse-ui/widgets.js?v=3" defer></script>
 <script src="/site.js?v=19"></script>
 </body>
 </html>
