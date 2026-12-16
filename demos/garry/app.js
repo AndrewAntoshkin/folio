@@ -2715,7 +2715,35 @@ function pkOpenSection() {
   pkGo(c.type, c.id, { ts:c.ts, sum:c.sum });
 }
 /* header extras shared by every drawer: back, ↑/↓ over the source list, «Открыть в разделе» */
+/* Fixed header slots, left → right: watch, previous, next, open-in-section, copy-link, star, close.
+   Every missing action is a same-size placeholder, so those buttons keep one x on every drawer. */
+function drSlots(h) {
+  h.querySelectorAll('[data-ph]').forEach(n => n.remove());
+  const slots = [
+    ['[data-a="twatch"]', 1],
+    ['[data-a="dnav"][data-d="-1"], [data-a="pknav"][data-d="-1"]', 2],
+    ['[data-a="dnav"][data-d="1"], [data-a="pknav"][data-d="1"]', 3],
+    ['[data-a="pksec"]', 4],
+    ['[data-a="copylink"]', 5],
+    ['.bmk', 6],
+    ['[data-a="drawer-close"]', 7],
+  ];
+  slots.forEach(([sel, ord]) => {
+    const e = h.querySelector(sel);
+    if (e) { e.style.order = String(ord); return; }
+    const ph = document.createElement('i');
+    ph.className = 'ib-ph';
+    ph.setAttribute('data-ph', '');
+    ph.setAttribute('aria-hidden', 'true');
+    ph.style.order = String(ord);
+    h.appendChild(ph);
+  });
+}
 function pkDecorate() {
+  const h0 = document.querySelector('#drawer .dr-h'); if (!h0) return;
+  pkDecorate0(); drSlots(h0);
+}
+function pkDecorate0() {
   const h = document.querySelector('#drawer .dr-h'), c = pkCur(); if (!h || !c) return;
   h.querySelectorAll('[data-pkx]').forEach(n => n.remove());
   const sc = S.pkScope, si = sc ? sc.indexOf(pkKey(c.type, c.id)) : -1, away = S.section !== PK_HOME[c.type];
@@ -2861,12 +2889,28 @@ function renderOverlay() {
 function saveScroll() { const o = {}; document.querySelectorAll('[data-sc]').forEach(e => o[e.dataset.sc] = e.scrollTop); return o; }
 function restoreScroll(o) { document.querySelectorAll('[data-sc]').forEach(e => { if (o[e.dataset.sc]) e.scrollTop = o[e.dataset.sc]; }); }
 let lastSec = null;
+/* When the open Agent panel would leave the column under MIN_CONTENT (desktop only — ≤1020px it already overlays),
+   the panel floats over the column (gp-over) instead of squeezing it. The sidebar and the page header stay put. */
+const MIN_CONTENT = 560, RAIL_W = 52;
+function fitLayout(win) {
+  if (!win) return;
+  const vw = window.innerWidth, cs = getComputedStyle(win);
+  const sbw = parseFloat(cs.getPropertyValue('--sbw')) || 300, gpw = parseFloat(cs.getPropertyValue('--gpw')) || 360;
+  const sbTake = vw > 1020 && S.sbOpen ? sbw : 0;
+  const tight = vw > 1020 && !!S.garryOpen && (vw - RAIL_W - sbTake - gpw) < MIN_CONTENT;
+  /* Closing from an overlay must stay out of the flex row until width hits 0, or the column is squeezed for one animation. */
+  if (tight) { clearTimeout(fitLayout._t); win.classList.add('gp-over'); }
+  else if (S.garryOpen || vw <= 1020) { clearTimeout(fitLayout._t); win.classList.remove('gp-over'); }
+  else if (win.classList.contains('gp-over')) { clearTimeout(fitLayout._t); fitLayout._t = setTimeout(() => { const w = document.getElementById('win'); if (w && !S.garryOpen) w.classList.remove('gp-over'); }, 340); }
+  S._tight = tight;
+}
 function render() {
   const fs = focusSnap();
   if (S.section === 'chat') ensureChatView();
   const sc = lastSec === S.section ? saveScroll() : {};
   if (S._pkFresh) { delete sc.drawer; S._pkFresh = false; }
   const win = $('#win');
+  fitLayout(win);
   win.classList.toggle('gp-open', S.garryOpen);
   win.classList.toggle('sb-open', S.sbOpen);
   win.classList.toggle('compact', S.settings && S.settings.density === 'compact');
@@ -3391,7 +3435,7 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('focusout', e => { if (e.target.id === 'newtask' && S.adding && !e.target.value.trim()) { S.adding = false; setTimeout(render, 0); } });
-window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._m) { S._m = m; S.sbOpen = !m; render(); } });
+window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._m) { S._m = m; S.sbOpen = !m; render(); } else fitLayout($('#win')); });
 (function bindSbResize() {
   const h = document.getElementById('sbres');
   if (!h) return;
@@ -3419,6 +3463,7 @@ window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._
     const max = Math.max(260, Math.min(520, window.innerWidth - 480));
     const next = Math.round(Math.min(max, Math.max(220, drag.w + (e.clientX - drag.x))));
     win.style.setProperty('--sbw', next + 'px');
+    fitLayout(win);
   });
   h.addEventListener('pointerup', end);
   h.addEventListener('pointercancel', end);
@@ -3434,6 +3479,7 @@ window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._
     h.classList.remove('drag');
     void document.getElementById('gp').offsetWidth;
     win.classList.remove('gp-drag');
+    fitLayout(win);
     document.body.style.cursor = '';
     document.body.style.userSelect = '';
   };
@@ -3454,6 +3500,7 @@ window.addEventListener('resize', () => { const m = isMobileish(); if (m !== S._
     const max = Math.max(280, Math.min(560, window.innerWidth - 52 - sb - 280));
     const next = Math.round(Math.min(max, Math.max(280, drag.w - (e.clientX - drag.x))));
     win.style.setProperty('--gpw', next + 'px');
+    fitLayout(win);
   });
   h.addEventListener('pointerup', end);
   h.addEventListener('pointercancel', end);
