@@ -2110,8 +2110,8 @@ function thRowHtml(th, q) {
   const { c, m, reps } = th;
   const ql = q.trim();
   const match = x => ql && (who(x) + ' ' + T(x.text)).toLowerCase().includes(ql.toLowerCase());
-  let prev = reps.slice(-2);
-  if (ql) { const hits = reps.filter(match); if (hits.length) prev = hits.slice(-2); }
+  let prev = reps.map((r, i) => ({ r, i })).slice(-2);
+  if (ql) { const hits = reps.map((r, i) => ({ r, i })).filter(x => match(x.r)); if (hits.length) prev = hits.slice(-2); }
   const people = []; flagsOf(m).forEach(x => { if (!people.includes(x.p)) people.push(x.p); });
   const n = reps.length;
   const cntLbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
@@ -2120,8 +2120,8 @@ function thRowHtml(th, q) {
     <span class="thr-ud" aria-hidden="true"${th.unread ? ` data-tip="${esc(t('Непрочитанный тред','Unread thread'))}"` : ''}></span>
     <div class="thr-main">
       <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
-      <div class="thr-root">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
-      <div class="thr-reps">${prev.map(r => `<div class="thr-rep">${avx(r.p, 18)}<b>${hlTxt(who(r), ql)}</b><span class="tm">${esc(shortWhen(atOf(r, m)))}</span><span class="tx">${hlTxt(T(r.text), ql)}</span></div>`).join('')}</div>
+      <div class="thr-root" data-cx="${esc(th.key)}">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
+      <div class="thr-reps">${prev.map(x => `<div class="thr-rep" data-cx="${esc(c.id + ':' + th.idx + ':' + x.i)}">${avx(x.r.p, 18)}<b>${hlTxt(who(x.r), ql)}</b><span class="tm">${esc(shortWhen(atOf(x.r, m)))}</span><span class="tx">${hlTxt(T(x.r.text), ql)}</span></div>`).join('')}</div>
       ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
       <div class="thr-foot"><span class="stack">${people.slice(0, 4).map(p => avx(p, 18)).join('')}</span><span class="n">${cntLbl}</span>${th.unread ? `<span class="new">${t(`${th.unread} ${hplural(th.unread, 'новый', 'новых', 'новых')}`, `${th.unread} new`)}</span>` : ''}${th.ment ? `<span class="mn">${t('Упоминание','Mention')}</span>` : ''}<span class="lt">${t('последний ответ','last reply')} ${esc(whenLbl(th.lastAt))}</span></div>
     </div>
@@ -2159,7 +2159,10 @@ function thDetailHtml(th) {
   const { c, m, reps } = th;
   const n = reps.length;
   const lbl = t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`);
-  const msg = (x, s, root) => `<div class="cmsg"><span class="cav">${avx(x.p, s)}</span><div class="cbod"><div class="ch"><b>${esc(who(x))}</b><span>${esc(whenLbl(atOf(x, root)))}</span></div><p>${esc(T(x.text))}</p>${x === m ? chatObj(m.obj) : ''}</div></div>`;
+  const msg = (x, s, root, ri) => {
+    const key = c.id + ':' + th.idx + (ri >= 0 ? ':' + ri : '');
+    return `<div class="cmsg ${cxEditing(c.id, th.idx, ri >= 0 ? ri : -1) ? 'cx-editing' : ''}" data-cx="${esc(key)}"><span class="cav">${avx(x.p, s)}</span><div class="cbod"><div class="ch"><b>${esc(who(x))}</b><span>${esc(whenLbl(atOf(x, root)))}</span>${x.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${esc(T(x.text))}</p>${x === m ? chatObj(m.obj) : ''}${cxLinksHtml(x)}<div class="rx-slot" data-rx="${esc(key)}">${cxRxRow(c.id, th.idx, x)}</div></div></div>`;
+  };
   return `<aside class="thv-det" id="thdet">${thResHtml()}
     <div class="thd-head">
       <button class="ib sm thd-back" data-a="thvclose" ${tipA('Назад к тредам','Back to threads')}>${ic('chl', 14)}</button>
@@ -2170,9 +2173,9 @@ function thDetailHtml(th) {
     </div>
     <div class="thd-msgs" id="thvmsgs">
       ${th.agent ? `<div class="thd-ag">${ic('spark', 13)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
-      ${msg(m, 26, m)}
+      ${msg(m, 26, m, -1)}
       <div class="ct-div">${lbl}</div>
-      ${reps.map((r, i) => (i === S.thNewFrom ? `<div class="thd-new"><span>${t('Новые','New')}</span></div>` : '') + msg(r, 24, m)).join('')}
+      ${reps.map((r, i) => (i === S.thNewFrom ? `<div class="thd-new"><span>${t('Новые','New')}</span></div>` : '') + msg(r, 24, m, i)).join('')}
     </div>
     <div class="thd-foot"><div class="cin">
       <input id="thvin" data-in="thvreply" placeholder="${esc(t('Ответить в тред...','Reply in thread...'))}" autocomplete="off">
@@ -2306,25 +2309,28 @@ function renderChats() {
   const hlIdx = S.chatHl && S.chatHl.chatId === ch.id ? S.chatHl.idx : -1;
   S.chatHl = null;
   const thMsg = thIdx >= 0 ? ch.msgs[thIdx] : null;
+  const rootEdit = !!(S.cxEdit && S.cxEdit.cid === ch.id && !(S.cxEdit.ri >= 0));
+  const replyEdit = !!(thMsg && S.cxEdit && S.cxEdit.ri >= 0 && S.cxEdit.cid === ch.id && S.cxEdit.idx === thIdx);
   const threadHtml = thMsg ? `
     <div class="chat-thread">${thResHtml()}
       <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${(thMsg.replies || []).length >= 4 ? `<button class="cx-sumb ${S.thSum === ch.id + ':' + thIdx ? 'on' : ''}" data-a="cxthsum" aria-pressed="${S.thSum === ch.id + ':' + thIdx}" ${tipA('Кратко от Agent', 'Agent recap')}>${ic('spark', 13)}<span>${t('Кратко', 'Recap')}</span></button>` : ''}${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
-        <div class="cmsg">
+        <div class="cmsg ${cxEditing(ch.id, thIdx, -1) ? 'cx-editing' : ''}" data-cx="${esc(ch.id + ':' + thIdx)}">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
-          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${cxFmt(T(thMsg.text))}</p><div class="rx-slot" data-rx="${thIdx}">${cxRxRow(ch.id, thIdx, thMsg)}</div></div>
+          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span>${thMsg.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${cxFmt(T(thMsg.text))}</p>${cxLinksHtml(thMsg)}<div class="rx-slot" data-rx="${esc(ch.id + ':' + thIdx)}">${cxRxRow(ch.id, thIdx, thMsg)}</div></div>
         </div>
         ${S.thSum === ch.id + ':' + thIdx ? cxThSumHtml(thMsg) : ''}
         <div class="ct-div">${t('Ответы в треде','Thread replies')}</div>
-        ${(thMsg.replies || []).map(r => `
-          <div class="cmsg">
+        ${(thMsg.replies || []).map((r, ri) => `
+          <div class="cmsg ${cxEditing(ch.id, thIdx, ri) ? 'cx-editing' : ''}" data-cx="${esc(ch.id + ':' + thIdx + ':' + ri)}">
             ${av(r.p, 24)}
-            <div class="cbod"><div class="ch"><b>${esc(pn(r.p))}</b><span>${esc(r.time)}</span></div><p>${cxFmt(T(r.text))}</p></div>
+            <div class="cbod"><div class="ch"><b>${esc(pn(r.p))}</b><span>${esc(r.time)}</span>${r.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${cxFmt(T(r.text))}</p>${cxLinksHtml(r)}<div class="rx-slot" data-rx="${esc(ch.id + ':' + thIdx + ':' + ri)}">${cxRxRow(ch.id, thIdx, r)}</div></div>
           </div>`).join('')}
         ${!(thMsg.replies || []).length ? `<div class="empty" style="padding:24px 0;font-size:12px">${t('Пока нет ответов — начните обсуждение','No replies yet — start the thread')}</div>` : ''}
       </div>
       <div class="ct-foot">
-        <div class="cin">
+        <div class="cin ${replyEdit ? 'editing' : ''}">
+          ${replyEdit ? `<div class="cx-editbar">${ic('draft', 12)}<span>${t('Изменение сообщения', 'Editing message')}</span><em>${t('Enter — сохранить · Esc — отмена', 'Enter to save · Esc to cancel')}</em></div>` : ''}
           <input id="thin" data-in="threadreply" placeholder="${t('Ответить в тред...','Reply in thread...')}" autocomplete="off">
           <button class="send" data-a="thsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
         </div>
@@ -2347,14 +2353,14 @@ function renderChats() {
             const ava = isG ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(m.p, 26);
             const rcnt = (m.replies || []).length;
             return `${dh}
-            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl} ${S.cxEdit && S.cxEdit.cid === ch.id && S.cxEdit.idx === idx ? 'cx-editing' : ''}" data-mi="${idx}" tabindex="0" role="article" aria-label="${esc(who(m) + ', ' + m.time + ': ' + snip(T(m.text), 80))}">
+            <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl} ${cxEditing(ch.id, idx, -1) ? 'cx-editing' : ''}" data-mi="${idx}" data-cx="${esc(ch.id + ':' + idx)}" tabindex="0" role="article" aria-label="${esc(who(m) + ', ' + m.time + ': ' + snip(T(m.text), 80))}">
               ${ava}
               <div class="cbod">
                 <div class="ch"><b>${isG ? 'Agent' : esc(pn(m.p))}</b>${isG ? `<span class="gbadge">${t('ассистент','assistant')}</span>` : ''}<span>${esc(m.time)}</span>${m.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}<span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 11)}</span>${cxFlags(ch, idx)}</div>
                 <p>${cxFmt(T(m.text))}</p>
                 ${renderObj(m.obj)}${cxLinksHtml(m)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
-                <div class="rx-slot" data-rx="${idx}">${cxRxRow(ch.id, idx, m)}</div>
+                <div class="rx-slot" data-rx="${esc(ch.id + ':' + idx)}">${cxRxRow(ch.id, idx, m)}</div>
                 <div class="c-th-row">
                   <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${(rcnt % 10 === 1 && rcnt % 100 !== 11) ? 'ответ' : (rcnt % 10 >= 2 && rcnt % 10 <= 4 && (rcnt % 100 < 12 || rcnt % 100 > 14)) ? 'ответа' : 'ответов'} в треде`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
                 </div>
@@ -2364,8 +2370,8 @@ function renderChats() {
           }).join('')}
         </div></div>
         <div class="chat-foot">
-          <div class="cin ${S.cxEdit && S.cxEdit.cid === ch.id ? 'editing' : ''}">
-            ${S.cxEdit && S.cxEdit.cid === ch.id ? `<div class="cx-editbar">${ic('draft', 12)}<span>${t('Изменение сообщения', 'Editing message')}</span><em>${t('Enter — сохранить · Esc — отмена', 'Enter to save · Esc to cancel')}</em></div>` : ''}
+          <div class="cin ${rootEdit ? 'editing' : ''}">
+            ${rootEdit ? `<div class="cx-editbar">${ic('draft', 12)}<span>${t('Изменение сообщения', 'Editing message')}</span><em>${t('Enter — сохранить · Esc — отмена', 'Enter to save · Esc to cancel')}</em></div>` : ''}
             <input id="chatin" data-in="chatmsg" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="${t(`Написать в ${title} · @ упомянуть, / команды`, `Message ${title} · @ to mention, / for commands`)}" autocomplete="off">
             <button class="ib sm" data-a="chatgarry" ${tipA('Спросить Agent в чате','Ask Agent in chat')}>${ic('spark', 14)}</button>
             <button class="send" data-a="chatsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
@@ -2392,7 +2398,18 @@ function sendChatMsg(v) {
   const box = $('#chatmsgs'); if (box) box.scrollTop = box.scrollHeight;
 }
 function sendThreadMsg(v) {
-  v = v.trim(); if (!v || !S.chatThread) return;
+  v = v.trim(); if (!S.chatThread) return;
+  const ed = S.cxEdit;
+  if (ed && ed.ri >= 0 && ed.cid === S.chatThread.chatId && ed.idx === S.chatThread.idx) {
+    if (!v) return;
+    const m = cxPiece(ed.cid, ed.idx, ed.ri); S.cxEdit = null;
+    if (m && v !== T(m.text)) { m.text = [v, v]; m.edited = true; }
+    render();
+    const box = $('#thmsgs'); if (box) box.scrollTop = box.scrollHeight;
+    const i = $('#thin'); if (i) i.focus();
+    return;
+  }
+  if (!v) return;
   const ch = S.chats.find(c => c.id === S.chatThread.chatId); if (!ch) return;
   const m = ch.msgs[S.chatThread.idx]; if (!m) return;
   const at = nextAt();
@@ -2408,6 +2425,8 @@ P.pin = '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>';
 P.smile = '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9.2 9.6h.01M14.8 9.6h.01"/>';
 const RX_QUICK = [['👍', 'Нравится', 'Like'], ['✅', 'Готово', 'Done'], ['👀', 'Смотрю', 'Looking'], ['🎉', 'Ура', 'Celebrate']];
 const RX_ALL = ['👍', '✅', '👀', '🎉', '❤️', '🙏', '🔥', '😂', '👏', '🤔', '💯', '🚀'];
+const RX_NAME = {};
+RX_QUICK.forEach(([e, ru, en]) => { RX_NAME[e] = [ru, en]; });
 const CX_FMT = { KeyB:'*', KeyI:'_', KeyE:'`' };
 const firstName = p => p === 'garry' ? 'Agent' : pn(p).split(' ')[0];
 const joinNames = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + t(' и ', ' and ') + a[a.length - 1];
@@ -2514,20 +2533,48 @@ function cxRxRow(cid, idx, m) {
   return `<div class="rx-row">${ks.map(e => { const a = m.rx[e], me = a.includes('yakov'), w = rxWho(a);
     return `<button class="rx ${me ? 'is-me' : ''}" data-a="cxrx" data-d="${idx}|${e}" aria-pressed="${me}" data-tip="${esc(w)}" aria-label="${esc(e + ' ' + a.length + ': ' + w)}"><span class="e">${e}</span><span class="n">${a.length}</span></button>`; }).join('')}<button class="rx-add" data-a="cxpick" data-d="${idx}" ${tipA('Добавить реакцию', 'Add reaction')}>${ic('smile', 14)}</button></div>`;
 }
-function cxReact(cid, idx, e) {
-  const m = cxMsg(cid, idx); if (!m) return;
+function cxKey(cid, idx, ri) { return cid + ':' + idx + (ri >= 0 ? ':' + ri : ''); }
+function cxParseRef(id) {
+  const p = String(id == null ? '' : id).split(':');
+  if (p.length < 2) return null;
+  const ri = p.length > 2 ? +p.pop() : -1;
+  const idx = +p.pop();
+  const cid = p.join(':');
+  if (!cid || !(idx >= 0)) return null;
+  return { cid, idx, ri: ri >= 0 ? ri : -1, key: cxKey(cid, idx, ri >= 0 ? ri : -1) };
+}
+function cxPiece(cid, idx, ri) {
+  const m = cxMsg(cid, idx); if (!m) return null;
+  if (!(ri >= 0)) return m;
+  return (m.replies || [])[ri] || null;
+}
+function cxEditing(cid, idx, ri) {
+  const e = S.cxEdit; if (!e || e.cid !== cid || e.idx !== idx) return false;
+  return ri >= 0 ? e.ri === ri : !(e.ri >= 0);
+}
+function cxSel(key) { try { return `[data-cx="${CSS.escape(key)}"]`; } catch (_) { return null; } }
+function cxReact(cid, idx, e, ri) {
+  ri = ri == null || !(ri >= 0) ? -1 : ri;
+  const m = cxPiece(cid, idx, ri); if (!m || !e) return;
   const rx = m.rx || (m.rx = {}), a = rx[e] || (rx[e] = []), i = a.indexOf('yakov');
   if (i >= 0) a.splice(i, 1); else a.push('yakov');
   if (!a.length) delete rx[e];
-  if (S.chatId !== cid) return;
-  const f = document.activeElement;
-  document.querySelectorAll(`.rx-slot[data-rx="${idx}"]`).forEach(slot => {
+  const key = cxKey(cid, idx, ri), f = document.activeElement;
+  let q; try { q = `.rx-slot[data-rx="${CSS.escape(key)}"]`; } catch (_) { q = null; }
+  if (q) document.querySelectorAll(q).forEach(slot => {
     const fd = f && slot.contains(f) ? f.dataset.d : null;
     slot.innerHTML = cxRxRow(cid, idx, m);
-    if (fd) { const n = [...slot.querySelectorAll('[data-d]')].find(x => x.dataset.d === fd); (n || slot.querySelector('.rx-add') || slot.closest('.cmsg')).focus({ preventScroll:true }); }
+    if (!fd) return;
+    const n = [...slot.querySelectorAll('[data-d]')].find(x => x.dataset.d === fd) || slot.querySelector('.rx-add') || slot.closest('.cmsg');
+    if (n) n.focus({ preventScroll:true });
   });
-  const box = document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`);
-  if (box) box.querySelectorAll('.c-tb .cx-q').forEach(b => { const on = !!(m.rx[b.dataset.d.split('|')[1]] || []).includes('yakov'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  if (ri >= 0) return;
+  let bq; try { bq = `[data-cx="${CSS.escape(key)}"] .c-tb .cx-q`; } catch (_) { return; }
+  document.querySelectorAll(bq).forEach(b => {
+    const em = (b.dataset.d || '').split('|').pop();
+    const on = !!((m.rx || {})[em] || []).includes('yakov');
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
 }
 
 /* ---- hover toolbar, link chips, header flags ---- */
@@ -2618,9 +2665,9 @@ function cxPlace() {
 }
 function cxFill() {
   const k = CX.kind, d = CX.data;
-  const html = { rxpick:cxPickHtml, more:cxMoreHtml, rem:cxRemHtml, task:cxTaskHtml, meet:cxMeetHtml, members:cxMembersHtml, pins:cxPinsHtml, files:cxFilesHtml }[k](d);
-  const lbl = { rxpick:t('Реакции', 'Reactions'), more:t('Ещё', 'More'), rem:t('Напомнить', 'Remind me'), task:t('Новая задача', 'New task'), meet:t('Новая встреча', 'New meeting'), members:t('Участники', 'Members'), pins:t('Закреплённые', 'Pinned'), files:t('Файлы канала', 'Channel files') }[k];
-  cxPop.innerHTML = `<div class="cx-card cx-${k}" role="${k === 'more' || k === 'rem' ? 'menu' : 'dialog'}" aria-label="${esc(lbl)}">${html}</div>`;
+  const html = { rxpick:cxPickHtml, rem:cxRemHtml, task:cxTaskHtml, meet:cxMeetHtml, members:cxMembersHtml, pins:cxPinsHtml, files:cxFilesHtml }[k](d);
+  const lbl = { rxpick:t('Реакции', 'Reactions'), rem:t('Напомнить', 'Remind me'), task:t('Новая задача', 'New task'), meet:t('Новая встреча', 'New meeting'), members:t('Участники', 'Members'), pins:t('Закреплённые', 'Pinned'), files:t('Файлы канала', 'Channel files') }[k];
+  cxPop.innerHTML = `<div class="cx-card cx-${k}" role="${k === 'rem' ? 'menu' : 'dialog'}" aria-label="${esc(lbl)}">${html}</div>`;
 }
 function cxRefill(el) {
   const k = el && el.dataset ? el.dataset.a + '|' + el.dataset.d : null;
@@ -2628,12 +2675,115 @@ function cxRefill(el) {
   const n = k && [...cxPop.querySelectorAll('[data-a]')].find(x => x.dataset.a + '|' + x.dataset.d === k); if (n) n.focus({ preventScroll:true });
 }
 const cxPickHtml = d => `<div class="cx-rxg">${RX_ALL.map(e => `<button class="cx-rxb" data-a="cxrx" data-d="${d.idx}|${e}" aria-label="${e}">${e}</button>`).join('')}</div>`;
-function cxMoreHtml(d) {
-  const c = cxChat(d.c), m = c && c.msgs[d.idx]; if (!m) return '';
-  const it = (a, icn, l, kbd) => `<button class="cx-mi" role="menuitem" data-a="${a}" data-d="${d.idx}">${ic(icn, 14)}<span>${l}</span>${kbd ? `<em>${kbd}</em>` : ''}</button>`;
-  return it('cxtask', 'tasks', t('Сделать задачей', 'Make a task')) + it('cxmeet', 'cal', t('Запланировать встречу', 'Schedule a meeting')) + it('cxrem', 'clock', t('Напомнить', 'Remind me'))
-    + '<i class="cx-gap-h"></i>' + it('cxpin', 'pin', chMeta(c).pins.includes(d.idx) ? t('Открепить', 'Unpin') : t('Закрепить', 'Pin'))
-    + it('cxcopy', 'link', t('Копировать ссылку', 'Copy link')) + (m.p === 'yakov' ? it('cxedit', 'draft', t('Изменить', 'Edit'), m === cxLastMine(c) ? '↑' : '') : '');
+/* one item list for «Ещё» and for the right-click menu (GARRY_MENU). Quick reactions are the first row. */
+function cxMsgHost(key) {
+  const q = cxSel(key); if (!q) return null;
+  return document.querySelector(q + '.ctx-on') || document.querySelector(q);
+}
+function cxReselect(id, el) {
+  const host = el && el.closest && el.closest('#chatmsgs,#thmsgs,#thvmsgs,#drawer,#thlist,#view');
+  const hid = host && host.id;
+  return () => {
+    const q = cxSel(id); if (!q) return null;
+    const root = hid && document.getElementById(hid);
+    return (root && root.querySelector(q)) || document.querySelector(q);
+  };
+}
+function cxReply(cid, idx) {
+  if (S.section === 'chat' && S.chatView === 'threads') { thvOpen(cid + ':' + idx, true); return; }
+  if (S.section === 'chat' && S.chatView === 'chan' && S.chatId === cid) {
+    const tm = cxMsg(cid, idx); if (tm) { readThread(tm); recount(); }
+    S.chatThread = { chatId:cid, idx };
+    render();
+    setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0);
+    return;
+  }
+  openAt(cid, idx, true);
+  setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0);
+}
+function cxTogglePin(cid, idx) {
+  const c = cxChat(cid); if (!c || !(idx >= 0)) return;
+  const pins = chMeta(c).pins, j = pins.indexOf(idx);
+  if (j >= 0) pins.splice(j, 1); else pins.unshift(idx);
+  const inPop = CX && CX.kind === 'pins';
+  if (CX && !inPop) cxClose(true);
+  render();
+  if (inPop && CX) cxRefill(null);
+  toast(j >= 0 ? t('Откреплено', 'Unpinned') : t('Закреплено в канале', 'Pinned to the channel'));
+}
+function cxCopyLink(cid, idx, ri) {
+  copyText('https://garry.app/c/' + cid + '/' + idx + (ri >= 0 ? '/' + ri : ''));
+  toast(t('Ссылка на сообщение скопирована', 'Message link copied'));
+}
+function cxEditBegin(cid, idx, ri) {
+  const m = cxPiece(cid, idx, ri); if (!m || m.p !== 'yakov') return;
+  const text = T(m.text);
+  S.cxEdit = { cid, idx, ri: ri >= 0 ? ri : -1 };
+  const fill = sel => {
+    const i = $(sel); if (!i) return;
+    i.value = text; i.focus();
+    try { i.setSelectionRange(text.length, text.length); } catch (_) {}
+  };
+  if (!(ri >= 0)) {
+    if (!(S.section === 'chat' && S.chatView === 'chan' && S.chatId === cid)) openAt(cid, idx, false);
+    else render();
+    fill('#chatin');
+    const row = document.querySelector('#chatmsgs ' + (cxSel(cxKey(cid, idx, -1)) || ''));
+    if (row) row.scrollIntoView({ block:'nearest' });
+    return;
+  }
+  const here = S.section === 'chat' && S.chatView === 'chan' && S.chatId === cid && S.chatThread && S.chatThread.chatId === cid && S.chatThread.idx === idx;
+  if (!here) openAt(cid, idx, true); else render();
+  fill('#thin');
+}
+function cxMsgMenu(ref) {
+  if (!ref) return null;
+  const c0 = cxChat(ref.cid), m0 = cxPiece(ref.cid, ref.idx, ref.ri); if (!c0 || !m0) return null;
+  const { cid, idx, ri, key } = ref;
+  const items = () => {
+    const c = cxChat(cid), m = cxPiece(cid, idx, ri); if (!c || !m) return [];
+    const openedOn = cxMsgHost(key);
+    const anchor = () => (openedOn && openedOn.isConnected ? openedOn : cxMsgHost(key) || document.getElementById('view'));
+    const onRx = e => !!((m.rx || {})[e] || []).includes('yakov');
+    const favType = ri >= 0 ? 'thr' : 'msg', favId = cid + ':' + idx, favOn = bmHas(favType, favId);
+    const pinned = chMeta(c).pins.includes(idx);
+    const it = (label, icon, run, o) => Object.assign({ label, icon:icon ? ic(icon, 15) : '', run }, o || {});
+    const SEP = { sep:true };
+    return [
+      { rx: RX_QUICK.map(([e, ru, en]) => ({ e, label:t(ru, en), on:onRx(e), run:() => cxReact(cid, idx, e, ri) })) },
+      it(t('Добавить реакцию', 'Add reaction'), 'smile', null, { sub:() => {
+        const z = cxPiece(cid, idx, ri); if (!z) return [];
+        const on = e => !!((z.rx || {})[e] || []).includes('yakov');
+        return RX_ALL.map(e => ({ label:RX_NAME[e] ? t(RX_NAME[e][0], RX_NAME[e][1]) : e, icon:`<span class="cm-em">${e}</span>`, check:on(e), keep:true, run:() => cxReact(cid, idx, e, ri) }));
+      } }),
+      SEP,
+      it(t('Ответить в треде', 'Reply in thread'), 'reply', () => cxReply(cid, idx)),
+      it(favOn ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'), 'star', () => bmToggle(favType, favId), ri < 0 ? { kbd:'B' } : null),
+      it(t('Напомнить', 'Remind me'), 'clock', null, { sub:() => cxRemOpts().map(o => ({ label:o.label, kbd:o.sub, run:() => {
+        const z = cxPiece(cid, idx, ri);
+        cxRemSet(o.k, { c:cid, idx, ri, text:z && ri >= 0 ? T(z.text) : null });
+      } })) }),
+      SEP,
+      it(t('Сделать задачей', 'Make a task'), 'tasks', () => { const ch = cxChat(cid), z = cxPiece(cid, idx, ri); if (!ch || !z) return; cxOpen('task', anchor(), cxTaskDraft(ch, idx, ri >= 0 ? T(z.text) : undefined, ri)); }),
+      it(t('Запланировать встречу', 'Schedule a meeting'), 'cal', () => { const ch = cxChat(cid), z = cxPiece(cid, idx, ri); if (!ch || !z) return; cxOpen('meet', anchor(), cxMeetDraft(ch, idx, ri >= 0 ? T(z.text) : undefined, ri)); }),
+      SEP,
+      ri < 0 ? it(pinned ? t('Открепить', 'Unpin') : t('Закрепить', 'Pin'), 'pin', () => cxTogglePin(cid, idx)) : null,
+      it(t('Копировать ссылку', 'Copy link'), 'link', () => cxCopyLink(cid, idx, ri)),
+      m.p === 'yakov' ? it(t('Изменить', 'Edit'), 'draft', () => cxEditBegin(cid, idx, ri), (ri < 0 && m === cxLastMine(c)) ? { kbd:'↑' } : null) : null,
+    ];
+  };
+  return { head:who(m0) + ' · ' + snip(T(m0.text), 48), label:t('Действия с сообщением', 'Message actions'), items };
+}
+function cxOpenMsgMenu(id, at, opts) {
+  opts = opts || {};
+  const menu = cxMsgMenu(cxParseRef(id)); if (!menu || !window.GARRY_MENU) return false;
+  cxClose(false);
+  const el = opts.target || null;
+  window.GARRY_MENU.open(menu.items, at, {
+    head:menu.head, label:menu.label, target:el, opener:opts.opener || el,
+    keyboard:!!opts.keyboard, reselect:cxReselect(id, el),
+  });
+  return true;
 }
 const cxLastMine = c => { for (let i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].p === 'yakov') return c.msgs[i]; return null; };
 
@@ -2651,17 +2801,19 @@ function cxRemOpts() {
 }
 const cxRemHtml = d => `<div class="cx-h">${ic('clock', 13)}<span>${d.remId ? t('Отложить до', 'Snooze until') : t('Напомнить', 'Remind me')}</span></div>`
   + cxRemOpts().map(o => `<button class="cx-mi" role="menuitem" data-a="cxremset" data-d="${o.k}"><span>${esc(o.label)}</span><em>${esc(o.sub)}</em></button>`).join('');
-function cxRemSet(k) {
-  const o = cxRemOpts().find(x => x.k === k), d = CX && CX.data; if (!o || !d) return;
-  cxClose(true);
+function cxRemSet(k, data) {
+  const o = cxRemOpts().find(x => x.k === k), d = data || (CX && CX.data); if (!o || !d) return;
+  if (CX) cxClose(true);
   if (d.remId) { const r = (S.rem || []).find(x => x.id === d.remId); if (!r) return; S.remLast = { k:'edit', r, at:r.at, done:r.done }; r.at = o.at; r.done = false; render(); toast(t('Отложено: ', 'Snoozed: ') + lcW(cxWhen(o.at)), { a:'cxremundo', label:t('Отменить', 'Undo') }); return; }
   const r = { id:'r' + (++S.remSeq), c:d.c, idx:d.idx, at:o.at, text:d.text ? [d.text, d.text] : null };
+  if (d.ri >= 0) r.ri = d.ri;
   S.rem.push(r); S.remLast = { k:'add', r };
   render(); cxRefocus(d.idx);
   toast(t('Напомню: ', 'Reminder: ') + lcW(cxWhen(o.at)), { a:'cxremundo', label:t('Отменить', 'Undo') });
 }
 function remRowHtml(r) {
-  const c = cxChat(r.c), m = r.idx >= 0 ? c.msgs[r.idx] : null, due = remDue(r);
+  const c = cxChat(r.c), root = r.idx >= 0 ? c.msgs[r.idx] : null, due = remDue(r);
+  const m = root && r.ri >= 0 ? ((root.replies || [])[r.ri] || root) : root;
   const txt = m ? T(m.text) : r.text ? T(r.text) : '';
   const b = (a, icn, ru, en) => `<button class="ib sm" data-a="${a}" data-d="${r.id}" ${tipA(ru, en)}>${ic(icn, 14)}</button>`;
   return `<div class="rm-row ${due ? 'due' : ''} ${r.done ? 'done' : ''}" role="button" tabindex="0" data-a="cxremopen" data-d="${r.id}">
@@ -2705,20 +2857,27 @@ function cxTitleOf(raw) {
   s = s.replace(/[.?!…]+$/, '').trim();
   return snip(s.charAt(0).toUpperCase() + s.slice(1), 80);
 }
-function cxTaskDraft(c, idx, text) {
-  const m = idx >= 0 ? c.msgs[idx] : null, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
+function cxDraftMsg(d) {
+  const c = d && cxChat(d.c); if (!c) return null;
+  const root = d.idx >= 0 ? c.msgs[d.idx] : null;
+  if (d.ri >= 0 && root) return (root.replies || [])[d.ri] || root;
+  return root;
+}
+function cxTaskDraft(c, idx, text, ri) {
+  const root = idx >= 0 ? c.msgs[idx] : null;
+  const m = ri >= 0 && root ? ((root.replies || [])[ri] || root) : root, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
   const due = cxParse(raw), ment = cxMentions(raw);
   const as = ment.find(p => p !== 'yakov' || (m && m.p !== 'yakov')) || (!m || m.p === 'garry' || (m.p !== 'yakov' && /\?/.test(raw)) ? 'yakov' : m.p);
   const day = due.day || HOME_DAY + 1;
   const plain = due.label ? raw.replace(due.label, ' ').replace(/\s+([.,!?])/g, '$1').replace(/\s{2,}/g, ' ') : raw;
-  return { c:c.id, idx, raw, title:m && TK_SEED[key] ? T(TK_SEED[key]) : (raw ? cxTitleOf(plain) : ''), as, day, pday:due.day, dueT:due.time, found:due.label, proj:CH_PROJ[c.id] || 'q4',
+  return { c:c.id, idx, ri:ri >= 0 ? ri : -1, raw, title:!(ri >= 0) && m && TK_SEED[key] ? T(TK_SEED[key]) : (raw ? cxTitleOf(plain) : ''), as, day, pday:due.day, dueT:due.time, found:due.label, proj:CH_PROJ[c.id] || 'q4',
     prio:/срочн|urgent|asap/i.test(raw) ? 'urgent' : day <= HOME_DAY ? 'high' : 'med' };
 }
 const cxChip = (a, d, on, inner, tip) => `<button class="cx-chip ${on ? 'on' : ''}" data-a="${a}" data-d="${esc(d)}" aria-pressed="${on}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${inner}</button>`;
 const cxPersonChip = (a, d, p, on) => cxChip(a, d, on, noTip(av(p, 16)) + `<span>${esc(p === 'yakov' ? t('Я', 'Me') : firstName(p))}</span>`, pn(p));
-function cxSrcLbl(d) { const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null; return (m ? who(m) + ' · ' : '') + chLabel(c); }
+function cxSrcLbl(d) { const c = cxChat(d.c), m = cxDraftMsg(d); return (m ? who(m) + ' · ' : '') + (c ? chLabel(c) : ''); }
 function cxTaskHtml(d) {
-  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null;
+  const c = cxChat(d.c), m = cxDraftMsg(d);
   const ppl = [...new Set([d.as].concat(cxMentions(d.raw), m && m.p !== 'garry' ? [m.p] : [], ['yakov'], c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 5);
   const days = [...new Set([HOME_DAY, HOME_DAY + 1, d.pday || HOME_DAY, HOME_DAY + 3])].sort((a, b) => a - b);
   return `<div class="cx-h">${ic('spark', 13)}<span>${t('Agent подготовил задачу', 'Agent drafted a task')}</span></div>
@@ -2739,7 +2898,7 @@ function cxAgentNote(c, text, links) {
 }
 function cxTaskCreate() {
   const d = CX && CX.data; if (!d) return;
-  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null, title = (d.title || '').trim() || cxTitleOf(d.raw) || t('Задача из чата', 'Task from chat');
+  const c = cxChat(d.c), m = cxDraftMsg(d), title = (d.title || '').trim() || cxTitleOf(d.raw) || t('Задача из чата', 'Task from chat');
   const dueT = d.day === d.pday ? d.dueT : null;
   const desc = both(() => (m ? t(`Из сообщения ${who(m)} в ${chLabel(c)}: «${snip(T(m.text), 220)}»`, `From ${who(m)}’s message in ${chLabel(c)}: “${snip(T(m.text), 220)}”`) : t(`Создано командой в ${chLabel(c)}.`, `Created with a command in ${chLabel(c)}.`))
     + (dueT ? t(` Срок: ${cxDay(d.day).toLowerCase()} до ${dueT}.`, ` Due ${cxDay(d.day).toLowerCase()} by ${dueT}.`) : ''));
@@ -2766,13 +2925,14 @@ function cxSlots(due) {
   out.sort((a, b) => a.d - b.d || a.s - b.s);
   return out.slice(0, 3);
 }
-function cxMeetDraft(c, idx, text) {
-  const m = idx >= 0 ? c.msgs[idx] : null, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
-  const base = m && TK_SEED[key] ? T(TK_SEED[key]) : raw ? cxTitleOf(raw) : '';
-  const title = m && MT_SEED[key] ? T(MT_SEED[key]) : base ? t('Обсудить: ', 'Discuss: ') + base.charAt(0).toLowerCase() + base.slice(1) : '';
+function cxMeetDraft(c, idx, text, ri) {
+  const root = idx >= 0 ? c.msgs[idx] : null;
+  const m = ri >= 0 && root ? ((root.replies || [])[ri] || root) : root, raw = text != null ? text : T(m.text), key = c.id + ':' + idx;
+  const base = !(ri >= 0) && m && TK_SEED[key] ? T(TK_SEED[key]) : raw ? cxTitleOf(raw) : '';
+  const title = !(ri >= 0) && m && MT_SEED[key] ? T(MT_SEED[key]) : base ? t('Обсудить: ', 'Discuss: ') + base.charAt(0).toLowerCase() + base.slice(1) : '';
   const whoL = [...new Set(['yakov'].concat(m && m.p !== 'garry' ? [m.p] : [], cxMentions(raw), c.type === 'dm' ? [c.p] : []))];
   const due = cxParse(raw), slots = cxSlots(due), pi = due.day > HOME_DAY ? slots.findIndex(s => s.d === due.day) : -1;
-  return { c:c.id, idx, raw, title, who:whoL, slots, slot:Math.max(0, pi), proj:CH_PROJ[c.id] || 'q4' };
+  return { c:c.id, idx, ri:ri >= 0 ? ri : -1, raw, title, who:whoL, slots, slot:Math.max(0, pi), proj:CH_PROJ[c.id] || 'q4' };
 }
 function cxMeetHtml(d) {
   const c = cxChat(d.c), ppl = [...new Set(d.who.concat(c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 6);
@@ -2785,7 +2945,7 @@ function cxMeetHtml(d) {
 }
 function cxMeetCreate() {
   const d = CX && CX.data, sl = d && d.slots[d.slot]; if (!sl) return;
-  const c = cxChat(d.c), m = d.idx >= 0 ? c.msgs[d.idx] : null, title = (d.title || '').trim() || t('Встреча из чата', 'Meeting from chat');
+  const c = cxChat(d.c), m = cxDraftMsg(d), title = (d.title || '').trim() || t('Встреча из чата', 'Meeting from chat');
   const n = (S.cxEvN = (S.cxEvN || 0) + 1), id = 'ev-cx' + n, rs = {};
   d.who.forEach(p => { rs[p] = p === 'yakov' ? 'yes' : 'wait'; });
   const src = both(() => m ? t(`Из сообщения ${who(m)} в ${chLabel(c)}: «${snip(T(m.text), 200)}»`, `From ${who(m)}’s message in ${chLabel(c)}: “${snip(T(m.text), 200)}”`) : t(`Создано командой в ${chLabel(c)}.`, `Created with a command in ${chLabel(c)}.`));
@@ -2959,14 +3119,7 @@ function cxWrap(el, mk0) {
   el.value = v.slice(0, s) + mk0 + sel + mk0 + v.slice(e);
   if (sel) el.setSelectionRange(s, e + 2); else el.setSelectionRange(s + 1, s + 1);
 }
-function cxEditStart(idx) {
-  const c = cxChat(S.chatId), m = c && c.msgs[idx]; if (!m || m.p !== 'yakov') return;
-  S.cxEdit = { cid:c.id, idx };
-  render();
-  const i = $('#chatin'); if (!i) return;
-  i.value = T(m.text); i.focus(); i.setSelectionRange(i.value.length, i.value.length);
-  const row = document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`); if (row) row.scrollIntoView({ block:'nearest' });
-}
+function cxEditStart(idx) { cxEditBegin(S.chatId, idx, -1); }
 function cxCommand(k, text) {
   const c = cxChat(S.chatId), anchor = $('#chatin'); if (!c || !anchor) return;
   const at = { up:true, alignLeft:true };
@@ -2977,8 +3130,8 @@ function cxCommand(k, text) {
 }
 /* the channel composer submit: edit mode saves, a known slash command runs; anything else is a regular message */
 function cxSubmit(v) {
-  if (S.cxEdit && S.cxEdit.cid !== S.chatId) S.cxEdit = null;
-  if (S.cxEdit) {
+  if (S.cxEdit && !(S.cxEdit.ri >= 0) && S.cxEdit.cid !== S.chatId) S.cxEdit = null;
+  if (S.cxEdit && !(S.cxEdit.ri >= 0)) {
     const m = cxMsg(S.cxEdit.cid, S.cxEdit.idx); S.cxEdit = null;
     if (m && v && v !== T(m.text)) { m.text = [v, v]; m.edited = true; }
     render(); return true;
@@ -3001,9 +3154,27 @@ document.addEventListener('click', e => {
   if (!a.startsWith('cx')) return;
   const c = cxChat(S.chatId), anchor = CX && cxPop.contains(el) ? CX.anchor : el;
   switch (a) {
-    case 'cxrx': { const [i, em] = d.split('|'); const from = CX && CX.kind === 'rxpick'; if (from) cxClose(true); cxReact(S.chatId, +i, em); break; }
-    case 'cxpick': cxOpen('rxpick', el, { c:S.chatId, idx:+d }); break;
-    case 'cxmore': cxOpen('more', el, { c:S.chatId, idx:+d }); break;
+    case 'cxrx': {
+      const from = CX && CX.kind === 'rxpick', data = from ? CX.data : null, host = el.closest('[data-cx]');
+      const ref = data && data.cid ? data : (host ? cxParseRef(host.dataset.cx) : null);
+      const em = String(d).includes('|') ? d.split('|').pop() : d;
+      if (from) cxClose(true);
+      if (ref) cxReact(ref.cid, ref.idx, em, ref.ri == null ? -1 : ref.ri);
+      break;
+    }
+    case 'cxpick': {
+      const host = el.closest('[data-cx]');
+      const ref = (host && cxParseRef(host.dataset.cx)) || { cid:S.chatId, idx:+d, ri:-1 };
+      cxOpen('rxpick', el, ref);
+      break;
+    }
+    case 'cxmore': {
+      const M = window.GARRY_MENU;
+      if (M && M.justClosed(el)) break;
+      const host = el.closest('[data-cx]'); if (!host) break;
+      cxOpenMsgMenu(host.dataset.cx, el.getBoundingClientRect(), { target:host, opener:el, keyboard:e.detail === 0 });
+      break;
+    }
     case 'cxrem': if (c) cxOpen('rem', anchor, { c:c.id, idx:+d }); break;
     case 'cxtask': if (c && c.msgs[+d]) cxOpen('task', anchor, cxTaskDraft(c, +d)); break;
     case 'cxmeet': if (c && c.msgs[+d]) cxOpen('meet', anchor, cxMeetDraft(c, +d)); break;
@@ -3018,16 +3189,20 @@ document.addEventListener('click', e => {
     case 'cxtaskok': cxTaskCreate(); break;
     case 'cxmeetok': cxMeetCreate(); break;
     case 'cxpin': {
-      if (!c) break;
-      const pins = chMeta(c).pins, i = +d, j = pins.indexOf(i), inPop = CX && CX.kind === 'pins';
-      if (j >= 0) pins.splice(j, 1); else pins.unshift(i);
-      if (!inPop) cxClose(true);
-      render(); if (inPop && CX) cxRefill(null);
-      toast(j >= 0 ? t('Откреплено', 'Unpinned') : t('Закреплено в канале', 'Pinned to the channel'));
+      const host = el.closest('[data-cx]');
+      const ref = host ? cxParseRef(host.dataset.cx) : null;
+      if (!ref && !c) break;
+      cxTogglePin(ref ? ref.cid : S.chatId, ref ? ref.idx : +d);
       break;
     }
-    case 'cxcopy': cxClose(true); copyText('https://garry.app/c/' + S.chatId + '/' + d); toast(t('Ссылка на сообщение скопирована', 'Message link copied')); break;
-    case 'cxedit': cxClose(false); cxEditStart(+d); break;
+    case 'cxcopy': {
+      if (CX) cxClose(true);
+      const host = el.closest('[data-cx]');
+      const ref = (host && cxParseRef(host.dataset.cx)) || { cid:S.chatId, idx:+d, ri:-1 };
+      cxCopyLink(ref.cid, ref.idx, ref.ri);
+      break;
+    }
+    case 'cxedit': cxClose(false); cxEditBegin(S.chatId, +d, -1); break;
     case 'cxhdr': if (c) cxOpen(d, el, { c:c.id }); break;
     case 'cxopenmsg': cxClose(false); openAt(S.chatId, +d, false); break;
     case 'cxthsum': { const k = S.chatThread ? S.chatThread.chatId + ':' + S.chatThread.idx : null; S.thSum = S.thSum === k ? null : k; render(); break; }
@@ -3037,7 +3212,7 @@ document.addEventListener('click', e => {
     case 'cxremsnooze': cxOpen('rem', el, { remId:d }); break;
     case 'cxremdone': { const r = S.rem.find(x => x.id === d); if (!r) break; S.remLast = { k:'edit', r, at:r.at, done:r.done }; r.done = !r.done; render(); toast(r.done ? t('Напоминание выполнено', 'Reminder done') : t('Напоминание вернулось', 'Reminder restored'), { a:'cxremundo', label:t('Отменить', 'Undo') }); break; }
     case 'cxremdel': { const i = S.rem.findIndex(x => x.id === d); if (i < 0) break; S.remLast = { k:'del', r:S.rem[i], i }; S.rem.splice(i, 1); render(); toast(t('Напоминание удалено', 'Reminder removed'), { a:'cxremundo', label:t('Отменить', 'Undo') }); break; }
-    case 'cxremopen': { const r = S.rem.find(x => x.id === d); if (!r) break; if (r.idx >= 0) openAt(r.c, r.idx, false); else openChat(r.c); break; }
+    case 'cxremopen': { const r = S.rem.find(x => x.id === d); if (!r) break; if (r.idx >= 0) openAt(r.c, r.idx, r.ri >= 0); else openChat(r.c); break; }
     case 'cxremundo': {
       const u = S.remLast; S.remLast = null; if (!u) break;
       if (u.k === 'add') S.rem = S.rem.filter(x => x !== u.r);
@@ -3076,8 +3251,9 @@ document.addEventListener('keydown', e => {
       if (m) { e.preventDefault(); cxEditStart(c.msgs.indexOf(m)); }
       return;
     }
-    if (e.key === 'Escape' && S.cxEdit) { e.preventDefault(); e.stopImmediatePropagation(); S.cxEdit = null; tg.value = ''; render(); return; }
+    if (e.key === 'Escape' && S.cxEdit && !(S.cxEdit.ri >= 0)) { e.preventDefault(); e.stopImmediatePropagation(); S.cxEdit = null; tg.value = ''; render(); return; }
   }
+  if (tg && tg.id === 'thin' && e.key === 'Escape' && S.cxEdit && S.cxEdit.ri >= 0) { e.preventDefault(); e.stopImmediatePropagation(); S.cxEdit = null; tg.value = ''; render(); return; }
   if (!tg || !tg.closest) return;
   if (tg.classList.contains('cmsg') && tg.closest('#chatmsgs') && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.metaKey && !e.ctrlKey) {
     const all = [...document.querySelectorAll('#chatmsgs .cmsg')], n = all[all.indexOf(tg) + (e.key === 'ArrowDown' ? 1 : -1)];
@@ -3615,9 +3791,9 @@ function pkCallHtml(p) {
     </div>
     <div class="dr-f pk-f"><button class="btn pri" data-a="pksec">${t('Открыть запись', 'Open recording')}</button></div>`;
 }
-function pkMsgHtml(x, hl) {
-  const g = x.p === 'garry';
-  return `<div class="cmsg ${g ? 'is-garry' : ''} ${hl ? 'hl' : ''}">${g ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(x.p, 26)}<div class="cbod"><div class="ch"><b>${g ? 'Agent' : esc(pn(x.p))}</b><span>${esc(x.time)}</span></div><p>${esc(T(x.text))}</p>${x.obj ? chatObj(x.obj) : ''}</div></div>`;
+function pkMsgHtml(x, hl, ref) {
+  const g = x.p === 'garry', key = ref.cid + ':' + ref.idx + (ref.ri >= 0 ? ':' + ref.ri : '');
+  return `<div class="cmsg ${g ? 'is-garry' : ''} ${hl ? 'hl' : ''} ${cxEditing(ref.cid, ref.idx, ref.ri) ? 'cx-editing' : ''}" data-cx="${esc(key)}">${g ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(x.p, 26)}<div class="cbod"><div class="ch"><b>${g ? 'Agent' : esc(pn(x.p))}</b><span>${esc(x.time)}</span>${x.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${esc(T(x.text))}</p>${x.obj ? chatObj(x.obj) : ''}${cxLinksHtml(x)}<div class="rx-slot" data-rx="${esc(key)}">${cxRxRow(ref.cid, ref.idx, x)}</div></div></div>`;
 }
 function pkChatHtml(p) {
   const isChan = p.type === 'chan', r = isChan ? null : pkChatRef(p.id), c = isChan ? S.chats.find(x => x.id === p.id) : r && r.c;
@@ -3627,14 +3803,16 @@ function pkChatHtml(p) {
   if (isChan) {
     const last = c.msgs[c.msgs.length - 1];
     rows = pkRow(ico, t('Чат', 'Chat'), pkVt(label)) + (c.type === 'ch' && c.desc ? pkRow('draft', t('Описание', 'About'), pkVt(T(c.desc))) : '') + (last ? pkRow('clock', t('Последнее', 'Latest'), pkVt(whenLbl(atOf(last)))) : '');
-    list = `<div class="sec-t">${t('Последние сообщения', 'Latest messages')}</div>` + (c.msgs.slice(-6).map(x => pkMsgHtml(x, false)).join('') || `<div class="act sys">${t('Сообщений пока нет', 'No messages yet')}</div>`);
+    const start = Math.max(0, c.msgs.length - 6);
+    list = `<div class="sec-t">${t('Последние сообщения', 'Latest messages')}</div>` + (c.msgs.slice(-6).map((x, i) => pkMsgHtml(x, false, { cid:c.id, idx:start + i, ri:-1 })).join('') || `<div class="act sys">${t('Сообщений пока нет', 'No messages yet')}</div>`);
     foot = pkFoot('', t('Написать в ' + label + '…', 'Message ' + label + '…'), 'pkin');
   } else {
     const m = r.m, reps = m.replies || [], n = reps.length;
     rows = pkRow(ico, c.type === 'ch' ? t('Канал', 'Channel') : t('Чат', 'Chat'), pkVt(label)) + pkRow('user', t('Автор', 'Author'), `${m.p === 'garry' ? '' : av(m.p, 18)}${pkVt(who(m))}`) + pkRow('clock', t('Отправлено', 'Sent'), pkVt(whenLbl(atOf(m)))) + (n ? pkRow('chat', t('Тред', 'Thread'), pkVt(t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}`, `${n} ${n === 1 ? 'reply' : 'replies'}`))) : '');
-    const ctx = p.type === 'thr' ? [m] : c.msgs.slice(Math.max(0, r.idx - 2), r.idx + 3);
-    list = `<div class="sec-t">${p.type === 'thr' ? t('Тред', 'Thread') : t('В контексте', 'In context')}</div>` + ctx.map(x => pkMsgHtml(x, x === m && p.type !== 'thr')).join('')
-      + (n ? `<div class="sec-t">${p.type === 'thr' ? t('Ответы', 'Replies') : t('Тред', 'Thread')}<span>${n}</span></div>${reps.map(x => pkMsgHtml(x, false)).join('')}` : '');
+    const ctxStart = p.type === 'thr' ? r.idx : Math.max(0, r.idx - 2);
+    const ctx = p.type === 'thr' ? [m] : c.msgs.slice(ctxStart, r.idx + 3);
+    list = `<div class="sec-t">${p.type === 'thr' ? t('Тред', 'Thread') : t('В контексте', 'In context')}</div>` + ctx.map((x, i) => pkMsgHtml(x, x === m && p.type !== 'thr', { cid:c.id, idx:p.type === 'thr' ? r.idx : ctxStart + i, ri:-1 })).join('')
+      + (n ? `<div class="sec-t">${p.type === 'thr' ? t('Ответы', 'Replies') : t('Тред', 'Thread')}<span>${n}</span></div>${reps.map((x, i) => pkMsgHtml(x, false, { cid:c.id, idx:r.idx, ri:i })).join('')}` : '');
     foot = pkFoot('', t('Ответить в треде…', 'Reply in thread…'), 'pkin');
   }
   const star = isChan ? '' : bmBtn(p.type === 'thr' ? 'thr' : 'msg', p.id);
@@ -4080,7 +4258,7 @@ document.addEventListener('click', e => {
     case 'chatopen': viewObj('chan', d, { scope:pkScopeOf(el) }); break;
     case 'chatsend': { const i = $('#chatin'); if (i) sendChatMsg(i.value); break; }
     case 'chatgarry': { const i = $('#chatin'); if (i) { i.value = '@Agent '; i.focus(); } break; }
-    case 'thopen': { const tc = S.chats.find(c => c.id === S.chatId), tm = tc && tc.msgs[+d]; if (tm) { readThread(tm); recount(); } } S.chatThread = { chatId:S.chatId, idx:+d }; render(); setTimeout(() => { const i = $('#thin'); if (i) i.focus(); }, 0); break;
+    case 'thopen': cxReply(S.chatId, +d); break;
     case 'thclose': S.chatThread = null; render(); break;
     case 'thsend': { const i = $('#thin'); if (i) sendThreadMsg(i.value); break; }
     case 'callsum': viewObj('call', d || 'standup', { sum:true }); break;
@@ -4583,6 +4761,8 @@ window.GARRY_CTXAPI = {
   render, renderSb, renderTb, renderRail, renderOverlay, toast, nav, sec, copyText,
   viewObj, pkGo, pkOk, pkEvent, pkCur, pkClose, pkScopeOf, openChat, openMail,
   bmToggle, bmHas, markGroupRead,
+  msgMenu: id => cxMsgMenu(cxParseRef(id)),
+  openMsgMenu: (id, at, opts) => cxOpenMsgMenu(id, at, opts),
 };
 
 S._m = isMobileish();

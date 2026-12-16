@@ -2,11 +2,12 @@
    1. ENGINE  window.GARRY_MENU.open(items, at, opts) · close(restore) · isOpen() · justClosed(el)
       items: array (or a function returning one, re-read on every repaint) of
         { label, icon (html), kbd, run(), sub: () => items, check: bool (menuitemcheckbox), radio: bool (menuitemradio),
-          keep: bool (run without closing, then repaint), danger, disabled, depth } · { sep:true }
+          keep: bool (run without closing, then repaint), danger, disabled, depth } · { sep:true } · { rx:[{ e, label, on, run() }] (reaction row, stays open) }
       at: { x, y } (cursor) · a DOMRect / { left, top, right, bottom } (below the anchor) · an Element
       opts: { head (muted title row), label (aria-label), target (gets .ctx-on while open), opener (focus returns here),
               keyboard (focus the first item), reselect () => Element (target after a re-render), onClose }
    2. WIRING  resolves the entity under the pointer / focus and builds its actions through window.GARRY_CTXAPI (app.js).
+      Chat messages ([data-cx]) open through GARRY_CTXAPI.openMsgMenu — the same item list as «Ещё».
    Loaded after app.js; Files (editor.js) opens its node menu through the same engine. */
 (() => {
 'use strict';
@@ -30,6 +31,11 @@ const clean = list => {
   return out;
 };
 function itemHtml(o, i) {
+  if (o.rx) {
+    return `<div class="cm-rx" role="group" aria-label="${esc(t('Реакции', 'Reactions'))}">` + o.rx.map((e, j) =>
+      `<button type="button" class="cm-e${e.on ? ' on' : ''}" role="menuitemcheckbox" aria-checked="${e.on ? 'true' : 'false'}" aria-label="${esc(e.label || e.e)}" tabindex="-1" data-i="${i}" data-e="${j}">${e.e}</button>`
+    ).join('') + '</div>';
+  }
   const role = o.check != null ? (o.radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem';
   const right = (o.kbd ? `<kbd class="kb">${esc(o.kbd)}</kbd>` : '') + (o.sub ? `<span class="mo">${ic('chr', 12)}</span>` : o.check ? `<span class="ck">${ic('check', 13)}</span>` : '');
   return `<button type="button" class="cm-i${o.danger ? ' danger' : ''}" role="${role}" tabindex="-1" data-i="${i}"`
@@ -78,7 +84,7 @@ function placeSub(el, btn, parent) {
   el.style.left = Math.round(clamp(x, 8, vw - w - 8)) + 'px';
   el.style.top = Math.round(clamp(b.top - 5, 8, vh - h - 8)) + 'px';
 }
-const btnsOf = L => [...L.el.querySelectorAll('.cm-i:not([aria-disabled="true"])')];
+const btnsOf = L => [...L.el.querySelectorAll('.cm-e, .cm-i:not([aria-disabled="true"])')];
 const levelOf = n => (MENU && n ? MENU.levels.find(L => L.el.contains(n)) : null) || null;
 function focusBtn(b) { if (b) b.focus({ preventScroll:false }); }
 function closeFrom(k) {
@@ -102,14 +108,21 @@ function remark() {
   if (!MENU || !MENU.target || MENU.target.isConnected || !MENU.reselect) return;
   const n = MENU.reselect(); if (n) { n.classList.add('ctx-on'); MENU.target = n; }
 }
-function repaint(L, i) {
+function repaint(L, i, ex) {
   remark();
   MENU.levels.forEach(paint);
   MENU.levels.forEach((X, k) => { if (k) { const b = MENU.levels[k - 1].el.querySelector(`.cm-i[data-i="${X.pIdx}"]`); if (b) { b.classList.add('sub-open'); b.setAttribute('aria-expanded', 'true'); } } });
-  focusBtn(L.el.querySelector(`.cm-i[data-i="${i}"]`));
+  const q = ex >= 0 ? `.cm-e[data-i="${i}"][data-e="${ex}"]` : `.cm-i[data-i="${i}"]`;
+  focusBtn(L.el.querySelector(q));
 }
-function activate(L, i) {
+function activate(L, i, ex) {
   const o = L && L.items[i]; if (!o || o.sep || o.disabled) return;
+  if (o.rx) {
+    const e = o.rx[ex]; if (!e || e.disabled || !e.run) return;
+    e.run();
+    if (MENU) repaint(L, i, ex);
+    return;
+  }
   if (o.sub) { openSub(L, i, true); return; }
   if (o.keep) { if (o.run) o.run(); if (MENU) repaint(L, i); return; }
   close(true);
@@ -145,7 +158,7 @@ function close(restore) {
 /* pointer: hover focuses the item and opens its submenu; a click runs it */
 document.addEventListener('pointermove', e => {
   if (!MENU || e.pointerType === 'touch') return;
-  const b = e.target.closest && e.target.closest('.cm-i'), L = b && levelOf(b);
+  const b = e.target.closest && e.target.closest('.cm-i, .cm-e'), L = b && levelOf(b);
   if (!L) return;
   if (document.activeElement !== b) b.focus({ preventScroll:true });
   const i = +b.dataset.i, k = MENU.levels.indexOf(L), next = MENU.levels[k + 1];
@@ -155,10 +168,10 @@ document.addEventListener('pointermove', e => {
 }, { passive:true });
 document.addEventListener('click', e => {
   if (!MENU) return;
-  const b = e.target.closest && e.target.closest('.cm-i'), L = b && levelOf(b);
+  const b = e.target.closest && e.target.closest('.cm-i, .cm-e'), L = b && levelOf(b);
   if (!L) return;
   e.preventDefault(); e.stopPropagation();
-  activate(L, +b.dataset.i);
+  activate(L, +b.dataset.i, b.classList.contains('cm-e') ? +b.dataset.e : -1);
 }, true);
 document.addEventListener('pointerdown', e => {
   if (!MENU || levelOf(e.target)) return;
@@ -183,17 +196,27 @@ window.addEventListener('keydown', e => {
     case 'ArrowUp': stop(); if (n) focusBtn(bs[i < 0 ? n - 1 : (i - 1 + n) % n]); return;
     case 'Home': case 'PageUp': stop(); focusBtn(bs[0]); return;
     case 'End': case 'PageDown': stop(); focusBtn(bs[n - 1]); return;
-    case 'ArrowRight': stop(); if (i >= 0 && L.items[+bs[i].dataset.i].sub) openSub(L, +bs[i].dataset.i, true); return;
-    case 'ArrowLeft': stop(); if (k > 0) up(); return;
+    case 'ArrowRight': {
+      stop();
+      if (a && a.classList.contains('cm-e') && a.nextElementSibling && a.nextElementSibling.classList.contains('cm-e')) { focusBtn(a.nextElementSibling); return; }
+      if (i >= 0 && L.items[+bs[i].dataset.i] && L.items[+bs[i].dataset.i].sub) openSub(L, +bs[i].dataset.i, true);
+      return;
+    }
+    case 'ArrowLeft': {
+      stop();
+      if (a && a.classList.contains('cm-e') && a.previousElementSibling && a.previousElementSibling.classList.contains('cm-e')) { focusBtn(a.previousElementSibling); return; }
+      if (k > 0) up();
+      return;
+    }
     case 'Escape': stop(); if (k > 0) up(); else close(true); return;
     case 'Tab': stop(); close(true); return;
-    case 'Enter': case ' ': stop(); if (i >= 0) activate(L, +bs[i].dataset.i); return;
+    case 'Enter': case ' ': stop(); if (i >= 0) activate(L, +bs[i].dataset.i, a && a.classList.contains('cm-e') ? +a.dataset.e : -1); return;
     case 'ContextMenu': case 'F10': stop(); close(true); return;
   }
   if (e.key.length === 1 && !e.altKey) {
     stop();
     const now = performance.now(); typed = (now - typedAt < 600 ? typed : '') + e.key.toLowerCase(); typedAt = now;
-    const lab = b => (L.items[+b.dataset.i].label || '').toLowerCase();
+    const lab = b => b.classList.contains('cm-e') ? (b.getAttribute('aria-label') || '').toLowerCase() : ((L.items[+b.dataset.i] && L.items[+b.dataset.i].label) || '').toLowerCase();
     const order = bs.slice(i + (typed.length > 1 ? 0 : 1)).concat(bs.slice(0, i + (typed.length > 1 ? 0 : 1)));
     focusBtn(order.find(b => lab(b).startsWith(typed)));
     return;
@@ -494,6 +517,12 @@ function byAction(el) {
 const SPOT_TYPES = { task:1, mail:1, ev:1, call:1, chan:1, msg:1, thr:1, doc:1 };
 function resolve(n) {
   const X = A(); if (!X || !n || !n.closest || n.closest('.cm-pop')) return null;
+  const msg = n.closest('[data-cx]');
+  if (msg) {
+    const nested = n.closest('[data-a]');
+    if (nested && msg.contains(nested)) { const r = byAction(nested); if (r) return r; }
+    if (X.msgMenu && X.msgMenu(msg.dataset.cx)) return { type:'cmsg', id:msg.dataset.cx, el:msg };
+  }
   const mn = n.closest('.mn'), img = n.closest('img.av') || (mn && mn.querySelector('img.av'));
   if (img) { const p = personOf(img); if (p) return { type:'person', id:p, el:mn || img }; }
   const tab = n.closest('#tb .tab[data-d]'); if (tab) return { type:'tab', id:tab.dataset.d, el:tab };
@@ -517,6 +546,7 @@ function reselectOf(el) {
   return () => { try { return document.querySelector(q); } catch (_) { return null; } };
 }
 function show(r, at, keyboard, opener) {
+  if (r.type === 'cmsg') return !!(A().openMsgMenu && A().openMsgMenu(r.id, at, { target:r.el, opener:opener || r.el, keyboard }));
   if (r.type === 'node') {
     if (window.GARRY_ED && window.GARRY_ED.openNodeMenu) window.GARRY_ED.openNodeMenu(r.id, at, opener || r.opener || r.el, { target:r.el, keyboard });
     return true;
@@ -538,6 +568,7 @@ document.addEventListener('contextmenu', e => {
   if (!n || (n.closest && n.closest('.cm-pop'))) return;
   if (performance.now() - kbAt < 500) { e.preventDefault(); return; }
   if (e.shiftKey || e.altKey || e.metaKey || typing(n) || selectionUnder(n)) return;
+  const msgSel = n.closest('[data-cx]'); if (msgSel && msgSel !== n && selectionUnder(msgSel)) return;
   const r = resolve(n); if (!r) return;
   const kb = e.button !== 2 && !e.clientX && !e.clientY;
   e.preventDefault();
@@ -586,6 +617,15 @@ const STYLE = `
 #win .gm-node.ctx-on{background:transparent}#win .gm-node.ctx-on .si{background:var(--s3)}#win .gm-tree .gm-node.ctx-on .gm-mo{opacity:1;pointer-events:auto}
 #win img.av.ctx-on{background:transparent;box-shadow:0 0 0 2px var(--s1,#0f0f0f),0 0 0 3.5px rgba(255,255,255,.55)}
 #win .row.ctx-on .bmk.in,#win .tcard.ctx-on .bmk.in{opacity:1}
+.cm-rx{display:flex;gap:2px;padding:2px 2px 4px}
+.cm-e{flex:1;min-width:0;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;line-height:1;background:transparent;color:inherit;cursor:default}
+.cm-e:hover,.cm-e:focus{background:var(--s5,#262626)}
+.cm-e.on{background:var(--s4,#202020)}
+.cm-e.on:hover,.cm-e.on:focus{background:var(--s5,#262626)}
+.cm-e:focus-visible{box-shadow:inset 0 0 0 1.5px var(--focus);outline:none}
+.cm-i .ic .cm-em{font-size:15px;line-height:1}
+#win .cmsg.ctx-on{background:rgba(255,255,255,.04)}
+#win .thr-rep.ctx-on,#win .thr-root.ctx-on{background:var(--s4);border-radius:8px}
 `;
 (function injectCss() {
   if (document.getElementById('cm-css')) return;
