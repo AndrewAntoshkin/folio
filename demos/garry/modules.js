@@ -143,7 +143,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .gm-set{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px;color:var(--t1,#f2f2f2)}.gm-set:last-child{border:0}
 .gm-set .sp{flex:1}.gm-set small{display:block;color:var(--t3);font-size:12px;margin-top:2px}
 .gm-seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--s2,#171717)}
-.gm-seg button{height:26px;padding:0 12px;border-radius:7px;font-size:12.5px;color:var(--t3)}.gm-seg button.on{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
+.gm-seg button{height:var(--ctl,28px);padding:0 12px;border-radius:7px;font-size:12.5px;color:var(--t3)}.gm-seg button.on{background:var(--s5,#262626);color:var(--t1,#f2f2f2)}
 .gm-f{display:flex;align-items:center;gap:10px;padding:10px 0}
 .gm-f label{width:48px;font-size:12.5px;color:var(--t3)}.gm-f input{flex:1;font-size:14px;color:var(--t1,#f2f2f2)}
 .gm-ta{width:100%;min-height:150px;margin-top:10px;resize:vertical;font:inherit;font-size:14px;line-height:1.55;color:var(--t1,#f2f2f2);outline:none}
@@ -181,7 +181,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-mi.danger,.fx-mi.danger svg{color:#f87171}
 .fx-sep{height:1px;background:var(--hair);margin:5px 4px}
 .fx-mh{font-size:11.5px;color:var(--t3);padding:6px 10px 4px}
-.fx-wrap{max-width:calc(1040px + 2 * var(--pg-x,24px));margin:0 auto;padding:var(--pg-top,24px) var(--pg-x,24px) 96px;width:100%}
+.fx-wrap{max-width:calc(var(--cw-files,1040px) + 2 * var(--pg-x,24px));margin:0 auto;padding:var(--pg-top,24px) var(--pg-x,24px) 96px;width:100%}
 .fx-wrap .gm-h1{margin-top:0}
 .fx-sec{display:flex;align-items:center;gap:8px;margin:24px 0 10px;font-size:12.5px;color:var(--t3);font-weight:500}
 .fx-wrap>#fres>.fx-sec:first-child{margin-top:0}
@@ -248,7 +248,7 @@ h1.gm-h1 .gm-rn,.gm-h1.gm-rn{height:auto;padding:0 8px;font-size:inherit;font-we
 .fx-row .nm{min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 0}
 .fx-row .l1{display:flex;align-items:center;gap:6px;min-width:0}
 .fx-row .nm b{font-weight:500;color:var(--t1);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fx-row .fx-sub,.fx-gcard .fx-sub{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;font-size:12px;color:var(--t3);white-space:nowrap}
+.fx-row .fx-sub,.fx-gcard .fx-sub{display:flex;flex-wrap:wrap;max-height:18px;align-items:center;gap:8px;row-gap:24px;min-width:0;overflow:hidden;font-size:12px;color:var(--t3);white-space:nowrap}
 .fx-fsub{display:none;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.fx-fsub.on{display:inline}
 .fx-row .c-o{display:flex;align-items:center;gap:8px;min-width:0}
 .fx-row .c-o span:not(.fx-stack){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1580,7 +1580,7 @@ function renderCalView(ctx) {
     <div class="seg" role="group" aria-label="${t('Вид календаря', 'Calendar view')}">${seg}</div>
     <button class="btn" data-a="caltoday" data-tip="${esc(dTxt(today, 'full'))}" style="background:var(--s3);height:28px">${t('Сегодня', 'Today')}</button>
     <button class="ib" data-a="calstep" data-d="-1" data-tip="${t(unit[1][0], unit[1][1])}" aria-label="${t(unit[1][0], unit[1][1])}">${ic('chl', 15)}</button><button class="ib" data-a="calstep" data-d="1" data-tip="${t(unit[2][0], unit[2][1])}" aria-label="${t(unit[2][0], unit[2][1])}">${ic('chr', 15)}</button>
-    <button class="btn" data-a="calnew" style="background:var(--s3);height:28px">${ic('plus', 13)}${t('Встреча', 'Meeting')}</button></div>
+    <button class="btn" data-a="calnew" aria-label="${t('Новая встреча', 'New meeting')}" style="background:var(--s3);height:28px">${ic('plus', 13)}<span class="lb">${t('Встреча', 'Meeting')}</span></button></div>
   <div class="gm-cal-shell gm-v-${v}">${main}</div>`;
 }
 
