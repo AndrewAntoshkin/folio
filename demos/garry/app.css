@@ -577,7 +577,7 @@ img{display:block}
 .stage.mo .mdet{display:flex;animation:fadein .25s}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .mdt{height:44px;flex:none;display:flex;align-items:center;padding:0 12px 0 14px;gap:2px}
-.mdt .btn{height:26px;background:transparent;color:var(--t2);padding:0 8px}
+.mdt .btn{height:var(--ctl);background:transparent;color:var(--t2);padding:0 8px}
 .mdt .btn:hover{background:var(--s4)}
 .mdb{flex:1;overflow:auto;padding:12px 32px 20px}
 .mdb .in{max-width:620px;margin:0 auto}
@@ -1009,7 +1009,7 @@ img{display:block}
   /* Panel overlays the column instead of squeezing it once rail + sidebar + panel would leave under 560px. */
   .win.gp-over .gp{position:absolute;top:0;right:0;bottom:0;z-index:36}
   .win.gp-over.gp-open .gp{box-shadow:-16px 0 40px rgba(0,0,0,.5)}
-  .win:not(.sb-open) .sb{margin-left:calc(var(--sbw) * -1);visibility:hidden}
+  .win:not(.sb-open) .sb{margin-left:calc(var(--sbw) * -1);visibility:hidden;transition:margin .25s,transform .25s,visibility 0s .25s}
 }
 @media (max-width:640px){.callwrap{padding:18px 16px}}
 
@@ -1027,7 +1027,7 @@ img{display:block}
 }
 @container (max-width:600px){
   .cols > :nth-child(2),.row .c.dd{display:none}
-  .cols,.row{grid-template-columns:minmax(0,1fr) minmax(0,132px) 64px 28px}
+  .cols,.row{grid-template-columns:minmax(0,1fr) minmax(0,132px) 28px}
   .parts{flex-direction:row;flex-wrap:wrap;left:8px;right:8px;max-height:58px;justify-content:flex-end}
   .part{width:auto;max-width:108px;height:26px;flex-direction:row;padding:0 6px;gap:4px}
   .topbar:has([data-a=calview]) .crumb>span,.topbar:has([data-a=calview]) .crumb>svg{display:none}
@@ -1047,6 +1047,10 @@ img{display:block}
 .hcell-k svg{color:var(--t3)}
 .hcell-e{font-size:12.5px;line-height:1.5;color:var(--t3);padding:4px 2px 6px}
 .hpi{display:flex;align-items:center;gap:9px;width:calc(100% + 12px);margin:0 -6px;padding:7px 6px;border-radius:var(--r1);text-align:left;color:var(--t1);min-width:0;transition:background .12s}
+@container (max-width:700px){
+  .cols > :nth-child(5),.row .up{display:none}
+  .cols,.row{grid-template-columns:minmax(0,1fr) 112px minmax(0,140px) 28px}
+}
 .hpi:hover{background:var(--s4)}
 .hpi:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .hpi-l{flex:none;display:flex;align-items:center}
@@ -1440,3 +1444,4 @@ img{display:block}
 @media (max-width:700px){
   .tab.off{padding:0 9px;gap:0}.tab.off span,.tab.off .tx{display:none}
 }
+@container (max-width:640px){ .mdt .btn .lb{display:none} .mdt .btn{padding:0 7px} }
