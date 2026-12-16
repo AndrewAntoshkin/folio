@@ -17,7 +17,8 @@
    Agent    : header/paddings follow the drawer shell. Below ~560px of remaining column the panel overlays (class gp-over) instead of squeezing the page.
    Reading widths (intentional, not a missed full-bleed): Home 1120 — dashboard, padding inside the cap.
    Files 1040 — table measure; the wrap adds page padding so columns stay that wide on an ultrawide window.
-   Calls 660 — one column of video + transcript, padding inside the cap. Mail, tasks, chat and calendar stay flush. */
+   Calls 660 — one column of video + transcript, padding inside the cap. Mail, tasks, chat and calendar stay flush.
+   On capped pages the page header follows the cap (--hcap); in chats it follows the chat column (--cw / --cpad), so header and content edges always match. */
 :root{
   --tb-h:44px;--tb-px:12px;--tb-ctl:30px;
   --ctl:28px;
@@ -1147,7 +1148,7 @@ img{display:block}
 .thr{--bg:var(--s3);position:relative;display:flex;gap:4px;padding:12px 14px 12px 4px;border-radius:var(--r2);background:var(--bg);cursor:pointer;outline:0;transition:background .12s}
 .thr:hover,.thr.cur,.thr:focus-visible{--bg:var(--s4)}
 .thr.sel{--bg:var(--s5)}
-.thr-ud{flex:none;width:12px;display:flex;justify-content:center;padding-top:9px}
+.thr-ud{flex:none;width:12px;display:flex;justify-content:center;padding-top:6px}
 .thr.un .thr-ud::before,.ui .thr-ud::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .thr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .thr-top{display:flex;align-items:center;gap:8px;min-height:18px}
@@ -1210,8 +1211,8 @@ img{display:block}
 .unv .chat-head .btn{height:28px;background:var(--s4);font-size:12px}
 .unv .chat-head .btn:hover{background:var(--s5)}
 .ug{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:var(--r3);background:var(--s3)}
-.ug-h{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;font-size:13px;color:var(--t1);min-width:0}
-.ug-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ug-h{display:flex;align-items:center;gap:8px;padding:2px;font-size:13px;color:var(--t1);min-width:0}
+.ug-h b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .ug-h svg{color:var(--t3)}
 .ug-h .cnt{min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center}
 .ug-h .btn{height:26px;background:var(--s5);font-size:12px;color:var(--t2)}
@@ -1316,7 +1317,7 @@ img{display:block}
 .win{--thw:400px}
 .chat-wrap{--cw:760px;--cpad:clamp(14px,2.4cqw,24px);--pw:max(320px,min(var(--thw),60cqw,calc(100cqw - 360px)));position:relative}
 .chat-wrap.has-det,.chat-wrap.th-open{padding-right:var(--pw)}
-.thv-tools,.chat-foot{width:100%;max-width:calc(var(--cw) + var(--sbg) * 2);margin-inline:auto;padding-inline:calc(var(--cpad) + var(--sbg))}
+.chat-head,.thv-tools,.chat-foot{width:100%;max-width:calc(var(--cw) + var(--sbg) * 2);margin-inline:auto;padding-inline:calc(var(--cpad) + var(--sbg))}
 .thv-list,.unv-in,.chat-in{width:100%;max-width:var(--cw);margin-inline:auto;padding-inline:var(--cpad)}
 .chat-msgs,.thv-scroll,.unv-scroll,.thd-msgs,.ct-msgs{scrollbar-gutter:stable both-edges}
 .chat-head b{flex:0 1 auto;min-width:0;white-space:nowrap}
@@ -1339,6 +1340,15 @@ img{display:block}
   .chat-thread,.thv-det{top:48px;left:0;width:auto;border-radius:0}
   .th-res{display:none}
 }
+/* capped document pages: the page header follows the reading column (--hcap = wrap width incl. padding; .scroll reserves --sbg on the right),
+   so header and content edges line up at any window width; below the cap the header keeps --ph-pl / --ph-pr */
+.stage.sec-home .topbar{--hcap:var(--cw-home)}
+.stage.sec-files .topbar{--hcap:calc(var(--cw-files) + var(--pg-x) * 2)}
+.stage.sec-calls .topbar{--hcap:var(--cw-call)}
+.stage:is(.sec-home,.sec-files,.sec-calls) .topbar{padding-inline:max(var(--ph-pl),calc((100% - var(--sbg) - var(--hcap)) / 2 + var(--ph-pl))) max(var(--ph-pr),calc((100% + var(--sbg) - var(--hcap)) / 2 + var(--ph-pr)))}
+/* task list: column labels, groups and rows start on the page-header edge */
+.cols,.grp{padding-inline:var(--ph-pl)}
+.row,.addrow{padding-inline:calc(var(--ph-pl) - 8px)}
 
 /* ===== tooltip (tip.js): one delegated component, calm surface, no outline ===== */
 .gtip{position:fixed;left:0;top:0;z-index:400;display:flex;align-items:center;gap:8px;width:max-content;max-width:280px;padding:6px 10px;border-radius:8px;background:var(--s5);color:var(--t1);font-size:12px;line-height:1.35;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(2px);transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;overflow-wrap:anywhere}

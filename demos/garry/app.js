@@ -2216,7 +2216,7 @@ function renderUnreadView() {
   const body = gs.length ? gs.map(g => `
     <section class="ug">
       <div class="ug-h">${chIcon(g.c, 14)}<b>${esc(chLabel(g.c).replace(/^#/, ''))}</b><span class="cnt" data-tip="${esc(t('Непрочитанных: ' + g.items.length, 'Unread: ' + g.items.length))}">${g.items.length}</span><span class="sp"></span>
-        <button class="btn" data-a="ugread" data-d="${g.c.id}">${ic('check', 13)}${t('Отметить всё прочитанным','Mark all as read')}</button></div>
+        <button class="btn" data-a="ugread" data-d="${g.c.id}" data-tip="${esc(t('Отметить прочитанным','Mark as read'))}" aria-label="${esc(t('Прочитано: ', 'Mark read: ') + chLabel(g.c).replace(/^#/, ''))}">${ic('check', 13)}${t('Прочитано','Mark read')}</button></div>
       ${g.items.map(it => `<div class="ui" role="button" tabindex="0" data-a="unopen" data-d="${it.c.id}:${it.idx}:${it.rep}">
         <span class="thr-ud" aria-hidden="true" data-tip="${esc(t('Непрочитанное','Unread'))}"></span>${avx(it.x.p, 26)}
         <div class="b"><div class="h"><b>${esc(who(it.x))}</b><span>${esc(whenLbl(it.at))}</span></div>
