@@ -1374,8 +1374,8 @@ function mailDetail() {
     <button class="ib sm" data-a="mtrash" data-d="${m.id}" ${tipA('В корзину','Move to trash')}>${ic('trash', 14)}</button>
     <button class="ib sm ${starred ? 'on' : ''}" data-a="mstar" data-d="${m.id}" ${tipA(starred ? 'Убрать из избранного' : 'В избранное', starred ? 'Unstar' : 'Star')} aria-pressed="${starred}" style="${starred ? 'color:var(--amber)' : ''}">${ic('star', 14)}</button>
     <span class="sp" style="flex:1"></span>
-    <button class="btn" data-a="replyfocus">${ic('reply', 14)}${t('Ответить','Reply')}</button>
-    <button class="btn" data-a="ov" data-d="compose">${ic('fwd', 14)}${t('Переслать','Forward')}</button>
+    <button class="btn" data-a="replyfocus" aria-label="${t('Ответить','Reply')}">${ic('reply', 14)}<span class="lb">${t('Ответить','Reply')}</span></button>
+    <button class="btn" data-a="ov" data-d="compose" aria-label="${t('Переслать','Forward')}">${ic('fwd', 14)}<span class="lb">${t('Переслать','Forward')}</span></button>
     <button class="ib sm" data-a="mclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button>
   </div>
   <div class="mdb" data-sc="mdb"><div class="in">
@@ -2896,11 +2896,18 @@ function fitLayout(win) {
   if (!win) return;
   const vw = window.innerWidth, cs = getComputedStyle(win);
   const sbw = parseFloat(cs.getPropertyValue('--sbw')) || 300, gpw = parseFloat(cs.getPropertyValue('--gpw')) || 360;
-  const sbTake = vw > 1020 && S.sbOpen ? sbw : 0;
-  const tight = vw > 1020 && !!S.garryOpen && (vw - RAIL_W - sbTake - gpw) < MIN_CONTENT;
+  const desk = vw > 1020, open = !!S.garryOpen;
+  if (!open) S._sbForce = false;
+  /* Tier 1: the sidebar yields (collapses, restores when the panel closes). Tier 2: if that is still not enough, the panel floats. */
+  const withSb = desk && S.sbOpen ? sbw : 0;
+  const fitsWithSb = vw - RAIL_W - withSb - gpw >= MIN_CONTENT, fitsNoSb = vw - RAIL_W - gpw >= MIN_CONTENT;
+  const yieldSb = desk && open && S.sbOpen && !fitsWithSb && fitsNoSb && !S._sbForce;
+  const tight = desk && open && !yieldSb && !(vw - RAIL_W - (yieldSb ? 0 : withSb) - gpw >= MIN_CONTENT);
+  S._sbYield = yieldSb;
+  win.classList.toggle('sb-open', !!S.sbOpen && !yieldSb);
   /* Closing from an overlay must stay out of the flex row until width hits 0, or the column is squeezed for one animation. */
   if (tight) { clearTimeout(fitLayout._t); win.classList.add('gp-over'); }
-  else if (S.garryOpen || vw <= 1020) { clearTimeout(fitLayout._t); win.classList.remove('gp-over'); }
+  else if (open || !desk) { clearTimeout(fitLayout._t); win.classList.remove('gp-over'); }
   else if (win.classList.contains('gp-over')) { clearTimeout(fitLayout._t); fitLayout._t = setTimeout(() => { const w = document.getElementById('win'); if (w && !S.garryOpen) w.classList.remove('gp-over'); }, 340); }
   S._tight = tight;
 }
@@ -2912,7 +2919,6 @@ function render() {
   const win = $('#win');
   fitLayout(win);
   win.classList.toggle('gp-open', S.garryOpen);
-  win.classList.toggle('sb-open', S.sbOpen);
   win.classList.toggle('compact', S.settings && S.settings.density === 'compact');
   const hasDrawer = !!(S.drawer || S.calEvent || S.peek);
   const stage = $('#stage');
@@ -3037,7 +3043,7 @@ document.addEventListener('click', e => {
       nav({ garryOpen:!S.garryOpen });
       if (S.garryOpen) setTimeout(() => { const i = $('#gin'); if (i) i.focus(); }, 340);
       break;
-    case 'sidebar': S.sbOpen = !S.sbOpen; render(); break;
+    case 'sidebar': if (S._sbYield) S._sbForce = true; else S.sbOpen = !S.sbOpen; render(); break;
     case 'sbfind': if (MOD.focusFilesSearch && MOD.focusFilesSearch()) break; S.sbFind = !S.sbFind; if (!S.sbFind) S.sbQ = ''; render(); if (S.sbFind) { const i = $('#sbq'); if (i) i.focus(); } break;
     case 'sbclear': S.sbQ = ''; renderSb(); { const i = $('#sbq'); if (i) i.focus(); } break;
     case 'mailfind': S.mailFind = !S.mailFind; if (!S.mailFind) S.mailQ = ''; render(); if (S.mailFind) { const i = $('#mailq'); if (i) i.focus(); } break;

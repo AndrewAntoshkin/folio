@@ -25,7 +25,7 @@ let cur = null, showT = 0, lastHide = 0, prevDesc = null, touchUntil = 0, kbdMod
 const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 
 /* ---- text resolution ---- */
-function isIconOnly(el) { return !norm(el.textContent).replace(/[\d+·•]/g, '') && !el.querySelector('input,textarea,select'); }
+function isIconOnly(el) { /* innerText skips labels hidden by container queries (display:none) */ return !norm(el.innerText != null ? el.innerText : el.textContent).replace(/[\d+·•]/g, '') && !el.querySelector('input,textarea,select'); }
 function truncated(el) {
   if (!el || el.nodeType !== 1) return false;
   const cs = getComputedStyle(el);
