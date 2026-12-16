@@ -535,20 +535,22 @@ body.projects .item-desc { margin-top: 3px; max-width: 58ch; }
 .pui-pill-btn:hover { color: var(--fg); box-shadow: 0 0 0 1px var(--line-strong); }
 .pui-pill-btn:active { transform: scale(0.97); }
 .pui-pill-btn.on { background: var(--fg); color: var(--bg); box-shadow: none; }
-.pui-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* Demo 1: Graveyard (6 local copies -> 1 canonical Button) */
+[data-pui-graveyard] { --pui-blue: #0066ff; --pui-blue-hover: #005de8; --pui-blue-pressed: #0048b6; --pui-blue-soft: #eaf2ff; --pui-on-blue: #fff; }
 .pui-gy-stage { position: relative; min-height: 112px; display: grid; grid-template-columns: repeat(3, auto); align-items: center; justify-content: center; justify-items: center; gap: 12px 14px; padding: 14px 8px; cursor: pointer; user-select: none; }
 .pui-gy-btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--sans); white-space: nowrap; transition: transform 0.45s var(--ease), opacity 0.35s var(--ease), border-radius 0.4s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease), padding 0.4s var(--ease); }
-.pui-gy-btn.b1 { height: 34px; padding: 0 14px; border-radius: 3px; background: #1e8e3e; color: #fff; font-size: 13px; font-weight: 600; }
-.pui-gy-btn.b2 { height: 42px; padding: 0 20px; border-radius: 999px; background: #2eb84a; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(46,184,74,0.28); }
-.pui-gy-btn.b3 { height: 36px; padding: 0 16px; border-radius: 8px; background: #187a2e; color: #e8ffe9; font-size: 13.5px; font-weight: 400; letter-spacing: 0.02em; }
-.pui-gy-btn.b4 { height: 38px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #27b344, #0f8a52); color: #fff; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-.pui-gy-btn.b5 { height: 32px; padding: 0 12px; border-radius: 6px; background: #36c252; color: #07260d; font-size: 12.5px; font-weight: 600; }
-.pui-gy-btn.b6 { height: 44px; padding: 0 22px; border-radius: 14px; background: #196b2b; color: #fff; font-size: 15px; font-weight: 500; border: 2px solid #59d673; }
+.pui-gy-btn.b1 { height: 34px; padding: 0 14px; border-radius: 3px; background: #1a5fd6; color: #fff; font-size: 13px; font-weight: 600; }
+.pui-gy-btn.b2 { height: 42px; padding: 0 20px; border-radius: 999px; background: #1766f0; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(23,102,240,0.3); }
+.pui-gy-btn.b3 { height: 36px; padding: 0 16px; border-radius: 8px; background: #0a4fb8; color: #e8f1ff; font-size: 13.5px; font-weight: 400; letter-spacing: 0.02em; }
+.pui-gy-btn.b4 { height: 38px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #1d6cf2, #0047c2); color: #fff; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.pui-gy-btn.b5 { height: 32px; padding: 0 12px; border-radius: 6px; background: #5c9dff; color: #04224f; font-size: 12.5px; font-weight: 600; }
+.pui-gy-btn.b6 { height: 44px; padding: 0 22px; border-radius: 14px; background: #0b3f99; color: #fff; font-size: 15px; font-weight: 500; border: 2px solid #5c9dff; }
 .pui-gy-one { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(0.86); pointer-events: none; transition: opacity 0.35s var(--ease) 0.1s, transform 0.45s var(--ease) 0.08s; }
-.pui-gy-canon { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 10px; background: #21a038; color: #fff; font-size: 14px; font-weight: 500; letter-spacing: -0.008em; box-shadow: 0 8px 24px rgba(33,160,56,0.28), inset 0 1px 0 rgba(255,255,255,0.18); }
-.pui-gy-canon i { width: 6px; height: 6px; border-radius: 50%; background: #a8f5b7; }
+.pui-gy-canon { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 10px; background: var(--pui-blue); color: var(--pui-on-blue); font-size: 14px; font-weight: 500; letter-spacing: -0.008em; box-shadow: 0 8px 24px rgba(0,102,255,0.28), inset 0 1px 0 rgba(255,255,255,0.18); transition: background 0.15s var(--ease); }
+.pui-gy-stage:hover .pui-gy-canon { background: var(--pui-blue-hover); }
+.pui-gy-stage:active .pui-gy-canon { background: var(--pui-blue-pressed); }
+.pui-gy-canon i { width: 6px; height: 6px; border-radius: 50%; background: var(--pui-blue-soft); }
 .pui-fx.is-merged .pui-gy-btn { opacity: 0; transform: scale(0.45); pointer-events: none; }
 .pui-fx.is-merged .pui-gy-one { opacity: 1; transform: scale(1); }
 
@@ -566,24 +568,6 @@ body.projects .item-desc { margin-top: 3px; max-width: 58ch; }
 :root[data-theme="dark"] .pui-chip.accent { background: rgba(48,196,75,0.18); color: #6ce681; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pui-chip.accent { background: rgba(48,196,75,0.18); color: #6ce681; } }
 .pui-layer-note { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--surface); font-size: 13.5px; line-height: 20px; color: var(--fg2); min-height: 40px; }
-
-/* Demo 3: Live Semantic Token & Theme Switcher */
-.pui-tk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: stretch; }
-.pui-tk-list { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-.pui-tk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; background: var(--surface); font-size: 12px; line-height: 16px; }
-.pui-tk-row code { padding: 0; background: none; font-size: 11.5px; color: var(--fg); }
-.pui-tk-val { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--fg3); }
-.pui-tk-val i { width: 11px; height: 11px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.3); }
-.pui-tk-card { padding: 16px; border-radius: var(--t-radius, 12px); background: var(--t-bg, #fff); border: 1px solid var(--t-border, #e2e7e5); color: var(--t-fg, #161a18); transition: all 0.25s var(--ease); display: flex; flex-direction: column; gap: 12px; }
-.pui-tk-top { display: flex; align-items: center; gap: 10px; }
-.pui-tk-av { width: 34px; height: 34px; border-radius: 50%; background: var(--t-accent-soft, #e7f6ea); color: var(--t-accent-text, #167a29); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; flex: none; transition: all 0.25s var(--ease); }
-.pui-tk-person b { display: block; font-size: 13.5px; line-height: 18px; font-weight: 600; color: var(--t-fg); }
-.pui-tk-person span { display: block; font-size: 12px; line-height: 16px; color: var(--t-fg2); }
-.pui-tk-badge { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: var(--t-accent-soft); color: var(--t-accent-text); font-size: 11px; font-weight: 600; transition: all 0.25s var(--ease); }
-.pui-tk-meta { display: flex; gap: 8px; padding: 8px 10px; border-radius: calc(var(--t-radius, 12px) * 0.65); background: var(--t-surface, #f5f7f6); font-size: 12px; color: var(--t-fg2); transition: all 0.25s var(--ease); }
-.pui-tk-actions { display: flex; gap: 8px; }
-.pui-tk-primary { flex: 1; height: 32px; border: 0; border-radius: var(--t-btn-radius, 10px); background: var(--t-accent, #21a038); color: var(--t-accent-fg, #fff); font-size: 12.5px; font-weight: 500; cursor: default; transition: all 0.25s var(--ease); }
-.pui-tk-sec { height: 32px; padding: 0 12px; border: 1px solid var(--t-border); border-radius: var(--t-btn-radius, 10px); background: transparent; color: var(--t-fg); font-size: 12.5px; font-weight: 500; cursor: default; transition: all 0.25s var(--ease); }
 
 /* Demo 4: Interactive Design Gate checklist */
 .pui-gate-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -619,7 +603,6 @@ body.projects .item-desc { margin-top: 3px; max-width: 58ch; }
   .prose figure.pui-fx { padding: 16px; }
   .pui-gy-stage { grid-template-columns: repeat(2, auto); }
   .pui-layer { grid-template-columns: 1fr; gap: 8px; }
-  .pui-tk-grid { grid-template-columns: 1fr; }
   .pui-gate-list { grid-template-columns: 1fr; }
 }
 
