@@ -65,91 +65,58 @@ function expandTo(S, id) {
 }
 
 /* =====================================================================
-   1. SHARED NODE MENU
+   1. NODE MENU — rename, duplicate, favorite, link, move, delete; drawn by the shared context menu (ctxmenu.js)
    ===================================================================== */
-let POP = null, lastClose = null;
-const popItems = () => (POP ? [...POP.el.querySelectorAll('.gm-pi:not([disabled])')] : []);
-
-function nodeItems(c, n) {
-  const S = c.S, isF = n.type === 'folder', fav = !!S.fstar[n.id];
-  const it = (k, icon, label, x) => Object.assign({ k, icon, label }, x || {});
-  const out = [it('rename', EI.pencil, t('Переименовать', 'Rename'))];
+const MENU = () => window.GARRY_MENU;
+const OPEN_ACTS = { fdoc:1, fopen:1, bmopen:1, spotpick:1 };
+function nodeItems(id, openEl) {
+  const c = cx(), f = c && M().findNode(c.S, id); if (!f) return [];
+  const S = c.S, n = f.node, isF = n.type === 'folder', fav = !!S.fstar[n.id];
+  const it = (k, icon, label, x) => Object.assign({ icon, label, run:() => runMenu(id, k, openEl) }, x || {});
+  const out = [it('open', ic('arrow', 15), t('Открыть', 'Open')), { sep:true }, it('rename', EI.pencil, t('Переименовать', 'Rename'))];
   if (isF) out.push(it('newfile', ic('doc', 15), t('Новый файл здесь', 'New file here')), it('newfolder', ic('folder', 15), t('Новая папка здесь', 'New folder here')));
-  else out.push(it('dup', ic('copy', 15), t('Дублировать', 'Duplicate')), it('fav', ic('star', 15), fav ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites')));
-  out.push(it('link', ic('link', 15), t('Скопировать ссылку', 'Copy link')), it('move', EI.move, t('Переместить в…', 'Move to…'), { more:true }),
+  else out.push(it('dup', ic('copy', 15), t('Дублировать', 'Duplicate')), it('fav', ic('star', 15), fav ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites'), { kbd:'B' }));
+  out.push(it('link', ic('link', 15), t('Скопировать ссылку', 'Copy link')), { icon:EI.move, label:t('Переместить', 'Move to'), sub:() => moveItems(id) },
     { sep:true }, it('del', ic('trash', 15), t('Удалить', 'Delete'), { danger:true }));
   return out;
 }
-function moveItems(c, n) {
-  const S = c.S, m = M(), cur = parentOf(S, n.id), rows = [];
-  rows.push({ k:'mv:', icon:ic('folder', 15), label:t('Файлы', 'Files'), depth:0, cur:cur === null });
+function moveItems(id) {
+  const c = cx(); if (!c) return [];
+  const S = c.S, m = M(), cur = parentOf(S, id), rows = [];
+  const row = (k, label, depth, on) => ({ icon:ic('folder', 15), label, depth, radio:true, check:on, disabled:on, run:() => runMenu(id, k) });
+  rows.push(row('mv:', t('Файлы', 'Files'), 0, cur === null));
   const walkF = (list, d) => list.filter(x => x.type === 'folder').forEach(f => {
-    if (f.id === n.id) return;   /* itself and its subtree are not targets */
-    rows.push({ k:'mv:' + f.id, icon:ic('folder', 15), label:T(f.name), depth:d + 1, cur:cur === f.id });
+    if (f.id === id) return;   /* itself and its subtree are not targets */
+    rows.push(row('mv:' + f.id, T(f.name), d + 1, cur === f.id));
     walkF(f.children || [], d + 1);
   });
   walkF(m.fullTree(S), 0);
   return rows;
 }
-function itemHtml(o) {
-  if (o.sep) return '<div class="gm-sep"></div>';
-  const pad = o.depth ? ` style="padding-left:${10 + o.depth * 14}px"` : '';
-  return `<button class="gm-pi${o.danger ? ' danger' : ''}${o.back ? ' fm-back' : ''}" role="menuitem" tabindex="-1" data-k="${esc(o.k)}"${o.cur ? ' disabled aria-disabled="true"' : ''}${pad}><span class="ic">${o.icon || ''}</span><span class="tx">${esc(o.label)}</span>${o.more ? `<span class="mo">${ic('chr', 12)}</span>` : ''}${o.cur ? `<span class="mo">${ic('check', 13)}</span>` : ''}</button>`;
-}
-function paintPop() {
-  const c = cx(), f = c && M().findNode(c.S, POP.id); if (!f) return closePop(false);
-  const n = f.node;
-  let items;
-  if (POP.view === 'move') {
-    items = [{ k:'back', back:true, icon:ic('chl', 15), label:t('Переместить в…', 'Move to…') }, { sep:true }].concat(moveItems(c, n));
-  } else items = nodeItems(c, n);
-  POP.el.setAttribute('aria-label', T(n.name));
-  POP.el.innerHTML = items.map(itemHtml).join('');
-  POP.el.classList.toggle('fm-move', POP.view === 'move');
-}
-function placePop(anchor) {
-  const el = POP.el, vw = document.documentElement.clientWidth, vh = window.innerHeight, w = el.offsetWidth, h = el.offsetHeight;
-  let left, top;
-  if (anchor && 'x' in anchor) { left = anchor.x; top = anchor.y; if (left + w > vw - 8) left = vw - w - 8; if (top + h > vh - 8) top = Math.max(8, anchor.y - h); }
-  else { const r = anchor; left = r.left; top = r.bottom + 4; if (left + w > vw - 8) left = r.right - w; if (top + h > vh - 8) top = Math.max(8, r.top - h - 4); }
-  el.style.left = Math.max(8, Math.round(left)) + 'px';
-  el.style.top = Math.max(8, Math.round(top)) + 'px';
-}
-function openNodeMenu(id, anchor, opener) {
-  const c = cx(); if (!c) return;
+/* anchor: { x, y } or a rect · opener: focus returns here · o.target: the row lit while open · o.keyboard: focus the first item */
+function openNodeMenu(id, anchor, opener, o) {
+  const c = cx(); if (!c || !MENU()) return;
   const f = M().findNode(c.S, id); if (!f) return;
-  closePop(false); closeSlash(); hideFtb();
-  const el = document.createElement('div');
-  el.className = 'gm-pop fm-pop'; el.setAttribute('role', 'menu');
-  document.body.appendChild(el);
-  POP = { el, id, view:'menu', anchor, opener:opener || document.activeElement };
-  paintPop(); placePop(anchor);
-  if (opener && opener.setAttribute) { opener.setAttribute('aria-expanded', 'true'); opener.setAttribute('aria-haspopup', 'menu'); opener.classList.add('open'); }
-  const first = popItems()[0]; if (first) first.focus();
+  o = o || {};
+  closeSlash(); hideFtb();
+  const target = o.target || (opener && opener.closest ? opener.closest('.fx-row,.fx-gcard,.gm-node') : null);
+  const openEl = [target, opener].find(n => n && n.dataset && OPEN_ACTS[n.dataset.a]) || null;
+  MENU().open(() => nodeItems(id, openEl), anchor, { head:T(f.node.name), label:T(f.node.name), target, opener:opener || null, keyboard:!!o.keyboard,
+    reselect:() => document.querySelector(`[data-nid="${id}"] .si`) || document.querySelector(`[data-a="fnodemenu"][data-d="${id}"]`) });
 }
-function closePop(restore) {
-  if (!POP) return;
-  const p = POP; POP = null;
-  p.el.remove();
-  const op = p.opener;
-  if (op && op.removeAttribute) { op.removeAttribute('aria-expanded'); op.classList.remove('open'); }
-  if (restore) {
-    let f = op && op.isConnected ? op : null;
-    if (!f) f = document.querySelector(`[data-nid="${p.id}"] .si`) || document.querySelector(`[data-a="fnodemenu"][data-d="${p.id}"]`);
-    if (f && f.focus) f.focus();
-  }
-}
+function closePop(restore) { if (MENU()) MENU().close(restore); }
 function parentOf(S, id) { const f = M().findNode(S, id); return f && f.parent ? f.parent.id : null; }
 const isInside = (S, id, anc) => !!id && M().pathTo(S, id).some(n => n.id === anc);
 
-function runMenu(k) {
-  const c = cx(); if (!c || !POP) return;
-  const S = c.S, id = POP.id, f = M().findNode(S, id); if (!f) return closePop(false);
-  if (k === 'move') { POP.view = 'move'; paintPop(); const its = popItems(); (its[1] || its[0]).focus(); return; }
-  if (k === 'back') { POP.view = 'menu'; paintPop(); const m = POP.el.querySelector('[data-k="move"]'); if (m) m.focus(); return; }
-  closePop(false);
+function runMenu(id, k, openEl) {
+  const c = cx(); if (!c) return;
+  const S = c.S, f = M().findNode(S, id); if (!f) return;
   if (k.indexOf('mv:') === 0) return moveNode(c, id, k.slice(3) || null);
   switch (k) {
+    case 'open':
+      if (openEl && openEl.isConnected) return openEl.click();
+      if (f.node.type === 'folder') { expandTo(S, id); return c.nav({ section:'files', folderId:id, fileId:null, drawer:null, calEvent:null, overlay:null }); }
+      return window.GARRY_CTXAPI ? window.GARRY_CTXAPI.viewObj('doc', id) : c.nav({ section:'files', fileId:id, folderId:f.parent ? f.parent.id : null, drawer:null, calEvent:null, overlay:null });
     case 'rename': return renameNode(c, id);
     case 'dup': return dupNode(c, id);
     case 'fav': return M().filesAction(c, 'fstar', id, null);
@@ -234,7 +201,7 @@ function newFileIn(c, folderId) {
 }
 function hideToast() { const el = document.getElementById('toast'); if (el) el.classList.remove('show'); }
 
-/* ---- menu wiring: «⋯» buttons, right click, keyboard ---- */
+/* ---- menu wiring: «⋯» buttons (right click and Shift+F10 come through ctxmenu.js) ---- */
 document.addEventListener('click', e => {
   const tg = e.target.closest ? e.target.closest('[data-a="fnodemenu"],[data-a="fundodel"],[data-a="fundomove"]') : null;
   if (!tg) return;
@@ -242,50 +209,13 @@ document.addEventListener('click', e => {
   if (a === 'fundodel') { undoDel(id); return; }
   if (a === 'fundomove') { undoMove(id); return; }
   e.preventDefault();
-  if (lastClose && lastClose.el === tg && performance.now() - lastClose.at < 350) { lastClose = null; return; }
-  if (POP && POP.id === id && POP.opener === tg) { closePop(true); return; }
-  openNodeMenu(id, tg.getBoundingClientRect(), tg);
-});
-document.addEventListener('contextmenu', e => {
-  const S = SS(); if (!S || S.section !== 'files') return;
-  const row = e.target.closest ? e.target.closest('[data-nid],.fx-row[data-d],.fx-gcard[data-d],.fx-fcard[data-d],.fx-rcard[data-d],.fx-fav[data-d]') : null;
-  if (!row) return;
-  if (e.target.closest('input,textarea,[contenteditable="true"]')) return;
-  const id = row.dataset.nid || row.dataset.d;
-  if (!M().findNode(S, id)) return;
-  e.preventDefault();
-  const kb = e.clientX === 0 && e.clientY === 0, r = row.getBoundingClientRect();
-  openNodeMenu(id, kb ? { left:r.left + 24, top:r.top, bottom:r.bottom, right:r.right } : { x:e.clientX, y:e.clientY }, row.querySelector('.si') || row);
+  if (MENU() && MENU().justClosed(tg)) return;
+  openNodeMenu(id, tg.getBoundingClientRect(), tg, { keyboard:e.detail === 0 });
 });
 document.addEventListener('mousedown', e => {
-  if (POP && !POP.el.contains(e.target)) {
-    const b = e.target.closest ? e.target.closest('[data-a="fnodemenu"]') : null;
-    lastClose = b ? { el:b, at:performance.now() } : null;
-    closePop(false);
-  }
   if (FT.el && !FT.el.contains(e.target) && FT.link) { FT.link = false; hideFtb(); }
 }, true);
-window.addEventListener('resize', () => { closePop(false); closeSlash(); hideFtb(); });
-document.addEventListener('scroll', e => { if (POP && !POP.el.contains(e.target)) closePop(false); }, true);
-document.addEventListener('click', e => {
-  if (!POP) return;
-  const b = e.target.closest ? e.target.closest('.fm-pop .gm-pi') : null;
-  if (b && !b.disabled) runMenu(b.dataset.k);
-});
-document.addEventListener('keydown', e => {
-  if (!POP) return;
-  const its = popItems(), i = its.indexOf(document.activeElement), n = its.length;
-  const stop = () => { e.preventDefault(); e.stopPropagation(); };
-  if (e.key === 'ArrowDown') { stop(); its[(i + 1) % n].focus(); }
-  else if (e.key === 'ArrowUp') { stop(); its[(i - 1 + n) % n].focus(); }
-  else if (e.key === 'Home') { stop(); its[0].focus(); }
-  else if (e.key === 'End') { stop(); its[n - 1].focus(); }
-  else if (e.key === 'ArrowRight' && document.activeElement && document.activeElement.dataset.k === 'move') { stop(); runMenu('move'); }
-  else if (e.key === 'ArrowLeft' && POP.view === 'move') { stop(); runMenu('back'); }
-  else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closePop(true); }
-  else if (e.key === 'Tab') { e.preventDefault(); closePop(true); }
-  else if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); }
-}, true);
+window.addEventListener('resize', () => { closeSlash(); hideFtb(); });
 
 /* =====================================================================
    2. DOCUMENT MODEL: seed bodies -> blocks
