@@ -1447,7 +1447,7 @@ function briefHtml() {
       </article>`;
 }
 /* ---------- home insights: derived from S.tasks, MAILS, events, chats (now = Tue Nov 3, 14:25) ---------- */
-const HOME_DAY = 3, HOME_NOW = 14 * 60 + 25, HOME_ABS = HOME_DAY * 1440 + HOME_NOW, HOME_MORNING = 9 * 60 + 48;
+const HOME_DAY = 3, HOME_NOW = MOD.NOW && typeof MOD.NOW.h === 'number' ? Math.round(MOD.NOW.h * 60) : 14 * 60 + 25, HOME_ABS = HOME_DAY * 1440 + HOME_NOW, HOME_MORNING = 9 * 60 + 48;
 const HOME_DOW = {}; // Nov 1, 2026 is a Sunday
 [['Вс','Sun'], ['Пн','Mon'], ['Вт','Tue'], ['Ср','Wed'], ['Чт','Thu'], ['Пт','Fri'], ['Сб','Sat']].forEach((w, i) => { for (let d = i + 1; d <= 30; d += 7) HOME_DOW[d] = w; });
 const hmin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? '' : s)); return m ? +m[1] * 60 + +m[2] : null; };
@@ -1747,21 +1747,21 @@ const taskInsight = x => {
   if (left) return t(`Осталось ${left} из ${x.sub.length} подзадач`, `${left} of ${x.sub.length} subtasks left`);
   return t(`${stName(x.st)} · срок ${homeDue(x)}`, `${stName(x.st)} · due ${homeDue(x)}`);
 };
-const homeBlocked = () => {
-  const rows = S.tasks.filter(x => x.st !== 'done').map(x => { const b = taskBlocker(x); return b ? { a:'opentask', d:x.id, day:x.day, p:b.p, title:x.key + ' · ' + T(x.n), sub:pn(b.p) + ' · ' + b.what } : null; }).filter(Boolean);
-  const lg = homeEvents().find(e => e.id === 'ev-legal');
-  if (lg && evAbs(lg) > HOME_ABS) rows.push({ a:'fdoc', d:'d-nda', day:lg.d, p:'sam', title:t('NDA Northpeak: п. 7.2 и 9.1', 'Northpeak NDA: clauses 7.2 and 9.1'), sub:pn('sam') + ' · ' + t('юристы ' + evClock(lg), 'legal ' + evClock(lg)) });
-  return rows.sort((a, b) => a.day - b.day);
-};
 const homeRisk = () => S.tasks.filter(x => { if (x.st === 'done') return false; const r = x.day - HOME_DAY; return r <= 0 || (r === 1 && x.st !== 'rev'); }).sort((a, b) => a.day - b.day);
 const homeSince = () => {
   const chats = S.chats.reduce((n, c) => n + (c.un || 0), 0);
-  const mails = MAILS.filter(m => m.tab === 'imp' && typeof m.time === 'string' && hmin(m.time) >= HOME_MORNING).length;
+  const mails = MAILS.filter(m => m.tab === 'imp' && typeof m.time === 'string' && hmin(m.time) >= HOME_MORNING && hmin(m.time) <= HOME_NOW).length;
   const tasks = S.tasks.filter(x => Array.isArray(x.upd) ? x.upd[0] === 'сейчас' : (hmin(x.upd) !== null && hmin(x.upd) >= HOME_MORNING && hmin(x.upd) <= HOME_NOW)).length;
   return { chats, mails, tasks };
 };
 const homeTop = () => S.tasks.filter(x => x.st !== 'done' && (x.prio === 'urgent' || x.prio === 'high')).sort((a, b) => (a.prio === 'urgent' ? 0 : 1) - (b.prio === 'urgent' ? 0 : 1) || a.day - b.day)[0] || null;
-const homeAgo = n => n < 1 ? t('Только что', 'Just now') : n === 1 ? t('Минуту назад', 'A minute ago') : t(`${n} ${hplural(n, 'минуту', 'минуты', 'минут')} назад`, `${n} minutes ago`);
+const homeAgo = n => {
+  if (n < 1) return t('Только что', 'Just now');
+  if (n === 1) return t('Минуту назад', 'A minute ago');
+  if (n < 60) return t(`${n} ${hplural(n, 'минуту', 'минуты', 'минут')} назад`, `${n} minutes ago`);
+  const h = Math.floor(n / 60);
+  return h === 1 ? t('Час назад', 'An hour ago') : t(`${h} ${hplural(h, 'час', 'часа', 'часов')} назад`, `${h} hours ago`);
+};
 function homePills() {
   const u = homeUrgent().length, r = homeUnread().length, ev = homeNext();
   const pill = (kind, a, d, icon, num, label) => `<button class="hstat" data-a="${a}" data-d="${d}" data-pop="${kind}" aria-haspopup="true" aria-expanded="false" aria-controls="hpop">${ic(icon, 13)}<b>${num}</b><span>${label}</span></button>`;
@@ -1769,39 +1769,108 @@ function homePills() {
     + pill('unread', 'sec', 'mail', 'mail', r, t(hplural(r, 'непрочитанное', 'непрочитанных', 'непрочитанных'), 'unread'))
     + (ev ? pill('meeting', 'sec', 'cal', 'cal', evClock(ev), t('ближайшая встреча', 'next meeting')) : pill('meeting', 'sec', 'cal', 'cal', '—', t('встреч не осталось', 'no meetings left')));
 }
-function homeInsights() {
-  const top = homeTop(), ev = homeNext(), unread = homeUnread(), since = homeSince(), blocked = homeBlocked(), risk = homeRisk();
-  const item = (a, d, lead, title, sub, meta, cls) => `<button class="hpi ${cls || ''}" data-a="${a}" data-d="${esc(d)}">${lead ? `<span class="hpi-l">${lead}</span>` : ''}<span class="hpi-tx"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>${meta ? `<em>${esc(meta)}</em>` : ''}</button>`;
-  const cell = (icon, label, body) => `<div class="hcell"><div class="hcell-k">${ic(icon, 13)}<span>${label}</span></div>${body}</div>`;
-  let line;
-  if (top) {
-    const subs = top.sub || [], done = subs.filter(z => z.done).length, b = taskBlocker(top);
-    line = t(`Главное сегодня: ${esc(T(top.n).charAt(0).toLowerCase() + T(top.n).slice(1))} <button class="mn" data-a="opentask" data-d="${top.id}">${esc(top.key)}</button>. Срок — ${homeDue(top)}.${subs.length ? ` Готово ${done} из ${subs.length} шагов.` : ''}${b ? ` Остался шаг: ${esc(pn(b.p))} — ${esc(b.what.charAt(0).toLowerCase() + b.what.slice(1))}.` : ''}`,
-      `Top priority: ${esc(T(top.n).charAt(0).toLowerCase() + T(top.n).slice(1))} <button class="mn" data-a="opentask" data-d="${top.id}">${esc(top.key)}</button>. Due ${homeDue(top)}.${subs.length ? ` ${done} of ${subs.length} steps done.` : ''}${b ? ` Open step: ${esc(pn(b.p))} — ${esc(b.what.charAt(0).toLowerCase() + b.what.slice(1))}.` : ''}`);
-  } else line = t('Срочного нет. Займитесь задачами на контроле или почтой.', 'Nothing urgent. Pick up tracked tasks or catch up on mail.');
-  const meet = ev
-    ? item('calev', ev.id, homeStack(ev.who, 22, 3), T(ev.title), evPrep(ev), evClock(ev) + ' · ' + evIn(ev), 'soon')
-    : `<div class="hcell-e">${t('Встреч на сегодня больше нет.', 'No more meetings today.')}</div>`;
-  const firstUn = unread.find(m => (m.tags || []).includes('urgent')) || unread[0];
-  const mailBody = firstUn
-    ? item('mopen', firstUn.id, mavatar(firstUn, 22), (firstUn.tags || []).includes('urgent') ? t('Срочное: ', 'Urgent: ') + T(firstUn.subj) : T(firstUn.subj), mfrom(firstUn) + (unread.length > 1 ? t(` · ещё ${unread.length - 1}`, ` · ${unread.length - 1} more`) : ''), mailClock(firstUn))
-    : `<div class="hcell-e">${t('Все важные письма прочитаны.', 'All important mail is read.')}</div>`;
-  const sinceBody = `<div class="hchips"><button class="hchip" data-a="sec" data-d="mail"><b>${since.mails}</b> ${t(hplural(since.mails, 'письмо', 'письма', 'писем'), since.mails === 1 ? 'email' : 'emails')}</button><button class="hchip" data-a="sec" data-d="chat"><b>${since.chats}</b> ${t('новых в чатах', 'new in chats')}</button><button class="hchip" data-a="sec" data-d="tasks"><b>${since.tasks}</b> ${t(hplural(since.tasks, 'задача обновлена', 'задачи обновлены', 'задач обновлено'), since.tasks === 1 ? 'task updated' : 'tasks updated')}</button></div><div class="hcell-e">${t('После стендапа в 9:48.', 'Since the 9:48 standup.')}</div>`;
-  const blockedBody = blocked.length ? blocked.slice(0, 3).map(r => item(r.a, r.d, homeAv(r.p, 22), r.title, r.sub)).join('') : `<div class="hcell-e">${t('Блокеров нет.', 'Nothing is blocked.')}</div>`;
-  const riskBody = risk.length ? risk.slice(0, 3).map(x => { const s = x.sub || []; return item('opentask', x.id, '', x.key + ' · ' + T(x.n), stName(x.st) + (s.length ? ` · ${s.filter(z => z.done).length}/${s.length}` : '') , homeDue(x, true), 'soon'); }).join('') : `<div class="hcell-e">${t('Срокам ничего не угрожает.', 'No deadlines at risk.')}</div>`;
+const hlc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const homeChainRow = (a, d, lead, title, sub, meta) => `<div class="hrow" data-a="${a}" data-d="${esc(d)}">${lead}<div class="ht"><b>${title}</b><span>${sub}</span></div>${meta ? `<span class="hm">${meta}</span>` : ''}</div>`;
+const homeFileTime = id => { const f = MOD.findNode && MOD.findNode(S, id), u = f && f.node && f.node.upd ? T(f.node.upd) : ''; return u.includes(',') ? u.split(',').pop().trim() : u; };
+/* Hero: the top task (homeTop) with every fact about it in one place — deadline, progress, who we wait on, and the material for the reply */
+function homeHero() {
+  const top = homeTop();
+  const kicker = `<div class="hb-k">${ic('spark', 13)}<span>${t('Agent · приоритет дня', 'Agent · priority of the day')}</span></div>`;
+  if (!top) return `
+        <section class="hband hhero solo" aria-label="${esc(t('Приоритет дня', 'Priority of the day'))}">
+          <div class="hb-story">${kicker}
+            <h2>${t('Сегодня спокойный день', 'A calm day')}</h2>
+            <p>${t('Срочные задачи закрыты. Самое время разобрать задачи на контроле и почту.', 'Urgent tasks are closed. A good moment to clear tracked tasks and mail.')}</p>
+            <div class="hb-acts"><button class="btn pri" data-a="hf" data-d="focus">${ic('tasks', 13)}${t('На контроле', 'In focus')}</button><button class="btn" data-a="sec" data-d="mail">${ic('mail', 13)}${t('Почта', 'Mail')}</button></div>
+          </div>
+        </section>`;
+  const subs = top.sub || [], done = subs.filter(z => z.done).length, b = taskBlocker(top);
+  const dana = top.id === 't1', replied = dana && !!(S.replies.dana && S.replies.dana.length);
+  const mDana = MAILS.find(m => m.id === 'dana'), review = dana ? homeEvents().find(e => e.id === 'ev-dana') : null;
+  const ago = mDana && hmin(mDana.time) !== null ? Math.max(0, HOME_NOW - hmin(mDana.time)) : 1;
+  const fact = (k, v, cls) => `<div class="hh-f${cls ? ' ' + cls : ''}"><span>${k}</span><b>${v}</b></div>`;
+  const facts = [
+    fact(t('Срок', 'Due'), homeDue(top, true), top.day - HOME_DAY <= 1 ? 'soon' : ''),
+    subs.length
+      ? fact(t('Шаги', 'Steps'), `<span>${t(`${done} из ${subs.length}`, `${done} of ${subs.length}`)}</span><i class="hh-bar" aria-hidden="true">${subs.map(z => `<u class="${z.done ? 'on' : ''}"></u>`).join('')}</i>`)
+      : fact(t('Статус', 'Status'), stName(top.st)),
+    b ? fact(t('Ждём', 'Waiting on'), `${av(b.p, 20)}<span>${esc(pn(b.p))} · ${esc(hlc(b.what))}</span>`, 'wait') : ''
+  ].join('');
+  const h2 = dana ? (replied ? t('Дана получила подтверждение', 'Dana has your confirmation') : t('Дана ждёт финальный план запуска Q4', 'Dana needs the final Q4 launch plan')) : esc(T(top.n));
+  const lead = dana
+    ? (replied
+      ? t('Вы подтвердили анонс <b>18 ноября</b> и смету видеозаставки <b>280 тыс. ₽</b>. Остался состав выступающих — отправьте его Дане до пятничного ревью.', 'You confirmed the <b>Nov 18</b> announcement and the <b>₽280k</b> video intro budget. The presenter list is left — send it to Dana before Friday’s review.')
+      : t(`${homeAgo(ago)} <b>Дана Уитфилд</b> написала из Northpeak: к пятничному ревью нужны дата анонса (<b>18 ноября</b>), смета видеозаставки (<b>280 тыс. ₽</b>) и состав выступающих.`, `${homeAgo(ago)} <b>Dana Whitfield</b> wrote from Northpeak: for Friday’s review she needs the announcement date (<b>Nov 18</b>), the video intro budget (<b>₽280k</b>) and the presenters.`))
+    : (() => {
+      const ev = homeEvents().filter(e => evAbs(e) > HOME_ABS && (e.links || []).some(l => l.k === 'task' && l.id === top.id)).sort((a, c) => evAbs(a) - evAbs(c))[0];
+      return ev ? esc(t(`Обсудим на встрече «${T(ev.title)}» в ${evClock(ev)}.`, `Up next: “${T(ev.title)}” at ${evClock(ev)}.`)) : esc(t(`Задача из проекта «${T(PROJ[top.proj])}».`, `Part of ${T(PROJ[top.proj])}.`));
+    })();
+  const acts = dana
+    ? `<button class="btn pri" data-a="mopen" data-d="dana">${ic('mail', 13)}${t('Открыть письмо Даны', 'Open Dana’s email')}</button><button class="btn" data-a="opentask" data-d="${top.id}">${ic('tasks', 13)}${t('Задача', 'Task')} ${esc(top.key)}</button>`
+    : `<button class="btn pri" data-a="opentask" data-d="${top.id}">${ic('tasks', 13)}${t('Открыть задачу', 'Open task')} ${esc(top.key)}</button>`;
+  const chain = dana ? [
+    mDana ? homeChainRow('mopen', 'dana', mavatar(mDana, 28), esc(T(mDana.subj)), `${esc(mfrom(mDana))} — ${esc(T(mDana.prev))}`, esc(mailClock(mDana))) : '',
+    homeChainRow('fdoc', 'd-plan', `<span class="hrow-ic">${ic('doc', 14)}</span>`, t('План запуска Q4', 'Q4 Launch Plan'), t('Презентация и PR · 2 из 3 этапов готовы', 'Launch & PR · 2 of 3 milestones done'), esc(homeFileTime('d-plan'))),
+    homeChainRow('fdoc', 'd-budget', `<span class="hrow-ic">${ic('xls', 14)}</span>`, t('Смета Q4.xlsx', 'Q4 Estimate.xlsx'), t('Итого 510 000 ₽ · видеозаставка 280 000 ₽', 'Total ₽510,000 · video intro ₽280,000'), esc(homeFileTime('d-budget'))),
+    review && evAbs(review) > HOME_ABS ? homeChainRow('calev', review.id, `<span class="hrow-ic">${ic('cal', 14)}</span>`, esc(T(review.title)), esc((review.who || []).filter(p => p !== 'yakov' && PEOPLE[p]).map(pn).join(', ')), esc(evClock(review))) : ''
+  ].join('') : '';
   return `
-        <section class="hpri" aria-label="${esc(t('Приоритет дня', 'Priority of the day'))}">
-          <div class="hpri-main">
-            <div class="hb-k">${ic('spark', 13)}<span>${t('Agent · приоритет дня', 'Agent · priority of the day')}</span></div>
-            <p class="hpri-line">${line}</p>
+        <section class="hband hhero${chain ? '' : ' solo'}" aria-label="${esc(t('Приоритет дня', 'Priority of the day'))}">
+          <div class="hb-story">${kicker}
+            <h2>${h2}</h2>
+            <p>${lead}</p>
+            <div class="hh-facts">${facts}</div>
+            <div class="hb-acts">${acts}</div>
           </div>
-          <div class="hcells">
-            ${cell('cal', t('Ближайшая встреча', 'Next meeting'), meet)}
-            ${cell('mail', t('Почта', 'Mail'), mailBody)}
-            ${cell('clock', t('Что изменилось с утра', 'Since this morning'), sinceBody)}
-            ${cell('users', t('Заблокировано', 'Blocked'), blockedBody)}
-            ${cell('flag', t('Срок под угрозой', 'Deadline at risk'), riskBody)}
-          </div>
+          ${chain ? `<div class="hb-info" data-pkscope>
+            <div class="hb-info-h"><b>${t('Связанные материалы', 'Linked items')}</b><span>${t('Запуск Q4', 'Q4 Launch')}</span></div>
+            ${chain}
+          </div>` : ''}
+        </section>`;
+}
+/* «Сейчас»: four cards with one anatomy — label row, then rows of lead 28 · title/sub · meta. The hero task is left out: its facts live in the hero. */
+function homeNow() {
+  const top = homeTop(), unread = homeUnread(), since = homeSince();
+  const row = (a, d, lead, title, sub, meta, metaSub, cls) => `<button class="hpi${cls ? ' ' + cls : ''}" data-a="${a}" data-d="${esc(d)}"><span class="hpi-l">${lead}</span><span class="hpi-tx"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${meta || metaSub ? `<span class="hpi-m">${meta ? `<em>${meta}</em>` : ''}${metaSub ? `<i>${metaSub}</i>` : ''}</span>` : ''}</button>`;
+  const glyph = n => `<span class="hpi-ic">${ic(n, 14)}</span>`;
+  const cell = (icon, label, meta, body, cls) => `<div class="hcell${cls ? ' ' + cls : ''}"><div class="hcell-k">${ic(icon, 14)}<span>${label}</span>${meta ? `<em>${meta}</em>` : ''}</div>${body}</div>`;
+  const people = e => (e.who || []).filter(p => p !== 'yakov' && PEOPLE[p]).map(pn).join(', ');
+  const host = e => (e.who || []).find(p => p !== 'yakov' && PEOPLE[p]) || e.org;
+  const evEnd = e => e.d * 1440 + Math.round((typeof e.e === 'number' ? e.e : e.s + 1) * 60);
+  const byStart = (a, b) => evAbs(a) - evAbs(b);
+  const today = homeEvents().filter(e => e.d === HOME_DAY && evEnd(e) > HOME_ABS).sort(byStart);
+  const later = today.length ? [] : homeEvents().filter(e => e.d > HOME_DAY).sort(byStart);
+  const evs = today.length ? today : later.filter(e => later.length && e.d === later[0].d);
+  const joinBefore = MOD.JOIN_BEFORE || 10;
+  const meetBody = evs.slice(0, 2).map(e => {
+    const m = evAbs(e) - HOME_ABS;
+    const rel = m <= 0 ? [t(`идёт, ещё ${evEnd(e) - HOME_ABS} мин`, `now, ${evEnd(e) - HOME_ABS} min left`), 'live'] : [evIn(e), m <= joinBefore ? 'soon' : ''];
+    return row('calev', e.id, homeAv(host(e), 28) || glyph('cal'), esc(T(e.title)), esc(people(e)), hclock(e.s), esc(rel[0]), rel[1]);
+  }).join('') || row('sec', 'cal', glyph('cal'), t('Встреч больше нет', 'No more meetings'), t('Календарь свободен', 'Your calendar is free'), '');
+  const meetLabel = today.length ? t('Встречи сегодня', 'Meetings today') : evs.length && evs[0].d === HOME_DAY + 1 ? t('Встречи завтра', 'Meetings tomorrow') : t('Следующие встречи', 'Next meetings');
+  const meetMeta = today.length ? (today.length > 2 ? t(`ещё ${today.length - 2}`, `${today.length - 2} more`) : '') : t('сегодня всё', 'done for today');
+  const urg = m => (m.tags || []).includes('urgent');
+  const mails = unread.slice().sort((a, b) => urg(b) - urg(a) || (hmin(b.time) || 0) - (hmin(a.time) || 0));
+  const mailBody = mails.slice(0, 2).map(m => row('mopen', m.id, mavatar(m, 28), esc(T(m.subj)), (urg(m) ? `<span class="hpi-u">${t('Срочно', 'Urgent')}</span> · ` : '') + esc(mfrom(m)), esc(mailClock(m)))).join('')
+    || row('sec', 'mail', glyph('check'), t('Важные письма разобраны', 'Important mail is clear'), t('Новые появятся здесь', 'New ones will show up here'), '');
+  const risks = [];
+  S.tasks.filter(x => x.st !== 'done' && (!top || x.id !== top.id)).forEach(x => {
+    const b = taskBlocker(x), r = x.day - HOME_DAY, late = r <= 0 || (r === 1 && x.st !== 'rev');
+    if (b || late) risks.push({ a:'opentask', d:x.id, day:x.day, lead:homeAv(b ? b.p : (x.as || [])[0], 28), title:esc(T(x.n)), sub:esc(b ? `${pn(b.p)} · ${hlc(b.what)}` : stName(x.st)), meta:homeDue(x, true), cls:late ? 'soon' : '' });
+  });
+  const lg = homeEvents().find(e => e.id === 'ev-legal');
+  if (lg && evAbs(lg) > HOME_ABS) risks.push({ a:'fdoc', d:'d-nda', day:lg.d, lead:homeAv('sam', 28), title:t('NDA Northpeak: п. 7.2 и 9.1', 'Northpeak NDA: clauses 7.2 and 9.1'), sub:esc(t(`${pn('sam')} ждёт юристов`, `${pn('sam')} is waiting on legal`)), meta:esc(evClock(lg)), metaSub:t('юристы', 'legal') });
+  risks.sort((a, b) => a.day - b.day);
+  const riskBody = risks.slice(0, 2).map(r => row(r.a, r.d, r.lead || glyph('flag'), r.title, r.sub, r.meta, r.metaSub, r.cls)).join('')
+    || row('sec', 'tasks', glyph('check'), t('Всё идёт по плану', 'On track'), t('Блокеры и сроки под контролем', 'Blockers and deadlines are under control'), '');
+  const sum = (d, n, label) => `<button class="hsum" data-a="sec" data-d="${d}"><b>${n}</b><span>${label}</span></button>`;
+  const sinceBody = `<div class="hsums">${sum('mail', since.mails, t(hplural(since.mails, 'письмо', 'письма', 'писем'), since.mails === 1 ? 'email' : 'emails'))}${sum('chat', since.chats, t('в чатах', 'in chats'))}${sum('tasks', since.tasks, t(hplural(since.tasks, 'задача', 'задачи', 'задач'), since.tasks === 1 ? 'task' : 'tasks'))}</div>`;
+  return `
+        <section class="hcells" aria-label="${esc(t('Сейчас', 'Right now'))}">
+          ${cell('cal', meetLabel, meetMeta, meetBody)}
+          ${cell('mail', t('Непрочитанные', 'Unread'), mails.length > 2 ? t(`ещё ${mails.length - 2}`, `${mails.length - 2} more`) : '', mailBody)}
+          ${cell('flag', t('Риски', 'Risks'), risks.length > 2 ? t(`ещё ${risks.length - 2}`, `${risks.length - 2} more`) : '', riskBody)}
+          ${cell('clock', t('С утра', 'Since morning'), t('после стендапа в 9:48', 'since the 9:48 standup'), sinceBody, 'sum')}
         </section>`;
 }
 function homePopHtml(kind) {
@@ -1842,14 +1911,10 @@ function homePopHtml(kind) {
 }
 function renderHome() {
   const taskDone = x => x.st !== 'done';
-  const focusTasks = homeFocus().filter(x => x.id !== 't1').slice(0, 4);   /* same list as «На контроле»; GAR-142 sits in the chain above */
+  const heroTask = homeTop();
+  const focusTasks = homeFocus().filter(x => !heroTask || x.id !== heroTask.id).slice(0, 4);   /* same list as «На контроле»; the hero task sits above */
   const urgCount = homeUrgent().length;
   const unreadCnt = homeUnread().length;
-  const t1 = taskById('t1');
-  const mDana = MAILS.find(m => m.id === 'dana');
-  const mRavi = MAILS.find(m => m.id === 'ravi');
-  const danaReplied = !!(S.replies.dana && S.replies.dana.length);
-  const danaAgo = mDana && hmin(mDana.time) !== null ? Math.max(0, HOME_NOW - hmin(mDana.time)) : 1;
   const hf = S.homeFilter || 'today';
   const subTitle = { today:t('Сегодня','Today'), focus:t('На контроле','In focus'), saved:t('Избранное','Favorites') }[hf];
   const taskRow = x => `
@@ -1881,7 +1946,7 @@ function renderHome() {
             <div class="hb-k">${ic('tasks', 13)}<span>${t('Приоритетная очередь','Priority queue')}</span></div>
             <h2>${t('Что требует внимания','What needs attention')}</h2>
             <p>${introTop} ${introRule}${introRest} ${t('Нажмите на иконку статуса, чтобы отметить готовность, или на строку, чтобы открыть карточку.', 'Tap a status circle to mark a task done, or click a row to open its card.')}</p>
-            <div class="hb-acts"><button class="btn" data-a="sec" data-d="tasks">${t('Открыть все задачи','Open all tasks')} →</button></div>
+            <div class="hb-acts"><button class="btn" data-a="sec" data-d="tasks">${ic('tasks', 13)}${t('Открыть все задачи','Open all tasks')}</button></div>
           </div>
           <div class="hb-info" data-pkscope>
             <div class="hb-info-h"><b>${t('На контроле','In focus')}</b><span>${fn}</span></div>
@@ -1894,16 +1959,15 @@ function renderHome() {
   } else {
     const standupDone = !!S.created;
     const evColor = e => ((MOD.CAL_LAYERS || []).find(l => l.id === e.cal) || {}).color || '#4c8df6';
-    const riskIds = new Set(homeRisk().map(x => x.id));
-    const evRow = e => `<div class="hrow" data-a="calev" data-d="${esc(e.id)}"><span class="hrow-dot" style="background:${evColor(e)}"></span><div class="ht"><b>${esc(T(e.title))}</b><span>${esc((e.who || []).filter(p => PEOPLE[p]).map(pn).join(', '))}${e.agenda ? ' · ' + esc(T(e.agenda)) : ''}</span></div><span class="hm ${evAbs(e) - HOME_ABS <= 90 || (e.links || []).some(l => l.k === 'task' && riskIds.has(l.id)) ? 'soon' : ''}">${e.d === HOME_DAY ? t('Сегодня ', 'Today ') + hclock(e.s) : evClock(e)}</span></div>`;
-    const evSync = homeEvents().find(e => e.id === 'ev-sync');
+    const evRow = e => `<div class="hrow" data-a="calev" data-d="${esc(e.id)}"><span class="hrow-dot" style="background:${evColor(e)}"></span><div class="ht"><b>${esc(T(e.title))}</b><span>${esc((e.who || []).filter(p => PEOPLE[p]).map(pn).join(', '))}${e.agenda ? ' · ' + esc(T(e.agenda)) : ''}</span></div><span class="hm ${evAbs(e) > HOME_ABS && evAbs(e) - HOME_ABS <= (MOD.JOIN_BEFORE || 10) ? 'soon' : ''}">${e.d === HOME_DAY ? t('Сегодня ', 'Today ') + hclock(e.s) : evClock(e)}</span></div>`;
     const lchat = S.chats.find(c => c.id === 'launch');
     const lmsg = lchat ? lchat.msgs.filter(m => m.p !== 'garry' && PEOPLE[m.p]).slice(-1)[0] : null;
+    const mailRow = m => m ? `<div class="hrow" data-a="mopen" data-d="${m.id}">${mavatar(m, 28)}<div class="ht"><b>${esc(T(m.subj))}</b><span>${esc(mfrom(m))} — ${esc(T(m.prev))}</span></div><span class="hm">${esc(mailClock(m))}</span></div>` : '';
+    /* the meeting at 15:00, Ravi’s email and the NDA doc already sit in «Сейчас»; this card shows the threads behind them */
     const sigRows = [
-      evSync ? evRow(evSync) : '',
-      mRavi ? `<div class="hrow" data-a="mopen" data-d="ravi">${mavatar(mRavi, 26)}<div class="ht"><b>${esc(T(mRavi.subj))}</b><span>${esc(mfrom(mRavi))} — ${esc(T(mRavi.prev))}</span></div><span class="hm">${esc(mailClock(mRavi))}</span></div>` : '',
-      lmsg ? `<div class="hrow" data-a="chatopen" data-d="launch">${av(lmsg.p, 26)}<div class="ht"><b>#${t('запуск','launch')} · ${esc(pn(lmsg.p))}</b><span>${esc(T(lmsg.text))}</span></div><span class="hm">${esc(lmsg.time)}</span></div>` : '',
-      `<div class="hrow" data-a="fdoc" data-d="d-nda"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('NDA и согласование юристов','NDA & legal sign-off')}</b><span>${t('Открыты п. 7.2 и п. 9.1 · доступы ждут согласования','Clauses 7.2 & 9.1 open · access waits for sign-off')}</span></div><span class="hm">${t('На согласовании','In review')}</span></div>`
+      mailRow(MAILS.find(m => m.id === 'chaitanya')),
+      lmsg ? `<div class="hrow" data-a="chatopen" data-d="launch">${av(lmsg.p, 28)}<div class="ht"><b>#${t('запуск','launch')} · ${esc(pn(lmsg.p))}</b><span>${esc(T(lmsg.text))}</span></div><span class="hm">${esc(lmsg.time)}</span></div>` : '',
+      mailRow(MAILS.find(m => m.id === 'sam'))
     ].filter(Boolean);
     /* the rest of the week through Friday: the key meetings (series and routine slots in the larger calendar stay out of this short list) */
     const weekEvs = homeEvents().filter(e => e.d > HOME_DAY && e.d <= HOME_DAY + 3 && !e.gen).sort((a, b) => evAbs(a) - evAbs(b)).slice(0, 6);
@@ -1911,38 +1975,18 @@ function renderHome() {
     inner = `
       <div class="home-head">
         <div>
-          <div class="home-kicker"><i></i><span>${t('Вторник, 3 ноября · 14:25','Tuesday, November 3 · 14:25')}</span></div>
+          <div class="home-kicker"><i></i><span>${t('Вторник, 3 ноября · ','Tuesday, November 3 · ')}${hclock(HOME_NOW / 60)}</span></div>
           <h1>${t('Вот что происходит сегодня, Яков','Here is what is happening today, Yakov')}</h1>
         </div>
         <div class="home-stats">${homePills()}</div>
       </div>
 
       <div class="home-stack">
-        ${homeInsights()}
+        ${homeHero()}
+        ${homeNow()}
         <section class="hband">
           <div class="hb-story">
-            <div class="hb-k">${ic('spark', 13)}<span>${danaReplied ? t('01 · Ответ отправлен','01 · Reply sent') : t('01 · Сейчас ждёт ответа','01 · Needs your reply')}</span></div>
-            <h2>${danaReplied ? t('Дана получила подтверждение','Dana has your confirmation') : t('Дана ждёт финальный план запуска Q4','Dana needs the final Q4 launch plan')}</h2>
-            <p>${danaReplied
-              ? t('Вы подтвердили анонс <b>18 ноября</b> и смету видеозаставки <b>280 тыс. ₽</b>. Остался один пункт — состав выступающих: <b>Валентина</b> ждёт ответа от двух спикеров. Отправьте список Дане до пятничного ревью.', 'You confirmed the <b>Nov 18</b> announcement and the <b>₽280k</b> video intro budget. One item is open — the presenter list: <b>Valentina</b> is waiting on two speakers. Send Dana the list before Friday’s review.')
-              : t(`${homeAgo(danaAgo)} <b>Дана Уитфилд</b> написала из Northpeak: до пятничного ревью нужно подтвердить дату публичного анонса (<b>18 ноября</b>), смету видеозаставки (<b>280 тыс. ₽</b>) и состав выступающих. Agent уже связал письмо с задачей <b>GAR-142</b> и подтянул оба документа из папки запуска.`, `${homeAgo(danaAgo)} <b>Dana Whitfield</b> emailed from Northpeak: before Friday’s review she needs confirmation on the announcement date (<b>Nov 18</b>), video intro budget (<b>₽280k</b>), and presenters. Agent already linked her email to <b>GAR-142</b> and pulled both docs from the launch folder.`)}</p>
-            <div class="hb-acts">
-              <button class="btn" data-a="mopen" data-d="dana">${ic('mail', 13)}${t('Открыть письмо Даны','Open Dana’s email')}</button>
-              <button class="btn" data-a="opentask" data-d="t1">${ic('tasks', 13)}${t('Задача GAR-142','Task GAR-142')}</button>
-            </div>
-          </div>
-          <div class="hb-info" data-pkscope>
-            <div class="hb-info-h"><b>${t('Связанная цепочка · Запуск Q4','Connected chain · Q4 Launch')}</b><span>${t('письмо · задача · 2 файла','email · task · 2 files')}</span></div>
-            ${mDana ? `<div class="hrow" data-a="mopen" data-d="dana">${mavatar(mDana, 26)}<div class="ht"><b>${esc(T(mDana.subj))}</b><span>${esc(mfrom(mDana))} — ${esc(T(mDana.prev))}</span></div><span class="hm">${esc(mailClock(mDana))}</span></div>` : ''}
-            ${t1 ? taskRow(t1) : ''}
-            <div class="hrow" data-a="fdoc" data-d="d-plan"><span class="hrow-ic">${ic('doc', 14)}</span><div class="ht"><b>${t('План запуска Q4','Q4 Launch Plan')}</b><span>${t('Запуск Q4 / Презентация и PR · 2 из 3 этапов готовы','Q4 Launch / Launch & PR · 2 of 3 milestones done')}</span></div><span class="hm">${t('Файлы','Files')}</span></div>
-            <div class="hrow" data-a="fdoc" data-d="d-budget"><span class="hrow-ic">${ic('xls', 14)}</span><div class="ht"><b>${t('Смета Q4.xlsx','Q4 Estimate.xlsx')}</b><span>${t('Итого 510 000 ₽ · видеозаставка 280 000 ₽','Total ₽510,000 · video intro ₽280,000')}</span></div><span class="hm">${t('Таблица','Sheet')}</span></div>
-          </div>
-        </section>
-
-        <section class="hband">
-          <div class="hb-story">
-            <div class="hb-k">${ic('phone', 13)}<span>${t('02 · Утро · 9:48','02 · Morning · 9:48')}</span></div>
+            <div class="hb-k">${ic('phone', 13)}<span>${t('01 · Утро · 9:48','01 · Morning · 9:48')}</span></div>
             <h2>${t('О чём договорились на стендапе','What the team agreed on standup')}</h2>
             <p>${standupDone
               ? t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Все три задачи со стендапа уже перенесены в трекер.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. All three call tasks are already in your tracker.')
@@ -1965,27 +2009,27 @@ function renderHome() {
 
         <section class="hband">
           <div class="hb-story">
-            <div class="hb-k">${ic('chat', 13)}<span>${t('03 · Параллельно в команде','03 · Happening in parallel')}</span></div>
+            <div class="hb-k">${ic('chat', 13)}<span>${t('02 · Параллельно в команде','02 · Happening in parallel')}</span></div>
             <h2>${t('Сбой синка, обсуждения и NDA','Calendar sync, team chats & NDA')}</h2>
-            <p>${t('У команды <b>Рави Мехты</b> с утра остановился синк календаря — Чайтанья уже поднял лимиты воркеров, а в <b>15:00</b> у вас короткий разбор логов. По пилоту Northpeak <b>Сэм Окафор</b> ждёт ответ юристов по двум пунктам NDA, без них доступы к песочнице не выдаём.', '<b>Ravi Mehta’s</b> team hit a calendar-sync stall this morning — Chaitanya bumped worker limits and you have a quick review at <b>15:00</b>. On the Northpeak pilot <b>Sam Okafor</b> is waiting on two open NDA clauses before sandbox credentials go out.')}</p>
+            <p>${t('С утра у команды <b>Рави Мехты</b> стоит синк календаря. Чайтанья поднял лимиты воркеров, разбор логов — в <b>15:00</b>. По пилоту Northpeak <b>Сэм Окафор</b> ждёт юристов по двум пунктам NDA: доступы к песочнице выдадим после согласования.', '<b>Ravi Mehta’s</b> team has had a calendar-sync stall since morning. Chaitanya raised the worker limits; the log review is at <b>15:00</b>. On the Northpeak pilot <b>Sam Okafor</b> is waiting on legal for two NDA clauses: sandbox access goes out after sign-off.')}</p>
             <div class="hb-acts">
               <button class="btn" data-a="chatopen" data-d="launch">${ic('hash', 13)}${t('Открыть #запуск','Open #launch')}</button>
               <button class="btn" data-a="fdoc" data-d="d-nda">${ic('doc', 13)}${t('Документ NDA','NDA doc')}</button>
             </div>
           </div>
           <div class="hb-info" data-pkscope>
-            <div class="hb-info-h"><b>${t('События и сигналы','Live signals')}</b><span>${sigRows.length}</span></div>
+            <div class="hb-info-h"><b>${t('Сигналы команды','Team signals')}</b><span>${sigRows.length}</span></div>
             ${sigRows.join('')}
           </div>
         </section>
 
         <section class="hband">
           <div class="hb-story">
-            <div class="hb-k">${ic('cal', 13)}<span>${t('04 · Дальше на неделе','04 · Later this week')}</span></div>
+            <div class="hb-k">${ic('cal', 13)}<span>${t('03 · Дальше на неделе','03 · Later this week')}</span></div>
             <h2>${t('Ключевые вехи до пятницы','Milestones through Friday')}</h2>
             <p>${t('Завтра в среду закрываете дизайн-ревью онбординга и юридический синк по NDA. В четверг сдаёте песочницу Northpeak и финально вычитываете пресс-кит, а в пятницу в <b>11:00</b> — ревью плана запуска Q4 с Даной.', 'Tomorrow brings onboarding design review and the legal NDA sync. Thursday is Northpeak sandbox handoff and final press kit proofread, and Friday at <b>11:00</b> closes the Q4 launch plan with Dana.')}</p>
             <div class="hb-acts">
-              <button class="btn" data-a="sec" data-d="cal">${ic('cal', 13)}${t('Открыть календарь','Open calendar')} →</button>
+              <button class="btn" data-a="sec" data-d="cal">${ic('cal', 13)}${t('Открыть календарь','Open calendar')}</button>
             </div>
           </div>
           <div class="hb-info" data-pkscope>
