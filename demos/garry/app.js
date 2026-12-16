@@ -4574,6 +4574,16 @@ window.GARRY_APP = {
     render();
   },
 };
+/* ---------- context menu bridge (ctxmenu.js): live state and the helpers its actions reuse ---------- */
+window.GARRY_CTXAPI = {
+  S, MOD, MAILS, PEOPLE, PROJ, DR_TEAM, DR_DAYS, PK_HOME,
+  get lang() { return lang; },
+  spot: () => (spotNow.length ? spotNow : spotItems()),
+  t, T, esc, ic, av, pn, mk, stName, prioName, stIc, prioIc, dueLabel, mfrom, mailBodyText, chLabel, taskById,
+  render, renderSb, renderTb, renderRail, renderOverlay, toast, nav, sec, copyText,
+  viewObj, pkGo, pkOk, pkEvent, pkCur, pkClose, pkScopeOf, openChat, openMail,
+  bmToggle, bmHas, markGroupRead,
+};
 
 S._m = isMobileish();
 
