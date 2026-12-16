@@ -988,7 +988,7 @@ const CSS = `
 .ed-b[data-t="h1"] .ed-t{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.015em;margin-top:18px}
 .ed-b[data-t="h2"] .ed-t{font-size:20px;font-weight:600;line-height:1.35;margin-top:14px}
 .ed-b[data-t="h3"] .ed-t{font-size:16.5px;font-weight:600;line-height:1.4;margin-top:10px}
-.ed-mk{flex:none;width:22px;text-align:center;font-size:15px;line-height:1.65;padding:2px 0;color:var(--t2,#d4d4d4);user-select:none;font-variant-numeric:tabular-nums}
+.ed-mk{flex:none;width:22px;text-align:center;font-size:15px;line-height:1.65;padding:2px 0;color:var(--t2,#d4d4d4);user-select:none}
 .ed-b[data-t="ol"] .ed-mk{text-align:right;width:24px;padding-right:2px;color:var(--t2,#d4d4d4)}
 .ed-cb{flex:none;width:18px;height:18px;margin:6px 6px 0 2px;padding:0;border-radius:5px;border:1.5px solid var(--t3);display:grid;place-items:center;color:transparent;cursor:pointer}
 .ed-cb:hover{border-color:var(--t2,#d4d4d4)}
