@@ -2312,7 +2312,7 @@ function renderChats() {
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg">
           ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
-          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${cxFmt(T(thMsg.text))}</p></div>
+          <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span></div><p>${cxFmt(T(thMsg.text))}</p><div class="rx-slot" data-rx="${thIdx}">${cxRxRow(ch.id, thIdx, thMsg)}</div></div>
         </div>
         ${S.thSum === ch.id + ':' + thIdx ? cxThSumHtml(thMsg) : ''}
         <div class="ct-div">${t('Ответы в треде','Thread replies')}</div>
@@ -2354,10 +2354,10 @@ function renderChats() {
                 <p>${cxFmt(T(m.text))}</p>
                 ${renderObj(m.obj)}${cxLinksHtml(m)}
                 ${m.acts ? `<div class="c-acts">${m.acts.map(a => `<button class="btn" data-a="${a.a}" data-d="${a.d}">${esc(T(a.label))}</button>`).join('')}</div>` : ''}
+                <div class="rx-slot" data-rx="${idx}">${cxRxRow(ch.id, idx, m)}</div>
                 <div class="c-th-row">
                   <button class="c-th-btn ${rcnt ? 'has' : ''}" data-a="thopen" data-d="${idx}">${ic('chat', 12)}<span>${rcnt ? t(`${rcnt} ${(rcnt % 10 === 1 && rcnt % 100 !== 11) ? 'ответ' : (rcnt % 10 >= 2 && rcnt % 10 <= 4 && (rcnt % 100 < 12 || rcnt % 100 > 14)) ? 'ответа' : 'ответов'} в треде`, `${rcnt} ${rcnt === 1 ? 'reply' : 'replies'}`) : t('Ответить в треде','Reply in thread')}</span></button>
                 </div>
-                <div class="rx-slot">${cxRxRow(ch.id, idx, m)}</div>
               </div>
               ${cxToolbar(ch, idx, m)}
             </div>`;
@@ -2492,7 +2492,7 @@ function cxFmt(s) {
   h = h.replace(/(^|[\s(«“])_([^_\n]+)_(?=$|[\s.,!?;:)»”])/g, '$1<i>$2</i>');
   h = h.replace(/@([A-Za-zА-Яа-яЁё]+)/g, (m0, n) => {
     if (/^(agent|агент)$/i.test(n)) return `<span class="cx-at">@Agent</span>`;
-    const p = PERSON_BY_NAME[n.toLowerCase()]; return p ? `<span class="cx-at${p === 'yakov' ? ' me' : ''}">@${n}</span>` : m0;
+    const p = PERSON_BY_NAME[n.toLowerCase()]; return p ? `<span class="cx-at${p === 'yakov' ? ' is-me' : ''}">@${n}</span>` : m0;
   });
   h = h.replace(/(^|\s)#([\p{L}\d-]+)/gu, (m0, pre, n) => {
     const c = S.chats.find(x => x.type === 'ch' && (x.name[0] === n || x.name[1] === n));
@@ -2512,18 +2512,22 @@ const rxWho = a => { const o = a.filter(p => p !== 'yakov').map(firstName); retu
 function cxRxRow(cid, idx, m) {
   const ks = Object.keys(m.rx || {}).filter(e => m.rx[e].length); if (!ks.length) return '';
   return `<div class="rx-row">${ks.map(e => { const a = m.rx[e], me = a.includes('yakov'), w = rxWho(a);
-    return `<button class="rx ${me ? 'me' : ''}" data-a="cxrx" data-d="${idx}|${e}" aria-pressed="${me}" data-tip="${esc(w)}" aria-label="${esc(e + ' ' + a.length + ': ' + w)}"><span class="e">${e}</span><span class="n">${a.length}</span></button>`; }).join('')}<button class="rx-add" data-a="cxpick" data-d="${idx}" ${tipA('Добавить реакцию', 'Add reaction')}>${ic('smile', 14)}</button></div>`;
+    return `<button class="rx ${me ? 'is-me' : ''}" data-a="cxrx" data-d="${idx}|${e}" aria-pressed="${me}" data-tip="${esc(w)}" aria-label="${esc(e + ' ' + a.length + ': ' + w)}"><span class="e">${e}</span><span class="n">${a.length}</span></button>`; }).join('')}<button class="rx-add" data-a="cxpick" data-d="${idx}" ${tipA('Добавить реакцию', 'Add reaction')}>${ic('smile', 14)}</button></div>`;
 }
 function cxReact(cid, idx, e) {
   const m = cxMsg(cid, idx); if (!m) return;
   const rx = m.rx || (m.rx = {}), a = rx[e] || (rx[e] = []), i = a.indexOf('yakov');
   if (i >= 0) a.splice(i, 1); else a.push('yakov');
   if (!a.length) delete rx[e];
-  const box = S.chatId === cid ? document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`) : null; if (!box) return;
-  const slot = box.querySelector('.rx-slot'), f = document.activeElement, fd = f && slot.contains(f) ? f.dataset.d : null;
-  slot.innerHTML = cxRxRow(cid, idx, m);
-  box.querySelectorAll('.c-tb .cx-q').forEach(b => { const on = !!(m.rx[b.dataset.d.split('|')[1]] || []).includes('yakov'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-  if (fd) { const n = [...slot.querySelectorAll('[data-d]')].find(x => x.dataset.d === fd); (n || slot.querySelector('.rx-add') || box).focus({ preventScroll:true }); }
+  if (S.chatId !== cid) return;
+  const f = document.activeElement;
+  document.querySelectorAll(`.rx-slot[data-rx="${idx}"]`).forEach(slot => {
+    const fd = f && slot.contains(f) ? f.dataset.d : null;
+    slot.innerHTML = cxRxRow(cid, idx, m);
+    if (fd) { const n = [...slot.querySelectorAll('[data-d]')].find(x => x.dataset.d === fd); (n || slot.querySelector('.rx-add') || slot.closest('.cmsg')).focus({ preventScroll:true }); }
+  });
+  const box = document.querySelector(`#chatmsgs .cmsg[data-mi="${idx}"]`);
+  if (box) box.querySelectorAll('.c-tb .cx-q').forEach(b => { const on = !!(m.rx[b.dataset.d.split('|')[1]] || []).includes('yakov'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
 }
 
 /* ---- hover toolbar, link chips, header flags ---- */

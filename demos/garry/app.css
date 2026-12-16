@@ -1511,22 +1511,27 @@ html[data-input="mouse"] .cmsg:focus-within:not(:hover):not(.cx-act) .c-tb{displ
 .cmsg p code{padding:1px 5px;border-radius:5px;background:var(--s4);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--t1)}
 .cmsg p b{font-weight:600;color:var(--t1)}
 .cx-at{color:var(--t1);font-weight:500}
-.cx-at.me{padding:0 3px;border-radius:4px;background:rgba(76,141,246,.16);color:var(--t1)}
+.cx-at.is-me{padding:0 3px;border-radius:4px;background:rgba(76,141,246,.16);color:var(--t1)}
 .cx-ch{display:inline;padding:0;font:inherit;color:var(--t1);font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
 .cx-ch:hover{text-decoration-color:var(--t1)}
 .cmsg.cx-editing{background:var(--s3)}
 /* reactions: the row appears under the text, toggling only changes counts */
+/* one pill: 24px, emoji in a fixed 16px box, count on the same centre; mine = whole pill tinted */
 .rx-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
-.rx{height:var(--rx-h);padding:0 8px 0 6px;border-radius:999px;background:var(--s4);display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--t2);transition:background .12s}
+.rx,.rx-add{box-sizing:border-box;height:var(--rx-h);border-radius:999px;display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 6px;background:var(--s4);font-size:12px;line-height:1;color:var(--t2);transition:background .12s,color .12s}
 .rx:hover{background:var(--s5)}
-.rx .e{font-size:13px;line-height:1}
-.rx .n{font-variant-numeric:proportional-nums;font-weight:500;min-width:7px}
-.rx.me{background:rgba(76,141,246,.18);color:var(--t1)}
-.rx.me:hover{background:rgba(76,141,246,.26)}
-.rx-add{width:var(--rx-h);height:var(--rx-h);border-radius:999px;display:grid;place-items:center;color:var(--t3);background:var(--s3);opacity:0;transition:opacity .12s,background .12s}
+.rx .e{width:16px;height:16px;display:grid;place-items:center;flex:none;font-size:14px;line-height:1}
+.rx .n{min-width:8px;height:16px;display:inline-flex;align-items:center;font-size:12px;font-weight:500;line-height:1;font-variant-numeric:proportional-nums;color:var(--t2)}
+.rx.is-me{background:rgba(76,141,246,.16)}
+.rx.is-me:hover{background:rgba(76,141,246,.24)}
+.rx.is-me .n{color:var(--t1)}
+.rx-add{padding:0 7px;color:var(--t3);opacity:0}
+.rx-add svg{flex:none}
 .cmsg:hover .rx-add,.cmsg:focus-within .rx-add,.rx-add[aria-expanded="true"]{opacity:1}
 .rx-add:hover{background:var(--s5);color:var(--t1)}
-.cmsg.is-garry .rx{background:var(--s5)}
+.cmsg.is-garry .rx,.cmsg.is-garry .rx-add{background:var(--s5)}
+.cmsg.is-garry .rx:hover,.cmsg.is-garry .rx-add:hover{background:var(--s6)}
+.cmsg.is-garry .rx.is-me{background:rgba(76,141,246,.2)}
 /* objects created from a message */
 .cx-links{display:flex;flex-wrap:wrap;gap:6px}
 .cx-links .c-obj{margin-top:8px}
