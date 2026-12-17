@@ -1,0 +1,189 @@
+/* Waitlist forms.
+   Submissions are stored in the folio_courses database (table course_signups)
+   through the Neon function at `endpoint`. If that request fails, the form
+   tries FormSubmit, which emails andrew.antoshkin@gmail.com after he confirms
+   the address once. If both fail, the page offers a mailto. */
+(function () {
+  var form = document.querySelector("[data-waitlist]");
+  if (!form) return;
+  form.setAttribute("novalidate", "");
+
+  var status = form.querySelector("[data-status]");
+  var ok = form.querySelector("[data-ok]");
+  var fields = form.querySelector("[data-fields]");
+  var button = form.querySelector("[data-submit]");
+  var tier = form.querySelector("[name='Тариф']");
+  var subject = form.querySelector("[name='_subject']");
+  var next = form.querySelector("[name='_next']");
+  var honey = form.querySelector("[name='_honey']");
+  var course = form.getAttribute("data-course-name") || "Курс";
+  var courseId = form.getAttribute("data-course") || course;
+  var endpoint = "https://br-long-mud-aq0xbz60-coursesignups.compute.c-8.us-east-1.aws.neon.tech/";
+  var mailbox = "https://formsubmit.co/ajax/andrew.antoshkin@gmail.com";
+  var started = Date.now();
+  var sent = false;
+
+  if (next) next.value = location.origin + location.pathname + "?sent=1";
+
+  function syncSubject() {
+    if (!subject || !tier) return;
+    subject.value = "Лист ожидания: " + course + " — " + tier.value;
+  }
+
+  function clearInvalid() {
+    form.querySelectorAll(".is-invalid").forEach(function (el) { el.classList.remove("is-invalid"); });
+  }
+
+  function setStatus(kind, html) {
+    if (!status) return;
+    status.className = "form-status" + (kind ? " is-" + kind : "");
+    status.innerHTML = html || "";
+  }
+
+  function showOk() {
+    sent = true;
+    if (fields) fields.hidden = true;
+    if (ok) ok.hidden = false;
+    setStatus("", "");
+    if (ok) ok.focus();
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function validate() {
+    clearInvalid();
+    var name = form.querySelector("[name='name']");
+    var email = form.querySelector("[name='email']");
+    var nameVal = name.value.trim().replace(/\s+/g, " ");
+    var emailVal = email.value.trim();
+    name.value = nameVal;
+    email.value = emailVal;
+
+    if (nameVal.length < 2) {
+      name.closest(".field").classList.add("is-invalid");
+      setStatus("err", "Впиши имя.");
+      name.focus();
+      return false;
+    }
+    if (!validEmail(emailVal)) {
+      email.closest(".field").classList.add("is-invalid");
+      setStatus("err", "Похоже, в почте ошибка.");
+      email.focus();
+      return false;
+    }
+    if (tier && !tier.value) {
+      tier.closest(".field").classList.add("is-invalid");
+      setStatus("err", "Выбери тариф.");
+      tier.focus();
+      return false;
+    }
+    return true;
+  }
+
+  document.querySelectorAll("[data-tier]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      if (!tier) return;
+      tier.value = el.getAttribute("data-tier");
+      syncSubject();
+      var signup = document.getElementById("signup");
+      if (signup) signup.scrollIntoView({ behavior: "smooth", block: "start" });
+      var name = form.querySelector("[name='name']");
+      if (name) name.focus({ preventScroll: true });
+    });
+  });
+
+  if (tier) tier.addEventListener("change", syncSubject);
+  syncSubject();
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("sent") === "1") {
+    showOk();
+    history.replaceState(null, "", location.pathname);
+    var signup = document.getElementById("signup");
+    if (signup) signup.scrollIntoView({ block: "start" });
+  }
+
+  var reset = form.querySelector("[data-reset]");
+  if (reset) {
+    reset.addEventListener("click", function () {
+      sent = false;
+      if (honey) honey.value = "";
+      if (fields) fields.hidden = false;
+      if (ok) ok.hidden = true;
+      if (button) { button.disabled = false; button.textContent = "Записаться"; }
+      setStatus("", "");
+      var name = form.querySelector("[name='name']");
+      if (name) name.focus();
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (sent) return;
+    if (honey && honey.value) {
+      showOk();
+      return;
+    }
+    if (Date.now() - started < 800) {
+      setStatus("err", "Подожди секунду и отправь ещё раз.");
+      return;
+    }
+    if (!validate()) return;
+    syncSubject();
+
+    button.disabled = true;
+    var label = button.textContent;
+    button.textContent = "Отправляю…";
+    setStatus("", "");
+
+    var payload = {
+      name: form.querySelector("[name='name']").value,
+      email: form.querySelector("[name='email']").value,
+      course: courseId,
+      tier: tier.value,
+      _subject: subject.value,
+      _template: "table",
+      _captcha: "false",
+      _honey: ""
+    };
+    payload["Курс"] = form.querySelector("[name='Курс']").value;
+    payload["Тариф"] = tier.value;
+
+    var mailto = "mailto:andrew.antoshkin@gmail.com?subject=" + encodeURIComponent(subject.value)
+      + "&body=" + encodeURIComponent(payload.name + "\n" + payload.email + "\n" + payload["Курс"] + "\n" + payload["Тариф"]);
+
+    function fail() {
+      button.disabled = false;
+      button.textContent = label;
+      setStatus("err", "Не получилось отправить. Напиши на <a href=\"" + mailto + "\">andrew.antoshkin@gmail.com</a> — заявка дойдёт почтой.");
+    }
+
+    function post(url) {
+      var ctrl = new AbortController();
+      var kill = setTimeout(function () { ctrl.abort(); }, 8000);
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      }).then(function (res) {
+        clearTimeout(kill);
+        var type = res.headers.get("content-type") || "";
+        if (!res.ok || type.indexOf("application/json") === -1) return null;
+        return res.json().then(function (data) {
+          return (data && (data.ok === true || data.success === true || data.success === "true")) ? data : null;
+        });
+      }).catch(function () { clearTimeout(kill); return null; });
+    }
+
+    post(endpoint).then(function (saved) {
+      if (saved) { showOk(); return; }
+      return post(mailbox).then(function (savedMail) {
+        if (savedMail) showOk();
+        else fail();
+      });
+    });
+  });
+})();

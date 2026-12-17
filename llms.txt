@@ -10,6 +10,7 @@ Key links:
 - Profile: https://antoshkin.tech/llm.md
 - Projects: https://antoshkin.tech/projects
 - Writing: https://antoshkin.tech/writing
+- Courses: https://antoshkin.tech/courses/ai-product/ and https://antoshkin.tech/courses/design-engineering/
 - English: https://antoshkin.tech/en
 - GitHub: https://github.com/AndrewAntoshkin
 - Contact: https://t.me/andrewaitken

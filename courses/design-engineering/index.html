@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Engineering с AI — Андрей Антошкин</title>
+  <meta name="description" content="Соберёшь интерфейсы в коде вместе с AI: от макета до опубликованного экрана. Практика в каждом модуле, проект в портфолио. Запись в лист ожидания.">
+  <meta property="og:title" content="Design Engineering с AI — Андрей Антошкин">
+  <meta property="og:description" content="Соберёшь интерфейсы в коде вместе с AI: от макета до опубликованного экрана.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://antoshkin.tech/courses/design-engineering/">
+  <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Design Engineering с AI — Андрей Антошкин">
+  <meta name="twitter:description" content="Соберёшь интерфейсы в коде вместе с AI: от макета до опубликованного экрана.">
+  <meta name="twitter:image" content="https://antoshkin.tech/og/home.jpg">
+  <link rel="canonical" href="https://antoshkin.tech/courses/design-engineering/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css?v=91">
+  <link rel="stylesheet" href="/courses/course.css?v=2">
+</head>
+<body class="course lab-wide">
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <a class="top-home" href="/" aria-label="Главная"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Главная</span></a>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#who">Для кого</a>
+    <a href="#code">В коде</a>
+    <a href="#program">Программа</a>
+    <a href="#format">Формат</a>
+    <a href="#author">Автор</a>
+    <a href="#price">Цена</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+</header>
+<main id="main"><div class="col">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Курс · лист ожидания</p>
+      <h1>Design Engineering с&nbsp;AI</h1>
+      <p class="hero-lead">Соберёшь интерфейсы в коде вместе с AI.</p>
+      <p class="hero-note">Десять модулей: от постановки задачи и макета до AI-сценария на экране и деплоя. В конце — проект, который можно открыть и положить в портфолио.</p>
+      <div class="actions">
+        <a class="btn mint" href="#signup">Записаться в лист ожидания</a>
+        <a class="btn" href="#program">Смотреть программу</a>
+      </div>
+      <div class="facts">
+        <span>Практика в каждом модуле</span>
+        <span>Проект в портфолио</span>
+        <span>Сейчас без оплаты</span>
+      </div>
+    </div>
+    <div class="stage" aria-label="Фрагмент интерфейса в коде">
+      <figure class="code-card" translate="no">
+        <figcaption class="code-bar"><span>components/AssistantLine.tsx</span><span>компонент</span></figcaption>
+        <div class="code-lines" tabindex="0">
+          <p><span class="kw">type</span> Line = {</p>
+          <p>  id: <span class="kw">string</span>;</p>
+          <p>  text: <span class="kw">string</span>;</p>
+          <p>  pending?: <span class="kw">boolean</span>;</p>
+          <p>};</p>
+          <p> </p>
+          <p><span class="kw">export function</span> AssistantLine({ line }: { line: Line }) {</p>
+          <p>  <span class="kw">const</span> text = line.pending ? <span class="st">`${line.text}▍`</span> : line.text;</p>
+          <p>  <span class="kw">const</span> row = [</p>
+          <p>    <span class="st">"flex items-start gap-3"</span>,</p>
+          <p>    <span class="st">"rounded-xl bg-surface px-4 py-3"</span>,</p>
+          <p>  ].join(<span class="st">" "</span>);</p>
+          <p>  <span class="kw">const</span> dot = <span class="st">"mt-2 size-2 shrink-0 rounded-full bg-accent"</span>;</p>
+          <p> </p>
+          <p>  <span class="kw">return</span> (</p>
+          <p>    <span class="tg">&lt;div</span> className={row}<span class="tg">&gt;</span></p>
+          <p>      <span class="tg">&lt;span</span> className={dot} <span class="tg">/&gt;</span></p>
+          <p>      <span class="tg">&lt;p</span> className=<span class="st">"text-fg"</span><span class="tg">&gt;</span>{text}<span class="tg">&lt;/p&gt;</span></p>
+          <p>    <span class="tg">&lt;/div&gt;</span></p>
+          <p>  );</p>
+          <p>}</p>
+        </div>
+      </figure>
+      <figure class="code-card" translate="no">
+        <figcaption class="code-bar"><span>className</span><span>токены и раскладка</span></figcaption>
+        <div class="chips">
+          <span class="chip-u">flex</span>
+          <span class="chip-u">items-start</span>
+          <span class="chip-u">gap-3</span>
+          <span class="chip-t">rounded-xl</span>
+          <span class="chip-t">bg-surface</span>
+          <span class="chip-u">px-4</span>
+          <span class="chip-u">py-3</span>
+          <span class="chip-u">mt-2</span>
+          <span class="chip-u">size-2</span>
+          <span class="chip-u">shrink-0</span>
+          <span class="chip-t">rounded-full</span>
+          <span class="chip-t">bg-accent</span>
+          <span class="chip-t">text-fg</span>
+        </div>
+        <p class="chips-note">Зелёным отмечены токены поверхности, текста и акцента. Остальные классы собирают раскладку.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="who">
+    <div class="sec-h"><h2>Для кого</h2></div>
+    <div class="split">
+      <ul class="points">
+        <li><b>Ты дизайнер</b><span>Соберёшь интерфейс в коде вместе с AI, от задачи до экрана в браузере.</span></li>
+        <li><b>Макет уже есть</b><span>Доведёшь макет из Figma до живого компонента и сверишь его с экраном.</span></li>
+        <li><b>В продукте будет AI</b><span>Разберёшь чат, стриминг, ошибки и проверку перед публикацией.</span></li>
+      </ul>
+      <div class="outcome">
+        <b>Что будет на выходе</b>
+        <p>Интерфейс в коде, с AI-сценарием, опубликованный так, чтобы его можно было открыть и показать.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="code">
+    <div class="sec-h"><h2>В коде</h2></div>
+    <p class="sec-lead">Ответ модели приходит потоком. Экран дописывает текст по мере того, как байты доходят до браузера.</p>
+    <div class="stage stage-wide">
+      <figure class="code-card" translate="no">
+        <figcaption class="code-bar"><span>lib/stream.ts</span><span>стриминг в интерфейс</span></figcaption>
+        <div class="code-scroll" tabindex="0">
+          <ol class="code-ol">
+            <li><span class="kw">export async function</span> streamInto(</li>
+            <li>  target: HTMLElement,</li>
+            <li>  response: Response,</li>
+            <li>) {</li>
+            <li>  <span class="kw">const</span> reader = response.body?.getReader();</li>
+            <li>  <span class="kw">if</span> (!reader) <span class="kw">return</span>;</li>
+            <li> </li>
+            <li>  <span class="kw">const</span> decoder = <span class="kw">new</span> TextDecoder();</li>
+            <li>  <span class="kw">let</span> pending = <span class="st">""</span>;</li>
+            <li> </li>
+            <li>  <span class="kw">while</span> (<span class="kw">true</span>) {</li>
+            <li>    <span class="kw">const</span> { value, done } = <span class="kw">await</span> reader.read();</li>
+            <li>    <span class="kw">if</span> (done) <span class="kw">break</span>;</li>
+            <li>    pending += decoder.decode(value, { stream: <span class="kw">true</span> });</li>
+            <li>    target.textContent = pending;</li>
+            <li>  }</li>
+            <li> </li>
+            <li>  target.textContent = pending + decoder.decode();</li>
+            <li>}</li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="program">
+    <div class="sec-h"><h2>Программа</h2><span class="sec-note">10 модулей</span></div>
+    <p class="sec-lead">От постановки задачи агенту до опубликованного интерфейса.</p>
+    <p class="mod-label">Среда</p>
+    <div class="items items-plain">
+      <div class="item"><span class="item-n">01</span><div class="item-body"><div class="item-top"><b>Как ставить задачи AI</b></div><p class="item-desc">Формулировка, контекст и граница: агент меняет то, что ты описал.</p></div></div>
+      <div class="item"><span class="item-n">02</span><div class="item-body"><div class="item-top"><b>Рабочее место: Cursor и Claude Code</b></div><p class="item-desc">Редактор, агент и просмотр результата в браузере.</p></div></div>
+      <div class="item"><span class="item-n">03</span><div class="item-body"><div class="item-top"><b>Правила и скиллы для кодового агента</b></div><p class="item-desc">Что агент помнит о проекте: правила, скиллы и ограничения.</p></div></div>
+    </div>
+    <p class="mod-label">Интерфейс</p>
+    <div class="items items-plain">
+      <div class="item"><span class="item-n">04</span><div class="item-body"><div class="item-top"><b>Из макета Figma в живой код</b></div><p class="item-desc">Как перенести макет в компонент и сверить экран с макетом.</p></div></div>
+      <div class="item"><span class="item-n">05</span><div class="item-body"><div class="item-top"><b>MCP в работе дизайнера</b></div><p class="item-desc">Figma, Vercel и GitHub рядом с агентом: макет, репозиторий, деплой.</p></div></div>
+      <div class="item"><span class="item-n">06</span><div class="item-body"><div class="item-top"><b>AI в интерфейсе</b></div><p class="item-desc">Чат, стриминг и вызов инструмента так, как это видит человек на экране.</p></div></div>
+      <div class="item"><span class="item-n">07</span><div class="item-body"><div class="item-top"><b>Генерация изображений в продукте</b></div><p class="item-desc">Где в сценарии появляется картинка и как показать ожидание и результат.</p></div></div>
+      <div class="item"><span class="item-n">08</span><div class="item-body"><div class="item-top"><b>UX AI-интерфейсов</b></div><p class="item-desc">Доверие, ошибки и прозрачность: человек понимает, что произошло.</p></div></div>
+    </div>
+    <p class="mod-label">Релиз</p>
+    <div class="items items-plain">
+      <div class="item"><span class="item-n">09</span><div class="item-body"><div class="item-top"><b>Проверка AI-функций перед релизом</b></div><p class="item-desc">Что пройти глазами и какие состояния проверить до публикации.</p></div></div>
+      <div class="item"><span class="item-n">10</span><div class="item-body"><div class="item-top"><b>Деплой на Vercel и итоговый проект</b></div><p class="item-desc">Опубликованный интерфейс с AI-сценарием, который можно открыть и положить в портфолио.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="format">
+    <div class="sec-h"><h2>Формат</h2></div>
+    <p class="sec-lead">Практика на твоём макете и проект, который остаётся после курса.</p>
+    <ul class="format">
+      <li><b>Практика</b><span>В каждом модуле есть упражнение на твоём интерфейсе.</span></li>
+      <li><b>Проект</b><span>Финал — экран в коде, опубликованный так, чтобы его можно было открыть.</span></li>
+      <li><b>Открытые уроки</b><span>Один или два урока будут доступны без записи на весь курс.</span></li>
+      <li><b>Лист ожидания</b><span>Сейчас ты оставляешь заявку. Оплаты на странице нет.</span></li>
+    </ul>
+    <p class="mod-label">Открытые уроки</p>
+    <ul class="lessons">
+      <li class="lesson">
+        <div class="lesson-top"><b>Как поставить задачу агенту</b><span class="soon">Скоро</span></div>
+        <p>Формулировка, контекст и граница изменения. Записи пока нет.</p>
+      </li>
+      <li class="lesson">
+        <div class="lesson-top"><b>Макет и живой экран</b><span class="soon">Скоро</span></div>
+        <p>Что сверять, когда компонент уже открыт в браузере. Записи пока нет.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" id="author">
+    <div class="sec-h"><h2>Кто ведёт</h2></div>
+    <div class="author">
+      <img src="/img/portrait.jpg" alt="Андрей Антошкин">
+      <div>
+        <h3>Андрей Антошкин</h3>
+        <span class="author-role">Продакт-дизайнер</span>
+        <p>В Яндексе делал дизайн-систему Яндекс Маркета для B2B. Сейчас ведёт дизайн-систему в HR Tech.</p>
+        <p>Сооснователь и CPO <b>Basecraft</b> — AI-платформы для генерации изображений и видео.</p>
+        <p>Собрал <a href="/garry">Garry</a> — рабочее пространство, где в каждом разделе работает агент. Можно открыть <a href="/demos/garry/?lang=ru">интерактивный прототип</a> и прочитать разбор на <a href="/">antoshkin.tech</a>.</p>
+        <p>67 сертификатов: Anthropic, Google, LangChain, OpenAI и Hugging Face.</p>
+        <div class="certs" aria-hidden="true"><span>Anthropic</span><span>Google</span><span>LangChain</span><span>OpenAI</span><span>Hugging Face</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="price">
+    <div class="sec-h"><h2>Цена</h2></div>
+    <p class="sec-lead">Четыре тарифа. Каждый — заявка в лист ожидания.</p>
+    <ul class="prices">
+      <li class="price is-mark">
+        <div class="price-top"><span class="name">Ранний доступ</span><span class="soon">Первая цена</span></div>
+        <div class="amount">4 999 <span class="rub">₽</span></div>
+        <p>Первая цена курса, когда откроется набор.</p>
+        <button class="btn mint" type="button" data-tier="Ранний доступ">В лист ожидания</button>
+      </li>
+      <li class="price">
+        <div class="price-top"><span class="name">Стандарт</span></div>
+        <div class="amount">7 990 <span class="rub">₽</span></div>
+        <p>Курс в обычном наборе.</p>
+        <button class="btn" type="button" data-tier="Стандарт">В лист ожидания</button>
+      </li>
+      <li class="price">
+        <div class="price-top"><span class="name">Поток с разборами</span></div>
+        <div class="amount">24 900 <span class="rub">₽</span></div>
+        <p>Курс и разборы твоей работы в потоке.</p>
+        <button class="btn" type="button" data-tier="Поток с разборами">В лист ожидания</button>
+      </li>
+      <li class="price">
+        <div class="price-top"><span class="name">Воркшоп для команд</span></div>
+        <div class="amount">100 000 <span class="rub">₽</span></div>
+        <p>Воркшоп для команды: общая программа и разбор задач команды.</p>
+        <button class="btn" type="button" data-tier="Воркшоп для команд">В лист ожидания</button>
+      </li>
+    </ul>
+    <p class="price-note">Оплаты на странице нет. Напишем, когда курс откроется, и подтвердим состав выбранного тарифа.</p>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec-h"><h2>Вопросы</h2></div>
+    <div class="faq">
+      <details>
+        <summary><b>Когда начинается курс?</b><i></i></summary>
+        <p>Курс ещё собирается. Заявка попадает в лист ожидания, и ты получишь письмо, когда откроется набор.</p>
+      </details>
+      <details>
+        <summary><b>Нужно ли платить сейчас?</b><i></i></summary>
+        <p>Оплаты на странице нет. Ты оставляешь имя, почту и тариф. Оплату обсудим отдельно, когда курс откроется.</p>
+      </details>
+      <details>
+        <summary><b>Чем тарифы отличаются?</b><i></i></summary>
+        <p>Ранний доступ — первая цена курса. Стандарт — курс в обычном наборе. Поток с разборами включает разборы твоей работы. Воркшоп для команд — занятие для команды. Точный состав напишем перед стартом.</p>
+      </details>
+      <details>
+        <summary><b>Нужно ли уже писать код?</b><i></i></summary>
+        <p>Курс для дизайнеров. Код собираешь вместе с AI: сначала задача и макет, потом живой экран.</p>
+      </details>
+      <details>
+        <summary><b>На каком языке идёт курс?</b><i></i></summary>
+        <p>На русском.</p>
+      </details>
+      <details>
+        <summary><b>Куда попадает заявка?</b><i></i></summary>
+        <p>Имя, почта, курс и тариф сохраняются, чтобы написать тебе о старте. Платёжных данных форма не спрашивает.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="signup">
+    <div class="sec-h"><h2>Лист ожидания</h2></div>
+    <div class="signup-grid">
+      <div>
+        <p class="sec-lead">Оставь имя и почту. Напишем, когда курс откроется.</p>
+        <p class="fine">Заявка ни к чему тебя не обязывает. Оплаты на этой странице нет. Если форма не отправится, напиши на <a href="mailto:andrew.antoshkin@gmail.com">andrew.antoshkin@gmail.com</a>.</p>
+      </div>
+      <form class="signup cta-form" data-waitlist data-course="design-engineering" data-course-name="Design Engineering с AI" action="https://formsubmit.co/andrew.antoshkin@gmail.com" method="POST">
+        <div data-ok class="form-ok" hidden tabindex="-1">
+          <b>Записали.</b>
+          <p>Напишем на эту почту, когда курс откроется.</p>
+          <button class="reset" type="button" data-reset>Отправить ещё одну заявку</button>
+        </div>
+        <div data-fields>
+          <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="field"><span>Почта</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></label>
+          <label class="field"><span>Тариф</span>
+            <select name="Тариф" required>
+              <option>Ранний доступ</option>
+              <option>Стандарт</option>
+              <option>Поток с разборами</option>
+              <option>Воркшоп для команд</option>
+            </select>
+          </label>
+          <input type="hidden" name="Курс" value="Design Engineering с AI">
+          <input type="hidden" name="_subject" value="Лист ожидания: Design Engineering с AI — Ранний доступ">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://antoshkin.tech/courses/design-engineering/?sent=1">
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn mint" type="submit" data-submit>Записаться</button>
+          <p class="form-status" data-status role="status"></p>
+        </div>
+      </form>
+    </div>
+    <p class="also">Второй курс — <a href="/courses/ai-product/">AI-продукт с нуля</a>.</p>
+  </section>
+
+</div></main>
+<footer class="foot">
+  <div class="foot-top">
+    <nav class="foot-nav" aria-label="Навигация"><a href="/">Главная</a><a href="/#courses">Курсы</a><a href="/projects">Проекты</a><a href="/writing">Статьи</a><a href="/approach">Подход</a><a href="/collab">Контакты</a></nav>
+    <nav class="social" aria-label="Контакты"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav>
+  </div>
+  <div class="foot-bar">
+    <time data-clock></time>
+    <div class="foot-r"><a class="lang" href="/en" lang="en">English</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Сменить тему" data-tip="Сменить тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
+  </div>
+</footer>
+<script src="/site.js?v=19"></script>
+<script src="/courses/course.js?v=3"></script>
+</body>
+</html>
