@@ -242,3 +242,25 @@
   new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
   if (form) new IntersectionObserver(function (e) { formIn = e[0].isIntersecting; upd(); }).observe(form);
 })();
+
+/* Header nav: highlight the section that is on screen. */
+(function () {
+  var nav = document.querySelector("[data-spy]");
+  if (!nav) return;
+  var items = [];
+  nav.querySelectorAll("a[href^='#']").forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  var tick = false;
+  function upd() {
+    tick = false;
+    var cur = null;
+    items.forEach(function (it) { if (it.el.getBoundingClientRect().top <= 140) cur = it; });
+    var last = items[items.length - 1];
+    if (cur === last && last.el.getBoundingClientRect().bottom < 140) cur = null;
+    items.forEach(function (it) { it.a.classList.toggle("on", it === cur); });
+  }
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();

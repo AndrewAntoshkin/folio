@@ -9,11 +9,9 @@ const TIERS = {
   early: "early",
   standard: "standard",
   cohort: "cohort",
-  workshop: "workshop",
   "Ранний доступ": "early",
   "Стандарт": "standard",
   "Поток с разборами": "cohort",
-  "Воркшоп для команд": "workshop",
 };
 
 const ORIGINS = new Set([
