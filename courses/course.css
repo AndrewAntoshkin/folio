@@ -424,3 +424,14 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .plan.wide ul{margin-top:20px}
   .plan.wide .btn{width:100%}
 }
+
+/* v6 «В основе курса»: passed courses by company */
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.blist{margin-top:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.blist li{font-size:13px;line-height:20px}
+.blist li>span,.blist li>a{display:inline-flex;align-items:flex-start;gap:8px;color:var(--fg)}
+.blist li>span::before,.blist li>a::before{content:"";width:4px;height:4px;border-radius:50%;background:#6a6a70;flex:none;margin-top:8px}
+.blist a .ico{width:12px;height:12px;margin-top:4px;color:var(--mf)}
+.blist a:hover{text-decoration:underline;text-underline-offset:3px}
+.bcard .bmod{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);flex:none}
+@media (min-width:640px){.bgrid .bcard:last-child:nth-child(odd){grid-column:1/-1}}
