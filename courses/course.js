@@ -325,20 +325,6 @@
   requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.remove("no-t"); ready = true; }); });
 })();
 
-/* Cursor spotlight: a soft glow follows the pointer over cards. */
-(function () {
-  if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
-  var cards = document.querySelectorAll(".fcard,.plan,.eb,.feats li,.acard,.form,.row");
-  cards.forEach(function (el) {
-    el.classList.add("spot");
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  });
-})();
-
 /* Page wipe between the dark landings and the light «About» page. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
