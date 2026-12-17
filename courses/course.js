@@ -248,10 +248,12 @@
   var nav = document.querySelector("[data-spy]");
   if (!nav) return;
   var items = [];
-  nav.querySelectorAll("a[href^='#']").forEach(function (a) {
-    var el = document.getElementById(a.getAttribute("href").slice(1));
+  nav.querySelectorAll("a[href^='#'],a[data-target]").forEach(function (a) {
+    var id = a.getAttribute("data-target") || a.getAttribute("href").slice(1);
+    var el = document.getElementById(id);
     if (el) items.push({ a: a, el: el });
   });
+  items.sort(function (x, y) { return x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top; });
   var tick = false;
   function upd() {
     tick = false;
@@ -278,4 +280,100 @@
     });
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+/* Gooey nav: two blobs follow the hovered link (or the section on screen); the second one lags,
+   so the liquid stretches between them. Text stays above the filtered layer. */
+(function () {
+  var nav = document.querySelector(".nav");
+  var goo = nav && nav.querySelector(".goo");
+  if (!goo) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var blobs = goo.children, pad = 10, links = nav.querySelectorAll("a");
+  var hovered = null, ready = false;
+  nav.classList.add("has-goo");
+
+  function put(link) {
+    var n = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
+    for (var i = 0; i < blobs.length; i++) {
+      var s = blobs[i].style;
+      s.width = r.width + "px";
+      s.height = r.height + "px";
+      s.transform = "translate(" + (r.left - n.left + pad) + "px," + (r.top - n.top + pad) + "px)";
+      s.opacity = "1";
+    }
+  }
+  function hide() { for (var i = 0; i < blobs.length; i++) blobs[i].style.opacity = "0"; }
+  function rest() {
+    var on = nav.querySelector("a.on");
+    if (on) put(on); else hide();
+  }
+  function settle() { if (hovered) put(hovered); else rest(); }
+
+  links.forEach(function (a) {
+    a.addEventListener("pointerenter", function () { hovered = a; put(a); });
+    a.addEventListener("focus", function () { hovered = a; put(a); });
+    a.addEventListener("blur", function () { hovered = null; rest(); });
+  });
+  nav.addEventListener("pointerleave", function () { hovered = null; rest(); });
+  new MutationObserver(function () { if (!hovered) rest(); })
+    .observe(nav, { attributes: true, attributeFilter: ["class"], subtree: true });
+  window.addEventListener("resize", settle);
+
+  nav.classList.add("no-t");
+  rest();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.remove("no-t"); ready = true; }); });
+})();
+
+/* Cursor spotlight: a soft glow follows the pointer over cards. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+  var cards = document.querySelectorAll(".fcard,.plan,.eb,.feats li,.acard,.form,.row");
+  cards.forEach(function (el) {
+    el.classList.add("spot");
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  });
+})();
+
+/* Page wipe between the dark landings and the light «About» page. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLOR = "#f4ecda", MATCH = /^\/courses\/about\/?$/;
+  function clear() { var w = document.querySelector(".wipe"); if (w) w.remove(); }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) clear(); });
+  if (reduce) return;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== "_self") return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin || !MATCH.test(url.pathname) || url.pathname === location.pathname) return;
+    e.preventDefault();
+    var r = a.getBoundingClientRect();
+    var x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    var w = document.createElement("div");
+    w.className = "wipe";
+    w.style.setProperty("--wc", COLOR);
+    w.style.setProperty("--wx", x + "px");
+    w.style.setProperty("--wy", y + "px");
+    document.body.appendChild(w);
+    w.getBoundingClientRect();
+    w.classList.add("go");
+    var done = false;
+    function go() { if (done) return; done = true; location.href = a.href; }
+    w.addEventListener("transitionend", go);
+    setTimeout(go, 800);
+  });
+})();
+
+/* Pause the teaser blobs while the card is off screen. */
+(function () {
+  var el = document.querySelector(".teaser");
+  if (!el || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (e) { el.classList.toggle("off", !e[0].isIntersecting); }).observe(el);
 })();
