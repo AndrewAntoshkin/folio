@@ -7,4 +7,11 @@ Self-hosted subsets, one file per family, used only by courses/*. Built with fon
 | Inter-Variable-latin-cyrillic.woff2 | Inter 4 | opsz 14–32, wght 100–900 | U+0400–045F 96/96; U+0400–04FF 248/256 (missing only historic U+047A–047F, U+049E–049F) |
 | GeistMono-Variable-latin-cyrillic.woff2 | Geist Mono | wght 100–900 | U+0400–045F 96/96 (all Russian, Ukrainian, Belarusian, Serbian, Bulgarian letters); U+0400–04FF 134/256 (no historic or non-Slavic extended letters) |
 
-Licenses: SIL Open Font License 1.1 (OFL-Inter.txt, OFL-GeistMono.txt).
+Literata and Caveat (used by courses/about only) are the Google Fonts CSS2 subsets, two files per style: `-cyrillic` (U+0400–045F and a few extras) and `-latin`, loaded by `unicode-range`.
+
+| File | Family | Axes |
+|---|---|---|
+| Literata-{cyrillic,latin}.woff2, Literata-Italic-{cyrillic,latin}.woff2 | Literata | opsz 7–72, wght 400–800 |
+| Caveat-{cyrillic,latin}.woff2 | Caveat | wght 500–700 |
+
+Licenses: SIL Open Font License 1.1 (OFL-Inter.txt, OFL-GeistMono.txt, OFL-Literata.txt, OFL-Caveat.txt).

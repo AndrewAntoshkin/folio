@@ -3,208 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>О курсах и авторе — Antoshkin AI</title>
+<title>Заметки о дороге: как появились курсы и кто их ведёт — Antoshkin AI</title>
 <meta name="description" content="Как Андрей Антошкин собрал курсы «AI‑продукт с нуля» и «Design Engineering с AI»: с чего всё началось, 67 пройденных курсов и что попало в программу. Об авторе: Яндекс, Basecraft, Garry.">
 <link rel="canonical" href="https://antoshkin.tech/courses/about/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="О курсах и авторе — Antoshkin AI">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Заметки о дороге — как появились курсы Antoshkin AI">
 <meta property="og:site_name" content="Antoshkin AI">
 <meta property="og:description" content="Как я собрал курсы «AI‑продукт с нуля» и «Design Engineering с AI» и кто их ведёт.">
 <meta property="og:url" content="https://antoshkin.tech/courses/about/">
-<meta property="og:image" content="https://antoshkin.tech/img/portrait.jpg">
+<meta property="og:image" content="https://antoshkin.tech/courses/about/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4ecda">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#232424">
 <link rel="icon" href="/img/avatar.jpg">
-<link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/courses/about/about.css?v=3">
+<link rel="preload" href="/courses/about/img/hero-road.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/courses/fonts/Literata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/courses/fonts/Caveat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/courses/about/about.css?v=4">
+<script>if(!(matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver"in window)document.documentElement.classList.add("js-ab")</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <filter id="ab-goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
-</defs></svg>
-<a class="skip" href="#content">К содержанию</a>
+<a class="skip" href="#author">К тексту</a>
 
-<header class="ab-hdr"><div class="ab-hdr-in">
-  <a class="ab-logo" href="/courses/ai-product/" aria-label="Antoshkin AI, к курсам"><span class="ab-mark" aria-hidden="true">A</span>Antoshkin AI</a>
-  <nav class="ab-nav" aria-label="Разделы страницы"><a href="#c1">История</a><a href="#author">Автор</a><a href="#courses">Курсы</a></nav>
-  <a class="ab-pill sm" href="#courses">Выбрать курс</a>
-</div></header>
+<header class="tb" id="tb">
+  <a class="tb-t" href="#top"><span class="tb-mark" aria-hidden="true">A</span><span>Заметки о дороге</span></a>
+  <span class="tb-now" id="tb-now" aria-hidden="true"></span>
+  <a class="tb-cta" href="#courses">Выбрать курс</a>
+  <button class="tb-menu" id="tb-menu" type="button" aria-expanded="false" aria-controls="mn" aria-label="Оглавление"><i></i></button>
+  <span class="tb-bar" aria-hidden="true"></span>
+</header>
+<nav class="mn" id="mn" aria-label="Оглавление">
+  <a href="#author" style="--c:#3a3b3b">Вместо вступления<span>А</span></a>
+  <a href="#c1" style="--c:#f9da49">С чего всё началось<span>1</span></a>
+  <a href="#c2" style="--c:#8a3a33">Вопросы без ответа<span>2</span></a>
+  <a href="#c3" style="--c:#eadfdd">Учёба<span>3</span></a>
+  <a href="#c4" style="--c:#6d7566">Отбор<span>4</span></a>
+  <a href="#c5" style="--c:#ddedea">Два курса<span>5</span></a>
+  <hr>
+  <a href="/courses/ai-product/" class="ext">AI‑продукт с нуля<span>→</span></a>
+  <a href="/courses/design-engineering/" class="ext">Design Engineering с AI<span>→</span></a>
+</nav>
 
-<main id="content">
+<main>
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="stage" id="stage">
+    <img src="/courses/about/img/hero-road.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+    <p class="note" aria-hidden="true"><span>две дороги — два курса</span><svg viewBox="0 0 90 80"><path pathLength="1" d="M82 4 C 58 10, 26 30, 8 74"/><path pathLength="1" d="M2 54 L 8 75 L 26 64"/></svg></p>
+  </div>
+  <div class="hero-t">
+    <h1 class="h1" id="title"><span class="sr">Заметки о дороге</span><span class="h1v" aria-hidden="true">Заметки о&nbsp;<span class="br"></span>«<span class="x"><span class="xw">курсах</span><svg class="xs" viewBox="0 0 200 40" preserveAspectRatio="none"><path pathLength="1" d="M2 24 C 50 16, 130 28, 198 14"/><path pathLength="1" d="M8 16 C 70 26, 140 12, 194 26"/></svg><span class="hand">дороге</span></span>»</span></h1>
+    <p class="sub">И о том, как из неё получились «AI‑продукт с нуля» и «Design Engineering с AI»: с чего всё началось, какие вопросы привели к курсам и кто их ведёт. <span>Версия 01, декабрь 2026.</span></p>
+  </div>
+</section>
 
-<section class="ab-hero" aria-labelledby="title">
-  <div class="ab-hero-in">
-    <div>
-      <p class="ab-eyebrow">Заметки о двух курсах · версия 01, декабрь 2026</p>
-      <h1 class="ab-h1" id="title">Как я собрал <em>эти</em> курсы</h1>
-      <p class="ab-lead">Откуда взялись «AI‑продукт с нуля» и «Design Engineering с AI», какие вопросы к ним привели и кто их ведёт.</p>
-      <nav class="ab-toc" aria-label="Главы">
-        <a href="#c1" style="--c:var(--tomato)"><b>1</b>С чего всё началось</a>
-        <a href="#c2" style="--c:var(--sun)"><b>2</b>Вопросы</a>
-        <a href="#c3" style="--c:#9fb2ff"><b>3</b>Учёба</a>
-        <a href="#c4" style="--c:var(--pink)"><b>4</b>Отбор</a>
-        <a href="#c5" style="--c:var(--mint)"><b>5</b>Программа</a>
-        <a href="#author" style="--c:var(--sun)"><b>A</b>Автор</a>
-      </nav>
+<section class="fore" id="author" aria-labelledby="fore-h" data-ch="Вместо вступления">
+  <div class="col">
+    <figure class="polaroid" data-r><img src="/img/portrait.jpg" alt="Андрей Антошкин" width="600" height="750" loading="lazy" decoding="async"><figcaption>это я, Андрей</figcaption></figure>
+    <h2 class="k" id="fore-h" data-r>Вместо вступления</h2>
+    <div class="t" data-r>
+      <p>Меня зовут Андрей Антошкин. Я делаю продукты с AI и сам собираю их в коде.</p>
+      <p>Эта страница о том, откуда взялись «AI‑продукт с нуля» и «Design Engineering с AI». Оба курса выросли из моей работы, из вопросов, на которые не нашлось готового ответа, и из 67 курсов, которые я прошёл, пока эти ответы искал.</p>
+      <p>Расскажу по порядку: с чего всё началось, какие вопросы пришлось разобрать и что из этого попало в программу. Курсы разные, а дорога к ним одна.</p>
     </div>
-    <div class="ab-visual" aria-hidden="true">
-      <div class="ab-blobs">
-        <i style="--c:var(--tomato);--w:46%;--x:4%;--y:34%;--t:11s;--dx:40px;--dy:-30px;--s:1.12"></i>
-        <i style="--c:var(--sun);--w:40%;--x:50%;--y:2%;--t:13s;--dx:-34px;--dy:36px;--s:1.15"></i>
-        <i style="--c:var(--cobalt);--w:32%;--x:58%;--y:58%;--t:10s;--dx:-30px;--dy:-34px;--s:1.2"></i>
-        <i style="--c:var(--pink);--w:34%;--x:2%;--y:4%;--t:14s;--dx:34px;--dy:30px;--s:1.1"></i>
-        <i style="--c:var(--mint);--w:30%;--x:30%;--y:66%;--t:12s;--dx:26px;--dy:-26px;--s:1.18"></i>
-      </div>
-      <div class="ab-portrait"><img src="/img/portrait.jpg" alt="" width="600" height="750" decoding="async"></div>
-      <span class="ab-chip" style="--c:var(--sun);--r:-6deg;left:-2%;top:12%">67 курсов</span>
-      <span class="ab-chip" style="--c:var(--mint);--r:5deg;right:-3%;top:30%">Яндекс</span>
-      <span class="ab-chip" style="--c:var(--pink);--r:-4deg;left:2%;bottom:14%">Basecraft</span>
-      <span class="ab-chip" style="--c:#9fb2ff;--r:6deg;right:4%;bottom:6%">Garry</span>
+    <p class="sig" aria-hidden="true" data-r>Андрей</p>
+    <p class="small" data-r>Дальше пять коротких глав. Каждая про один шаг, который привёл к курсам.</p>
+  </div>
+</section>
+
+<section class="ch" id="c1" style="--bg:#f9da49" aria-labelledby="c1-h" data-ch="1 · С чего всё началось">
+  <div class="col">
+    <figure class="art" data-r><span class="ink" style="--src:url(/courses/about/img/ch1.webp);--ar:810/702"></span></figure>
+    <div class="chh" data-r><span class="n" aria-hidden="true">1</span><h2 id="c1-h">Сначала была работа над продуктом</h2></div>
+    <svg class="scrib" viewBox="0 0 340 30" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M6 12 C 90 4, 220 2, 318 9 C 250 13, 130 15, 22 22 C 120 20, 230 17, 334 19"/></svg>
+    <div class="t" data-r>
+      <p><b class="no">1.</b> Я продакт-дизайнер в <span class="pin" tabindex="0">Яндексе<span class="pop" role="tooltip"><b>Яндекс</b>Продакт-дизайнер. Дизайн-система для B2B Маркета, сейчас HR Tech.</span></span>. Для B2B-направления Яндекс Маркета я делал дизайн-систему, проектировал внутренний дашборд для продавцов и раздел управления остатками магазина. Сейчас развиваю дизайн-систему в HR Tech.</p>
+      <p><b class="no">2.</b> Параллельно я стал сооснователем и CPO <span class="pin" tabindex="0">Basecraft<span class="pop" role="tooltip"><b>Basecraft</b>Сооснователь и CPO. AI‑платформа для генерации изображений и видео.</span></span>, AI‑платформы для генерации изображений и видео, и собрал свой AI‑продукт <span class="pin" tabindex="0">Garry<span class="pop" role="tooltip"><img src="/img/garry/cover.jpg" alt="" loading="lazy" decoding="async"><b>Garry</b>Рабочее пространство, где в каждом разделе работает агент.</span></span>, рабочее пространство, где в каждом разделе работает агент.</p>
+      <p>Garry можно <a href="https://antoshkin.tech/demos/garry/?lang=ru">открыть в демо</a> или <a href="https://antoshkin.tech/garry">прочитать разбор</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="ab-fore" aria-labelledby="fore-h">
-  <div class="ab-fore-in" data-r>
-    <p class="ab-k" id="fore-h">Вместо вступления</p>
-    <p class="t">Расскажу по порядку: с чего всё началось, какие вопросы пришлось разобрать и что из этого попало в программу. Курсы разные, а дорога к ним одна.</p>
-  </div>
-</section>
-
-<section class="ab-ch" id="c1" style="--bg-c:var(--tomato)" aria-labelledby="c1-h">
-  <div class="ab-in">
-    <span class="ab-num" aria-hidden="true">1</span>
-    <p class="ab-k" data-r>С чего всё началось</p>
-    <h2 class="ab-h2" id="c1-h" data-r>Сначала была работа над продуктом</h2>
-    <span class="ab-squig" aria-hidden="true"></span>
-    <figure class="ab-fig" data-r><img src="/courses/img/story/ch1-work.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></figure>
-    <div class="ab-paras" data-r>
-      <p>Я продакт-дизайнер в Яндексе. Для B2B-направления Яндекс Маркета я делал дизайн-систему, проектировал внутренний дашборд для продавцов и раздел управления остатками магазина. Сейчас развиваю дизайн-систему в HR Tech.</p>
-      <p>Параллельно я стал сооснователем и CPO Basecraft, AI‑платформы для генерации изображений и видео, и собрал свой AI‑продукт Garry, рабочее пространство, где в каждом разделе работает агент.</p>
+<section class="ch dk" id="c2" style="--bg:#5e2320" aria-labelledby="c2-h" data-ch="2 · Вопросы без ответа">
+  <div class="col">
+    <figure class="art" data-r><span class="ink" style="--src:url(/courses/about/img/ch2.webp);--ar:1087/710"></span></figure>
+    <div class="chh" data-r><span class="n" aria-hidden="true">2</span><h2 id="c2-h">Потом пришли вопросы без готового ответа</h2></div>
+    <svg class="scrib" viewBox="0 0 340 30" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M4 18 C 70 8, 160 6, 260 11 C 330 14, 320 18, 280 19 C 210 21, 120 24, 30 27"/></svg>
+    <div class="t" data-r>
+      <p><b class="no">1.</b> Когда сам собираешь AI‑продукт, быстро упираешься в практику. <em>Какую задачу вообще стоит отдавать модели? Как подключить её к данным и сервисам? Как понять, что агент отвечает правильно?</em></p>
+      <p><b class="no">2.</b> А дизайнеру, который хочет сам доводить макет до работающего интерфейса, AI сильно помогает, но сразу появляются свои вопросы. <em>Как поставить задачу кодовому агенту? Как добиться, чтобы компонент совпал с макетом? Как проверить AI‑сценарий в интерфейсе перед публикацией?</em></p>
+    </div>
+    <span class="doodle" aria-hidden="true" data-r style="--w:260px"><span class="ink" style="--src:url(/courses/about/img/doodle-knot.webp);--ar:654/366"></span></span>
+    <div class="t" data-r>
+      <p><b class="no">3.</b> <strong class="key">Готового маршрута у меня не было</strong>, и я решил разобраться по порядку.</p>
     </div>
   </div>
 </section>
 
-<section class="ab-ch" id="c2" style="--bg-c:var(--sun)" aria-labelledby="c2-h">
-  <div class="ab-in">
-    <span class="ab-num" aria-hidden="true">2</span>
-    <p class="ab-k" data-r>Вопросы из практики</p>
-    <h2 class="ab-h2" id="c2-h" data-r>Потом пришли вопросы без готового ответа</h2>
-    <span class="ab-squig" aria-hidden="true"></span>
-    <figure class="ab-fig" data-r><img src="/courses/img/story/ch2-questions.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></figure>
-    <div class="ab-paras" data-r>
-      <p>Когда сам собираешь AI‑продукт, быстро упираешься в практику. Какую задачу вообще стоит отдавать модели? Как подключить её к данным и сервисам? Как понять, что агент отвечает правильно?</p>
-      <p>А дизайнеру, который хочет сам доводить макет до работающего интерфейса, AI сильно помогает, но сразу появляются свои вопросы. Как поставить задачу кодовому агенту? Как добиться, чтобы компонент совпал с макетом? Как проверить AI‑сценарий в интерфейсе перед публикацией?</p>
-      <p>Готового маршрута у меня не было, и я решил разобраться по порядку.</p>
+<section class="ch" id="c3" style="--bg:#eadfdd" aria-labelledby="c3-h" data-ch="3 · Учёба">
+  <div class="col">
+    <figure class="art narrow" data-r><span class="ink" style="--src:url(/courses/about/img/ch3.webp);--ar:523/768"></span></figure>
+    <div class="chh" data-r><span class="n" aria-hidden="true">3</span><h2 id="c3-h">Я сел учиться у тех, кто делает модели</h2></div>
+    <svg class="scrib" viewBox="0 0 340 30" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M6 10 C 100 4, 230 4, 330 10 C 240 12, 110 16, 12 20 C 110 20, 220 22, 320 26"/></svg>
+    <div class="t" data-r>
+      <p><b class="no">1.</b> Я прошёл <span class="circ">67 курсов<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M176 14 C 150 2, 40 2, 14 22 C -4 40, 44 58, 112 56 C 172 54, 204 38, 188 18 C 180 9, 160 5, 136 6"/></svg></span> Anthropic, Google, LangChain, Hugging Face и OpenAI: от того, как устроены языковые модели, до инструментов, агентов, MCP, проверок качества, генерации изображений и интерфейсов.</p>
     </div>
-    <blockquote class="ab-quote" aria-hidden="true" data-r>Готового маршрута у меня не было, и я решил разобраться по порядку.</blockquote>
+    <span class="doodle" aria-hidden="true" data-r style="--w:200px"><span class="ink" style="--src:url(/courses/about/img/doodle-notebook.webp);--ar:452/474"></span></span>
+    <div class="t" data-r>
+      <p><b class="no">2.</b> После каждого курса я записывал, <strong class="key">что из него пригодится в настоящем продукте</strong> и что пригодится дизайнеру, который собирает интерфейс в коде.</p>
+    </div>
   </div>
 </section>
 
-<section class="ab-ch dark" id="c3" style="--bg-c:var(--cobalt)" aria-labelledby="c3-h">
-  <div class="ab-in">
-    <span class="ab-num" aria-hidden="true">3</span>
-    <p class="ab-k" data-r>Учёба</p>
-    <h2 class="ab-h2" id="c3-h" data-r>Я сел учиться у тех, кто делает модели</h2>
-    <span class="ab-squig" aria-hidden="true"></span>
-    <figure class="ab-fig" data-r><img src="/courses/img/story/ch3-courses.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></figure>
-    <div class="ab-paras" data-r>
-      <p>Я прошёл 67 курсов Anthropic, Google, LangChain, Hugging Face и OpenAI: от того, как устроены языковые модели, до инструментов, агентов, MCP, проверок качества, генерации изображений и интерфейсов.</p>
-      <p>После каждого курса я записывал, что из него пригодится в настоящем продукте и что пригодится дизайнеру, который собирает интерфейс в коде.</p>
+<section class="ch dk" id="c4" style="--bg:#4c5248" aria-labelledby="c4-h" data-ch="4 · Отбор">
+  <div class="col">
+    <figure class="art" data-r><span class="ink" style="--src:url(/courses/about/img/ch4.webp);--ar:756/628"></span></figure>
+    <div class="chh" data-r><span class="n" aria-hidden="true">4</span><h2 id="c4-h">Из теории я оставил то, что работает на деле</h2></div>
+    <svg class="scrib" viewBox="0 0 340 30" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M8 14 C 90 6, 200 6, 300 12 C 336 15, 300 20, 250 20 C 180 21, 90 22, 16 26"/></svg>
+    <div class="t" data-r>
+      <p><b class="no">1.</b> Каждую тему я <strong class="key">проверял на своих задачах</strong>: на Garry, на Basecraft, на рабочих проектах. Собирал интерфейсы в коде вместе с AI, настраивал правила для кодовых агентов, доводил экраны до публикации.</p>
+      <p><b class="no">2.</b> Так собрался набор практических шагов: один для тех, кто делает AI‑продукт, другой для тех, кто собирает интерфейс в коде.</p>
     </div>
-    <blockquote class="ab-quote" aria-hidden="true" data-r>После каждого курса я записывал, что из него пригодится в настоящем продукте.</blockquote>
+    <blockquote class="q" data-r>Осталось то, что помогает довести идею до работающей версии.</blockquote>
   </div>
 </section>
 
-<section class="ab-ch" id="c4" style="--bg-c:var(--pink)" aria-labelledby="c4-h">
-  <div class="ab-in">
-    <span class="ab-num" aria-hidden="true">4</span>
-    <p class="ab-k" data-r>Отбор</p>
-    <h2 class="ab-h2" id="c4-h" data-r>Из теории я оставил то, что работает на деле</h2>
-    <span class="ab-squig" aria-hidden="true"></span>
-    <figure class="ab-fig" data-r><img src="/courses/img/story/ch4-sift.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></figure>
-    <div class="ab-paras" data-r>
-      <p>Каждую тему я проверял на своих задачах: на Garry, на Basecraft, на рабочих проектах. Собирал интерфейсы в коде вместе с AI, настраивал правила для кодовых агентов, доводил экраны до публикации.</p>
-      <p>Так собрался набор практических шагов: один для тех, кто делает AI‑продукт, другой для тех, кто собирает интерфейс в коде.</p>
+<section class="ch" id="c5" style="--bg:#ddedea" aria-labelledby="c5-h" data-ch="5 · Два курса">
+  <div class="col">
+    <figure class="art" data-r><span class="ink" style="--src:url(/courses/about/img/ch5.webp);--ar:1035/633"></span></figure>
+    <div class="chh" data-r><span class="n" aria-hidden="true">5</span><h2 id="c5-h">Из этих шагов получились два курса</h2></div>
+    <svg class="scrib" viewBox="0 0 340 30" preserveAspectRatio="none" aria-hidden="true" data-draw><path pathLength="1" d="M6 12 C 90 4, 220 2, 318 9 C 250 13, 130 15, 22 22 C 120 20, 230 17, 334 19"/></svg>
+    <div class="t" data-r>
+      <p><b class="no">1.</b> Я разложил шаги по порядку и добавил практику в каждый модуль.</p>
+      <p><b class="no">2.</b> На курсе ты проходишь этот путь сам: <strong class="key">собираешь свой AI‑продукт или интерфейс в коде вместе с AI</strong>, который в конце можно открыть по ссылке и положить в портфолио.</p>
     </div>
-    <blockquote class="ab-quote" aria-hidden="true" data-r>Осталось то, что помогает довести идею до работающей версии.</blockquote>
-  </div>
-</section>
-
-<section class="ab-ch" id="c5" style="--bg-c:var(--mint)" aria-labelledby="c5-h">
-  <div class="ab-in">
-    <span class="ab-num" aria-hidden="true">5</span>
-    <p class="ab-k" data-r>Программа</p>
-    <h2 class="ab-h2" id="c5-h" data-r>Из этих шагов получились два курса</h2>
-    <span class="ab-squig" aria-hidden="true"></span>
-    <div class="ab-paras" data-r style="margin-top:32px">
-      <p>Я разложил шаги по порядку и добавил практику в каждый модуль.</p>
-      <p>На курсе ты проходишь этот путь сам: собираешь свой AI‑продукт или интерфейс в коде вместе с AI, который в конце можно открыть по ссылке и положить в портфолио.</p>
-    </div>
-    <div class="ab-duo" data-r>
-      <a class="ab-course" href="/courses/ai-product/" style="--c:var(--tomato)">
-        <div class="im"><img src="/courses/img/story/ch5-build-ai.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></div>
+    <p class="hn" id="courses" data-r>выбирай свою дорогу<svg viewBox="0 0 70 60" aria-hidden="true"><path d="M4 8 C 30 4, 52 16, 56 44"/><path d="M45 36 L 56 48 L 64 34"/></svg></p>
+    <div class="duo">
+      <a class="card" href="/courses/ai-product/" style="--r:-1.6deg;--pos:8% 30%" data-r>
+        <span class="cv" aria-hidden="true"></span>
+        <small>Дорога 1 · 13 модулей</small>
         <h3>AI‑продукт с нуля</h3>
-        <p>От идеи до рабочей версии. 13 модулей с практикой и проект в портфолио.</p>
+        <p>Соберёшь и запустишь свой AI‑продукт от идеи до рабочей версии.</p>
         <span class="go">Смотреть курс</span>
       </a>
-      <a class="ab-course" href="/courses/design-engineering/" style="--c:var(--sun)">
-        <div class="im"><img src="/courses/img/story/ch5-build-de.webp" alt="" width="1100" height="796" loading="lazy" decoding="async"></div>
+      <a class="card" href="/courses/design-engineering/" style="--r:1.4deg;--pos:90% 46%" data-r>
+        <span class="cv" aria-hidden="true"></span>
+        <small>Дорога 2 · 10 модулей</small>
         <h3>Design Engineering с AI</h3>
-        <p>Интерфейсы в коде вместе с AI. 10 модулей с практикой и проект в портфолио.</p>
+        <p>Соберёшь интерфейсы в коде вместе с AI и опубликуешь проект на Vercel.</p>
         <span class="go">Смотреть курс</span>
       </a>
     </div>
   </div>
 </section>
-
-<section class="ab-author" id="author" aria-labelledby="author-h">
-  <div class="ab-wide">
-    <p class="ab-k" data-r>Автор</p>
-    <h2 class="ab-h2" id="author-h" data-r>Курсы ведёт Андрей Антошкин</h2>
-    <span class="ab-squig" aria-hidden="true" style="color:var(--tomato)"></span>
-    <div class="ab-who">
-      <figure class="ab-photo" data-r><img src="/img/portrait.jpg" alt="Андрей Антошкин" width="600" height="750" loading="lazy" decoding="async"></figure>
-      <div data-r>
-        <p class="ab-name">Андрей Антошкин</p>
-        <p class="ab-role">Продакт-дизайнер и дизайн-инженер</p>
-        <p class="ab-bio">Делает продукты с AI и сам собирает их в коде.</p>
-        <div class="ab-cards">
-          <article class="ab-card" style="--c:var(--mint)"><div class="bar"></div><div class="b"><h3>Яндекс</h3><p class="r">Продакт-дизайнер</p><p class="d">Сделал дизайн-систему для B2B-направления Яндекс Маркета, спроектировал внутренний дашборд для продавцов и раздел управления остатками магазина. Сейчас развивает дизайн-систему в HR Tech.</p></div></article>
-          <article class="ab-card" style="--c:var(--pink)"><div class="bar"></div><div class="b"><h3>Basecraft</h3><p class="r">Сооснователь и CPO</p><p class="d">AI‑платформа для генерации изображений и видео.</p></div></article>
-          <article class="ab-card" style="--c:#9fb2ff"><div class="bar"></div><div class="b"><h3>Garry</h3><p class="r">Свой AI‑продукт</p><p class="d">Рабочее пространство, где в каждом разделе работает агент. <a href="https://antoshkin.tech/demos/garry/?lang=ru">Открыть демо</a> или <a href="https://antoshkin.tech/garry">прочитать разбор</a>.</p></div></article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ab-pick" id="courses" aria-labelledby="pick-h">
-  <div class="ab-wide">
-    <p class="ab-k" data-r style="color:rgba(244,236,218,.7)">Что дальше</p>
-    <h2 class="ab-h2" id="pick-h" data-r>Выбери свой курс</h2>
-    <div class="ab-picks" data-r>
-      <a class="ab-big" href="/courses/ai-product/" style="--c:var(--tomato)">
-        <span class="orb" aria-hidden="true"></span>
-        <div><small>13 модулей</small><h3>AI‑продукт с нуля</h3><p>Соберёшь и запустишь свой AI‑продукт от идеи до рабочей версии.</p></div>
-        <span class="go">Смотреть курс</span>
-      </a>
-      <a class="ab-big dk" href="/courses/design-engineering/" style="--c:var(--cobalt)">
-        <span class="orb" aria-hidden="true"></span>
-        <div><small>10 модулей</small><h3>Design Engineering с AI</h3><p>Соберёшь интерфейсы в коде вместе с AI и опубликуешь проект на Vercel.</p></div>
-        <span class="go">Смотреть курс</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="ab-foot"><div class="ab-foot-in">
-  <span>© 2026 Antoshkin AI</span>
-  <span><a href="/courses/ai-product/">AI‑продукт с нуля</a> · <a href="/courses/design-engineering/">Design Engineering с AI</a></span>
-</div></footer>
-<script src="/courses/about/about.js?v=3" defer></script>
+<footer class="end">
+  <span class="doodle plane" aria-hidden="true" data-r><span class="ink" style="--src:url(/courses/about/img/doodle-plane.webp);--ar:1082/494"></span></span>
+  <p class="end-t" data-r>До встречи на курсе</p>
+  <p class="end-l"><a href="/courses/ai-product/">AI‑продукт с нуля</a><a href="/courses/design-engineering/">Design Engineering с AI</a></p>
+  <p class="end-c">© 2026 Antoshkin AI</p>
+</footer>
+<script src="/courses/about/about.js?v=4" defer></script>
 </body>
 </html>

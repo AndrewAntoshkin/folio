@@ -533,18 +533,18 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .teaser h2{margin-top:16px;max-width:420px;font-size:34px;line-height:1;letter-spacing:-.045em;font-weight:800;text-transform:uppercase;text-wrap:balance}
 .tz-p{margin-top:16px;max-width:420px;font-size:14px;line-height:22px;color:#4a4137}
 .tz-cta{margin-top:24px}
-.tz-vis{position:relative;aspect-ratio:1/1;max-width:280px;width:100%;justify-self:center}
-.tz-blobs{position:absolute;inset:-8%;filter:url(#goo-tz)}
-.tz-blobs i{position:absolute;border-radius:50%;background:var(--c);width:var(--w);height:var(--w);left:var(--x);top:var(--y);animation:tz-drift var(--t) ease-in-out infinite alternate}
-@keyframes tz-drift{to{transform:translate(var(--dx),var(--dy)) scale(var(--s))}}
-.tz-photo{position:absolute;left:20%;top:16%;width:60%;aspect-ratio:1/1;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;overflow:hidden;border:2.5px solid var(--ink);background:#0b0b0c;box-shadow:5px 6px 0 var(--ink)}
-.tz-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.tz-chip{position:absolute;z-index:2;padding:5px 11px;border-radius:999px;border:2px solid var(--ink);background:var(--c);font-size:11px;font-weight:800;box-shadow:2px 3px 0 var(--ink);transform:rotate(var(--r))}
+.tz-vis{position:relative;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center}
+.tz-card{position:absolute;left:2%;top:6%;width:84%;aspect-ratio:4/3.3;padding:8px;background:url("/courses/about/img/hero-road.webp") 60% 58%/auto 165% no-repeat content-box,#fffdf7;box-shadow:0 14px 30px rgba(23,19,15,.22);transform:rotate(-5deg);transition:transform .6s var(--spring)}
+.tz-pol{position:absolute;right:0;bottom:6%;width:42%;padding:6px 6px 20px;background:#fbf8f1;box-shadow:0 12px 26px rgba(23,19,15,.28);transform:rotate(7deg);transition:transform .6s var(--spring)}
+.tz-pol img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+.tz-note{position:absolute;left:0;bottom:4%;font:700 24px/1 "Caveat",cursive;color:#cf3328;transform:rotate(-6deg);white-space:nowrap}
+.teaser:hover .tz-card{transform:rotate(-2deg) translateY(-4px)}
+.teaser:hover .tz-pol{transform:rotate(3deg) translateY(-6px)}
+@font-face{font-family:"Caveat";src:url("/courses/fonts/Caveat-cyrillic.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0400-045F}
+@font-face{font-family:"Caveat";src:url("/courses/fonts/Caveat-latin.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 .teaser a.tz-link{position:absolute;inset:0;z-index:3;border-radius:inherit}
 .teaser .goo-cta{z-index:4}
 
-@media (prefers-reduced-motion:reduce){.tz-blobs i{animation:none}}
-.teaser.off .tz-blobs i{animation-play-state:paused}
 @media (max-width:1023px){.hero h1{font-size:46px}}
 @media (max-width:639px){
   .hero h1{font-size:34px}

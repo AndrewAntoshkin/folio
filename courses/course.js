@@ -342,7 +342,7 @@
 /* Page wipe between the dark landings and the light «About» page. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var COLOR = "#f4ecda", MATCH = /^\/courses\/about\/?$/;
+  var COLOR = "#2531b4", MATCH = /^\/courses\/about\/?$/;
   function clear() { var w = document.querySelector(".wipe"); if (w) w.remove(); }
   window.addEventListener("pageshow", function (e) { if (e.persisted) clear(); });
   if (reduce) return;
@@ -369,11 +369,4 @@
     w.addEventListener("transitionend", go);
     setTimeout(go, 800);
   });
-})();
-
-/* Pause the teaser blobs while the card is off screen. */
-(function () {
-  var el = document.querySelector(".teaser");
-  if (!el || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (e) { el.classList.toggle("off", !e[0].isIntersecting); }).observe(el);
 })();
