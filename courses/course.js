@@ -112,7 +112,7 @@
       if (honey) honey.value = "";
       if (fields) fields.hidden = false;
       if (ok) ok.hidden = true;
-      if (button) { button.disabled = false; button.textContent = "Записаться"; }
+      if (button) { button.disabled = false; button.textContent = button.getAttribute("data-label") || "Записаться"; }
       setStatus("", "");
       var name = form.querySelector("[name='name']");
       if (name) name.focus();
@@ -186,4 +186,47 @@
       });
     });
   });
+})();
+
+/* Early-bird seats. The first 50 sign-ups per course get the early price.
+   The count comes from GET <endpoint>?course=<id>, which returns only numbers:
+   { ok: true, course, count, limit }. If the request fails, the block shows
+   the limit without a live number. */
+(function () {
+  var box = document.querySelector("[data-seats]");
+  if (!box) return;
+  var course = box.getAttribute("data-course");
+  var limit = parseInt(box.getAttribute("data-limit") || "50", 10);
+  var endpoint = "https://br-long-mud-aq0xbz60-coursesignups.compute.c-8.us-east-1.aws.neon.tech/";
+  var ctrl = new AbortController();
+  var kill = setTimeout(function () { ctrl.abort(); }, 6000);
+
+  function plural(n) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "место";
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "места";
+    return "мест";
+  }
+
+  function render(left) {
+    box.setAttribute("data-state", "live");
+    document.querySelectorAll("[data-seats-left]").forEach(function (el) { el.textContent = String(left); });
+    document.querySelectorAll("[data-seats-word]").forEach(function (el) { el.textContent = plural(left) + " из " + limit; });
+    var bar = box.querySelector("[data-seats-bar]");
+    if (bar) bar.style.width = Math.max(0, Math.min(100, left / limit * 100)) + "%";
+    var note = box.querySelector("[data-seats-note]");
+    if (note) note.textContent = left > 0
+      ? "Счётчик считает реальные заявки на этот курс."
+      : "Места по ранней цене закончились. Запись в лист ожидания открыта.";
+  }
+
+  fetch(endpoint + "?course=" + encodeURIComponent(course), { signal: ctrl.signal, headers: { Accept: "application/json" } })
+    .then(function (res) { clearTimeout(kill); return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (!data || data.ok !== true || typeof data.count !== "number") return;
+      var lim = typeof data.limit === "number" ? data.limit : limit;
+      limit = lim;
+      render(Math.max(0, lim - data.count));
+    })
+    .catch(function () { clearTimeout(kill); });
 })();

@@ -28,7 +28,7 @@ function headersFor(origin) {
   const allow = ORIGINS.has(origin) ? origin : "https://antoshkin.tech";
   return {
     "access-control-allow-origin": allow,
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
     vary: "Origin",
     "content-type": "application/json; charset=utf-8",
@@ -56,14 +56,50 @@ async function insertSignup(name, email, course, tier) {
   if (!res.ok) throw new Error("db");
 }
 
+const EARLY_LIMIT = 50;
+
+// Returns only the number of sign-ups for one course. No names or emails leave the database.
+async function countSignups(course) {
+  const uri = process.env.COURSES_DATABASE_URL;
+  const host = uri.split("@")[1].split("/")[0];
+  const res = await fetch("https://" + host + "/sql", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "neon-connection-string": uri,
+    },
+    body: JSON.stringify({
+      query: "select count(*)::int as n from course_signups where course = $1",
+      params: [course],
+    }),
+  });
+  if (!res.ok) throw new Error("db");
+  const data = await res.json();
+  const row = (data.rows || [])[0] || {};
+  return Number(row.n) || 0;
+}
+
 export default {
   async fetch(request) {
     const origin = request.headers.get("origin") || "";
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: headersFor(origin) });
     }
-    if (request.method !== "POST") return reply({ ok: false }, 405, origin);
     if (!process.env.COURSES_DATABASE_URL) return reply({ ok: false }, 500, origin);
+
+    if (request.method === "GET") {
+      const url = new URL(request.url);
+      const course = COURSES[url.searchParams.get("course") || ""] || "";
+      if (!course) return reply({ ok: false }, 400, origin);
+      try {
+        const count = await countSignups(course);
+        return reply({ ok: true, course, count, limit: EARLY_LIMIT }, 200, origin);
+      } catch {
+        return reply({ ok: false }, 502, origin);
+      }
+    }
+
+    if (request.method !== "POST") return reply({ ok: false }, 405, origin);
 
     let data;
     try {

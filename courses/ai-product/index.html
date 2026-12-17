@@ -2,340 +2,175 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-продукт с нуля — Андрей Антошкин</title>
-  <meta name="description" content="Соберёшь и запустишь свой AI-продукт: от идеи до рабочей версии. Практика в каждом модуле, проект в портфолио. Запись в лист ожидания.">
-  <meta property="og:title" content="AI-продукт с нуля — Андрей Антошкин">
-  <meta property="og:description" content="Соберёшь и запустишь свой AI-продукт: от идеи до рабочей версии.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>AI‑продукт с нуля — курс Андрея Антошкина</title>
+  <meta name="description" content="Курс Андрея Антошкина: соберёшь и запустишь свой AI-продукт от идеи до рабочей версии. 13 модулей, практика в каждом, проект в портфолио.">
+  <meta property="og:title" content="AI-продукт с нуля — курс Андрея Антошкина">
+  <meta property="og:description" content="Соберёшь и запустишь свой AI‑продукт от идеи до рабочей версии.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://antoshkin.tech/courses/ai-product/">
   <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI-продукт с нуля — Андрей Антошкин">
-  <meta name="twitter:description" content="Соберёшь и запустишь свой AI-продукт: от идеи до рабочей версии.">
-  <meta name="twitter:image" content="https://antoshkin.tech/og/home.jpg">
   <link rel="canonical" href="https://antoshkin.tech/courses/ai-product/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=91">
-  <link rel="stylesheet" href="/courses/course.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a0a0f%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%23b9a6ff%22>A</text></svg>">
+  <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/courses/fonts/GeistMono-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/courses/course.css?v=3">
 </head>
-<body class="course lab-wide">
+<body>
 <a class="skip" href="#main">К содержимому</a>
-<header class="top">
-  <a class="top-home" href="/" aria-label="Главная"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Главная</span></a>
-  <nav class="toc" aria-label="Разделы">
-    <a href="#who">Для кого</a>
-    <a href="#code">В коде</a>
-    <a href="#program">Программа</a>
-    <a href="#format">Формат</a>
-    <a href="#author">Автор</a>
-    <a href="#price">Цена</a>
-    <a href="#faq">Вопросы</a>
-  </nav>
-</header>
-<main id="main"><div class="col">
+<header class="bar"><div class="bar-in">
+  <a class="bar-home" href="/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>antoshkin.tech</span></a>
+  <nav class="bar-nav" aria-label="Разделы"><a href="#outcome">Для кого</a><a href="#program">Программа</a><a href="#format">Формат</a><a href="#author">Автор</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn btn-primary btn-sm" href="#signup">Записаться</a>
+</div></header>
+<main id="main" class="frame">
 
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="kicker">Курс · лист ожидания</p>
-      <h1>AI-продукт с нуля</h1>
-      <p class="hero-lead">Соберёшь и запустишь свой AI-продукт: от идеи до рабочей версии.</p>
-      <p class="hero-note">Тринадцать модулей. В каждом есть практика. В конце остаётся проект, который можно открыть и положить в портфолио.</p>
-      <div class="actions">
-        <a class="btn mint" href="#signup">Записаться в лист ожидания</a>
-        <a class="btn" href="#program">Смотреть программу</a>
-      </div>
-      <div class="facts">
-        <span>Практика в каждом модуле</span>
-        <span>Проект в портфолио</span>
-        <span>Сейчас без оплаты</span>
-      </div>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <span class="pill pill-live">Идёт запись в лист ожидания</span>
+    <h1 id="title">AI‑продукт с нуля</h1>
+    <p class="hero-lead">Соберёшь и запустишь свой AI‑продукт от идеи до рабочей версии.</p>
+    <p class="hero-note">13 модулей с практикой в каждом. В конце у тебя останется продукт, который можно открыть, показать и положить в портфолио.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#signup"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Записаться в лист ожидания</a>
+      <a class="btn btn-ghost" href="#program">Смотреть программу</a>
     </div>
-    <div class="stage" aria-label="Фрагменты кода продукта">
-      <figure class="code-card" translate="no">
-        <figcaption class="code-bar"><span>lib/model.ts</span><span>вызов модели</span></figcaption>
-        <div class="code-lines" tabindex="0">
-          <p><span class="kw">import</span> Anthropic <span class="kw">from</span> <span class="st">"@anthropic-ai/sdk"</span>;</p>
-          <p> </p>
-          <p><span class="kw">const</span> client = <span class="kw">new</span> Anthropic({</p>
-          <p>  apiKey: process.env.ANTHROPIC_API_KEY,</p>
-          <p>});</p>
-          <p> </p>
-          <p><span class="kw">export async function</span> askModel(task: <span class="kw">string</span>) {</p>
-          <p>  <span class="kw">const</span> message = <span class="kw">await</span> client.messages.create({</p>
-          <p>    model: <span class="st">"claude-sonnet-4-5"</span>,</p>
-          <p>    max_tokens: 800,</p>
-          <p>    system: <span class="st">"Отвечай по задаче продукта. Коротко."</span>,</p>
-          <p>    messages: [{ role: <span class="st">"user"</span>, content: task }],</p>
-          <p>  });</p>
-          <p>  <span class="kw">return</span> message.content;</p>
-          <p>}</p>
-        </div>
-      </figure>
-      <figure class="code-card" translate="no">
-        <figcaption class="code-bar"><span>lib/tools.ts</span><span>инструмент</span></figcaption>
-        <div class="code-lines" tabindex="0">
-          <p><span class="kw">export const</span> tools = [{</p>
-          <p>  name: <span class="st">"find_order"</span>,</p>
-          <p>  description: <span class="st">"Найти заказ по номеру и почте"</span>,</p>
-          <p>  input_schema: {</p>
-          <p>    type: <span class="st">"object"</span>,</p>
-          <p>    properties: {</p>
-          <p>      orderId: { type: <span class="st">"string"</span> },</p>
-          <p>      email: { type: <span class="st">"string"</span> },</p>
-          <p>    },</p>
-          <p>    required: [<span class="st">"orderId"</span>, <span class="st">"email"</span>],</p>
-          <p>  },</p>
-          <p>}];</p>
-        </div>
-      </figure>
+    <ul class="facts"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>13 модулей</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика в каждом модуле</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8" /><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /><circle cx="13" cy="12" r="2" /><circle cx="20" cy="19" r="2" /></svg>Проект в портфолио</li></ul>
+  </div>
+  <div class="stage" aria-label="Фрагменты кода AI-продукта: вызов модели, инструмент, цикл агента и проверка">
+    <span class="stage-tag t1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg>Модуль 07: цикл агента</span>
+    <div class="stage-cols">
+      <div class="stage-col"><figure class="code" translate="no"><figcaption class="code-bar"><span class="code-file"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg><span>lib/model.ts</span></span><span>вызов модели</span></figcaption><pre><span class="l"><span class="k">import</span> Anthropic <span class="k">from</span> <span class="s">&quot;@anthropic-ai/sdk&quot;</span><span class="o">;</span></span><span class="l"> </span><span class="l"><span class="k">const</span> client <span class="o">=</span> <span class="k">new</span> <span class="f">Anthropic</span><span class="o">();</span></span><span class="l"> </span><span class="l"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="f">ask</span><span class="o">(</span><span class="p">task</span>: string<span class="o">)</span> <span class="o">{</span></span><span class="l code-hl">  <span class="k">const</span> res <span class="o">=</span> <span class="k">await</span> client.messages.<span class="f">create</span><span class="o">({</span></span><span class="l code-hl">    <span class="p">model</span>: <span class="s">&quot;claude-sonnet-4-5&quot;</span>,</span><span class="l">    <span class="p">max_tokens</span>: <span class="n">800</span>,</span><span class="l">    <span class="p">system</span>: <span class="s">&quot;Отвечай коротко.&quot;</span>,</span><span class="l">    tools,</span><span class="l">    <span class="p">messages</span>: <span class="o">[{</span> <span class="p">role</span>: <span class="s">&quot;user&quot;</span>, <span class="p">content</span>: task <span class="o">}]</span>,</span><span class="l">  <span class="o">});</span></span><span class="l">  <span class="k">return</span> res<span class="o">;</span></span><span class="l"><span class="o">}</span></span></pre></figure><div class="ui"><div class="ui-title"><span>Поддержка магазина</span><span>чат</span></div>
+<div class="bubble me">Где мой заказ 4821?</div>
+<span class="toolcall"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg>get_order_status</span>
+<div class="bubble ai">Заказ уже у курьера. Привезут завтра до 18:00.</div>
+<div class="chips"><span class="chip g">mcp: orders</span><span class="chip v">memory</span><span class="chip">evals</span></div></div><figure class="code" translate="no"><figcaption class="code-bar"><span class="code-file"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg><span>evals/orders.test.ts</span></span><span>проверка</span></figcaption><pre><span class="l"><span class="k">test</span><span class="o">(</span><span class="s">&quot;находит заказ по номеру&quot;</span>, <span class="k">async</span> <span class="o">()</span> <span class="o">=&gt;</span> <span class="o">{</span></span><span class="l">  <span class="k">const</span> reply <span class="o">=</span> <span class="k">await</span> agent.<span class="f">run</span><span class="o">(</span><span class="s">&quot;Где заказ 4821?&quot;</span><span class="o">);</span></span><span class="l">  <span class="k">expect</span><span class="o">(</span>reply.toolCalls<span class="o">)</span>.<span class="f">toContain</span><span class="o">(</span><span class="s">&quot;get_order_status&quot;</span><span class="o">);</span></span><span class="l"><span class="o">});</span></span></pre></figure></div>
+      <div class="stage-col"><figure class="code" translate="no"><figcaption class="code-bar"><span class="code-file"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span>lib/tools.ts</span></span><span>инструмент</span></figcaption><pre><span class="l"><span class="k">export</span> <span class="k">const</span> tools <span class="o">=</span> <span class="o">[{</span></span><span class="l">  <span class="p">name</span>: <span class="s">&quot;get_order_status&quot;</span>,</span><span class="l">  <span class="p">description</span>: <span class="s">&quot;Статус заказа по номеру&quot;</span>,</span><span class="l">  <span class="p">input_schema</span>: <span class="o">{</span></span><span class="l">    <span class="k">type</span>: <span class="s">&quot;object&quot;</span>,</span><span class="l">    <span class="p">properties</span>: <span class="o">{</span></span><span class="l">      <span class="p">orderId</span>: <span class="o">{</span> <span class="k">type</span>: <span class="s">&quot;string&quot;</span> <span class="o">}</span>,</span><span class="l">    <span class="o">}</span>,</span><span class="l">    <span class="p">required</span>: <span class="o">[</span><span class="s">&quot;orderId&quot;</span><span class="o">]</span>,</span><span class="l">  <span class="o">}</span>,</span><span class="l"><span class="o">}];</span></span></pre></figure><figure class="code" translate="no"><figcaption class="code-bar"><span class="code-file"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg><span>agent/loop.ts</span></span><span>цикл агента</span></figcaption><pre><span class="l"><span class="c">// шаг модели, действие, снова модель</span></span><span class="l"><span class="k">while</span> <span class="o">(</span><span class="k">true</span><span class="o">)</span> <span class="o">{</span></span><span class="l">  <span class="k">const</span> step <span class="o">=</span> <span class="k">await</span> <span class="f">ask</span><span class="o">(</span>history<span class="o">);</span></span><span class="l code-hl">  <span class="k">if</span> <span class="o">(</span>step.stop_reason !<span class="o">==</span> <span class="s">&quot;tool_use&quot;</span><span class="o">)</span> <span class="k">break</span><span class="o">;</span></span><span class="l">  <span class="k">const</span> result <span class="o">=</span> <span class="k">await</span> <span class="f">runTool</span><span class="o">(</span>step<span class="o">);</span></span><span class="l">  history.<span class="f">push</span><span class="o">(</span>step, result<span class="o">);</span></span><span class="l"><span class="o">}</span></span></pre></figure><figure class="code term" translate="no"><figcaption class="code-bar"><span class="code-file"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg><span>terminal</span></span><span>прод</span></figcaption><pre><span class="l">$ npm run deploy</span><span class="l"><span class="c"># сборка готова, агент опубликован</span></span></pre></figure></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="who">
-    <div class="sec-h"><h2>Для кого</h2></div>
-    <div class="split">
-      <ul class="points">
-        <li><b>Есть идея</b><span>Доведёшь её до версии, которую можно открыть и дать другому человеку.</span></li>
-        <li><b>Продукт, дизайн или код</b><span>Соберёшь вызов модели, инструмент и цикл агента своими руками.</span></li>
-        <li><b>Нужен результат</b><span>В конце остаётся твой проект, его можно положить в портфолио.</span></li>
+<section class="sec" id="outcome" aria-labelledby="outcome-h">
+  <div class="outcome">
+    <div>
+      <div class="sec-head" style="margin-bottom:24px"><h2 id="outcome-h">Что останется после курса</h2></div>
+      <p class="outcome-lead">Рабочая версия твоего AI‑продукта: выбранная задача, вызов модели, инструменты, агент и страница, которую можно открыть.</p>
+      <p>Ты пройдёшь весь путь сам: от выбора задачи и первого запроса к модели до проверок качества и запуска.</p>
+    </div>
+    <ul class="who" aria-label="Для кого курс"><li><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg></span><div><h3>Есть идея</h3><p>Доведёшь её до версии, которую можно открыть и дать другому человеку.</p></div></li><li><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><div><h3>Работаешь в продукте, дизайне или коде</h3><p>Соберёшь вызов модели, инструмент и цикл агента своими руками.</p></div></li><li><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span><div><h3>Нужен результат</h3><p>В конце останется твой проект для портфолио.</p></div></li></ul>
+  </div>
+</section>
+
+<section class="sec" id="program" aria-labelledby="program-h">
+  <div class="sec-head sec-head-row"><div><h2 id="program-h">Программа</h2><p>От устройства модели до продукта в рабочей версии. Модули идут по порядку, каждый опирается на предыдущий.</p></div><span class="pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>13 модулей</span></div>
+  <div class="stage-group"><div class="group-head"><h3>Основа</h3><span class="pill">Модули 01–04</span></div><ol class="mods" start="1"><li class="mod"><span class="num">01</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /><path d="M18 18a4 4 0 0 0 2-7.465" /><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /><path d="M6 18a4 4 0 0 1-2-7.465" /><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><div><h4>Как устроены LLM</h4><p>Токены, контекстное окно и то, от чего зависит ответ.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">02</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg></span><div><h4>Где AI помогает и как выбрать задачу</h4><p>По каким признакам задача подходит модели и как сузить её до одного сценария.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">03</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><div><h4>AI‑опыт: диалог, доверие, ошибки</h4><p>Реплики, ожидание, сбой и момент, когда человек понимает, что сделала модель.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">04</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg></span><div><h4>Первый вызов модели и промпты</h4><p>Запрос, системная инструкция и ответ, который можно прочитать.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li></ol></div><div class="stage-group"><div class="group-head"><h3>Сборка агента</h3><span class="pill">Модули 05–08</span></div><ol class="mods" start="5"><li class="mod"><span class="num">05</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></span><div><h4>Инструменты, через которые модель действует</h4><p>Описание инструмента, вызов и результат, который возвращается в разговор.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">06</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></svg></span><div><h4>MCP: данные и сервисы</h4><p>Как подключить к модели источник данных и внешний сервис.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">07</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg></span><div><h4>Агенты: цикл, память и состояние</h4><p>Шаг модели, действие и память между шагами.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">08</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg></span><div><h4>Продвинутые агенты</h4><p>Субагенты, фоновые агенты и скиллы: когда работу стоит разделить.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li></ol></div><div class="stage-group"><div class="group-head"><h3>Качество и запуск</h3><span class="pill">Модули 09–13</span></div><ol class="mods" start="9"><li class="mod"><span class="num">09</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></svg></span><div><h4>Инженерия контекста</h4><p>Что попадает в запрос, что остаётся снаружи и как это меняет ответ.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">10</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg></span><div><h4>Проверки качества</h4><p>Набор проверок, по которым видно, что агент отвечает так, как ты задумал.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">11</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span><div><h4>Прод: наблюдение и улучшение</h4><p>Что смотреть после запуска и как править агента по реальным диалогам.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod"><span class="num">12</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></span><div><h4>Бонус: дообучение</h4><p>Когда дообучение уместно рядом с промптом, инструментами и проверками.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика</span></li><li class="mod final"><span class="num">13</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span><div><h4>Итоговый проект</h4><p>Твой AI‑продукт в рабочей версии: сценарий, модель, инструменты и страница, которую можно открыть.</p></div><span class="tagp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8" /><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /><circle cx="13" cy="12" r="2" /><circle cx="20" cy="19" r="2" /></svg>Проект</span></li></ol></div>
+</section>
+
+<section class="sec" id="format" aria-labelledby="format-h">
+  <div class="sec-head"><h2 id="format-h">Как устроен курс</h2><p>Каждый модуль заканчивается практикой на твоей задаче. К финалу они складываются в один проект.</p></div>
+  <div class="feat">
+    <article class="feat-card"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Практика в каждом модуле</h3><p>Упражнения делаешь на своей идее, поэтому каждый модуль добавляет кусок в твой продукт.</p>
+      <div class="feat-prev"><ul class="check-list"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Выбрал задачу и сценарий</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Модель отвечает по системной инструкции</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Агент вызывает инструмент</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Проверки проходят</span></li></ul></div></article>
+    <article class="feat-card"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8" /><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /><circle cx="13" cy="12" r="2" /><circle cx="20" cy="19" r="2" /></svg>Проект в портфолио</h3><p>Финал курса: продукт в рабочей версии, который можно открыть по ссылке и показать.</p>
+      <div class="feat-prev"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>твой-продукт.app</span></div><div class="browser-body"><i></i><i></i></div></div></div></article>
+    <article class="feat-card"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>Поток с разборами</h3><p>В тарифе с разборами ты показываешь свою работу и получаешь разбор по ней. В остальных тарифах курс проходишь в своём темпе.</p>
+      <div class="feat-prev chips"><span class="chip v">свой темп</span><span class="chip g">разборы в потоке</span><span class="chip">на русском</span></div></article>
+  </div>
+</section>
+
+<section class="sec" id="lessons" aria-labelledby="lessons-h">
+  <div class="sec-head"><h2 id="lessons-h">Открытые уроки</h2><p>Два урока будут открыты без записи на курс. Пока они готовятся: оставь почту, и мы пришлём ссылку, когда они выйдут.</p></div>
+  <div class="lessons"><article class="lesson"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg></span><div><div class="lesson-top"><h3>Как устроен ответ модели</h3><span class="pill pill-soon">Скоро</span></div><p>Короткий урок про токены, контекст и то, что видно в ответе.</p></div></article><article class="lesson"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg></span><div><div class="lesson-top"><h3>Первый вызов модели</h3><span class="pill pill-soon">Скоро</span></div><p>Запрос, системная инструкция и разбор того, что вернулось.</p></div></article></div>
+</section>
+
+<section class="sec" id="author" aria-labelledby="author-h">
+  <div class="sec-head"><h2 id="author-h">Кто ведёт</h2></div>
+  <div class="author">
+    <div class="portrait"><img src="/img/portrait.jpg" alt="Андрей Антошкин" width="560" height="700" loading="lazy"></div>
+    <div>
+      <h3>Андрей Антошкин</h3>
+      <p class="author-role">Продакт-дизайнер и дизайн-инженер. <a href="/" style="color:inherit">antoshkin.tech</a></p>
+      <ul class="creds">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><div><b>Яндекс</b><p>Делал дизайн-систему Яндекс Маркета для B2B. Сейчас ведёт дизайн-систему в HR Tech.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg><div><b>Basecraft</b><p>Сооснователь и CPO AI‑платформы для генерации изображений и видео.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg><div><b>Garry</b><p>Рабочее пространство, где в каждом разделе работает агент. Можно <a href="https://antoshkin.tech/demos/garry/?lang=ru">открыть демо</a> и <a href="https://antoshkin.tech/garry">прочитать разбор</a>.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg><div><b>67 сертификатов</b><p>Курсы по AI от компаний, которые делают модели и инструменты для них.</p><div class="vendors"><span class="chip">Anthropic</span><span class="chip">Google</span><span class="chip">LangChain</span><span class="chip">OpenAI</span><span class="chip">Hugging Face</span></div></div></li>
       </ul>
-      <div class="outcome">
-        <b>Что будет на выходе</b>
-        <p>Рабочая версия твоего AI-продукта: выбранная задача, вызов модели, инструменты и страница, которую можно открыть.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="early" aria-labelledby="early-h">
+  <div class="early">
+    <div>
+      <span class="pill" style="background:rgba(10,10,15,.4);color:#e6e4f2;border-color:rgba(255,255,255,.2)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg>Ранний доступ</span>
+      <h2 id="early-h" style="margin-top:16px">Первые 50 записавшихся получат курс за 4 999 ₽</h2>
+      <p class="early-text">Места считаются отдельно для каждого курса. Когда они закончатся, курс будет стоить 7 990 ₽. Сейчас ты только записываешься: оплаты на странице нет.</p>
+      <div class="early-price"><b class="num">4 999 ₽</b><s>7 990 ₽</s></div>
+      <div class="actions"><a class="btn btn-primary" href="#signup" data-tier="Ранний доступ">Записаться по ранней цене</a></div>
+    </div>
+    <div class="seats" data-seats data-course="ai-product" data-limit="50" data-state="unknown" aria-live="polite">
+      <div class="seats-top"><span>Мест по ранней цене</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></div>
+      <div class="seats-num"><b data-seats-left>50</b><span data-seats-word>мест на курс</span></div>
+      <div class="meter" aria-hidden="true"><i data-seats-bar></i></div>
+      <p class="seats-note" data-seats-note>Счётчик считает реальные заявки на этот курс.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price" aria-labelledby="price-h">
+  <div class="sec-head"><h2 id="price-h">Цена</h2><p>Четыре варианта участия. Выбери подходящий и оставь заявку: напишем, когда курс откроется.</p></div>
+  <div class="prices"><article class="plan featured"><h3>Ранний доступ<span class="pill pill-live">50 мест</span></h3><p class="price-val">4 999<small>₽</small></p><p class="plan-desc">Цена для первых 50 записавшихся на этот курс.</p><ul class="check-list"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Все 13 модулей</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Практика в каждом модуле</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Итоговый проект</span></li></ul><button type="button" class="btn btn-primary btn-block" data-tier="Ранний доступ">Выбрать</button></article><article class="plan"><h3>Стандарт</h3><p class="price-val">7 990<small>₽</small></p><p class="plan-desc">Курс в обычном наборе, когда закончатся места по ранней цене.</p><ul class="check-list"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Все 13 модулей</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Практика в каждом модуле</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Итоговый проект</span></li></ul><button type="button" class="btn btn-ghost btn-block" data-tier="Стандарт">Выбрать</button></article><article class="plan"><h3>Поток с разборами</h3><p class="price-val">24 900<small>₽</small></p><p class="plan-desc">Курс в потоке вместе с разборами твоей работы.</p><ul class="check-list"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Всё из тарифа Стандарт</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Разборы твоей работы</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Занятия в потоке</span></li></ul><button type="button" class="btn btn-ghost btn-block" data-tier="Поток с разборами">Выбрать</button></article><article class="plan"><h3>Воркшоп для команд</h3><p class="price-val">100 000<small>₽</small></p><p class="plan-desc">Занятие для команды. Программу собираем под ваши задачи.</p><ul class="check-list"><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Для команды</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Программа под ваши задачи</span></li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Формат обсудим отдельно</span></li></ul><button type="button" class="btn btn-ghost btn-block" data-tier="Воркшоп для команд">Выбрать</button></article></div>
+  <p class="prices-note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Оплаты на странице нет. Тариф можно поменять, когда курс откроется.</p>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="sec-head"><h2 id="faq-h">Вопросы</h2></div>
+  <div class="faq"><details><summary>Когда начинается курс?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Курс ещё собирается. Заявка попадает в лист ожидания, и ты получишь письмо, когда откроется набор.</p></details><details><summary>Сколько мест по ранней цене?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>50 на каждый курс. Счётчик на странице считает реальные заявки на этот курс. Когда места закончатся, цена станет 7 990 ₽.</p></details><details><summary>Нужно ли платить сейчас?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Нет. На странице нет оплаты: ты оставляешь имя, почту и тариф. Про оплату напишем, когда курс откроется.</p></details><details><summary>Чем тарифы отличаются?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Ранний доступ и Стандарт дают один и тот же курс по разной цене. Поток с разборами добавляет разборы твоей работы. Воркшоп для команд собираем под задачи команды. Точный состав напишем перед стартом.</p></details><details><summary>Нужен ли опыт программирования?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Достаточно читать простой код. Первый вызов модели разбираем с начала: запрос, ключ из окружения, ответ.</p></details><details><summary>На каком языке идёт курс?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>На русском.</p></details></div>
+</section>
+
+<section class="sec" id="signup" aria-labelledby="signup-h">
+  <div class="signup">
+    <div class="signup-copy">
+      <h2 id="signup-h">Лист ожидания</h2>
+      <p>Оставь имя и почту. Напишем, когда курс откроется.</p>
+      <ul class="check-list">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Заявка ни к чему не обязывает</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Платёжных данных форма не спрашивает</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Ссылки на открытые уроки придут на эту почту</span></li>
+      </ul>
+    </div>
+    <form class="form" data-waitlist data-course="ai-product" data-course-name="AI-продукт с нуля" action="https://formsubmit.co/andrew.antoshkin@gmail.com" method="POST">
+      <div data-fields>
+        <input type="hidden" name="Курс" value="AI-продукт с нуля">
+        <input type="hidden" name="_subject" value="Лист ожидания: AI-продукт с нуля">
+        <input type="hidden" name="_next" value="">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="hp" aria-hidden="true"><label>Не заполняй это поле <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к тебе обращаться" required minlength="2" maxlength="80"></div>
+        <div class="field"><label for="f-email">Почта</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" required maxlength="120"></div>
+        <div class="field"><label for="f-tier">Тариф</label><select id="f-tier" name="Тариф"><option value="Ранний доступ" selected>Ранний доступ — 4 999 ₽</option><option value="Стандарт">Стандарт — 7 990 ₽</option><option value="Поток с разборами">Поток с разборами — 24 900 ₽</option><option value="Воркшоп для команд">Воркшоп для команд — 100 000 ₽</option></select></div>
+        <p class="form-status" data-status role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" type="submit" data-submit data-label="Записаться">Записаться</button>
+        <p class="form-fine">Если форма не отправится, напиши на <a href="mailto:andrew.antoshkin@gmail.com" style="color:inherit">andrew.antoshkin@gmail.com</a>.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="code">
-    <div class="sec-h"><h2>В коде</h2></div>
-    <p class="sec-lead">Продукт собирается по частям: запрос к модели, инструмент и цикл, в котором агент действует, пока задача не закрыта.</p>
-    <div class="stage stage-wide">
-      <figure class="code-card" translate="no">
-        <figcaption class="code-bar"><span>lib/agent.ts</span><span>цикл агента</span></figcaption>
-        <div class="code-scroll" tabindex="0">
-          <ol class="code-ol">
-            <li><span class="cm">// textFrom читает текст ответа, runTool выполняет find_order</span></li>
-            <li><span class="kw">const</span> MAX_STEPS = 8;</li>
-            <li> </li>
-            <li><span class="kw">export async function</span> runAgent(goal: <span class="kw">string</span>) {</li>
-            <li>  <span class="kw">const</span> messages = [{ role: <span class="st">"user"</span> <span class="kw">as const</span>, content: goal }];</li>
-            <li> </li>
-            <li>  <span class="kw">for</span> (<span class="kw">let</span> step = 0; step &lt; MAX_STEPS; step++) {</li>
-            <li>    <span class="kw">const</span> turn = <span class="kw">await</span> client.messages.create({</li>
-            <li>      model: <span class="st">"claude-sonnet-4-5"</span>,</li>
-            <li>      max_tokens: 1200,</li>
-            <li>      tools,</li>
-            <li>      messages,</li>
-            <li>    });</li>
-            <li> </li>
-            <li>    <span class="kw">const</span> toolUse = turn.content.find(</li>
-            <li>      (block) =&gt; block.type === <span class="st">"tool_use"</span>,</li>
-            <li>    );</li>
-            <li>    <span class="kw">if</span> (!toolUse) <span class="kw">return</span> textFrom(turn);</li>
-            <li> </li>
-            <li>    <span class="kw">const</span> result = <span class="kw">await</span> runTool(toolUse.name, toolUse.input);</li>
-            <li>    messages.push(</li>
-            <li>      { role: <span class="st">"assistant"</span>, content: turn.content },</li>
-            <li>      {</li>
-            <li>        role: <span class="st">"user"</span>,</li>
-            <li>        content: [{</li>
-            <li>          type: <span class="st">"tool_result"</span>,</li>
-            <li>          tool_use_id: toolUse.id,</li>
-            <li>          content: JSON.stringify(result),</li>
-            <li>        }],</li>
-            <li>      },</li>
-            <li>    );</li>
-            <li>  }</li>
-            <li> </li>
-            <li>  <span class="kw">return</span> <span class="st">"Лимит шагов. Покажи, что уже собрано."</span>;</li>
-            <li>}</li>
-          </ol>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="program">
-    <div class="sec-h"><h2>Программа</h2><span class="sec-note">13 модулей</span></div>
-    <p class="sec-lead">От устройства модели до проекта, который можно запустить.</p>
-    <p class="mod-label">Основа</p>
-    <div class="items items-plain">
-      <div class="item"><span class="item-n">01</span><div class="item-body"><div class="item-top"><b>Как устроены LLM</b></div><p class="item-desc">Токены, контекстное окно и то, от чего зависит ответ.</p></div></div>
-      <div class="item"><span class="item-n">02</span><div class="item-body"><div class="item-top"><b>Где AI помогает и как выбрать задачу</b></div><p class="item-desc">По каким признакам задача подходит модели и как сузить её до одного сценария.</p></div></div>
-      <div class="item"><span class="item-n">03</span><div class="item-body"><div class="item-top"><b>AI-опыт: диалог, доверие, ошибки</b></div><p class="item-desc">Реплики, ожидание, сбой и момент, когда человек понимает, что сделала модель.</p></div></div>
-      <div class="item"><span class="item-n">04</span><div class="item-body"><div class="item-top"><b>Первый вызов модели и промпты</b></div><p class="item-desc">Запрос, системная инструкция и ответ, который можно прочитать.</p></div></div>
-    </div>
-    <p class="mod-label">Сборка агента</p>
-    <div class="items items-plain">
-      <div class="item"><span class="item-n">05</span><div class="item-body"><div class="item-top"><b>Инструменты, через которые модель действует</b></div><p class="item-desc">Описание инструмента, вызов и результат, который возвращается в разговор.</p></div></div>
-      <div class="item"><span class="item-n">06</span><div class="item-body"><div class="item-top"><b>MCP: данные и сервисы</b></div><p class="item-desc">Как подключить к модели источник данных и внешний сервис.</p></div></div>
-      <div class="item"><span class="item-n">07</span><div class="item-body"><div class="item-top"><b>Агенты: цикл, память и состояние</b></div><p class="item-desc">Шаг модели, действие и память между шагами.</p></div></div>
-      <div class="item"><span class="item-n">08</span><div class="item-body"><div class="item-top"><b>Продвинутые агенты</b></div><p class="item-desc">Субагенты, фоновые агенты и скиллы: когда работу стоит разделить.</p></div></div>
-    </div>
-    <p class="mod-label">Качество и запуск</p>
-    <div class="items items-plain">
-      <div class="item"><span class="item-n">09</span><div class="item-body"><div class="item-top"><b>Инженерия контекста</b></div><p class="item-desc">Что попадает в запрос, что остаётся снаружи и как это меняет ответ.</p></div></div>
-      <div class="item"><span class="item-n">10</span><div class="item-body"><div class="item-top"><b>Проверки качества</b></div><p class="item-desc">Набор проверок, по которым видно, что агент отвечает так, как ты задумал.</p></div></div>
-      <div class="item"><span class="item-n">11</span><div class="item-body"><div class="item-top"><b>Прод: наблюдение и улучшение</b></div><p class="item-desc">Что смотреть после запуска и как править агента по реальным диалогам.</p></div></div>
-      <div class="item"><span class="item-n">12</span><div class="item-body"><div class="item-top"><b>Бонус: дообучение</b></div><p class="item-desc">Когда дообучение уместно рядом с промптом, инструментами и проверками.</p></div></div>
-      <div class="item"><span class="item-n">13</span><div class="item-body"><div class="item-top"><b>Итоговый проект</b></div><p class="item-desc">Твой AI-продукт в рабочей версии: сценарий, модель, инструменты и страница, которую можно открыть.</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="format">
-    <div class="sec-h"><h2>Формат</h2></div>
-    <p class="sec-lead">Практика на твоей задаче и проект, который остаётся после курса.</p>
-    <ul class="format">
-      <li><b>Практика</b><span>В каждом модуле есть упражнение на твоей идее.</span></li>
-      <li><b>Проект</b><span>Финал — работа для портфолио: продукт, который можно открыть.</span></li>
-      <li><b>Открытые уроки</b><span>Один или два урока будут доступны без записи на весь курс.</span></li>
-      <li><b>Лист ожидания</b><span>Сейчас ты оставляешь заявку. Оплаты на странице нет.</span></li>
-    </ul>
-    <p class="mod-label">Открытые уроки</p>
-    <ul class="lessons">
-      <li class="lesson">
-        <div class="lesson-top"><b>Как устроен ответ модели</b><span class="soon">Скоро</span></div>
-        <p>Короткий урок про токены, контекст и то, что видно в ответе. Записи пока нет.</p>
-      </li>
-      <li class="lesson">
-        <div class="lesson-top"><b>Первый вызов модели</b><span class="soon">Скоро</span></div>
-        <p>Запрос, системная инструкция и разбор того, что вернулось. Записи пока нет.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="sec" id="author">
-    <div class="sec-h"><h2>Кто ведёт</h2></div>
-    <div class="author">
-      <img src="/img/portrait.jpg" alt="Андрей Антошкин">
-      <div>
-        <h3>Андрей Антошкин</h3>
-        <span class="author-role">Продакт-дизайнер</span>
-        <p>В Яндексе делал дизайн-систему Яндекс Маркета для B2B. Сейчас ведёт дизайн-систему в HR Tech.</p>
-        <p>Сооснователь и CPO <b>Basecraft</b> — AI-платформы для генерации изображений и видео.</p>
-        <p>Собрал <a href="/garry">Garry</a> — рабочее пространство, где в каждом разделе работает агент. Можно открыть <a href="/demos/garry/?lang=ru">интерактивный прототип</a> и прочитать разбор на <a href="/">antoshkin.tech</a>.</p>
-        <p>67 сертификатов: Anthropic, Google, LangChain, OpenAI и Hugging Face.</p>
-        <div class="certs" aria-hidden="true"><span>Anthropic</span><span>Google</span><span>LangChain</span><span>OpenAI</span><span>Hugging Face</span></div>
+      <div class="form-ok" data-ok hidden tabindex="-1">
+        <div class="okic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div>
+        <h3>Записали</h3>
+        <p>Напишем на эту почту, когда курс откроется.</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-reset>Отправить ещё одну заявку</button>
       </div>
-    </div>
-  </section>
+    </form>
+  </div>
+</section>
 
-  <section class="sec" id="price">
-    <div class="sec-h"><h2>Цена</h2></div>
-    <p class="sec-lead">Четыре тарифа. Каждый — заявка в лист ожидания.</p>
-    <ul class="prices">
-      <li class="price is-mark">
-        <div class="price-top"><span class="name">Ранний доступ</span><span class="soon">Первая цена</span></div>
-        <div class="amount">4 999 <span class="rub">₽</span></div>
-        <p>Первая цена курса, когда откроется набор.</p>
-        <button class="btn mint" type="button" data-tier="Ранний доступ">В лист ожидания</button>
-      </li>
-      <li class="price">
-        <div class="price-top"><span class="name">Стандарт</span></div>
-        <div class="amount">7 990 <span class="rub">₽</span></div>
-        <p>Курс в обычном наборе.</p>
-        <button class="btn" type="button" data-tier="Стандарт">В лист ожидания</button>
-      </li>
-      <li class="price">
-        <div class="price-top"><span class="name">Поток с разборами</span></div>
-        <div class="amount">24 900 <span class="rub">₽</span></div>
-        <p>Курс и разборы твоей работы в потоке.</p>
-        <button class="btn" type="button" data-tier="Поток с разборами">В лист ожидания</button>
-      </li>
-      <li class="price">
-        <div class="price-top"><span class="name">Воркшоп для команд</span></div>
-        <div class="amount">100 000 <span class="rub">₽</span></div>
-        <p>Воркшоп для команды: общая программа и разбор задач команды.</p>
-        <button class="btn" type="button" data-tier="Воркшоп для команд">В лист ожидания</button>
-      </li>
-    </ul>
-    <p class="price-note">Оплаты на странице нет. Напишем, когда курс откроется, и подтвердим состав выбранного тарифа.</p>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="sec-h"><h2>Вопросы</h2></div>
-    <div class="faq">
-      <details>
-        <summary><b>Когда начинается курс?</b><i></i></summary>
-        <p>Курс ещё собирается. Заявка попадает в лист ожидания, и ты получишь письмо, когда откроется набор.</p>
-      </details>
-      <details>
-        <summary><b>Нужно ли платить сейчас?</b><i></i></summary>
-        <p>Оплаты на странице нет. Ты оставляешь имя, почту и тариф. Оплату обсудим отдельно, когда курс откроется.</p>
-      </details>
-      <details>
-        <summary><b>Чем тарифы отличаются?</b><i></i></summary>
-        <p>Ранний доступ — первая цена курса. Стандарт — курс в обычном наборе. Поток с разборами включает разборы твоей работы. Воркшоп для команд — занятие для команды. Точный состав напишем перед стартом.</p>
-      </details>
-      <details>
-        <summary><b>Нужен ли опыт программирования?</b><i></i></summary>
-        <p>Достаточно читать простой код. Первый вызов модели разбираем с начала: запрос, ключ из окружения, ответ.</p>
-      </details>
-      <details>
-        <summary><b>На каком языке идёт курс?</b><i></i></summary>
-        <p>На русском.</p>
-      </details>
-      <details>
-        <summary><b>Куда попадает заявка?</b><i></i></summary>
-        <p>Имя, почта, курс и тариф сохраняются, чтобы написать тебе о старте. Платёжных данных форма не спрашивает.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="sec" id="signup">
-    <div class="sec-h"><h2>Лист ожидания</h2></div>
-    <div class="signup-grid">
-      <div>
-        <p class="sec-lead">Оставь имя и почту. Напишем, когда курс откроется.</p>
-        <p class="fine">Заявка ни к чему тебя не обязывает. Оплаты на этой странице нет. Если форма не отправится, напиши на <a href="mailto:andrew.antoshkin@gmail.com">andrew.antoshkin@gmail.com</a>.</p>
-      </div>
-      <form class="signup cta-form" data-waitlist data-course="ai-product" data-course-name="AI-продукт с нуля" action="https://formsubmit.co/andrew.antoshkin@gmail.com" method="POST">
-        <div data-ok class="form-ok" hidden tabindex="-1">
-          <b>Записали.</b>
-          <p>Напишем на эту почту, когда курс откроется.</p>
-          <button class="reset" type="button" data-reset>Отправить ещё одну заявку</button>
-        </div>
-        <div data-fields>
-          <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
-          <label class="field"><span>Почта</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></label>
-          <label class="field"><span>Тариф</span>
-            <select name="Тариф" required>
-              <option>Ранний доступ</option>
-              <option>Стандарт</option>
-              <option>Поток с разборами</option>
-              <option>Воркшоп для команд</option>
-            </select>
-          </label>
-          <input type="hidden" name="Курс" value="AI-продукт с нуля">
-          <input type="hidden" name="_subject" value="Лист ожидания: AI-продукт с нуля — Ранний доступ">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://antoshkin.tech/courses/ai-product/?sent=1">
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn mint" type="submit" data-submit>Записаться</button>
-          <p class="form-status" data-status role="status"></p>
-        </div>
-      </form>
-    </div>
-    <p class="also">Второй курс — <a href="/courses/design-engineering/">Design Engineering с AI</a>.</p>
-  </section>
-
-</div></main>
 <footer class="foot">
-  <div class="foot-top">
-    <nav class="foot-nav" aria-label="Навигация"><a href="/">Главная</a><a href="/#courses">Курсы</a><a href="/projects">Проекты</a><a href="/writing">Статьи</a><a href="/approach">Подход</a><a href="/collab">Контакты</a></nav>
-    <nav class="social" aria-label="Контакты"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav>
-  </div>
-  <div class="foot-bar">
-    <time data-clock></time>
-    <div class="foot-r"><a class="lang" href="/en" lang="en">English</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Сменить тему" data-tip="Сменить тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
-  </div>
+  <div class="foot-other">Второй курс: <a href="/courses/design-engineering/">Design Engineering с AI</a></div>
+  <nav aria-label="Сайт"><a href="/">Главная</a><a href="/#courses">Курсы</a><a href="/projects">Проекты</a><a href="/collab">Контакты</a></nav>
 </footer>
-<script src="/site.js?v=19"></script>
-<script src="/courses/course.js?v=3"></script>
+</main>
+<script src="/courses/course.js?v=3" defer></script>
 </body>
 </html>
