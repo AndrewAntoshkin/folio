@@ -230,3 +230,15 @@
     })
     .catch(function () { clearTimeout(kill); });
 })();
+
+/* Mobile sticky CTA: shows after the hero, hides while the form is on screen. */
+(function () {
+  var bar = document.querySelector("[data-mcta]");
+  var hero = document.querySelector(".hero");
+  var form = document.querySelector("#signup");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  var heroOut = false, formIn = false;
+  function upd() { bar.classList.toggle("on", heroOut && !formIn); }
+  new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
+  if (form) new IntersectionObserver(function (e) { formIn = e[0].isIntersecting; upd(); }).observe(form);
+})();
