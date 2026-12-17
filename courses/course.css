@@ -3,6 +3,8 @@
    kept only for the page frame and dividers between sections and list items. */
 @font-face{font-family:"Inter Course";src:url("/courses/fonts/Inter-Variable-latin-cyrillic.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist Mono Course";src:url("/courses/fonts/GeistMono-Variable-latin-cyrillic.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url("/courses/fonts/Literata-cyrillic.woff2") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0400-045F}
+@font-face{font-family:"Literata";src:url("/courses/fonts/Literata-latin.woff2") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:"Caveat";src:url("/courses/fonts/Caveat-cyrillic.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0400-045F}
 @font-face{font-family:"Caveat";src:url("/courses/fonts/Caveat-latin.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{
@@ -12,7 +14,7 @@
   --c-gray:#97978f; --c-ink:#e4e4e0; --c-blue:#82b6ef; --c-violet:#b9a0fb; --c-amber:#e5a862; --c-green:#76d18c;
   --g-bg:rgba(118,209,140,.12); --red:#ff6369;
   --paper:#f4ecda; --ink:#17130f;
-  --sans:"Inter Course",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono Course",ui-monospace,monospace;
+  --sans:"Inter Course",ui-sans-serif,system-ui,sans-serif; --serif:"Literata",Georgia,serif; --mono:"Geist Mono Course",ui-monospace,monospace;
   --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
 }
@@ -355,22 +357,33 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .ablk li .ico{width:17px;height:17px;color:var(--mf)}
 .ablk li .m{color:var(--mf2)}
 
-/* Teaser to /courses/about/: a light card inside the dark page */
-.teaser{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;overflow:hidden;border-radius:24px;background:var(--paper);color:var(--ink);padding:40px;isolation:isolate}
-.tz-k{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.tz-k::before{content:"";width:22px;height:2px;background:var(--ink)}
-.teaser h2{margin-top:16px;max-width:420px;font-size:34px;line-height:1;letter-spacing:-.045em;font-weight:800;text-transform:uppercase;text-wrap:balance}
-.tz-p{margin-top:16px;max-width:420px;font-size:14px;line-height:22px;color:#4a4137}
-.tz-cta{margin-top:24px}
-.tz-vis{position:relative;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center}
-.tz-card{position:absolute;left:2%;top:6%;width:84%;aspect-ratio:4/3.3;padding:8px;background:url("/courses/about/img/hero-road.webp") 60% 58%/auto 165% no-repeat content-box,#fffdf7;box-shadow:0 14px 30px rgba(23,19,15,.22);transform:rotate(-5deg);transition:transform .6s var(--spring)}
-.tz-pol{position:absolute;right:0;bottom:6%;width:42%;padding:6px 6px 20px;background:#fbf8f1;box-shadow:0 12px 26px rgba(23,19,15,.28);transform:rotate(7deg);transition:transform .6s var(--spring)}
-.tz-pol img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
-.tz-note{position:absolute;left:0;bottom:4%;font:700 24px/1 "Caveat",cursive;color:#cf3328;transform:rotate(-6deg);white-space:nowrap}
-.teaser:hover .tz-card{transform:rotate(-2deg) translateY(-4px)}
-.teaser:hover .tz-pol{transform:rotate(3deg) translateY(-6px)}
-.teaser a.tz-link{position:absolute;inset:0;z-index:3;border-radius:inherit}
-.teaser .goo-cta{z-index:4}
+/* Teaser to /courses/about/: the cover of the essay, in its own type (Literata, Caveat, coral) */
+.teaser{--cream:#f3eee4;--coral:#ff4f43;--coral-t:#cf3328;position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:440px;overflow:hidden;border-radius:24px;background:var(--cream);color:var(--ink);isolation:isolate}
+.tz-copy{display:flex;flex-direction:column;padding:32px 32px 30px}
+.tz-k{display:flex;justify-content:space-between;gap:16px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a6f62}
+.tz-k span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.tz-k span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.teaser h2{margin-top:auto;padding-top:64px;font:600 40px/1.02 var(--serif);letter-spacing:-.035em}
+.tz-t{display:block;white-space:nowrap}
+.tz-x{position:relative;display:inline-block}
+.tz-s{position:absolute;left:-4%;top:46%;width:108%;height:.3em;overflow:visible}
+.tz-s path{fill:none;stroke:var(--coral);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tz-h{position:absolute;left:6%;bottom:78%;font:700 .74em/1 "Caveat",cursive;color:var(--coral-t);white-space:nowrap;transform:rotate(-6deg);transform-origin:0 100%}
+.tz-p{margin-top:16px;max-width:400px;font-size:14px;line-height:22px;color:#5a5044}
+.tz-ft{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.tz-go{--h:44px;--d:16px;font-size:13.5px;font-weight:500;padding:0 calc(var(--h) + 14px) 0 20px}
+.teaser:hover .goo-cta .o,.teaser:hover .goo-cta .goo-a,.teaser:focus-visible .goo-cta .o,.teaser:focus-visible .goo-cta .goo-a{transform:translateX(var(--d))}
+.tz-by{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;color:#7a6f62}
+.tz-by img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.tz-by b{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+.tz-img{position:relative;overflow:hidden;margin:10px 10px 10px 0;border-radius:16px;background:#2a2050}
+.tz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform-origin:59% 73%;transition:transform 1.4s var(--out)}
+.teaser:hover .tz-img img{transform:scale(1.05)}
+.tz-note{position:absolute;right:41%;bottom:27%;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.tz-note span{margin-right:44px;font:700 24px/.95 "Caveat",cursive;color:#fff;text-align:right;transform:rotate(-5deg);text-shadow:0 1px 3px rgba(20,10,60,.7),0 0 16px rgba(20,10,60,.5)}
+.tz-note svg{width:60px;height:auto;margin-top:4px;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 1px 3px rgba(20,10,60,.6))}
+.tz-note path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.teaser:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 
 /* Closing + footer */
 .close{max-width:1280px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);border-top:1px solid var(--line);padding:112px 32px}
@@ -453,7 +466,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .foot-top{flex-direction:column;padding:40px 20px}
   .foot-cols{flex-wrap:wrap;gap:28px}
   .foot-bot{padding:24px 20px}
-  .teaser{grid-template-columns:1fr;padding:28px 22px 32px}
-  .teaser h2{font-size:28px}
-  .tz-vis{order:-1;max-width:220px}
+  .teaser{grid-template-columns:1fr;min-height:0}
+  .tz-img{order:-1;margin:8px 8px 0;aspect-ratio:16/10}
+  .tz-copy{padding:24px 20px 24px}
+  .teaser h2{padding-top:40px;font-size:36px}
+  .tz-note span{font-size:20px;margin-right:36px}
+  .tz-note svg{width:48px}
 }
