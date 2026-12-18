@@ -333,7 +333,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .aside{position:sticky;top:96px;align-self:start}
 .acard{border-radius:22px;background:var(--s1);padding:10px}
 .aimg{position:relative;width:100%;overflow:hidden;border-radius:14px;padding-bottom:calc(62.5% + 36px);background:var(--s2)}
-.aimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.aimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .aimg .tag-live{font-size:11px;line-height:16px;padding:4px 10px;gap:7px}
 .aimg .tag-live .dot{width:5px;height:5px}
 .aimg .chips-b{position:absolute;z-index:2;left:12px;bottom:12px;display:flex;align-items:center;gap:6px}
@@ -360,12 +360,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .tz-k{display:flex;justify-content:space-between;gap:16px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a6f62}
 .tz-k span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .tz-k span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
-.teaser h2{margin-top:auto;padding-top:64px;font:600 40px/1.02 var(--serif);letter-spacing:-.035em}
-.tz-t{display:block;white-space:nowrap}
-.tz-x{position:relative;display:inline-block}
-.tz-s{position:absolute;left:-4%;top:46%;width:108%;height:.3em;overflow:visible}
+.teaser h2{max-width:13em;margin-top:auto;padding-top:64px;font:600 36px/1.08 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.tz-x{position:relative;display:inline-block;white-space:nowrap}
+.tz-s{position:absolute;left:-2%;top:92%;width:104%;height:.22em;overflow:visible}
 .tz-s path{fill:none;stroke:var(--coral);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.tz-h{position:absolute;left:6%;bottom:78%;font:700 .74em/1 "Caveat",cursive;color:var(--coral-t);white-space:nowrap;transform:rotate(-6deg);transform-origin:0 100%}
 .tz-p{margin-top:16px;max-width:400px;font-size:14px;line-height:22px;color:#5a5044}
 .tz-ft{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .tz-go{--h:44px;--d:16px;font-size:13.5px;font-weight:500;padding:0 calc(var(--h) + 14px) 0 20px}
@@ -466,7 +464,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .teaser{grid-template-columns:1fr;min-height:0}
   .tz-img{order:-1;margin:8px 8px 0;aspect-ratio:16/10}
   .tz-copy{padding:24px 20px 24px}
-  .teaser h2{padding-top:40px;font-size:36px}
+  .teaser h2{padding-top:40px;font-size:30px}
   .tz-note span{font-size:20px;margin-right:36px}
   .tz-note svg{width:48px}
 }
