@@ -333,7 +333,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .abody h2{font-size:16px;line-height:24px;font-weight:500;letter-spacing:-.015em}
 .abody .pr-row{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .abody .pr{display:flex;align-items:center;gap:6px;font-size:17px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.abody .btn{margin-top:16px;height:44px;font-size:14px}
+.abody .btn{margin-top:24px;height:44px;font-size:14px}
 .ablk{margin-top:24px}
 .ablk>p{font-size:12.5px;line-height:18px;color:var(--mf)}
 .ablk ul{margin-top:10px;display:flex;flex-direction:column;gap:10px}
