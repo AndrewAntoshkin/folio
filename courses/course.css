@@ -283,11 +283,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .plan{display:flex;flex-direction:column;height:100%;border-radius:16px;background:var(--s1);padding:20px}
 .plan.wide{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .plan.wide ul{margin-top:44px}
-.avs{display:flex}
-.avs span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px var(--s1);background:#1f1d24;color:#cbbdf4;font-size:9px;font-weight:500;margin-left:-6px}
-.avs span:first-child{margin-left:0}
-.avs span+span{background:#18211b;color:#9fdcb0}
-.avs .ico{width:14px;height:14px}
+.tier-img{display:block;width:56px;height:56px;border-radius:14px;object-fit:cover}
 .plan h3{margin-top:12px;font-size:22px;line-height:33px;font-weight:500;letter-spacing:-.03em}
 .pd{margin-top:4px;font-size:13px;line-height:20px;color:var(--mf)}
 .plan .pr-row{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
