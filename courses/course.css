@@ -294,6 +294,9 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .plan .pr-row{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .plan .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:18px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .plan .btn{margin-top:16px}
+.plan .soon{color:var(--mf);cursor:default}
+.plan .soon:hover{background:var(--s2)}
+.plan .soon:active{transform:none}
 .plan ul{margin-top:20px;display:flex;flex-direction:column;gap:8px}
 .plan li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:var(--mf)}
 .plan li .ico{width:16px;height:16px}
