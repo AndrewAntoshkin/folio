@@ -84,9 +84,10 @@
 
   document.querySelectorAll("[data-tier]").forEach(function (el) {
     el.addEventListener("click", function () {
-      if (!tier) return;
-      tier.value = el.getAttribute("data-tier");
-      syncSubject();
+      if (tier) {
+        tier.value = el.getAttribute("data-tier");
+        syncSubject();
+      }
       var signup = document.getElementById("signup");
       if (signup) signup.scrollIntoView({ behavior: "smooth", block: "start" });
       var name = form.querySelector("[name='name']");
@@ -142,17 +143,17 @@
       name: form.querySelector("[name='name']").value,
       email: form.querySelector("[name='email']").value,
       course: courseId,
-      tier: tier.value,
+      tier: tier ? tier.value : "Лист ожидания",
       _subject: subject.value,
       _template: "table",
       _captcha: "false",
       _honey: ""
     };
     payload["Курс"] = form.querySelector("[name='Курс']").value;
-    payload["Тариф"] = tier.value;
+    if (tier) payload["Тариф"] = tier.value;
 
     var mailto = "mailto:andrew.antoshkin@gmail.com?subject=" + encodeURIComponent(subject.value)
-      + "&body=" + encodeURIComponent(payload.name + "\n" + payload.email + "\n" + payload["Курс"] + "\n" + payload["Тариф"]);
+      + "&body=" + encodeURIComponent(payload.name + "\n" + payload.email + "\n" + payload["Курс"] + (tier ? "\n" + tier.value : ""));
 
     function fail() {
       button.disabled = false;
