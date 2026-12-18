@@ -64,7 +64,6 @@ button{font:inherit;color:inherit;background:none;cursor:pointer;padding:0}
 .btn-w{width:100%}
 /* Gooey CTA: the round arrow is part of the same liquid and pulls away from the pill on hover */
 .goo-cta{--h:48px;--c:var(--ink);--t:var(--paper);--d:20px;position:relative;display:inline-flex;align-items:center;height:var(--h);padding:0 calc(var(--h) + 22px) 0 24px;margin-right:calc(var(--d) + 2px);font-size:14px;font-weight:600;color:var(--t);white-space:nowrap}
-.goo-cta.w{--h:40px;--c:var(--primary);--t:var(--primary-fg);--d:14px;padding:0 calc(var(--h) + 12px) 0 18px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
 .goo-bg{position:absolute;inset:-12px;padding:12px;filter:url(#goo-cta)}
 .goo-bg b{position:relative;display:block;width:100%;height:100%}
 .goo-bg .p,.goo-bg .o{position:absolute;background:var(--c)}
@@ -424,7 +423,6 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .hero-sub{margin-top:10px;font-size:14px;line-height:20px}
   .hero-btns{flex-direction:column;align-items:stretch}
   .hero-btns .btn{width:100%}
-  .hero-btns .goo-cta{justify-content:center;padding-left:calc(var(--h) + 12px)}
   .panel-m .cols{left:-16px;top:-32px;transform:scale(.7)}
   .panel-m .tag-live{font-size:12px}
   .body{padding:48px 20px}
