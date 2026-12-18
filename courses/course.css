@@ -164,9 +164,7 @@ button{font:inherit;color:inherit;background:none;cursor:pointer;padding:0}
 .intro-box{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:16px;background:var(--s1);padding:16px 20px}
 .intro-box p{max-width:320px;font-size:13px;line-height:20px;color:var(--mf)}
 .intro-box p b{font-weight:400;color:var(--fg)}
-.intro-who{display:flex;align-items:center;gap:12px}
-.intro-who img{width:36px;height:36px;border-radius:50%;object-fit:cover}
-.intro-who .a{font-size:13px;line-height:16px;font-weight:500}
+.intro-box .btn{flex:none}
 .feats{margin-top:40px;display:flex;flex-direction:column;gap:20px}
 .feats li{display:flex;align-items:center;gap:14px}
 .tile{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--s1)}
