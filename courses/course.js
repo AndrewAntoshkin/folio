@@ -12,7 +12,7 @@
   var ok = form.querySelector("[data-ok]");
   var fields = form.querySelector("[data-fields]");
   var button = form.querySelector("[data-submit]");
-  var tier = form.querySelector("[name='Тариф']");
+  var tiers = [].slice.call(form.querySelectorAll("[name='Тариф']"));
   var subject = form.querySelector("[name='_subject']");
   var next = form.querySelector("[name='_next']");
   var honey = form.querySelector("[name='_honey']");
@@ -25,9 +25,19 @@
 
   if (next) next.value = location.origin + location.pathname + "?sent=1";
 
+  function getTier() {
+    for (var i = 0; i < tiers.length; i++) if (tiers[i].checked) return tiers[i].value;
+    return "";
+  }
+
+  function setTier(value) {
+    tiers.forEach(function (el) { el.checked = el.value === value; });
+  }
+
   function syncSubject() {
-    if (!subject || !tier) return;
-    subject.value = "Лист ожидания: " + course + " — " + tier.value;
+    if (!subject) return;
+    var t = getTier();
+    subject.value = "Лист ожидания: " + course + (t ? " — " + t : "");
   }
 
   function clearInvalid() {
@@ -73,10 +83,10 @@
       email.focus();
       return false;
     }
-    if (tier && !tier.value) {
-      tier.closest(".field").classList.add("is-invalid");
+    if (tiers.length && !getTier()) {
+      tiers[0].closest(".field").classList.add("is-invalid");
       setStatus("err", "Выбери тариф.");
-      tier.focus();
+      tiers[0].focus();
       return false;
     }
     return true;
@@ -84,8 +94,8 @@
 
   document.querySelectorAll("[data-tier]").forEach(function (el) {
     el.addEventListener("click", function () {
-      if (tier) {
-        tier.value = el.getAttribute("data-tier");
+      if (tiers.length) {
+        setTier(el.getAttribute("data-tier"));
         syncSubject();
       }
       var signup = document.getElementById("signup");
@@ -95,7 +105,7 @@
     });
   });
 
-  if (tier) tier.addEventListener("change", syncSubject);
+  tiers.forEach(function (el) { el.addEventListener("change", syncSubject); });
   syncSubject();
 
   var params = new URLSearchParams(location.search);
@@ -143,17 +153,17 @@
       name: form.querySelector("[name='name']").value,
       email: form.querySelector("[name='email']").value,
       course: courseId,
-      tier: tier ? tier.value : "Лист ожидания",
+      tier: getTier() || "Лист ожидания",
       _subject: subject.value,
       _template: "table",
       _captcha: "false",
       _honey: ""
     };
     payload["Курс"] = form.querySelector("[name='Курс']").value;
-    if (tier) payload["Тариф"] = tier.value;
+    if (getTier()) payload["Тариф"] = getTier();
 
     var mailto = "mailto:andrew.antoshkin@gmail.com?subject=" + encodeURIComponent(subject.value)
-      + "&body=" + encodeURIComponent(payload.name + "\n" + payload.email + "\n" + payload["Курс"] + (tier ? "\n" + tier.value : ""));
+      + "&body=" + encodeURIComponent(payload.name + "\n" + payload.email + "\n" + payload["Курс"] + (getTier() ? "\n" + getTier() : ""));
 
     function fail() {
       button.disabled = false;

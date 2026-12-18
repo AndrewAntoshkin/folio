@@ -309,6 +309,18 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .field input:hover,.field select:hover{background-color:#212123}
 .field input:focus,.field select:focus{background-color:var(--s3);box-shadow:0 0 0 2px rgba(255,255,255,.14)}
 .field.is-invalid input,.field.is-invalid select{box-shadow:0 0 0 2px rgba(255,99,105,.55)}
+.tiers{margin:0;padding:0;border:0;min-width:0}
+.tiers legend{padding:0;font-size:12px;line-height:18px;color:var(--mf)}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--s2);font-size:13px;line-height:1;font-weight:500;color:var(--fg);transition:background-color .2s,color .2s,transform .45s var(--spring)}
+.chip small{font-size:12px;font-weight:400;color:var(--mf);font-variant-numeric:tabular-nums;transition:color .2s}
+.chip:hover span{background:#212123}
+.chip:active span{transform:scale(.97)}
+.chip input:checked+span{background:var(--primary);color:var(--primary-fg)}
+.chip input:checked+span small{color:rgba(12,12,13,.55)}
+.chip input:focus-visible+span{box-shadow:0 0 0 2px rgba(255,255,255,.4)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .form-status{min-height:18px;margin:12px 0 0;font-size:12px;line-height:18px;color:var(--mf)}
 .form-status.is-err{color:#ff8589}
