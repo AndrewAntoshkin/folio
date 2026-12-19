@@ -30,15 +30,14 @@ h1, h2, h3, p { margin: 0; font: inherit; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* top: sticky round back button */
-.pg-top { position: sticky; top: 20px; z-index: 30; width: min(600px, 100% - 48px); height: 36px; margin: 0 auto; padding: 0; pointer-events: none; margin-top: 40px; animation: rise 0.6s var(--ease) both; display: flex; align-items: center; }
+.pg-top { position: sticky; top: 20px; z-index: 30; width: min(600px, 100% - 48px); height: 36px; margin: 0 auto; padding: 0; pointer-events: none; margin-top: 40px; animation: rise 0.6s var(--ease) both; display: flex; align-items: center; gap: 8px; }
 .back { pointer-events: auto; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #1b1b1b; color: #777; transition: color 0.2s ease-out, background-color 0.2s ease-out, scale 0.2s ease-out; }
-.lang { pointer-events: auto; margin-left: auto; height: 36px; display: flex; align-items: center; font-size: 13px; letter-spacing: -0.01em; color: var(--fg2); }
-body:has(.copy) .lang { margin-right: 44px; }
-@media (hover: hover) { .lang:hover { color: var(--fg); } }
+.lang { pointer-events: auto; margin-left: auto; height: 36px; padding: 0 14px; display: flex; align-items: center; border-radius: 999px; background: #1b1b1b; font-size: 13px; letter-spacing: -0.01em; color: #777; transition: color 0.2s ease-out, background-color 0.2s ease-out; }
+@media (hover: hover) { .lang:hover { background: #262626; color: #e5e5e5; } }
 .back svg { width: 18px; height: 18px; margin-right: 2px; }
 @media (hover: hover) { .back:hover { background: #262626; color: #e5e5e5; } }
 .back:active { scale: 0.92; }
-.copy { position: absolute; z-index: 30; top: 40px; right: max(24px, calc(50% - 300px)); display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #1b1b1b; color: #777; cursor: pointer; transition: color 0.2s ease-out, background-color 0.2s ease-out, scale 0.2s ease-out; animation: rise 0.6s var(--ease) both; }
+.copy { pointer-events: auto; position: static; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #1b1b1b; color: #777; cursor: pointer; transition: color 0.2s ease-out, background-color 0.2s ease-out, scale 0.2s ease-out; }
 .copy svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: opacity 0.2s ease-out, filter 0.2s ease-out, transform 0.3s var(--ease); }
 .copy { display: grid; place-items: center; }
 .copy .i-ok { opacity: 0; filter: blur(4px); transform: scale(0.6); }
@@ -114,6 +113,10 @@ blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--li
 .rows .w { color: var(--fg); font-weight: 500; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color 0.2s; }
 .rows .w:hover { border-color: var(--fg2); }
 .rows .sub { margin-left: 10px; color: var(--fg2); }
+@media (max-width: 760px) {
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .rows .sub { margin-left: 0; }
+}
 
 /* next */
 .next { margin-top: 88px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 24px; font-size: 14px; }

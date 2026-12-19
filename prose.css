@@ -276,6 +276,19 @@ body.tipping .work li:not(:has(.is-active)):not(:has(.mirror)) { opacity: 0.45; 
   .tip { display: none; }
   .wrap { padding-top: 40px; }
   body.tipping .w:not(.is-active) { opacity: 1; }
+  .work li {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 2px;
+    min-height: 0;
+    padding: 8px 0;
+  }
+  .work .w { grid-column: 1; grid-row: 1; max-width: 100%; }
+  .work .lk { grid-column: 2; grid-row: 1; margin-left: 0; align-self: center; justify-self: start; }
+  .work .sub { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
 }
 @media (hover: none) { .tip { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
