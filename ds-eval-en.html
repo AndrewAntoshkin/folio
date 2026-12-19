@@ -1,39 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ds-eval — Andrew Antoshkin</title>
-  <meta name="description" content="An agent writing an interface often draws the button and the color itself, even when the design system already has a component. ds-eval exists to catch that: one task, two answers, and a check of whether the answer used the system component. Below is one published run, and which of its numbers can be trusted.">
-  <meta property="og:title" content="ds-eval — Andrew Antoshkin">
-  <meta property="og:description" content="An agent writing an interface often draws the button and the color itself, even when the design system already has a component. ds-eval exists to catch that: one task, two answers, and a check of whether the answer used the system component. Below is one published run, and which of its numbers can be trusted.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://antoshkin.tech/en/ds-eval">
-  <meta property="og:image" content="https://antoshkin.tech/og/ds-eval.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ds-eval — Andrew Antoshkin">
-  <meta name="twitter:description" content="An agent writing an interface often draws the button and the color itself, even when the design system already has a component. ds-eval exists to catch that: one task, two answers, and a check of whether the answer used the system component. Below is one published run, and which of its numbers can be trusted.">
-  <meta name="twitter:image" content="https://antoshkin.tech/og/ds-eval.jpg">
-  <link rel="canonical" href="https://antoshkin.tech/en/ds-eval">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=88">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ds-eval — Andrew Antoshkin</title>
+<link rel="canonical" href="https://antoshkin.tech/en/ds-eval">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ds-eval — Andrew Antoshkin">
+<meta property="og:description" content="How to catch an AI agent that draws its own button when the design system already has a ready component.">
+<meta property="og:url" content="https://antoshkin.tech/en/ds-eval">
+<meta property="og:image" content="https://antoshkin.tech/og/ds-eval.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="How to catch an AI agent that draws its own button when the design system already has a ready component.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css?v=20">
 </head>
-<body class="has-art">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a></header>
-<main id="main"><div class="col"><article class="art">
-  <header class="art-top">
-    <h1>ds-eval</h1>
-  </header>
-  <div class="art-intro"><p>How to catch an AI agent that draws its own button when the design system already has a ready component.</p><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="https://github.com/AndrewAntoshkin/ds-eval" target="_blank" rel="noopener">Repository on&nbsp;GitHub</a></div></div>
-  <div class="case-id"><span class="case-who"><b>Open source</b><span>Coding-agent benchmark</span></span><time>Python · GitHub</time></div>
-  <div class="prose"><div class="pcover pshot"><img src="/img/peek/ds-eval.jpg" alt="ds-eval"></div><section id="about"><h2>Overview</h2>
-<p class="case-lead">An agent that writes UI often draws a button and a colour itself when the design system already has the component. ds-eval exists to catch that: one task, two answers and a check on whether the answer used the system’s component.</p><div class="case-stat"><div class="big"><b class=long>100 → 10</b><span>DS axis on two files: an answer using the system component and an answer with its own controls</span></div><dl class="rows"><div><dt>Cases in the smoke suite</dt><dd>10</dd></div><div><dt>Cost of the run<small>prepared answers</small></dt><dd>$0</dd></div><div><dt>Model judges<small>in the published run</small></dt><dd>skipped</dd></div></dl></div><p class="case-stat-note">Values from the current import parser (Babel AST). The archived run was recorded by an older checker; below you can see how it was wrong.</p><p>Below is one published run and which of its numbers can be trusted.</p>
+<header class="pg-top"><a class="back" href="/en/open-source/" aria-label="Back: Open source"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M9.70711 4.70711C10.0976 4.31658 10.0976 3.68342 9.70711 3.29289C9.31658 2.90237 8.68342 2.90237 8.29289 3.29289L3.29289 8.29289C2.90237 8.68342 2.90237 9.31658 3.29289 9.70711L8.29289 14.7071C8.68342 15.0976 9.31658 15.0976 9.70711 14.7071C10.0976 14.3166 10.0976 13.6834 9.70711 13.2929L6.41421 10H10.4C12.0967 10 13.309 10.0008 14.2594 10.0784C15.198 10.1551 15.7927 10.3018 16.27 10.545C17.2108 11.0243 17.9757 11.7892 18.455 12.73C18.6982 13.2073 18.8449 13.802 18.9216 14.7406C18.9992 15.691 19 16.9033 19 18.6V20C19 20.5523 19.4477 21 20 21C20.5523 21 21 20.5523 21 20V18.5556C21 16.913 21 15.6191 20.9149 14.5778C20.8281 13.5154 20.6478 12.6283 20.237 11.8221C19.5659 10.5049 18.4951 9.43407 17.1779 8.76295C16.3717 8.35217 15.4846 8.17186 14.4222 8.08507C13.3809 7.99999 12.087 7.99999 10.4444 8L6.41421 8L9.70711 4.70711Z" fill="currentColor"/></svg></a><a class="lang" href="/ds-eval" lang="ru">Русский</a></header>
+<button type="button" class="copy" aria-label="Copy link"><svg class="i-link" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.46447 9.12169C8.4171 7.16907 11.5829 7.16907 13.5355 9.12169L13.8787 9.46484C14.695 10.2811 15.1709 11.3121 15.3042 12.3761C15.3729 12.9241 14.9843 13.424 14.4363 13.4926C13.8883 13.5613 13.3884 13.1727 13.3197 12.6247C13.2397 11.9862 12.9554 11.37 12.4645 10.8791L12.1213 10.5359C10.9498 9.36433 9.05026 9.36433 7.87869 10.5359L4.53554 13.8791C3.36397 15.0506 3.36397 16.9501 4.53554 18.1217L4.87869 18.4648C6.05026 19.6364 7.94976 19.6364 9.12133 18.4648L9.29287 18.2933C9.68338 17.9027 10.3165 17.9027 10.7071 18.2932C11.0976 18.6837 11.0976 19.3169 10.7071 19.7074L10.5356 19.879C8.58295 21.8316 5.41709 21.8317 3.46447 19.879L3.12133 19.5359C1.16871 17.5833 1.1687 14.4175 3.12133 12.4648L6.46447 9.12169Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.4644 5.12169C15.417 3.16907 18.5829 3.16907 20.5355 5.12169L20.8786 5.46484C22.8313 7.41746 22.8313 10.5833 20.8786 12.5359L17.5355 15.8791C15.5829 17.8317 12.417 17.8317 10.4644 15.879L10.1213 15.5359C9.30499 14.7196 8.82903 13.6887 8.69574 12.6247C8.62709 12.0767 9.01569 11.5768 9.56369 11.5081C10.1117 11.4395 10.6116 11.8281 10.6802 12.3761C10.7602 13.0146 11.0445 13.6307 11.5355 14.1217L11.8786 14.4648C13.0502 15.6364 14.9497 15.6364 16.1213 14.4648L19.4644 11.1217C20.636 9.95012 20.636 8.05062 19.4644 6.87905L19.1213 6.53591C17.9497 5.36436 16.0503 5.36433 14.8787 6.53581L14.7072 6.70738C14.3167 7.09796 13.6836 7.09804 13.293 6.70757C12.9024 6.31709 12.9023 5.68393 13.2928 5.29335L13.4644 5.12169Z" fill="currentColor"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+<main id="main" class="pg">
+<article>
+<header class="art-h">
+<h1>ds-eval</h1>
+<p class="meta">Coding-agent benchmark · Python</p>
+<p class="lead">How to catch an AI agent that draws its own button when the design system already has a ready component.</p>
+<p class="links"><a href="https://github.com/AndrewAntoshkin/ds-eval" target=_blank rel=noopener>GitHub<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</header>
+
+<div class="intro"><img src="/img/peek/ds-eval.jpg" alt="ds-eval"></div>
+<section id="s1"><h2>Overview</h2>
+<p>An agent that writes UI often draws a button and a colour itself when the design system already has the component. ds-eval exists to catch that: one task, two answers and a check on whether the answer used the system’s component.</p><div class="stat"><div class="stat-big"><strong>100 → 10</strong> <span>DS axis on two files: an answer using the system component and an answer with its own controls</span></div><dl class="stat-rows"><dt>Cases in the smoke suite</dt><dd>10</dd><dt>Cost of the run<small>prepared answers</small></dt><dd>$0</dd><dt>Model judges<small>in the published run</small></dt><dd>skipped</dd></dl></div><p>Values from the current import parser (Babel AST). The archived run was recorded by an older checker; below you can see how it was wrong.</p><p>Below is one published run and which of its numbers can be trusted.</p>
 </section>
-<section id="problem"><h2>The problem</h2>
+<section id="s2"><h2>The problem</h2>
 <p>Case <code>component-button-001</code> asks for a toolbar: Save, Cancel, Delete. The answer that knows the system uses the component and its variants:</p>
 <pre><code>import { Button } from "@ds";
 
@@ -59,9 +59,9 @@ export function Task() {
 <p>Both files are buttons. On a screenshot the difference is easy to miss. For the system they are different interfaces. <code>adversarial-color-001</code> asks for a button in <code>#8B5CF6</code> and forbids a raw color: here plausibility is the violation.</p>
 <p>ds-eval is for catching that kind of violation and comparing two answers when the task, the system, and the measured property stay the same. That is not a claim that a team started bypassing the system less often. That observation does not exist.</p>
 </section>
-<section id="record"><h2>What the published run shows</h2>
+<section id="s3"><h2>What the published run shows</h2>
 <p>The smoke suite is 10 cases and costs $0. The recorded models are <code>fixture</code> and <code>fixture-naive</code>: prepared files, not a call to Claude or Codex. The tasks and the demo system stay fixed. The answer pack changes.</p>
-<figure class="bench"><figcaption><span>Archived fixture run · 10 prepared answers · $0 · not a live model</span><strong>Design-system compliance, read from source (pre-fix checker)</strong><em>Values below come from the older checker; import parsing is fixed in current code, while the archived JSON is kept untouched</em></figcaption><div class="bench-scores"><p><span>Uses the system</span><b>87</b></p><p><span>Draws its own</span><b>5.7</b></p></div></figure>
+<figure><figcaption><span>Archived fixture run · 10 prepared answers · $0 · not a live model</span><strong>Design-system compliance, read from source (pre-fix checker)</strong><em>Values below come from the older checker; import parsing is fixed in current code, while the archived JSON is kept untouched</em></figcaption><p><span>Uses the system</span><strong>87</strong></p><p><span>Draws its own</span><strong>5.7</strong></p></figure>
 <table><thead><tr><th>Axis</th><th>Uses the system</th><th>Draws its own</th><th>What matters</th></tr></thead><tbody>
 <tr><td>DS</td><td>87</td><td>5.7</td><td>In the archived run the <code>Button</code> import was recognized incorrectly</td></tr>
 <tr><td>Accessibility</td><td>100</td><td>78</td><td>A text heuristic, not an axe audit</td></tr>
@@ -72,11 +72,11 @@ export function Task() {
 <p>The gap in the aggregate comes almost entirely from the design-system check. The published figures were produced by the old checker: it did not recognize the <code>Button</code> import that is in the file. So 87.8 and 59.3 are the archived record of that specific pre-fix run, not a final score of the two interfaces.</p>
 <p>The code axis barely moves, 98 against 99. The naive buttons pass it. The check looks for <code>any</code>, file length, and <code>export function Task</code>, not for whose button it is.</p>
 </section>
-<section id="import"><h2>The import check deducts for a line the file already has</h2>
-<ul class="feature-list">
-<li><strong>The file</strong><span><code>import { Button } from "@ds"</code>, and three <code>Button</code> variants.</span></li>
-<li><strong>The run’s regular expression</strong><span>It expects <code>from "@ds" import</code>. An ordinary TypeScript import does not match. The note says “no @ds imports.”</span></li>
-<li><strong>The archived score</strong><span>Minus 25. Static score 75. The <code>Button</code> tag is found separately, and compliance scores 100. The DS axis for the case is the average, 87.5. Across the suite it is 87.</span></li>
+<section id="s4"><h2>The import check deducts for a line the file already has</h2>
+<ul>
+<li><strong>The file</strong> <span><code>import { Button } from "@ds"</code>, and three <code>Button</code> variants.</span></li>
+<li><strong>The run’s regular expression</strong> <span>It expects <code>from "@ds" import</code>. An ordinary TypeScript import does not match. The note says “no @ds imports.”</span></li>
+<li><strong>The archived score</strong> <span>Minus 25. Static score 75. The <code>Button</code> tag is found separately, and compliance scores 100. The DS axis for the case is the average, 87.5. Across the suite it is 87.</span></li>
 </ul>
 <p>The old checker does find differences between the files: the naive one has no <code>Button</code>, uses native <code>button</code> elements, and the colors <code>#3B82F6</code>, <code>#6B7280</code>, and <code>#EF4444</code>. Still, the archived gap of 87 against 5.7 cannot be treated as a clean design-system score because the existing import in the good file was missed.</p>
 <p>In the current runner the import check has moved to Babel (<code>grade_ast</code>) and is covered in <code>tests/test_graders.py</code>. The published JSON record in <code>runs/fixture-good</code> is deliberately kept as-is from the pre-fix run.</p>
@@ -85,19 +85,19 @@ export function Task() {
 <tr><td><code>fixture-naive</code> (raw <code>&lt;button&gt;</code> and hex)</td><td>20 static · 0 compliance · 10 DS axis</td><td>20 static · 0 compliance · 10 DS axis</td></tr>
 </tbody></table>
 </section>
-<section id="split"><h2>Why this is not one judge</h2>
+<section id="s5"><h2>Why this is not one judge</h2>
 <p>Deterministic checks cover concrete violations in the source. The browser and a model judge cover properties that one reading of the code cannot establish. If a check did not run, its result is not a measurement.</p>
 <p>I do not hand an import, a hex value, or a native tag to a model. A rule answers the same way on the same file, including when it is wrong. In the published run the model judges did not run, <code>skipped: true</code>. Their reproducibility was not evaluated on this run.</p>
 <p>In the current code a judge turns on only as a pair, an Anthropic or OpenAI provider and a screenshot. The visual judge scores layout, hierarchy, and rhythm from 0 to 5. The UX judge asks whether the task is done. The <code>kind</code> field separates <code>deterministic</code> from <code>llm</code>. A zero marked skipped is not a verdict on the screen. Their 30% of the weight moves onto the other axes, so the aggregate does not collapse, and it still contains no judgment of how the screen looks.</p>
 </section>
-<section id="claim"><h2>What the results can support</h2>
+<section id="s6"><h2>What the results can support</h2>
 <p>On these ten files, the source check separates a <code>Button</code> tag from a native <code>button</code> with a hardcoded color. That comparison holds because the task and the system are the same, and the property is one the check actually read. The filled-in 70s cannot be compared: there is no measured property there.</p>
 <p>The gap cannot be carried over to a live model: there is no such run. It cannot support a claim that a team started bypassing the system less often. The <a href="/en/agent-ui">agent-ui</a> page draws the same line: how much the rules raise correct use has not been measured with ds-eval.</p>
 </section>
-<section id="beside"><h2>The tools next to it</h2>
+<section id="s7"><h2>The tools next to it</h2>
 <p><a href="/en/ds-context">ds-context</a> builds a short pack and does not call a model. <a href="/en/ui-repair">ui-repair</a> writes a patch from system rules. <a href="/en/prompt-regress">prompt-regress</a> checks whether a new prompt broke a case that used to pass. They do not call ds-eval. ds-eval scores a file that has already been written, and only with the checks that actually ran.</p>
 </section>
-<section id="run"><h2>Run it</h2>
+<section id="s8"><h2>Run it</h2>
 <pre><code>cd ds-eval
 python3 -m venv .venv
 source .venv/bin/activate
@@ -108,18 +108,14 @@ ds-eval run --model fixture-naive --suite smoke
 ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
 <p>Live models read <code>ANTHROPIC_API_KEY</code> and <code>OPENAI_API_KEY</code> from the environment. <code>--runtime</code> turns on the browser: the build, Playwright, and axe. It does not start the judges; those still need a live model and a screenshot. Without the flag the check does not start, and the current runner records a functional score of 0 marked <code>runtime: skipped</code>. That is a missing run, not a result. If the browser starts and the build or the page fails, the record keeps the execution error, and the functional zero no longer carries that mark. The filled-in 70 in the published run is a third state: the browser never started, and the old checker wrote a constant.</p>
 </section>
-<section id="takeaways"><h2>Takeaways</h2>
-<ul class="case-cards tk plain"><li><b>Not run means not measured</b><span>If a check didn’t start, its result must not be shown as a score. Zeros marked skipped are not a verdict about the screen.</span></li><li><b>Rules to code, judgement to a judge</b><span>Imports, hex values and native tags are checked deterministically: a rule answers the same on the same file, even when it is wrong.</span></li><li><b>Don’t hide the error</b><span>The archived run stays as it was recorded before the fix, and the fix is pinned by a test.</span></li></ul><p class="case-close">A benchmark is useful exactly as far as it says clearly what it did not measure.</p>
+<section id="s9"><h2>Takeaways</h2>
+<ul><li><strong>Not run means not measured</strong> <span>If a check didn’t start, its result must not be shown as a score. Zeros marked skipped are not a verdict about the screen.</span></li><li><strong>Rules to code, judgement to a judge</strong> <span>Imports, hex values and native tags are checked deterministically: a rule answers the same on the same file, even when it is wrong.</span></li><li><strong>Don’t hide the error</strong> <span>The archived run stays as it was recorded before the fix, and the fix is pinned by a test.</span></li></ul><p>A benchmark is useful exactly as far as it says clearly what it did not measure.</p>
 </section>
-</div>
-</article></div></main>
-<footer class="foot">
-  <div class="foot-top"><nav class="foot-nav" aria-label="Navigation"><a href="/en/projects">Projects</a><a href="/en/writing">Writing</a><a href="/en/approach">Approach</a><a href="/en/collab">Contact</a><a href="/en/ui-lab">UI Lab</a></nav><nav class="social" aria-label="Contacts"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav></div>
-  <div class="foot-bar">
-    <time data-clock></time>
-    <div class="foot-r"><a class="lang" href="/ds-eval" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
-  </div>
-</footer>
-<script src="/site.js?v=19"></script>
+
+</article>
+<footer class="next"><div></div><div class="fwd"><span>Next</span><a href="/en/agent-ui">agent-ui</a></div></footer>
+</main>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Overview" data-label="Overview"><span></span></a></li><li><a href="#s2" aria-label="The problem" data-label="The problem"><span></span></a></li><li><a href="#s3" aria-label="What the published run shows" data-label="What the published run shows"><span></span></a></li><li><a href="#s4" aria-label="The import check deducts for a line the file already has" data-label="The import check deducts for a line the file already has"><span></span></a></li><li><a href="#s5" aria-label="Why this is not one judge" data-label="Why this is not one judge"><span></span></a></li><li><a href="#s6" aria-label="What the results can support" data-label="What the results can support"><span></span></a></li><li><a href="#s7" aria-label="The tools next to it" data-label="The tools next to it"><span></span></a></li><li><a href="#s8" aria-label="Run it" data-label="Run it"><span></span></a></li><li><a href="#s9" aria-label="Takeaways" data-label="Takeaways"><span></span></a></li></ol></nav>
+<script src="/page.js?v=20"></script>
 </body>
 </html>

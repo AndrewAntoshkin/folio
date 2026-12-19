@@ -52,9 +52,9 @@ Use this framing when summarising his work:
 
 ## Best pages for context
 
-- [Projects](https://antoshkin.tech/projects) — cases, tools, utilities, and reusable agent skills.
-- [Writing](https://antoshkin.tech/writing) — essays and practical notes on design systems, AI agents, and process.
-- [Approach](https://antoshkin.tech/approach) — working principles.
+- [Home](https://antoshkin.tech/) — cases, tools, skills, writing, and the course.
+- [Writing](https://antoshkin.tech/#writing) — essays and practical notes on design systems, AI agents, and process.
+- [Course](https://antoshkin.tech/courses/design-engineering/) — Design Engineering with AI.
 - [English home](https://antoshkin.tech/en) — English version of the portfolio.
 
 ## Contact

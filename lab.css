@@ -1,0 +1,73 @@
+/* v2 UI Lab: same reading column, fonts and chrome as the other v2 pages.
+   Loaded after page.css and /ui-lab/lab.css (which still styles the playground controls). */
+:root {
+  --hover: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --img-edge: rgba(255, 255, 255, 0.08);
+  --accent-bg: rgba(91, 134, 255, 0.25);
+  --surface: #161616;
+  --shadow: none;
+}
+body.lab-page { --stage-bg: #0d0d0d; --panel-bg: #0d0d0d; --chip: rgba(255, 255, 255, 0.06); --chip-on: rgba(255, 255, 255, 0.12); --fg3: #7a7a7a; }
+
+/* column */
+body.lab-page .lb { width: min(600px, 100% - 48px); margin: 0 auto; padding: 56px 0 120px; }
+body.lab-page main { animation: none; }
+.lab-app { display: block; padding: 0; }
+.lab-view { display: flex; flex-direction: column; padding-top: 0; }
+.lab-view .pg { width: auto; margin: 0; padding: 0; }
+.lab-view > * { animation: rise 0.7s var(--ease) both; }
+
+/* heading block, like an article */
+.lv-head { display: block; }
+.lv-icon, .lv-actions, .lab-dock, .lab-scrim { display: none !important; }
+.lv-title { font-size: clamp(26px, 5vw, 32px); line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; color: var(--fg); }
+.lv-sub { margin: 22px 0 0; max-width: 34em; font-size: 16px; line-height: 1.65; letter-spacing: -0.006em; color: #cfcfcf; }
+.lv-row { margin-top: 18px; }
+.lv-how { min-height: 0; font-size: 13px; line-height: 1.5; color: var(--fg3); }
+.lv-how-i svg { width: 15px; height: 15px; }
+
+/* examples stacked, one under another */
+.lv-examples, .lv-examples[data-n] { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; margin: 40px 0 0; }
+.lv-card, .lv-examples[data-n="3"] .lv-card, .lv-examples[data-n="3"] .lv-card:first-child { height: 320px; grid-column: auto; border-radius: 14px; }
+.lv-examples[hidden] { display: none; }
+.lv-label { margin: 56px 0 14px; font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: -0.006em; color: var(--fg); }
+.lv-examples[hidden] + .lv-label { margin-top: 40px; }
+
+/* playground: stage, then settings below it */
+.pg { --pgh: 420px; grid-template-columns: minmax(0, 1fr) !important; gap: 10px; margin-top: 0; }
+.pg-stage { border-radius: 14px; }
+.pg-controls { max-height: none; border-radius: 14px; padding: 18px; }
+.pg-fields { gap: 20px; }
+.lv-code { border-radius: 14px; margin-top: 10px; }
+
+/* prev / next at the bottom, like the other pages */
+.lv-arrows { position: static; order: 99; display: flex; justify-content: space-between; gap: 24px; margin-top: 88px; padding-top: 22px; border-top: 1px solid var(--line); }
+.lv-arrow { display: flex; flex-direction: column; gap: 2px; width: auto; height: auto; padding: 0; border-radius: 0; background: none; color: var(--fg); font: inherit; font-size: 14px; line-height: 1.5; text-align: left; min-width: 0; transition: opacity 0.2s; }
+.lv-arrow svg { display: none; }
+.lv-arrow span { font-size: 13px; color: var(--fg3); }
+.lv-arrow:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
+.lv-arrow:hover:not(:disabled) { background: none; opacity: 0.7; }
+.lv-arrow:disabled { visibility: hidden; }
+
+/* the list of experiments: a quiet text list on the left, content column stays the same width */
+body.lab-page .lab-rail { position: fixed; z-index: 20; top: 0; bottom: 24px; left: 28px; right: auto; transform: none; display: block; width: 188px; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding: 108px 0 0; border-radius: 0; background: none; box-shadow: none; visibility: visible; scrollbar-width: none; animation: rise 0.9s var(--ease) 0.2s both; }
+body.lab-page .lab-rail::-webkit-scrollbar { display: none; }
+.lab-group { display: block; }
+.lab-group + .lab-group { margin-top: 26px; }
+.lab-label { display: block; margin: 0 0 8px; padding: 0; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--fg3); opacity: 0.8; }
+.lab-title { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.lab-page .lab-item { display: block; height: auto; padding: 4px 0; border-radius: 0; background: none; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: -0.006em; color: #8a8a8a; transition: color 0.2s ease-out; }
+.lab-ico { display: none !important; }
+@media (hover: hover) { body.lab-page .lab-item:hover { color: var(--fg); } }
+body.lab-page .lab-item.is-on { background: none; color: var(--fg); }
+body.lab-page .lab-item:focus-visible { outline-offset: 2px; }
+@media (max-width: 1140px), (max-height: 520px) { body.lab-page .lab-rail { display: none; } }
+@media (max-width: 600px) { .lv-card, .lv-examples[data-n="3"] .lv-card { height: 280px; } .pg { --pgh: 360px; } }
+
+/* replay: a small update icon in the top right corner of the stage */
+.pg-play { top: 12px; right: 12px; left: auto; bottom: auto; transform: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: #8a8a8a; transition: background-color 0.2s ease-out, color 0.2s ease-out, scale 0.2s ease-out; }
+.pg-play svg { width: 16px; height: 16px; transition: transform 0.5s var(--ease); }
+@media (hover: hover) { .pg-play:hover { background: rgba(255, 255, 255, 0.13); color: #e5e5e5; } }
+.pg-play:active { scale: 0.92; }
+.pg-play.spin svg { transform: rotate(360deg); }

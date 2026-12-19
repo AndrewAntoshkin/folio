@@ -1,194 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Garry — Andrew Antoshkin</title>
-  <meta name="description" content="Garry is a workspace prototype where every section has its own Agent. Mail, files, chats, tasks, calendar and calls run on one set of data. Below: my vision and what I am learning.">
-  <meta property="og:title" content="Garry — Andrew Antoshkin">
-  <meta property="og:description" content="A workspace prototype with an Agent in every section. Objects open in place, and counters match across screens.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://antoshkin.tech/en/garry">
-  <meta property="og:image" content="https://antoshkin.tech/img/peek/garry.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Garry — Andrew Antoshkin">
-  <meta name="twitter:description" content="A workspace prototype with an Agent in every section. Objects open in place, and counters match across screens.">
-  <meta name="twitter:image" content="https://antoshkin.tech/img/peek/garry.jpg">
-  <link rel="canonical" href="https://antoshkin.tech/en/garry">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111312%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22system-ui,sans-serif%22 font-size=%2218%22 font-weight=%22600%22 fill=%22%234cf2a7%22>A</text></svg>">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=91">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garry — Andrew Antoshkin</title>
+<link rel="canonical" href="https://antoshkin.tech/en/garry">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garry — Andrew Antoshkin">
+<meta property="og:description" content="A workspace prototype where every section has its own Agent. Mail, files, chats, tasks, calendar and calls run on one set of data. Below: the idea, my vision, what’s inside, and what I am learning.">
+<meta property="og:url" content="https://antoshkin.tech/en/garry">
+<meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A workspace prototype where every section has its own Agent. Mail, files, chats, tasks, calendar and calls run on one set of data. Below: the idea, my vision, what’s inside, and what I am learning.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css?v=20">
 </head>
-<body class="has-art">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="top-home" href="/en" aria-label="Index"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M4 7H15C17.7614 7 20 9.23857 20 12C20 14.7614 17.7614 17 15 17H8.00001M7 10L4 7L7 4"/></svg><span>Index</span></a><nav class="toc" aria-label="Sections"><a href="#overview">Idea</a><a href="#vision">Vision</a><a href="#inside">What’s inside</a><a href="#problem">Problem</a><a href="#logic">Product logic</a><a href="#visual">Visual system</a><a href="#screens">Flows</a><a href="#learning">What I’m learning</a><a href="#takeaways">Takeaways</a></nav></header>
-<main id="main"><div class="col"><article class="art">
-  <header class="art-top">
-    <h1>Garry</h1>
-  </header>
-  <div class="art-intro">
-    <p>A workspace prototype where every section has its own Agent. Mail, files, chats, tasks, calendar and calls run on one set of data. Below: the idea, my vision, what’s inside, and what I am learning.</p>
-    <div class="actions" style="justify-content:flex-start"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a></div>
-  </div>
-  <div class="case-id"><span class="case-who"><b>Concept &amp; prototype</b><span>Personal project</span></span><time>HTML · CSS · JS · Cursor</time></div>
-  <div class="prose">
-<div class="pcover pshot"><img src="/img/garry/cover.jpg" alt="Garry"></div>
+<header class="pg-top"><a class="back" href="/en/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M9.70711 4.70711C10.0976 4.31658 10.0976 3.68342 9.70711 3.29289C9.31658 2.90237 8.68342 2.90237 8.29289 3.29289L3.29289 8.29289C2.90237 8.68342 2.90237 9.31658 3.29289 9.70711L8.29289 14.7071C8.68342 15.0976 9.31658 15.0976 9.70711 14.7071C10.0976 14.3166 10.0976 13.6834 9.70711 13.2929L6.41421 10H10.4C12.0967 10 13.309 10.0008 14.2594 10.0784C15.198 10.1551 15.7927 10.3018 16.27 10.545C17.2108 11.0243 17.9757 11.7892 18.455 12.73C18.6982 13.2073 18.8449 13.802 18.9216 14.7406C18.9992 15.691 19 16.9033 19 18.6V20C19 20.5523 19.4477 21 20 21C20.5523 21 21 20.5523 21 20V18.5556C21 16.913 21 15.6191 20.9149 14.5778C20.8281 13.5154 20.6478 12.6283 20.237 11.8221C19.5659 10.5049 18.4951 9.43407 17.1779 8.76295C16.3717 8.35217 15.4846 8.17186 14.4222 8.08507C13.3809 7.99999 12.087 7.99999 10.4444 8L6.41421 8L9.70711 4.70711Z" fill="currentColor"/></svg></a><a class="lang" href="/garry" lang="ru">Русский</a></header>
+<button type="button" class="copy" aria-label="Copy link"><svg class="i-link" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.46447 9.12169C8.4171 7.16907 11.5829 7.16907 13.5355 9.12169L13.8787 9.46484C14.695 10.2811 15.1709 11.3121 15.3042 12.3761C15.3729 12.9241 14.9843 13.424 14.4363 13.4926C13.8883 13.5613 13.3884 13.1727 13.3197 12.6247C13.2397 11.9862 12.9554 11.37 12.4645 10.8791L12.1213 10.5359C10.9498 9.36433 9.05026 9.36433 7.87869 10.5359L4.53554 13.8791C3.36397 15.0506 3.36397 16.9501 4.53554 18.1217L4.87869 18.4648C6.05026 19.6364 7.94976 19.6364 9.12133 18.4648L9.29287 18.2933C9.68338 17.9027 10.3165 17.9027 10.7071 18.2932C11.0976 18.6837 11.0976 19.3169 10.7071 19.7074L10.5356 19.879C8.58295 21.8316 5.41709 21.8317 3.46447 19.879L3.12133 19.5359C1.16871 17.5833 1.1687 14.4175 3.12133 12.4648L6.46447 9.12169Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.4644 5.12169C15.417 3.16907 18.5829 3.16907 20.5355 5.12169L20.8786 5.46484C22.8313 7.41746 22.8313 10.5833 20.8786 12.5359L17.5355 15.8791C15.5829 17.8317 12.417 17.8317 10.4644 15.879L10.1213 15.5359C9.30499 14.7196 8.82903 13.6887 8.69574 12.6247C8.62709 12.0767 9.01569 11.5768 9.56369 11.5081C10.1117 11.4395 10.6116 11.8281 10.6802 12.3761C10.7602 13.0146 11.0445 13.6307 11.5355 14.1217L11.8786 14.4648C13.0502 15.6364 14.9497 15.6364 16.1213 14.4648L19.4644 11.1217C20.636 9.95012 20.636 8.05062 19.4644 6.87905L19.1213 6.53591C17.9497 5.36436 16.0503 5.36433 14.8787 6.53581L14.7072 6.70738C14.3167 7.09796 13.6836 7.09804 13.293 6.70757C12.9024 6.31709 12.9023 5.68393 13.2928 5.29335L13.4644 5.12169Z" fill="currentColor"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+<main id="main" class="pg">
+<article>
+<header class="art-h">
+<h1>Garry</h1>
+<p class="meta">Concept &amp; prototype · Personal project · HTML · CSS · JS · Cursor</p>
+<p class="lead">A workspace prototype where every section has its own Agent. Mail, files, chats, tasks, calendar and calls run on one set of data. Below: the idea, my vision, what’s inside, and what I am learning.</p>
+<p class="links"><a href="/demos/garry/?lang=en" target=_blank rel=noopener>Prototype<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</header>
 
-<h2 id="overview">Idea</h2>
-<p class="case-lead"><strong>Garry</strong> is a workspace where every section has an Agent.</p>
+<div class="intro"><img src="/img/garry/cover.jpg" alt="Garry"></div>
+<section id="s1"><h2>Idea</h2>
+<p><strong>Garry</strong> is a workspace where every section has an Agent.</p>
 <p>Work moves in threads: a launch, a customer pilot, a release. A thread crosses emails, calls, files and tasks. To test that model by hand, I built a clickable prototype of a workday. Seven sections read one state, so numbers and texts match across screens.</p>
 
-<div class="case-stat">
-  <div class="big"><b>7</b><span>sections on one set of data, each with its own Agent in the header</span></div>
-  <dl class="rows">
-    <div><dt>Entry point<small>Today, Focus, Favorites</small></dt><dd>Home</dd></div>
-    <div><dt>Objects<small>open where you meet them</small></dt><dd>In place</dd></div>
-    <div><dt>Visual system<small>depth from surfaces, color for state</small></dt><dd>7 shades</dd></div>
-    <div><dt>Format<small>static browser prototype, no build step</small></dt><dd>RU / EN</dd></div>
+<div class="stat">
+  <div class="stat-big"><strong>7</strong> <span>sections on one set of data, each with its own Agent in the header</span></div>
+  <dl class="stat-rows">
+    <dt>Entry point<small>Today, Focus, Favorites</small></dt><dd>Home</dd>
+    <dt>Objects<small>open where you meet them</small></dt><dd>In place</dd>
+    <dt>Visual system<small>depth from surfaces, color for state</small></dt><dd>7 shades</dd>
+    <dt>Format<small>static browser prototype, no build step</small></dt><dd>RU / EN</dd>
   </dl>
 </div>
-<p class="case-stat-note">The prototype runs on mock data: one team and one day of the Q4 launch. It tests how the Agent and the sections work together.</p>
-
-<h2 id="vision">My vision</h2>
+<p>The prototype runs on mock data: one team and one day of the Q4 launch. It tests how the Agent and the sections work together.</p>
+</section>
+<section id="s2"><h2>My vision</h2>
 <p>I see a team workspace as a conversation with the team where every decision stays visible. I expect that in a few years we will open one shared context and ask it: what matters today, where did this task come from, what did I miss. The apps stay, and a layer between them remembers the connections and helps you act.</p>
 <p>In that picture the Agent is a lens over the data. It lives in the header of every section, knows what is open right now, and answers about that place.</p>
 
-<ul class="feature-list">
-  <li><strong>An Agent in every section header</strong><span>The button sits to the right of search. The panel opens on the right, shows its context (“Today · Nov 3”, the open email, the channel) and resizes. The example prompts in the input field change with the section.</span></li>
-  <li><strong>The answer is a narrative</strong><span>The Agent replies in connected text. People and tasks inside it are mention chips. A click opens the object while the panel stays beside it. On Home, the Agent assembles the summary for today.</span></li>
-  <li><strong>Next steps read like sentences</strong><span>The actions under the answer are plain text with an arrow: “Reply to Dana today”, “Close the two NDA clauses”. A click opens the right email, file, meeting or chat.</span></li>
-  <li><strong>Context next to the work</strong><span>An object opens in a drawer, a side card, right where you met it: a task in a thread, an email in Favorites, a file in a summary. The section, scroll position and tab stay put. “Open in section” takes you further when you want it.</span></li>
-  <li><strong>People stand behind objects</strong><span>Channels and threads with real back-and-forth, direct messages, a profile with role, department and manager. Context is made of conversations, and I show that in the data.</span></li>
-  <li><strong>A calm interface</strong><span>Surfaces create depth. Color stays for state: priority, status, category.</span></li>
+<ul>
+  <li><strong>An Agent in every section header</strong> <span>The button sits to the right of search. The panel opens on the right, shows its context (“Today · Nov 3”, the open email, the channel) and resizes. The example prompts in the input field change with the section.</span></li>
+  <li><strong>The answer is a narrative</strong> <span>The Agent replies in connected text. People and tasks inside it are mention chips. A click opens the object while the panel stays beside it. On Home, the Agent assembles the summary for today.</span></li>
+  <li><strong>Next steps read like sentences</strong> <span>The actions under the answer are plain text with an arrow: “Reply to Dana today”, “Close the two NDA clauses”. A click opens the right email, file, meeting or chat.</span></li>
+  <li><strong>Context next to the work</strong> <span>An object opens in a drawer, a side card, right where you met it: a task in a thread, an email in Favorites, a file in a summary. The section, scroll position and tab stay put. “Open in section” takes you further when you want it.</span></li>
+  <li><strong>People stand behind objects</strong> <span>Channels and threads with real back-and-forth, direct messages, a profile with role, department and manager. Context is made of conversations, and I show that in the data.</span></li>
+  <li><strong>A calm interface</strong> <span>Surfaces create depth. Color stays for state: priority, status, category.</span></li>
 </ul>
-
-<h2 id="inside">What’s inside</h2>
+</section>
+<section id="s3"><h2>What’s inside</h2>
 <p>Seven sections in one window. The prototype is static: HTML, CSS and JS with no build step, and all data lives in one state.</p>
 
-<ul class="feature-list">
-  <li><strong>Home</strong><span>Today, Focus, Favorites. Favorites is shared by tasks, emails, files, messages, meetings and calls.</span></li>
-  <li><strong>Files</strong><span>Tabs for Files, Folders and Favorites, with search and filters. A Notion-style block editor, a “⋯” menu on each row, and Create with nested folders.</span></li>
-  <li><strong>Mail</strong><span>Folders, search, a reply inside the email card. One click turns an email into a task.</span></li>
-  <li><strong>Chats</strong><span>Channels and direct messages. “All threads” and “Unread” work as overviews. Drag to resize the thread panel.</span></li>
-  <li><strong>Tasks</strong><span>A drawer with five primary fields. Tags, estimate and watchers are folded away.</span></li>
-  <li><strong>Calendar and meetings</strong><span>A join link, agenda, participants and a summary.</span></li>
-  <li><strong>Calls</strong><span>Transcript and summary with timestamps, tasks from the outcomes.</span></li>
-  <li><strong>Across the app</strong><span>Every counter is computed from the same data. The RU or EN choice persists between visits.</span></li>
+<ul>
+  <li><strong>Home</strong> <span>Today, Focus, Favorites. Favorites is shared by tasks, emails, files, messages, meetings and calls.</span></li>
+  <li><strong>Files</strong> <span>Tabs for Files, Folders and Favorites, with search and filters. A Notion-style block editor, a “⋯” menu on each row, and Create with nested folders.</span></li>
+  <li><strong>Mail</strong> <span>Folders, search, a reply inside the email card. One click turns an email into a task.</span></li>
+  <li><strong>Chats</strong> <span>Channels and direct messages. “All threads” and “Unread” work as overviews. Drag to resize the thread panel.</span></li>
+  <li><strong>Tasks</strong> <span>A drawer with five primary fields. Tags, estimate and watchers are folded away.</span></li>
+  <li><strong>Calendar and meetings</strong> <span>A join link, agenda, participants and a summary.</span></li>
+  <li><strong>Calls</strong> <span>Transcript and summary with timestamps, tasks from the outcomes.</span></li>
+  <li><strong>Across the app</strong> <span>Every counter is computed from the same data. The RU or EN choice persists between visits.</span></li>
 </ul>
-
-<h2 id="problem">The seam problem</h2>
+</section>
+<section id="s4"><h2>The seam problem</h2>
 <p>Team tools are well made, yet each one sees only its own slice. Meaning gets lost at the seams.</p>
 <p>A customer writes an email. The question comes up on the morning call, becomes a task, and gets checked against a spreadsheet in the cloud. The tracker does not know where the task came from or what its deadline depends on. Stitching context by hand across six tabs eats a real share of the day.</p>
-
-<h2 id="logic">Product logic</h2>
+</section>
+<section id="s5"><h2>Product logic</h2>
 <p>Garry rests on four decisions.</p>
 
-<ul class="feature-list">
-  <li><strong>Home tells a story</strong><span>A dashboard reports volume: how many emails are unread, how many tasks are overdue. Garry opens the day with a summary: what changed, what needs a decision, why it is urgent. Live objects sit right next to it, so you can act at once.</span></li>
-  <li><strong>Every decision keeps its origin</strong><span>A task remembers the email or call it grew from. A file knows its task and its discussion. A meeting pulls in the open questions on its topic.</span></li>
-  <li><strong>The Agent works inside the data</strong><span>The Agent sees the open object and suggests the next step: turn call agreements into tasks, summarize an email before you reply, draft a meeting agenda.</span></li>
-  <li><strong>Navigation keeps you oriented</strong><span>An object opens in place, and the tab and scroll position stay as they were. Going to the section is a separate action.</span></li>
+<ul>
+  <li><strong>Home tells a story</strong> <span>A dashboard reports volume: how many emails are unread, how many tasks are overdue. Garry opens the day with a summary: what changed, what needs a decision, why it is urgent. Live objects sit right next to it, so you can act at once.</span></li>
+  <li><strong>Every decision keeps its origin</strong> <span>A task remembers the email or call it grew from. A file knows its task and its discussion. A meeting pulls in the open questions on its topic.</span></li>
+  <li><strong>The Agent works inside the data</strong> <span>The Agent sees the open object and suggests the next step: turn call agreements into tasks, summarize an email before you reply, draft a meeting agenda.</span></li>
+  <li><strong>Navigation keeps you oriented</strong> <span>An object opens in place, and the tab and scroll position stay as they were. Going to the section is a separate action.</span></li>
 </ul>
-
-<h2 id="visual">Visual system</h2>
+</section>
+<section id="s6"><h2>Visual system</h2>
 <p>Seven sections in one window can easily overload the screen with lines, borders and color. The interface stands on a calm dark base: a scale of seven neutral surfaces separates the levels of hierarchy.</p>
 <p>There is one typeface, <strong>Onest</strong>, and three text tones. Color stays for state: priority, status, category. A dense screen stays readable.</p>
-
-<figure class="pui-fx" data-garry-palette>
-  <div class="pui-fx-head">
-    <span class="pui-fx-title">Seven depth shades &amp; color discipline</span>
-    <button class="pui-pill-btn on" type="button" data-sem-toggle>Semantic color: On</button>
-  </div>
-  <div class="gwf-shades">
-    <button class="gwf-shade" type="button" data-shade-idx="0"><i style="--sw:#0d0d0d"></i><code>#0d0d0d</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="1"><i style="--sw:#151515"></i><code>#151515</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="2"><i style="--sw:#171717"></i><code>#171717</code></button>
-    <button class="gwf-shade on" type="button" data-shade-idx="3"><i style="--sw:#1c1c1c"></i><code>#1c1c1c</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="4"><i style="--sw:#202020"></i><code>#202020</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="5"><i style="--sw:#262626"></i><code>#262626</code></button>
-    <button class="gwf-shade" type="button" data-shade-idx="6"><i style="--sw:#2e2e2e"></i><code>#2e2e2e</code></button>
-  </div>
-  <div class="gwf-pal-meta">
-    <div class="gwf-pal-info">
-      <div class="gwf-pal-top"><b data-shade-role></b><code data-shade-hex></code></div>
-      <p data-shade-desc></p>
-    </div>
-    <div class="gwf-sem-demo">
-      <div class="gwf-sem-row"><span class="gwf-sem-dot"></span><span>GAR-142 · Send Dana the launch plan</span></div>
-      <div class="gwf-sem-tags">
-        <span class="gwf-sem-pill"><i style="--c:#e85d4a"></i>Urgent</span>
-        <span class="gwf-sem-pill"><i style="--c:#5b8def"></i>launch</span>
-        <span class="gwf-sem-pill"><i style="--c:#9b7fe8"></i>in progress</span>
-      </div>
-    </div>
-  </div>
-</figure>
-
-<h2 id="screens">Flows in the prototype</h2>
+</section>
+<section id="s7"><h2>Flows in the prototype</h2>
 <p>One launch story moves across the sections without losing context.</p>
 
-<figure class="case-fig">
+<figure class="fig">
   <img src="/img/garry/call_summary.jpg" alt="Garry Calls view with transcript, summary, and extracted action items" loading="lazy">
   <figcaption><strong>Calls → decisions:</strong> agreements from a call become outcomes and tasks linked to the moment they were made.</figcaption>
 </figure>
 
-<figure class="case-fig">
+<figure class="fig">
   <img src="/img/garry/tasks_drawer.jpg" alt="Garry Tasks view with context and link back to the source email" loading="lazy">
   <figcaption><strong>Tasks with backstory:</strong> a task shows the email or call it grew from, and the related files.</figcaption>
 </figure>
 
-<figure class="case-fig">
+<figure class="fig">
   <img src="/img/garry/mail_open.jpg" alt="Garry Mail view with summary and contextual actions" loading="lazy">
   <figcaption><strong>Mail as a point of action:</strong> the gist of the request, the attachments, and a path to a task or meeting without copying.</figcaption>
 </figure>
 
-<figure class="case-fig">
+<figure class="fig">
   <img src="/img/garry/files_tree.jpg" alt="Garry Files section connected to ongoing tasks and threads" loading="lazy">
   <figcaption><strong>Files inside the flow:</strong> documents and spreadsheets stay linked to tasks and conversations.</figcaption>
 </figure>
 
-<figure class="case-fig">
+<figure class="fig">
   <img src="/img/garry/cal_week.jpg" alt="Garry Calendar view with meeting prep and linked context" loading="lazy">
   <figcaption><strong>Calendar with prep:</strong> a meeting carries its agenda, participants, open tasks and files.</figcaption>
 </figure>
-
-<h2 id="learning">What I’m learning while building Garry</h2>
+</section>
+<section id="s8"><h2>What I’m learning while building Garry</h2>
 <p>Garry is a personal research project. I write down what the work teaches me.</p>
 
-<ul class="feature-list">
-  <li><strong>Place sets the context</strong><span>The Agent button first lived in the window title bar. In each section header, the question “what are you asking about?” disappeared: the Agent answers about what is open now. The drawer follows the same logic. An object opens in place, and the context stays on screen.</span></li>
-  <li><strong>Layout details build trust</strong><span>One column width across channels, direct messages and overviews. Chips aligned to the text line. Long names truncated. Panels with adjustable width. A badge equal to the number of rows on the page. These details turn a picture into a product. They take time and pay off.</span></li>
-  <li><strong>Realistic data beats a longer feature list</strong><span>Real back-and-forth in threads exposed long branches, reply counters and plural forms. Numbers and texts must match across screens: the ₽510k estimate is the same in the spreadsheet and in the chat.</span></li>
-  <li><strong>One source of data</strong><span>The “Focus” badge and its page read one list. Favorites for emails, files and messages sit on one model. Counters and pages show the same numbers.</span></li>
-  <li><strong>I check a coding agent’s work with my own eyes</strong><span>I build the prototype with an agent in Cursor and ask it to show results in the browser: a screenshot, a click on the live screen. Once an agent reported a feature as finished before it had built it. Since then, verification is part of the process. Small steps and fast feedback raise quality.</span></li>
-  <li><strong>Parallel agents speed things up</strong><span>Files, chats and tasks are easy to hand to different agents. The style needs a check at the end: each agent has its own handwriting.</span></li>
-  <li><strong>Interface copy is part of the design</strong><span>I write it by the rules of the Russian writing guide “Пиши, сокращай”: short sentences, verbs, no filler. “Reply to Dana today” reads faster than any description.</span></li>
+<ul>
+  <li><strong>Place sets the context</strong> <span>The Agent button first lived in the window title bar. In each section header, the question “what are you asking about?” disappeared: the Agent answers about what is open now. The drawer follows the same logic. An object opens in place, and the context stays on screen.</span></li>
+  <li><strong>Layout details build trust</strong> <span>One column width across channels, direct messages and overviews. Chips aligned to the text line. Long names truncated. Panels with adjustable width. A badge equal to the number of rows on the page. These details turn a picture into a product. They take time and pay off.</span></li>
+  <li><strong>Realistic data beats a longer feature list</strong> <span>Real back-and-forth in threads exposed long branches, reply counters and plural forms. Numbers and texts must match across screens: the ₽510k estimate is the same in the spreadsheet and in the chat.</span></li>
+  <li><strong>One source of data</strong> <span>The “Focus” badge and its page read one list. Favorites for emails, files and messages sit on one model. Counters and pages show the same numbers.</span></li>
+  <li><strong>I check a coding agent’s work with my own eyes</strong> <span>I build the prototype with an agent in Cursor and ask it to show results in the browser: a screenshot, a click on the live screen. Once an agent reported a feature as finished before it had built it. Since then, verification is part of the process. Small steps and fast feedback raise quality.</span></li>
+  <li><strong>Parallel agents speed things up</strong> <span>Files, chats and tasks are easy to hand to different agents. The style needs a check at the end: each agent has its own handwriting.</span></li>
+  <li><strong>Interface copy is part of the design</strong> <span>I write it by the rules of the Russian writing guide “Пиши, сокращай”: short sentences, verbs, no filler. “Reply to Dana today” reads faster than any description.</span></li>
+</ul>
+</section>
+<section id="s9"><h2>Takeaways &amp; boundaries</h2>
+<ul>
+  <li><strong>A story lowers the load</strong> <span>A short story about what needs a decision now works better than counters and badges.</span></li>
+  <li><strong>Origin beats search</strong> <span>When objects are linked, you rarely need to hunt for context by keyword.</span></li>
+  <li><strong>The Agent matters in place</strong> <span>The best Agent scenarios are an action offered at the right moment inside the working object.</span></li>
+  <li><strong>Where the concept meets reality</strong> <span>In production the hard parts are cross-team permissions, notification control, and the risk of overloading a single window.</span></li>
 </ul>
 
-<h2 id="takeaways">Takeaways &amp; boundaries</h2>
-<ul class="case-cards tk plain">
-  <li><b>A story lowers the load</b><span>A short story about what needs a decision now works better than counters and badges.</span></li>
-  <li><b>Origin beats search</b><span>When objects are linked, you rarely need to hunt for context by keyword.</span></li>
-  <li><b>The Agent matters in place</b><span>The best Agent scenarios are an action offered at the right moment inside the working object.</span></li>
-  <li><b>Where the concept meets reality</b><span>In production the hard parts are cross-team permissions, notification control, and the risk of overloading a single window.</span></li>
-</ul>
+<p>A unified workspace keeps the thread between conversation, decision and result.</p>
+</section>
 
-<p class="case-close">A unified workspace keeps the thread between conversation, decision and result.</p>
-
-<div class="actions" style="justify-content:flex-start;margin-top:28px"><a class="btn mint" href="/demos/garry/?lang=en" target="_blank" rel="noopener">Open interactive prototype</a></div>
-
-  </div>
-</article></div></main>
-<footer class="foot">
-  <div class="foot-top"><nav class="foot-nav" aria-label="Navigation"><a href="/en/projects">Projects</a><a href="/en/writing">Writing</a><a href="/en/approach">Approach</a><a href="/en/collab">Contact</a><a href="/en/ui-lab">UI Lab</a></nav><nav class="social" aria-label="Contacts"><a href="https://t.me/andrewaitken" target="_blank" rel="noopener" aria-label="Telegram" data-tip="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></svg></a><a href="https://github.com/AndrewAntoshkin" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a href="mailto:andrew.antoshkin@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></svg></a></nav></div>
-  <div class="foot-bar">
-    <time data-clock></time>
-    <div class="foot-r"><a class="lang" href="/garry" lang="ru">Русский</a><a href="/llm.md" target="_blank" rel="noopener" aria-label="Machine-readable profile">llm.md</a><button class="theme" type="button" aria-label="Toggle theme" data-tip="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2V4"/><path d="M12 20V22"/><path d="M4 12L2 12"/><path d="M22 12L20 12"/><path d="M19.7773 4.22217L17.5553 6.25375"/><path d="M4.22266 4.22217L6.44467 6.25375"/><path d="M6.44531 17.5557L4.22309 19.7779"/><path d="M19.7773 19.7778L17.5553 17.5555"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 11.5373 21.3065 11.4608 21.0672 11.8568C19.9289 13.7406 17.8615 15 15.5 15C11.9101 15 9 12.0899 9 8.5C9 6.13845 10.2594 4.07105 12.1432 2.93276C12.5392 2.69347 12.4627 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg></button></div>
-  </div>
-</footer>
-<script src="/demos/garry/widgets.js?v=2" defer></script>
-<script src="/site.js?v=19"></script>
+</article>
+<footer class="next"><div></div><div class="fwd"><span>Next</span><a href="/en/intent-os">Intent OS</a></div></footer>
+</main>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Idea" data-label="Idea"><span></span></a></li><li><a href="#s2" aria-label="My vision" data-label="My vision"><span></span></a></li><li><a href="#s3" aria-label="What’s inside" data-label="What’s inside"><span></span></a></li><li><a href="#s4" aria-label="The seam problem" data-label="The seam problem"><span></span></a></li><li><a href="#s5" aria-label="Product logic" data-label="Product logic"><span></span></a></li><li><a href="#s6" aria-label="Visual system" data-label="Visual system"><span></span></a></li><li><a href="#s7" aria-label="Flows in the prototype" data-label="Flows in the prototype"><span></span></a></li><li><a href="#s8" aria-label="What I’m learning while building Garry" data-label="What I’m learning while building Garry"><span></span></a></li><li><a href="#s9" aria-label="Takeaways &amp; boundaries" data-label="Takeaways &amp; boundaries"><span></span></a></li></ol></nav>
+<script src="/page.js?v=20"></script>
 </body>
 </html>
