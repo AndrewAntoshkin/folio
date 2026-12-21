@@ -18,6 +18,45 @@
     setInterval(tick, 20000);
   }
 
+  /* Magnetic course button (from UI Lab "Magnetic Button"): inside a pull radius the pill leans
+     toward the cursor and its label leans a bit further; both spring home on leave. */
+  const mag = document.querySelector(".cb .cta");
+  if (mag && !reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const R = 130, PULL = 0.32;
+    const sp = (k, c) => ({ x: 0, v: 0, t: 0, k, c });
+    const bx = sp(170, 13), by = sp(170, 13), lx = sp(220, 15), ly = sp(220, 15), sc = { x: 1, v: 0, t: 1, k: 400, c: 18 };
+    const all = [bx, by, lx, ly, sc];
+    let px = null, py = null, down = false, raf = 0, prev = 0;
+    const step = (s, dt) => { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; };
+    const frame = (now) => {
+      const dt = Math.min(0.033, (now - prev) / 1000 || 0.016); prev = now;
+      /* Rest position is measured without our own transform, so the pull never feeds back on itself. */
+      const r = mag.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - bx.x, cy = r.top + r.height / 2 - by.x;
+      let pull = 0, dx = 0, dy = 0;
+      if (px !== null) {
+        dx = px - cx; dy = py - cy;
+        const d = Math.hypot(dx, dy);
+        pull = d < R ? 1 - (d / R) * 0.35 : 0;
+      }
+      bx.t = dx * PULL * pull; by.t = dy * PULL * 1.19 * pull;
+      lx.t = dx * 0.14 * pull; ly.t = dy * 0.18 * pull;
+      sc.t = down ? 0.94 : 1 + 0.06 * pull;
+      all.forEach((s) => step(s, dt));
+      mag.style.transform = `translate(${bx.x.toFixed(2)}px,${by.x.toFixed(2)}px) scale(${sc.x.toFixed(4)})`;
+      mag.style.setProperty("--lx", lx.x.toFixed(2) + "px");
+      mag.style.setProperty("--ly", ly.x.toFixed(2) + "px");
+      const moving = all.some((s) => Math.abs(s.x - s.t) > 0.01 || Math.abs(s.v) > 0.01);
+      if (moving || pull) raf = requestAnimationFrame(frame);
+      else { raf = 0; mag.style.transform = ""; mag.style.removeProperty("--lx"); mag.style.removeProperty("--ly"); }
+    };
+    const wake = () => { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+    addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; wake(); }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { px = null; wake(); });
+    mag.addEventListener("pointerdown", () => { down = true; wake(); }, { passive: true });
+    addEventListener("pointerup", () => { if (!down) return; down = false; sc.v = 3; wake(); }, { passive: true });
+  }
+
   /* Building Activity: 30-day rolling daily cadence with dock-wave hover */
   const act = document.querySelector("#activity[data-activity]");
   if (act) {

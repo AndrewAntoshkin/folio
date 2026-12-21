@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <script src="/demos/intent-os/car-route.js"></script>
   <script>document.documentElement.lang=/[?&]lang=en(?:&|$)/.test(location.search)?"en":"ru"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
@@ -918,6 +919,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     @media(prefers-reduced-motion:reduce){
       .sys-veil,.sys.on .sys-veil{-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important;transition:opacity .2s linear!important}
       .sys-win,.sys-win.in,.sys-win.out{transform:translate(-50%,-50%)!important;transition:opacity .2s linear!important}
+      html.ff-car .sys-win,html.ff-car .sys-win.in,html.ff-car .sys-win.out,html.ff-car .sys-win.in.back{transform:none!important;opacity:0}
+      html.ff-car .sys-win.in{opacity:1}
       .sys-win .entering{animation:sysFade .12s linear both!important}
       .sys-win .leaving{animation:sysFade .12s linear reverse both!important}
       .sys-hl,.sys-thumb,.sys-switch i,.sys-dot i{transition:none!important}
@@ -1489,6 +1492,17 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .cm-stage{position:absolute;inset:0;perspective:860px;overflow:hidden}
     .cm-plane{position:absolute;inset:-52% -28% -22% -28%;transform-origin:50% 72%;transform:rotateX(0deg) translateY(0%) scale(1);transition:transform .74s cubic-bezier(.22,1,.36,1);will-change:transform}
     .car-map.is-3d .cm-plane{transform:rotateX(55deg) translateY(-4%) scale(1.18)}
+    .cm-stage .cm-gl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+    .car-map.gl .cm-gl{opacity:1}
+    .car-map.gl .cm-plane{opacity:0;transition:opacity .6s,transform .74s cubic-bezier(.22,1,.36,1)}
+    .cm-me3d{width:80px;height:80px;pointer-events:none}
+    .cm-me3d svg{display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
+    .cm-dst3d{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+    .cm-dst3d b{padding:7px 14px;border-radius:16px;background:var(--car-tile);border:1px solid var(--car-line);color:var(--ink);font:600 15px GoogleSans,system-ui,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+    .cm-dst3d i{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft),inset 0 0 0 4px var(--accent),inset 0 0 0 8px #fff}
+    .cm-gl .maplibregl-ctrl-attrib{font:10px/1.3 GoogleSans,system-ui,sans-serif;background:rgba(255,255,255,.6);color:#555}
+    body.night .cm-gl .maplibregl-ctrl-attrib{background:rgba(20,20,22,.6);color:#aaa}
+    .cm-gl .maplibregl-ctrl-attrib a{color:inherit}
     .cm-sky{position:absolute;z-index:1;inset:0 0 auto 0;height:42%;pointer-events:none;opacity:0;background:linear-gradient(180deg,var(--m-block) 0%,var(--m-block) 16%,transparent 100%);transition:opacity .65s cubic-bezier(.22,1,.36,1)}
     .car-map.is-3d .cm-sky{opacity:.96}
     .cm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1657,7 +1671,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .cq.done{animation:carDone .5s cubic-bezier(.2,1.2,.32,1)}
     @keyframes carDone{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
 
-    html.ff-car .car-ctl{display:flex;flex-direction:column;position:absolute;z-index:44;top:68px;right:20px;bottom:20px;width:min(860px,56%);border-radius:36px;background:var(--car-sheet);border:1px solid var(--car-line);box-shadow:none;transform:translateX(calc(100% + 40px));pointer-events:none;transition:transform .18s cubic-bezier(.4,0,1,1)}
+    html.ff-car .car-ctl{display:flex;flex-direction:column;position:absolute;z-index:44;top:68px;left:112px;bottom:20px;width:min(860px,56%);border-radius:36px;background:var(--car-sheet);border:1px solid var(--car-line);box-shadow:none;transform:translateX(calc(-100% - 120px));pointer-events:none;transition:transform .18s cubic-bezier(.4,0,1,1)}
     html.ff-car.car-ctl-open .car-ctl{transform:none;pointer-events:auto;transition:transform .3s cubic-bezier(.2,1,.32,1)}
     .kp-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 16px 0 28px}
     .kp-h h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
@@ -1838,8 +1852,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     .cmus-meta small{display:block;margin-top:2px;font-size:13px;line-height:17px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 
     html.ff-car .ph-scrim{left:0;background:rgba(10,10,12,.36)}
-    html.ff-car.ph-sheet .os.view-space .ph-scrim,html.ff-car.car-ctl-open .ph-scrim{opacity:1;pointer-events:auto;transition:opacity .24s cubic-bezier(.2,.8,.2,1)}
-    html.ff-car.car-ctl-open .ph-scrim{z-index:43}
+    html.ff-car.ph-sheet .os.view-space .ph-scrim,html.ff-car.car-ctl-open .ph-scrim,html.ff-car.car-win-open .ph-scrim{opacity:1;pointer-events:auto;transition:opacity .24s cubic-bezier(.2,.8,.2,1)}
+    html.ff-car.car-ctl-open .ph-scrim,html.ff-car.car-win-open .ph-scrim{z-index:43}
     html.ff-car .space{inset:68px 20px 20px auto;width:min(760px,52%);z-index:40;opacity:1;visibility:visible;border-radius:36px;--sheet-bg:var(--car-sheet);background:var(--sheet-bg);border:1px solid var(--car-line);box-shadow:none;transform:translateX(calc(100% + 40px));pointer-events:none;transition:transform .18s cubic-bezier(.4,0,1,1)}
     html.ff-car.ph-sheet .os.view-space .space{transform:none;pointer-events:auto;transition:transform .3s cubic-bezier(.2,1,.32,1)}
     html.ff-car .space .module,html.ff-car .space .module.active{border-radius:36px;background:var(--sheet-bg);border:0}
@@ -1855,7 +1869,15 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .sys-veil{background:rgba(18,19,22,.34);-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car body.night .sys-veil{background:rgba(0,0,0,.6)}
     html.ff-car .sys.on .sys-veil{-webkit-backdrop-filter:none;backdrop-filter:none}
-    html.ff-car .sys-win{zoom:1.25;background:var(--car-sheet);border-color:var(--car-line);border-radius:32px;box-shadow:none}
+    /* settings slide in from the left, beside the rail, like the car panel: the driver sits on the left. zoom 1.25 → every length is pre-divided. #sys starts right of the rail so the rail stays lit and clickable */
+    html.ff-car .sys,html.ff-car .sys.on{pointer-events:none;clip-path:inset(0 0 0 100px)}
+    html.ff-car .sys-win{pointer-events:auto}
+    html.ff-car .sys-veil,html.ff-car .sys.on .sys-veil{display:none}
+    html.ff-car .sys-win{zoom:1.25;left:88px;top:54px;width:calc(min(860px,56cqw) / 1.25);height:calc((100cqh - 88px) / 1.25);background:var(--car-sheet);border-color:var(--car-line);border-radius:29px;box-shadow:none;opacity:1;transform:translateX(calc(-100% - 20px));transition:transform .18s cubic-bezier(.4,0,1,1)}
+    html.ff-car .sys-win.in{transform:none;transition:transform .3s cubic-bezier(.2,1,.32,1)}
+    html.ff-car .sys-win.in.back{opacity:1;transform:translateX(calc(-100% - 20px));transition:transform .18s cubic-bezier(.4,0,1,1)}
+    html.ff-car .sys-win.out{opacity:1;transform:translateX(calc(-100% - 20px))}
+    html.ff-car .cr-set.on{background:var(--ink);color:var(--car-bg)}
     html.ff-car .wx-wrap::before{content:"";position:fixed;inset:0;background:rgba(18,19,22,.26);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
     html.ff-car body.night .wx-wrap::before{background:rgba(0,0,0,.5)}
     html.ff-car .wx-wrap.open::before{opacity:1;pointer-events:auto}
@@ -1870,7 +1892,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     html.ff-car .voice{zoom:1.3;background:rgba(236,236,234,.95);-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car body.night .voice{background:rgba(10,10,12,.95)}
     html.ff-car .voice-chip{background:var(--car-tile);border:1px solid var(--car-line);box-shadow:none}
-    html.ff-car .switcher{padding:80px 40px 24px;background:var(--car-bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+    html.ff-car .switcher{left:100px;padding:80px 40px 24px 12px;background:var(--car-bg);-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car .sw-card{min-height:200px;padding:20px 24px;border-radius:32px;background:var(--car-tile);border:1px solid var(--car-line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car .sheet{background:rgba(18,19,22,.34);-webkit-backdrop-filter:none;backdrop-filter:none}
     html.ff-car body.night .sheet{background:rgba(0,0,0,.6)}
@@ -4579,7 +4601,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     function renderWindows(){
       const root=$("#sys");if(!root)return;
       if(!root.querySelector("[data-sys-veil]")){root.insertAdjacentHTML("afterbegin",`<div class="sys-veil" data-sys-veil></div>`);void root.offsetWidth}
-      root.classList.toggle("on",WINS.length>0);
+      root.classList.toggle("on",WINS.length>0);document.documentElement.classList.toggle("car-win-open",WINS.length>0);
+      if(typeof carOn==="function"&&carOn()){$("#carSetB .cr-set")?.classList.toggle("on",WINS.some(w=>w.kind==="settings"||w.kind==="profile"));carRefresh()}
       root.querySelectorAll(".sys-win:not(.out)").forEach(el=>{if(!WINS.some(w=>w.id===+el.dataset.win))closeEl(el)});
       WINS.forEach((w,i)=>{
         const front=i===WINS.length-1;
@@ -5240,7 +5263,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
        stay in the dock; quick vehicle actions sit beside the music (doors and trunk need a hold); the intent line is the destination field with an orb and
        also understands "make it warmer"; the OS adds one reason at a time. Motion borrowed from the UI Lab studies: Detent Dial, Rubber Dock, Hold Button,
        Rolling Counter, Morph Island, Thinking Orbs ── */
-    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:8,z:0,ov:false,full:false,d3:false,ang:0,autoTheme:0,mg:"all",mAll:false,
+    const CAR={t0:Date.now(),tick:0,rot:0,ctl:false,dest:"cal",sim:2.4,z:0,ov:false,full:false,d3:false,ang:0,autoTheme:0,mg:"all",mAll:false,
       v:{tL:21,tR:21,sL:0,sR:0,wheel:0,defrost:0,rear:0,recirc:0,ac:1,auto:1,fan:3,sync:0,mirror:0,mass:0,win:[0,0,0,0],lock:1,trunk:0,fold:0,amb:1,hue:215,bri:70,lights:1,fog:0,mode:1,pre:0,soc:74,kwh:82,lim:80,regen:1,bpre:0},tab:"climate"};
     function carOn(){return FF.dev==="car"}
     const carFmt=n=>String(n).replace(".",LANG==="ru"?",":".");
@@ -5304,11 +5327,14 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
 
     /* route: a rounded path through the city; the car, the remaining line and the manoeuvres all come from one progress number */
     const CAR_RT=[[620,500],[620,420],[780,420],[780,320],[940,320],[940,240],[1060,240]];
-    const CAR_SEG=(()=>{let tot=0;const s=CAR_RT.slice(1).map((b,i)=>{const a=CAR_RT[i],l=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]),o={a,b,l,from:tot};tot+=l;return o});s.forEach(o=>{o.f0=o.from/tot;o.f1=(o.from+o.l)/tot});return s})();
+    const CAR_SEG=(()=>{
+      const RR=window.CAR_ROUTE;
+      if(RR&&RR.segs){let f0=0;return RR.segs.map(g=>{const o={l:g.to-f0,from:f0,f0,f1:g.to,turn:g.turn,en:g.en,ru:g.ru};f0=g.to;return o})}
+      let tot=0;const s=CAR_RT.slice(1).map((b,i)=>{const a=CAR_RT[i],l=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]),o={a,b,l,from:tot};tot+=l;return o});s.forEach(o=>{o.f0=o.from/tot;o.f1=(o.from+o.l)/tot});return s})();
     const CAR_D=(()=>{const P=CAR_RT,r=36;let d=`M${P[0]}`;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],u=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/l,(q[1]-p[1])/l]},v1=u(b,a),v2=u(b,c),rr=Math.min(r,Math.hypot(a[0]-b[0],a[1]-b[1])/2,Math.hypot(c[0]-b[0],c[1]-b[1])/2);d+=`L${b[0]+v1[0]*rr},${b[1]+v1[1]*rr}Q${b[0]},${b[1]} ${b[0]+v2[0]*rr},${b[1]+v2[1]*rr}`}return d+`L${P.at(-1)}`})();
-    const CAR_ST=()=>[T("Tverskaya St","ул. Тверская"),T("Garden Ring","Садовое кольцо"),T("Pokrovka St","ул. Покровка"),T("Myasnitskaya St","ул. Мясницкая"),T("Lubyansky Pr.","Лубянский пр."),""];
+    const CAR_ST=()=>CAR_SEG[0]&&CAR_SEG[0].en?CAR_SEG.map(g=>T(g.en,g.ru)):[T("Tverskaya St","ул. Тверская"),T("Garden Ring","Садовое кольцо"),T("Pokrovka St","ул. Покровка"),T("Myasnitskaya St","ул. Мясницкая"),T("Lubyansky Pr.","Лубянский пр."),""];
     function carTurn(i){
-      const s=CAR_SEG[i],n=CAR_SEG[i+1];if(!n)return"end";
+      const s=CAR_SEG[i],n=CAR_SEG[i+1];if(!n)return"end";if(s.turn)return s.turn;
       const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1];return dx*(n.b[1]-n.a[1])-dy*(n.b[0]-n.a[0])>0?"right":"left";
     }
     const carSegI=f=>Math.max(0,CAR_SEG.findIndex(o=>Math.min(Math.max(f,0),.9999)<o.f1));
@@ -5362,6 +5388,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       const W=plane.clientWidth||980,H=plane.clientHeight||826,sv=$("#cmSvg");sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
       const d3=CAR.d3&&!CAR.ov;
       map.classList.toggle("is-3d",d3);
+      if(window.CarMap){CarMap.update({f:P.f,mode:CAR.ov?"ov":d3?"3d":"2d",zi:CAR.z,label:P.d.name.split(",")[0].trim(),en:LANG==="en",night:document.body.classList.contains("night")});map.classList.toggle("gl",CarMap.ok)}
       if(glide){w.classList.add("glide");dstL?.classList.add("glide");clearTimeout(carGlideT);carGlideT=setTimeout(()=>{w.classList.remove("glide");dstL?.classList.remove("glide")},760)}
       if(d3){
         const z=CAR_Z[CAR.z]*1.18,cx=W*.5,cy=H*.72;
@@ -5562,7 +5589,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     }
     const CAR_RAIL=()=>[["home","home",T("Map","Карта")],["cal","calendar",T("My day","Мой день")],["chat","inbox",T("Inbox","Входящие")],["music","music",T("Music","Музыка")],["grid","all",T("All spaces","Все пространства")],["car","car",T("Car","Автомобиль")]];
     function carRailHTML(){
-      const cur=CAR.ctl?"car":view==="home"?"home":S?.id;
+      const cur=WINS.some(w=>w.kind==="settings"||w.kind==="profile")?null:$("#switcher")?.classList.contains("on")?"all":CAR.ctl?"car":view==="home"?"home":S?.id;
       return CAR_RAIL().map(b=>`<button type="button" class="cr-b${b[1]===cur?" on":""}" data-cr="${b[1]}" aria-label="${esc(b[2])}" title="${esc(b[2])}">${b[1]==="car"?civ(CI.car):ic(b[0])}</button>`).join("");
     }
     /* Rubber Dock: the highlight's two edges follow different springs, so it stretches toward the item it goes to */
@@ -5688,7 +5715,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     function carSync(){
       const v=CAR.v;
       $$(".sl[data-sl]").forEach(el=>{const k=el.dataset.sl,p=csPct(k);el.style.setProperty("--p",p.toFixed(1));el.setAttribute("aria-valuenow",csVal(k));if(k==="tL"||k==="tR")el.style.setProperty("--kc",heatAt(p/100))});
-      $$("[data-v]").forEach(el=>{const t=carVText(el.dataset.v);if(el.textContent!==t)el.textContent=t});
+      $$("[data-v]").forEach(el=>{if(!(el.dataset.v in v)||el.closest("#sys"))return;const t=carVText(el.dataset.v);if(el.textContent!==t)el.textContent=t});
       $$(".cnrg-lim").forEach(el=>{el.style.left=v.lim+"%"});
       CAR.tcs?.L.sync(v.tL);CAR.tcs?.R.sync(v.tR);carAmb();
     }
@@ -5730,6 +5757,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       morphHTML($("#carNavB"),carRailHTML());
       $("#carSetB").innerHTML||($("#carSetB").innerHTML=`<button type="button" class="cr-set" data-cr="settings" aria-label="${esc(T("Settings","Настройки"))}">${ic("gear")}</button>`);
       carRailHL();carSync();
+      $("#carSetB .cr-set")?.classList.toggle("on",WINS.some(w=>w.kind==="settings"||w.kind==="profile"));
       document.documentElement.classList.toggle("car-ctl-open",CAR.ctl);
     }
     function carTick(){
@@ -5825,6 +5853,11 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
 
     $("#carRail").addEventListener("click",e=>{
       const b=e.target.closest("[data-cr]");if(!b)return;const k=b.dataset.cr;
+      const setOpen=WINS.some(w=>w.kind==="settings"||w.kind==="profile");
+      const swOn=$("#switcher")?.classList.contains("on");
+      if(winOpen()){WINS.length=0;renderWindows()}
+      if(swOn){closeSwitcher();if(k==="all")return}
+      if(k==="settings"&&setOpen){carRefresh();return}
       if(k==="car"){carCtl();return}
       CAR.ctl=false;carRefresh();
       if(k==="home")goHome();
@@ -5847,6 +5880,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       carMapUpdate(carProg(),true);morphHTML($("#carTools"),carToolsHTML());
     });
     new ResizeObserver(()=>{if(carOn())carMapUpdate(carProg())}).observe($("#carMap"));
+    addEventListener("load",()=>{if(window.CarMap)CarMap.onChange=()=>{if(carOn())carMapUpdate(carProg(),true)}});
     $("#carOrb").addEventListener("click",()=>{orbSay("listen",2400);openVoice({from:"car"})});
     $("#carOrb").setAttribute("aria-label",T("Voice","Голос"));
     $("#carTheme").addEventListener("click",()=>{CAR.autoTheme=0;setNight(!document.body.classList.contains("night"));renderCar()});
@@ -6158,9 +6192,9 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     function openSwitcher(){
       if(document.body.classList.contains("locked"))return;
       setWx(false);setMenu(false);closePalette();$("#intentInput")?.blur();swIndex=Math.max(0,swEntries().findIndex(e=>e.id===S?.id));
-      $("#switcher").classList.add("on");document.body.classList.add("switch-on");renderSwitcher();
+      $("#switcher").classList.add("on");document.body.classList.add("switch-on");renderSwitcher();if(carOn())carRefresh();
     }
-    function closeSwitcher(){$("#switcher")?.classList.remove("on");document.body.classList.remove("switch-on")}
+    function closeSwitcher(){$("#switcher")?.classList.remove("on");document.body.classList.remove("switch-on");if(carOn())carRefresh()}
     function activateSwitcher(){const e=swEntries()[swIndex];if(e)openFromSwitcher(e.id)}
     function moveSwitcher(dir){const n=swEntries().length;if(!n)return;swIndex=(swIndex+dir+n)%n;renderSwitcher()}
     function openFromSwitcher(id){
@@ -6221,15 +6255,8 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
       return false;
     }
     function wake(){document.body.classList.remove("idling");$("#idle")?.classList.remove("on");armIdle()}
-    function armIdle(){
-      clearTimeout(idleT);
-      idleT=setTimeout(()=>{
-        if(voiceFlag||document.body.classList.contains("locked")||$("#sheet")?.classList.contains("on")||switcherOn()){armIdle();return}
-        const hint=$("#idleHint");if(hint)hint.textContent="Intent OS";
-        $("#idleTime").textContent=timeStr(new Date());
-        $("#idle")?.classList.add("on");document.body.classList.add("idling");
-      },16000);
-    }
+    /* the prototype never dims or blocks itself: the idle screen is off (manual lock from the menu still works) */
+    function armIdle(){clearTimeout(idleT)}
     function poke(){if($("#idle")?.classList.contains("on"))wake();else armIdle()}
 
     /* profile ledger: seeded history plus what you do in this session */
@@ -6593,7 +6620,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     });
     $("#stack")?.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;if(e.target.matches(".cp")){e.preventDefault();openFull(findModuleById(e.target.dataset.cid))}else if(e.target.matches(".cmus-tr")){e.preventDefault();carMusicPlayTrack(+e.target.dataset.mtr)}});
     $("#homeSpaces")?.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(b)enterSpace(b.dataset.hs)});
-    $("#phScrim")?.addEventListener("click",()=>{if(carOn()&&CAR.ctl){carCtl(false);return}setSheet(false)});
+    $("#phScrim")?.addEventListener("click",()=>{if(carOn()&&winOpen()){closeTopWin();return}if(carOn()&&CAR.ctl){carCtl(false);return}setSheet(false)});
     /* sheet detents: large (56px from the top) and medium (46%); between them the sheet resizes, so its actions stay pinned to the bottom;
        below medium it slides and dismisses on distance or a flick; a tap (or Enter/Space) on the grabber switches detents */
     const shDetents=sp=>({big:56,mid:Math.round(sp.offsetParent.clientHeight*.46)});
@@ -6689,6 +6716,7 @@ body.night .map .pin text{fill:#ececec}body.night .map .pin:not(.you) .dot{fill:
     else if(params.get("view")==="timeline")setView("timeline");
     else{setTimeout(()=>$("#intentInput").focus(),200);staggerIn($$(".home-time,.home-date,.home-line,.blueprints,.home-apps,.timeline-hint"),18,70)}
   </script>
+  <script src="/demos/intent-os/carmap.js"></script>
   <script src="/demos/intent-os/live.js"></script>
 </body>
 </html>
