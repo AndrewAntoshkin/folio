@@ -55,6 +55,7 @@ h1, h2, h3, p { margin: 0; font: inherit; }
 .meta { margin-top: 10px; font-size: 13px; color: var(--fg3); }
 .meta .mono { font-family: var(--mono); font-size: 12px; }
 .lead { margin-top: 22px; font-size: 16px; line-height: 1.65; color: #cfcfcf; max-width: 34em; }
+a.ext svg { display: inline-block; margin-left: 5px; vertical-align: -1px; }
 .links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
 .links a { display: inline-flex; align-items: center; gap: 5px; color: var(--fg); border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color 0.2s; }
 .links a:hover { border-color: var(--fg2); }
@@ -117,6 +118,23 @@ blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--li
   .rows li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .rows .sub { margin-left: 0; }
 }
+
+/* install and prompt blocks with a copy button */
+.cmd { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; padding: 6px 6px 6px 16px; border-radius: 12px; background: var(--code); box-shadow: inset 0 0 0 1px var(--edge); }
+.cmd code { flex: 1; min-width: 0; padding: 7px 0; border-radius: 0; background: none; font: 12.5px/1.65 var(--mono); color: #cfcfcf; overflow-wrap: anywhere; }
+.cmd.p code::before { content: "> "; color: var(--fg3); }
+.cp { flex: none; position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #777; cursor: pointer; transition: color 0.2s ease-out, background-color 0.2s ease-out, scale 0.2s ease-out; }
+.cp svg { grid-area: 1 / 1; transition: opacity 0.2s ease-out, filter 0.2s ease-out, transform 0.3s var(--ease); }
+.cp .i-ok { opacity: 0; filter: blur(4px); transform: scale(0.6); }
+.cp.done { color: #e5e5e5; }
+.cp.done .i-cp { opacity: 0; filter: blur(4px); transform: scale(0.6); }
+.cp.done .i-ok { opacity: 1; filter: blur(0); transform: none; }
+@media (hover: hover) { .cp:hover { background: #1b1b1b; color: #e5e5e5; } }
+.cp:active { scale: 0.92; }
+.rel { list-style: none; padding: 0; }
+.rel li { padding: 0; }
+.rel .rsub { margin-left: 10px; color: var(--fg2); }
+@media (max-width: 760px) { .rel .rsub { display: block; margin-left: 0; } }
 
 /* next */
 .next { margin-top: 88px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 24px; font-size: 14px; }

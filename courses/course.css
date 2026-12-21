@@ -260,7 +260,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .cert .ft i{width:44px;height:1px;background:#3a3a3d}
 
 /* Who it is for, FAQ: plain rows separated by hairlines */
-.who{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.who{margin-top:24px;border-top:1px solid var(--line)}
 .who details+details{border-top:1px solid var(--line)}
 .who summary{list-style:none;display:flex;align-items:center;gap:24px;padding:20px 0;cursor:pointer;font-size:15px;line-height:22.5px;font-weight:500}
 .who summary::-webkit-details-marker{display:none}
@@ -482,3 +482,6 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .tz-note span{font-size:20px;margin-right:36px}
   .tz-note svg{width:48px}
 }
+.ai{width:12px;height:12px;flex:none;fill:currentColor}
+.tools span.ag{display:inline-flex;align-items:center;gap:6px}
+.tools span.ag .ai{color:#fff}

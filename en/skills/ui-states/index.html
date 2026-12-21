@@ -7,14 +7,14 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/ui-states/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Check every state — Andrew Antoshkin">
-<meta property="og:description" content="Renders every state of a component before you call it done.">
+<meta property="og:description" content="Renders every state of a component, then breaks it with long text, empty data, and 200% zoom.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/ui-states/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Renders every state of a component before you call it done.">
+<meta name="description" content="Renders every state of a component, then breaks it with long text, empty data, and 200% zoom.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,16 +24,26 @@
 <header class="art-h">
 <h1>Check every state</h1>
 <p class="meta"><span class="mono">ui-states</span> · agent skill</p>
-<p class="lead">Renders every state of a component before you call it done.</p>
+<p class="lead">Renders every state of a component, then breaks it with long text, empty data, and 200% zoom.</p>
 <p class="links"><a href="/skills/ui-states/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Install</h2>
+<p>The command for this skill. The agent picks it up on its own, or call it by name: <code>/ui-states</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill ui-states</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>How to call it</h2>
+<div class="cmd p"><code>/ui-states show every state of Select</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-states check the order card with a very long title</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-states what breaks in the table with 0 and 1000 rows</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Steps</h2>
-<ol><li>Make a temporary page or story for the component.</li><li>Render these states: default, hover, focus, disabled, loading, empty, error, success.</li><li>Add stress cases: very long text, 0 items, 1000 items, 320 px width.</li><li>Fix what breaks.</li><li>Keep the page as a story or delete it. Do not leave it in production routes.</li></ol>
+<ol><li>Make a temporary page or story for the component.</li><li>Render these states: default, hover, keyboard focus, pressed, disabled, loading, empty, error, success. Add selected and read-only if the component has them.</li><li>Add content stress cases: a very long name with no spaces, text twice as long as the design, no image, 0 items, 1 item, 1000 items.</li><li>Add environment stress cases: 320 px width, 200% zoom, and a long translation such as German.</li><li>Fix what breaks.</li><li>Keep the page as a story or delete it. Do not leave it in production routes.</li></ol>
 </section>
 <section id="s2"><h2>Done when</h2>
-<ul><li>Every state renders without overflow or layout jumps</li><li>Error and loading states tell the user what to do next</li></ul>
+<ul><li>Every state renders without overflow or layout jumps</li><li>Nothing is cut off at 320 px or at 200% zoom</li><li>Error and loading states tell the user what to do next</li></ul>
+</section>
+<section id="related"><h2>Related</h2>
+<ul class="rel"><li><a href="/en/skills/viewport-sweep/">viewport-sweep</a> <span class="rsub">Routes from 320 to 1920 px, with fixes for what breaks</span></li><li><a href="/en/skills/ui-review/">ui-review</a> <span class="rsub">Checks a screen at 390 and 1280 px, with keyboard and real data</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
 <p>Put the file in the agent's skills folder, for example <code>.cursor/skills/ui-states/SKILL.md</code>.</p><pre><code>---
@@ -43,24 +53,25 @@ description: Use when a component looks finished but only the happy path has bee
 
 # Check every state
 
-Make every state visible.
+Make every state visible, then try to break it.
 
 ## Steps
 1. Make a temporary page or story for the component.
-2. Render these states: default, hover, focus, disabled, loading, empty, error, success.
-3. Add stress cases: very long text, 0 items, 1000 items, 320 px width.
-4. Fix what breaks.
-5. Keep the page as a story or delete it. Do not leave it in production routes.
+2. Render these states: default, hover, keyboard focus, pressed, disabled, loading, empty, error, success. Add selected and read-only if the component has them.
+3. Add content stress cases: a very long name with no spaces, text twice as long as the design, no image, 0 items, 1 item, 1000 items.
+4. Add environment stress cases: 320 px width, 200% zoom, and a long translation such as German.
+5. Fix what breaks.
+6. Keep the page as a story or delete it. Do not leave it in production routes.
 
 ## Done when
 - Every state renders without overflow or layout jumps
+- Nothing is cut off at 320 px or at 200% zoom
 - Error and loading states tell the user what to do next</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ds-migrate/">Move a screen to the design system</a></div><div class="fwd"><span>Next</span><a href="/en/skills/motion/">Add animation</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ds-variants/">Compare variants</a></div><div class="fwd"><span>Next</span><a href="/en/skills/motion/">Add animation</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <meta name="description" content="Добавляет анимацию только там, где она помогает, и учитывает настройку «уменьшить движение».">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -27,18 +27,28 @@
 <p class="lead">Добавляет анимацию только там, где она помогает, и учитывает настройку «уменьшить движение».</p>
 <p class="links"><a href="/skills/motion/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Установка</h2>
+<p>Команда для этого скилла. Агент подхватит его сам или по имени: <code>/motion</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill motion</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>Как вызвать</h2>
+<div class="cmd p"><code>/motion добавь появление тоста</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/motion проверь, что анимации в меню учитывают reduced motion</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/motion убери лишнюю анимацию у частых действий</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Шаги</h2>
-<ol><li>Skip it if the action happens all the time or comes from a keyboard shortcut.</li><li>Say what the motion explains: where something came from, what changed, or that an action worked.</li><li>Use CSS transitions first. Animate only <code>transform</code> and <code>opacity</code>.</li><li>Keep it under 300 ms with an ease-out curve: <code>cubic-bezier(0.23, 1, 0.32, 1)</code>.</li><li>Never scale from <code>0</code>. Start at <code>0.95</code>.</li><li>Add the fallback:<pre><code>@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+<ol><li>Пропусти анимацию, если действие повторяется постоянно или вызвано горячей клавишей.</li><li>Скажи, что движение объясняет: откуда появился элемент, что изменилось или что действие сработало.</li><li>Сначала используй CSS-переходы. Анимируй только <code>transform</code> и <code>opacity</code>. Не используй <code>transition: all</code> и не анимируй <code>width</code>, <code>height</code>, <code>top</code> и <code>left</code>.</li><li>Уложись в 300 мс, а для мелких элементов в 100–200 мс. Кривая ease-out: <code>cubic-bezier(0.23, 1, 0.32, 1)</code>.</li><li>Никогда не масштабируй от <code>0</code>. Начинай с <code>0.95</code>. Для всплывающих окон задай <code>transform-origin</code> у триггера.</li><li>Переходы используй для всего, что пользователь может развернуть на середине. Keyframes только для разовых последовательностей.</li><li>Добавь запасной вариант. Оставь плавное появление, убери движение и масштаб:<pre><code>@media (prefers-reduced-motion: reduce) {
+  .toast { transform: none; transition: opacity 0.15s linear; }
 }</code></pre></li></ol>
 </section>
 <section id="s2"><h2>Готово, когда</h2>
-<ul><li>Fast repeated clicks do not break it</li><li>It works with reduced motion on</li></ul>
+<ul><li>Быстрые повторные клики ничего не ломают</li><li>Всё работает при включённом «уменьшить движение»</li><li>Ничего не анимирует свойства вёрстки</li></ul>
+</section>
+<section id="related"><h2>Рядом</h2>
+<ul class="rel"><li><a href="/skills/a11y-pass/">a11y-pass</a> <span class="rsub">Контраст, фокус и имена в живом UI</span></li><li><a href="/skills/interaction-spec/">interaction-spec</a> <span class="rsub">Фиксирует поведение клика, ошибки и отмены</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/motion/SKILL.md</code>.</p><pre><code>---
+<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/motion/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: motion
 description: Use when adding or reviewing animation and transitions in a UI.
 ---
@@ -50,25 +60,26 @@ Animate only when it explains a change.
 ## Steps
 1. Skip it if the action happens all the time or comes from a keyboard shortcut.
 2. Say what the motion explains: where something came from, what changed, or that an action worked.
-3. Use CSS transitions first. Animate only `transform` and `opacity`.
-4. Keep it under 300 ms with an ease-out curve: `cubic-bezier(0.23, 1, 0.32, 1)`.
-5. Never scale from `0`. Start at `0.95`.
-6. Add the fallback:
+3. Use CSS transitions first. Animate only `transform` and `opacity`. Never use `transition: all` and never animate `width`, `height`, `top`, or `left`.
+4. Keep it under 300 ms, and 100 to 200 ms for small controls. Use an ease-out curve: `cubic-bezier(0.23, 1, 0.32, 1)`.
+5. Never scale from `0`. Start at `0.95`. For popups, set `transform-origin` to the trigger.
+6. Use transitions for anything the user can reverse mid-way. Use keyframes only for one-time sequences.
+7. Add the fallback. Keep the fade, remove the movement and scale:
 ```css
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  .toast { transform: none; transition: opacity 0.15s linear; }
 }
 ```
 
 ## Done when
 - Fast repeated clicks do not break it
-- It works with reduced motion on</code></pre>
+- It works with reduced motion on
+- Nothing animates layout properties</code></pre>
 </section>
-
 </article>
 <footer class="next"><div class="prev"><span>Назад</span><a href="/skills/ui-states/">Проверить все состояния</a></div><div class="fwd"><span>Дальше</span><a href="/skills/interaction-spec/">Описать поведение действия</a></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

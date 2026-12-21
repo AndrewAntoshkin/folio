@@ -14,7 +14,7 @@
 <meta name="description" content="Переводит один экран на компоненты системы, не меняя поведение.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -27,16 +27,26 @@
 <p class="lead">Переводит один экран на компоненты системы, не меняя поведение.</p>
 <p class="links"><a href="/skills/ds-migrate/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Установка</h2>
+<p>Команда для этого скилла. Агент подхватит его сам или по имени: <code>/ds-migrate</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill ds-migrate</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>Как вызвать</h2>
+<div class="cmd p"><code>/ds-migrate переведи экран профиля на компоненты системы</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ds-migrate замени самописные табы на Tabs без смены поведения</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ds-migrate покажи план для страницы заказов, ничего не меняя</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Шаги</h2>
-<ol><li>List the controls on the screen: buttons, inputs, selects, modals.</li><li>Match each one to a system component. List gaps. Do not invent props.</li><li>Replace the controls one by one.</li><li>After each replacement, check the states, events, and keyboard behavior.</li><li>Run the token scan:<pre><code>npx @andrewaitken/ds-lint src/&lt;screen&gt; --tokens tokens.css</code></pre></li></ol>
+<ol><li>Сделай скриншот экрана до любых изменений.</li><li>Составь список элементов на экране: кнопки, поля, селекты, модалки.</li><li>Сопоставь каждый с компонентом системы. Запиши пробелы. Не придумывай пропсы.</li><li>Заменяй элементы по одному.</li><li>После каждой замены проверяй состояния, события и поведение с клавиатуры.</li><li>Запусти скан токенов:<pre><code>npx @andrewaitken/ds-lint src/&lt;screen&gt; --tokens tokens.css</code></pre></li><li>Сделай скриншот после и сравни с первым.</li></ol>
 </section>
 <section id="s2"><h2>Готово, когда</h2>
-<ul><li>The screen behaves exactly as before</li><li>No raw controls or hardcoded values are left</li><li>Missing system features are reported separately</li></ul>
+<ul><li>Экран ведёт себя ровно так же, как раньше</li><li>Не осталось самописных элементов и хардкода</li><li>Недостающие возможности системы описаны отдельно</li></ul>
+</section>
+<section id="related"><h2>Рядом</h2>
+<ul class="rel"><li><a href="/skills/ui-states/">ui-states</a> <span class="rsub">Все состояния компонента и стресс-кейсы</span></li><li><a href="/skills/ds-review/">ds-review</a> <span class="rsub">Проверяет дифф или PR на нарушения системы</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/ds-migrate/SKILL.md</code>.</p><pre><code>---
+<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/ds-migrate/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: ds-migrate
 description: Use when a screen with custom or raw controls should move to design-system components.
 ---
@@ -46,25 +56,26 @@ description: Use when a screen with custom or raw controls should move to design
 Migrate one screen at a time.
 
 ## Steps
-1. List the controls on the screen: buttons, inputs, selects, modals.
-2. Match each one to a system component. List gaps. Do not invent props.
-3. Replace the controls one by one.
-4. After each replacement, check the states, events, and keyboard behavior.
-5. Run the token scan:
+1. Take a screenshot of the screen before you change anything.
+2. List the controls on the screen: buttons, inputs, selects, modals.
+3. Match each one to a system component. List gaps. Do not invent props.
+4. Replace the controls one by one.
+5. After each replacement, check the states, events, and keyboard behavior.
+6. Run the token scan:
 ```bash
 npx @andrewaitken/ds-lint src/&lt;screen&gt; --tokens tokens.css
 ```
+7. Take a screenshot after and compare it with the first one.
 
 ## Done when
 - The screen behaves exactly as before
 - No raw controls or hardcoded values are left
 - Missing system features are reported separately</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/component-docs/">Описать компонент</a></div><div class="fwd"><span>Дальше</span><a href="/skills/ui-states/">Проверить все состояния</a></div></footer>
+<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/component-docs/">Описать компонент</a></div><div class="fwd"><span>Дальше</span><a href="/skills/ds-variants/">Сравнить варианты</a></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

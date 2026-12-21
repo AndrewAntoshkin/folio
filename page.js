@@ -20,6 +20,29 @@
   });
 })();
 
+/* copy buttons for install commands and prompts */
+(() => {
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+  };
+  document.querySelectorAll(".cp").forEach((b) => {
+    let t;
+    b.addEventListener("click", async () => {
+      await copyText(b.closest(".cmd").querySelector("code").textContent);
+      b.classList.add("done");
+      b.setAttribute("aria-label", b.dataset.done);
+      clearTimeout(t);
+      t = setTimeout(() => { b.classList.remove("done"); b.setAttribute("aria-label", b.dataset.label); }, 1800);
+    });
+  });
+})();
+
 /* v2 section pages: dash TOC (current section + dock-like magnification on hover, one floating label) */
 (() => {
   const nav = document.querySelector(".toc");

@@ -14,7 +14,7 @@
 <meta name="description" content="Находит свои копии компонентов системы и заменяет их компонентами из системы.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -27,16 +27,26 @@
 <p class="lead">Находит свои копии компонентов системы и заменяет их компонентами из системы.</p>
 <p class="links"><a href="/skills/component-adoption/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Установка</h2>
+<p>Команда для этого скилла. Агент подхватит его сам или по имени: <code>/component-adoption</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill component-adoption</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>Как вызвать</h2>
+<div class="cmd p"><code>/component-adoption найди свои копии Button и Input</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-adoption сколько у нас самописных карточек вместо Card</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-adoption замени дубли в src/features/billing</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Шаги</h2>
-<ol><li>Measure usage:<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui</code></pre></li></ol><p>   Replace <code>@acme/ui</code> with the package name of your design system.</p><ol><li>List local components that share a name with a system export.</li><li>For each one, compare props. If the system component covers it, replace it.</li><li>If it does not, report the missing prop. Do not patch the system component.</li><li>Run the scan again and compare the numbers.</li></ol>
+<ol><li>Измерь использование:<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui</code></pre><p>Замени <code>@acme/ui</code> на имя пакета твоей дизайн-системы.</p></li><li>Составь список локальных компонентов, у которых то же имя, что у экспорта системы.</li><li>Для каждого сравни пропсы. Если компонент системы всё покрывает, замени им.</li><li>Заменяй по одному компоненту. После каждого запускай сборку или тесты.</li><li>Если компонент системы не покрывает, сообщи, какого пропса не хватает. Не правь компонент системы.</li><li>Запусти скан снова и сравни цифры.</li></ol>
 </section>
 <section id="s2"><h2>Готово, когда</h2>
-<ul><li>Coverage went up, or each remaining duplicate has a reason</li><li>No behavior changed on the touched screens</li></ul>
+<ul><li>Покрытие выросло, либо у каждого оставшегося дубля есть причина</li><li>На затронутых экранах поведение не изменилось</li><li>Недостающие пропсы перечислены для команды системы</li></ul>
+</section>
+<section id="related"><h2>Рядом</h2>
+<ul class="rel"><li><a href="/skills/ds-migrate/">ds-migrate</a> <span class="rsub">Переводит экран на компоненты системы</span></li><li><a href="/skills/ds-review/">ds-review</a> <span class="rsub">Проверяет дифф или PR на нарушения системы</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/component-adoption/SKILL.md</code>.</p><pre><code>---
+<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/component-adoption/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: component-adoption
 description: Use when a codebase may contain local copies of design-system components such as its own Button or Modal.
 ---
@@ -53,18 +63,19 @@ npx @andrewaitken/ds-coverage src/ --ds @acme/ui
    Replace `@acme/ui` with the package name of your design system.
 2. List local components that share a name with a system export.
 3. For each one, compare props. If the system component covers it, replace it.
-4. If it does not, report the missing prop. Do not patch the system component.
-5. Run the scan again and compare the numbers.
+4. Replace one component at a time. Run the build or tests after each one.
+5. If the system component does not cover it, report the missing prop. Do not patch the system component.
+6. Run the scan again and compare the numbers.
 
 ## Done when
 - Coverage went up, or each remaining duplicate has a reason
-- No behavior changed on the touched screens</code></pre>
+- No behavior changed on the touched screens
+- Missing props are listed for the system team</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/a11y-pass/">Проверить доступность</a></div><div class="fwd"><span>Дальше</span><a href="/skills/component-docs/">Описать компонент</a></div></footer>
+<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/token-map/">Убрать хардкод</a></div><div class="fwd"><span>Дальше</span><a href="/skills/component-docs/">Описать компонент</a></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

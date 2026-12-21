@@ -14,7 +14,7 @@
 <meta name="description" content="Описывает компонент по реальному коду и местам использования.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -27,16 +27,26 @@
 <p class="lead">Описывает компонент по реальному коду и местам использования.</p>
 <p class="links"><a href="/skills/component-docs/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Установка</h2>
+<p>Команда для этого скилла. Агент подхватит его сам или по имени: <code>/component-docs</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill component-docs</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>Как вызвать</h2>
+<div class="cmd p"><code>/component-docs опиши Select по коду и местам использования</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-docs обнови описание Modal после правок</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-docs найди в Tooltip то, что не описано</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Шаги</h2>
-<ol><li>Read the component, its types, tests, and 3 real call sites.</li><li>Write: purpose, props table, states, keyboard behavior.</li><li>Add 2 pairs of "Do" and "Don't" taken from real usage.</li><li>Add a "Do not use for" line.</li><li>Mark anything you could not verify as <code>unknown</code>.</li></ol>
+<ol><li>Прочитай компонент, его типы, тесты и 3 реальных места использования.</li><li>Напиши: назначение, таблицу пропсов (имя, тип, значение по умолчанию, обязательность), состояния, поведение с клавиатуры.</li><li>Добавь до 2 пар «Делай» и «Не делай» из реального использования. Если в коде нет плохого примера, пропусти «Не делай» и не выдумывай его.</li><li>Добавь строку «Не использовать для».</li><li>Всё, что не удалось проверить, помечай как <code>unknown</code>.</li><li>Сохрани описание рядом с компонентом, там, где проект уже хранит документацию.</li></ol>
 </section>
 <section id="s2"><h2>Готово, когда</h2>
-<ul><li>Every prop and variant in the doc exists in the code</li><li>No invented props</li></ul>
+<ul><li>Каждый проп и вариант из описания есть в коде</li><li>Каждый пример взят из реального кода</li><li>Нет выдуманных пропсов</li></ul>
+</section>
+<section id="related"><h2>Рядом</h2>
+<ul class="rel"><li><a href="/skills/design-md/">design-md</a> <span class="rsub">Собирает DESIGN.md, по которому работает агент</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/component-docs/SKILL.md</code>.</p><pre><code>---
+<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/component-docs/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: component-docs
 description: Use when a shared component needs documentation or a new variant.
 ---
@@ -47,20 +57,21 @@ Document what the component does today, not what it should do.
 
 ## Steps
 1. Read the component, its types, tests, and 3 real call sites.
-2. Write: purpose, props table, states, keyboard behavior.
-3. Add 2 pairs of &quot;Do&quot; and &quot;Don&#x27;t&quot; taken from real usage.
+2. Write: purpose, props table (name, type, default, required), states, keyboard behavior.
+3. Add up to 2 pairs of &quot;Do&quot; and &quot;Don&#x27;t&quot; taken from real usage. If the code has no bad example, skip the &quot;Don&#x27;t&quot;. Do not invent one.
 4. Add a &quot;Do not use for&quot; line.
 5. Mark anything you could not verify as `unknown`.
+6. Save the doc next to the component, in the place the project already uses for docs.
 
 ## Done when
 - Every prop and variant in the doc exists in the code
+- Every example comes from real code
 - No invented props</code></pre>
 </section>
-
 </article>
 <footer class="next"><div class="prev"><span>Назад</span><a href="/skills/component-adoption/">Найти дубли компонентов</a></div><div class="fwd"><span>Дальше</span><a href="/skills/ds-migrate/">Перевести экран на дизайн-систему</a></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

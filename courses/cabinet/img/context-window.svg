@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Контекстное окно">
+<style>text{font:500 13px -apple-system,Helvetica,Arial,sans-serif;fill:#fff}.m{fill:#9a9a9a;font-size:12px}</style>
+<rect width="640" height="200" rx="16" fill="#141414"/>
+<text x="24" y="38" class="m">КОНТЕКСТНОЕ ОКНО</text>
+<rect x="24" y="56" width="592" height="56" rx="10" fill="none" stroke="#3a3a3a"/>
+<rect x="28" y="60" width="90" height="48" rx="7" fill="#2a4a3a"/><text x="40" y="89">Правила</text>
+<rect x="122" y="60" width="96" height="48" rx="7" fill="#3a3a5a"/><text x="136" y="89">Задача</text>
+<rect x="222" y="60" width="150" height="48" rx="7" fill="#4a3a2a"/><text x="238" y="89">Файлы проекта</text>
+<rect x="376" y="60" width="120" height="48" rx="7" fill="#333"/><text x="394" y="89">История</text>
+<rect x="500" y="60" width="112" height="48" rx="7" fill="#1f5a3a"/><text x="518" y="89">Ответ</text>
+<path d="M616 84h12" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="24" y="150">Не поместилось в окно, значит агент этого не видит.</text>
+<text x="24" y="172" class="m">Токены: ≈ 1 слово в английском, меньше слова в русском.</text>
+</svg>

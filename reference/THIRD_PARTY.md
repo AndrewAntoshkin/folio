@@ -1,6 +1,6 @@
 # Third-party design references
 
-Saved on 2026-12-17 as references for the dark course landings (courses/). They are kept apart from the skills above and are not edited.
+Saved on 2026-12-17 as references for the dark course landings (courses/). They are not skills of this site and are not edited.
 
 | Folder | Source | License | What is stored |
 |---|---|---|---|

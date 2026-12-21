@@ -14,7 +14,7 @@
 <meta name="description" content="Writes down what happens on click, on error, and on cancel.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,16 +27,26 @@
 <p class="lead">Writes down what happens on click, on error, and on cancel.</p>
 <p class="links"><a href="/skills/interaction-spec/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Install</h2>
+<p>The command for this skill. The agent picks it up on its own, or call it by name: <code>/interaction-spec</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill interaction-spec</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>How to call it</h2>
+<div class="cmd p"><code>/interaction-spec describe what happens when a project is deleted</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/interaction-spec write down how the form behaves on a network error</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/interaction-spec describe canceling a file upload</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Steps</h2>
-<ol><li>Write one line each for: trigger, pending state, success, error, cancel, undo.</li><li>Say where focus goes after the action.</li><li>For destructive actions, name the point of no return.</li><li>Turn the spec into two tests: one keyboard path and one error path.</li><li>Build it.</li></ol>
+<ol><li>Write one line each for: trigger, pending state, success, error, cancel, undo.</li><li>Say where focus goes after the action.</li><li>Say what a screen reader announces for pending, success, and error.</li><li>For destructive actions, name the point of no return.</li><li>Turn the spec into two tests: one keyboard path and one error path.</li><li>Build it.</li></ol>
 </section>
 <section id="s2"><h2>Example</h2>
-<ul><li>Trigger: click "Save"</li><li>Pending: button disabled, label "Saving..."</li><li>Error: message under the form, button enabled, input values kept</li><li>Cancel: closes the form, nothing saved</li></ul>
+<ul><li>Trigger: click "Save"</li><li>Pending: button disabled, label "Saving..."</li><li>Success: toast "Saved", focus stays on the button</li><li>Error: message under the form, announced as an alert, button enabled, input values kept</li><li>Cancel: closes the form, nothing saved</li></ul>
 </section>
 <section id="s3"><h2>Done when</h2>
 <ul><li>No state is left to guesswork</li><li>Both tests pass</li></ul>
+</section>
+<section id="related"><h2>Related</h2>
+<ul class="rel"><li><a href="/en/skills/ui-states/">ui-states</a> <span class="rsub">Every state of a component, plus stress cases</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
 <p>Put the file in the agent's skills folder, for example <code>.cursor/skills/interaction-spec/SKILL.md</code>.</p><pre><code>---
@@ -51,25 +61,26 @@ Write the behavior before the code.
 ## Steps
 1. Write one line each for: trigger, pending state, success, error, cancel, undo.
 2. Say where focus goes after the action.
-3. For destructive actions, name the point of no return.
-4. Turn the spec into two tests: one keyboard path and one error path.
-5. Build it.
+3. Say what a screen reader announces for pending, success, and error.
+4. For destructive actions, name the point of no return.
+5. Turn the spec into two tests: one keyboard path and one error path.
+6. Build it.
 
 ## Example
 - Trigger: click &quot;Save&quot;
 - Pending: button disabled, label &quot;Saving...&quot;
-- Error: message under the form, button enabled, input values kept
+- Success: toast &quot;Saved&quot;, focus stays on the button
+- Error: message under the form, announced as an alert, button enabled, input values kept
 - Cancel: closes the form, nothing saved
 
 ## Done when
 - No state is left to guesswork
 - Both tests pass</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/motion/">Add animation</a></div><div></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/motion/">Add animation</a></div><div class="fwd"><span>Next</span><a href="/en/skills/antoshkin-reanimate/">Port an animation</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Example" data-label="Example"><span></span></a></li><li><a href="#s3" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Example" data-label="Example"><span></span></a></li><li><a href="#s3" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

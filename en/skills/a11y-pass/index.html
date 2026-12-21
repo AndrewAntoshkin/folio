@@ -14,7 +14,7 @@
 <meta name="description" content="Checks contrast, focus, names, and readable type in the running UI.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,13 +27,23 @@
 <p class="lead">Checks contrast, focus, names, and readable type in the running UI.</p>
 <p class="links"><a href="/skills/a11y-pass/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Install</h2>
+<p>The command for this skill. The agent picks it up on its own, or call it by name: <code>/a11y-pass</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill a11y-pass</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>How to call it</h2>
+<div class="cmd p"><code>/a11y-pass check the contrast on the home page</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/a11y-pass check the delete dialog: focus and Escape</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/a11y-pass find icon buttons without a name</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Steps</h2>
-<ol><li>Text contrast is at least 4.5:1. Borders and focus rings are at least 3:1.</li><li>Every button, link, and input has a name a screen reader can read.</li><li>Tab through the page. Focus is always visible and never trapped, except inside an open dialog.</li><li>Dialogs: focus moves in on open, Escape closes, focus returns to the trigger.</li><li>Inputs on mobile use at least 16 px text.</li><li>Numbers in tables use <code>font-variant-numeric: tabular-nums</code>.</li></ol>
+<ol><li>Text contrast is at least 4.5:1. Borders and focus rings are at least 3:1.</li><li>Every button, link, and input has a name a screen reader can read. Icon buttons need an <code>aria-label</code>.</li><li>Tab through the page. Focus is always visible and never trapped, except inside an open dialog.</li><li>Dialogs: focus moves in on open, Escape closes, focus returns to the trigger.</li><li>Click targets are at least 24 px, and 44 px on touch screens.</li><li>Color is never the only signal: errors and states also have text or an icon.</li><li>Inputs on mobile use at least 16 px text.</li><li>Numbers in tables use <code>font-variant-numeric: tabular-nums</code>.</li><li>Animations respect <code>prefers-reduced-motion</code>.</li></ol>
 </section>
 <section id="s2"><h2>Done when</h2>
 <ul><li>Each issue has the element, the measured value, and a fix</li><li>The page works with keyboard only</li></ul>
+</section>
+<section id="related"><h2>Related</h2>
+<ul class="rel"><li><a href="/en/skills/ui-review/">ui-review</a> <span class="rsub">Checks a screen at 390 and 1280 px, with keyboard and real data</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
 <p>Put the file in the agent's skills folder, for example <code>.cursor/skills/a11y-pass/SKILL.md</code>.</p><pre><code>---
@@ -47,21 +57,23 @@ Check the running page, not only the code.
 
 ## Steps
 1. Text contrast is at least 4.5:1. Borders and focus rings are at least 3:1.
-2. Every button, link, and input has a name a screen reader can read.
+2. Every button, link, and input has a name a screen reader can read. Icon buttons need an `aria-label`.
 3. Tab through the page. Focus is always visible and never trapped, except inside an open dialog.
 4. Dialogs: focus moves in on open, Escape closes, focus returns to the trigger.
-5. Inputs on mobile use at least 16 px text.
-6. Numbers in tables use `font-variant-numeric: tabular-nums`.
+5. Click targets are at least 24 px, and 44 px on touch screens.
+6. Color is never the only signal: errors and states also have text or an icon.
+7. Inputs on mobile use at least 16 px text.
+8. Numbers in tables use `font-variant-numeric: tabular-nums`.
+9. Animations respect `prefers-reduced-motion`.
 
 ## Done when
 - Each issue has the element, the measured value, and a fix
 - The page works with keyboard only</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ui-review/">Review a screen</a></div><div class="fwd"><span>Next</span><a href="/en/skills/component-adoption/">Find duplicate components</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/viewport-sweep/">Sweep widths</a></div><div></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>

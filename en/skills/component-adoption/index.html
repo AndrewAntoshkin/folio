@@ -14,7 +14,7 @@
 <meta name="description" content="Finds local copies of design-system components and swaps them back.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/page.css?v=21">
+<link rel="stylesheet" href="/page.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,13 +27,23 @@
 <p class="lead">Finds local copies of design-system components and swaps them back.</p>
 <p class="links"><a href="/skills/component-adoption/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
-
-
+<section id="install"><h2>Install</h2>
+<p>The command for this skill. The agent picks it up on its own, or call it by name: <code>/component-adoption</code>.</p>
+<div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill component-adoption</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
+<section id="prompts"><h2>How to call it</h2>
+<div class="cmd p"><code>/component-adoption find local copies of Button and Input</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-adoption how many hand-made cards do we have instead of Card</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/component-adoption replace the duplicates in src/features/billing</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+</section>
 <section id="s1"><h2>Steps</h2>
-<ol><li>Measure usage:<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui</code></pre></li></ol><p>   Replace <code>@acme/ui</code> with the package name of your design system.</p><ol><li>List local components that share a name with a system export.</li><li>For each one, compare props. If the system component covers it, replace it.</li><li>If it does not, report the missing prop. Do not patch the system component.</li><li>Run the scan again and compare the numbers.</li></ol>
+<ol><li>Measure usage:<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui</code></pre><p>Replace <code>@acme/ui</code> with the package name of your design system.</p></li><li>List local components that share a name with a system export.</li><li>For each one, compare props. If the system component covers it, replace it.</li><li>Replace one component at a time. Run the build or tests after each one.</li><li>If the system component does not cover it, report the missing prop. Do not patch the system component.</li><li>Run the scan again and compare the numbers.</li></ol>
 </section>
 <section id="s2"><h2>Done when</h2>
-<ul><li>Coverage went up, or each remaining duplicate has a reason</li><li>No behavior changed on the touched screens</li></ul>
+<ul><li>Coverage went up, or each remaining duplicate has a reason</li><li>No behavior changed on the touched screens</li><li>Missing props are listed for the system team</li></ul>
+</section>
+<section id="related"><h2>Related</h2>
+<ul class="rel"><li><a href="/en/skills/ds-migrate/">ds-migrate</a> <span class="rsub">Moves one screen to design-system components without changing behavior</span></li><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Reviews a diff or PR for design-system violations</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
 <p>Put the file in the agent's skills folder, for example <code>.cursor/skills/component-adoption/SKILL.md</code>.</p><pre><code>---
@@ -53,18 +63,19 @@ npx @andrewaitken/ds-coverage src/ --ds @acme/ui
    Replace `@acme/ui` with the package name of your design system.
 2. List local components that share a name with a system export.
 3. For each one, compare props. If the system component covers it, replace it.
-4. If it does not, report the missing prop. Do not patch the system component.
-5. Run the scan again and compare the numbers.
+4. Replace one component at a time. Run the build or tests after each one.
+5. If the system component does not cover it, report the missing prop. Do not patch the system component.
+6. Run the scan again and compare the numbers.
 
 ## Done when
 - Coverage went up, or each remaining duplicate has a reason
-- No behavior changed on the touched screens</code></pre>
+- No behavior changed on the touched screens
+- Missing props are listed for the system team</code></pre>
 </section>
-
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/a11y-pass/">Check accessibility</a></div><div class="fwd"><span>Next</span><a href="/en/skills/component-docs/">Document a component</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/token-map/">Replace hardcoded values</a></div><div class="fwd"><span>Next</span><a href="/en/skills/component-docs/">Document a component</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=21"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=23"></script>
 </body>
 </html>
