@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from skills_ru import RU  # noqa: E402
 
 REPO = "AndrewAntoshkin/skills"
-CSS_V = "23"
+CSS_V = "26"
 SITE = "https://antoshkin.tech"
 
 # svg markup is reused from the current page so the header stays identical

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SberQ — Andrew Antoshkin</title>
+<link rel="canonical" href="https://antoshkin.tech/en/sberq">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SberQ — Andrew Antoshkin">
+<meta property="og:description" content="The workday simulation interface for SberQ, Sber’s system for assessing management skills: mail, calendar, team, files and calls on one grid and one component library.">
+<meta property="og:url" content="https://antoshkin.tech/en/sberq">
+<meta property="og:image" content="https://antoshkin.tech/og/sberq.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The workday simulation interface for SberQ, Sber’s system for assessing management skills: mail, calendar, team, files and calls on one grid and one component library.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css?v=26">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="pg-top"><a class="back" href="/en/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M9.70711 4.70711C10.0976 4.31658 10.0976 3.68342 9.70711 3.29289C9.31658 2.90237 8.68342 2.90237 8.29289 3.29289L3.29289 8.29289C2.90237 8.68342 2.90237 9.31658 3.29289 9.70711L8.29289 14.7071C8.68342 15.0976 9.31658 15.0976 9.70711 14.7071C10.0976 14.3166 10.0976 13.6834 9.70711 13.2929L6.41421 10H10.4C12.0967 10 13.309 10.0008 14.2594 10.0784C15.198 10.1551 15.7927 10.3018 16.27 10.545C17.2108 11.0243 17.9757 11.7892 18.455 12.73C18.6982 13.2073 18.8449 13.802 18.9216 14.7406C18.9992 15.691 19 16.9033 19 18.6V20C19 20.5523 19.4477 21 20 21C20.5523 21 21 20.5523 21 20V18.5556C21 16.913 21 15.6191 20.9149 14.5778C20.8281 13.5154 20.6478 12.6283 20.237 11.8221C19.5659 10.5049 18.4951 9.43407 17.1779 8.76295C16.3717 8.35217 15.4846 8.17186 14.4222 8.08507C13.3809 7.99999 12.087 7.99999 10.4444 8L6.41421 8L9.70711 4.70711Z" fill="currentColor"/></svg></a><a class="lang" href="/sberq" lang="ru">Русский</a><button type="button" class="copy" aria-label="Copy link"><svg class="i-link" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.46447 9.12169C8.4171 7.16907 11.5829 7.16907 13.5355 9.12169L13.8787 9.46484C14.695 10.2811 15.1709 11.3121 15.3042 12.3761C15.3729 12.9241 14.9843 13.424 14.4363 13.4926C13.8883 13.5613 13.3884 13.1727 13.3197 12.6247C13.2397 11.9862 12.9554 11.37 12.4645 10.8791L12.1213 10.5359C10.9498 9.36433 9.05026 9.36433 7.87869 10.5359L4.53554 13.8791C3.36397 15.0506 3.36397 16.9501 4.53554 18.1217L4.87869 18.4648C6.05026 19.6364 7.94976 19.6364 9.12133 18.4648L9.29287 18.2933C9.68338 17.9027 10.3165 17.9027 10.7071 18.2932C11.0976 18.6837 11.0976 19.3169 10.7071 19.7074L10.5356 19.879C8.58295 21.8316 5.41709 21.8317 3.46447 19.879L3.12133 19.5359C1.16871 17.5833 1.1687 14.4175 3.12133 12.4648L6.46447 9.12169Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.4644 5.12169C15.417 3.16907 18.5829 3.16907 20.5355 5.12169L20.8786 5.46484C22.8313 7.41746 22.8313 10.5833 20.8786 12.5359L17.5355 15.8791C15.5829 17.8317 12.417 17.8317 10.4644 15.879L10.1213 15.5359C9.30499 14.7196 8.82903 13.6887 8.69574 12.6247C8.62709 12.0767 9.01569 11.5768 9.56369 11.5081C10.1117 11.4395 10.6116 11.8281 10.6802 12.3761C10.7602 13.0146 11.0445 13.6307 11.5355 14.1217L11.8786 14.4648C13.0502 15.6364 14.9497 15.6364 16.1213 14.4648L19.4644 11.1217C20.636 9.95012 20.636 8.05062 19.4644 6.87905L19.1213 6.53591C17.9497 5.36436 16.0503 5.36433 14.8787 6.53581L14.7072 6.70738C14.3167 7.09796 13.6836 7.09804 13.293 6.70757C12.9024 6.31709 12.9023 5.68393 13.2928 5.29335L13.4644 5.12169Z" fill="currentColor"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></header>
+<main id="main" class="pg case">
+<article>
+<header class="art-h">
+<h1>SberQ</h1>
+<p class="meta">Sber · Workday simulation interface · Figma</p>
+<p class="lead">The workday simulation interface for SberQ, Sber’s system for assessing management skills: mail, calendar, team, files and calls on one grid and one component library.</p>
+</header>
+
+<div class="intro"><img src="/img/sberq/cover.jpg" alt="SberQ — case study, an interface for a workday simulation" width="1920" height="1080"></div>
+<section id="s1"><h2>Overview</h2>
+<p><strong>SberQ</strong> is Sber’s system for assessing the management skills of managers and candidates for management roles.</p>
+<p>One stage of the assessment is a workday simulation: participants work through job cases under conditions as close to real life as possible. They handle mail, meetings, colleagues and documents.</p>
+
+<div class="stat">
+  <div class="stat-big word"><strong>Workday</strong> <span>A simulation for assessing managers: participants solve job cases in mail, calendar, files and calls</span></div>
+  <dl class="stat-rows">
+    <dt>Audience</dt><dd>Managers and candidates</dd>
+    <dt>Goal</dt><dd>Clear from the first minutes</dd>
+    <dt>Approach</dt><dd>Familiar sections, one navigation</dd>
+    <dt>Sections</dt><dd>Mail, calendar, team, files, call</dd>
+  </dl>
+</div>
+</section>
+<section id="s2"><h2>Brief</h2>
+<p>Participants spend several hours in the interface, so it has to be clear from the first minutes and stay out of the way of the job cases themselves.</p>
+<ul><li>Familiar sections: mail, calendar, team, files.</li><li>One navigation and one grid, so nobody spends time learning the tool.</li><li>Data as in real work: statuses, attachments, meeting attendees.</li></ul>
+</section>
+<section id="s3"><h2>Scope</h2>
+<p>Interfaces for four sections and a call, built on one component library and one grid.</p>
+<ul><li><strong>Mail</strong> <span>reading, forwarding, choosing a recipient, a new message, attaching files, search</span></li><li><strong>Calendar</strong> <span>the day schedule, creating an event, replying to an invitation</span></li><li><strong>Team</strong> <span>employee cards and a detailed view of a colleague</span></li><li><strong>Files</strong> <span>document folders and a document viewer in a side panel</span></li><li><strong>Call</strong> <span>joining, a one-on-one talk, screen share and chat</span></li></ul>
+</section>
+<section id="s4"><h2>Mail</h2>
+<p>The section works like a familiar mail client: SberQ navigation with counters on the left, a searchable message list in the middle, and the open message on the right. All eight screens share one layout, and the list on the left stays put.</p>
+<figure class="fig">
+  <img src="/img/sberq/mail_inbox.jpg" alt="SberQ: the Mail section with the inbox and an open message" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Inbox:</strong> A searchable message list with read state, attachment count and reply threads. The open message sits on the right with Reply and Forward.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_forward.jpg" alt="Forwarding a message in SberQ" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Forward:</strong> Writing happens in the same layout: the list stays on the left, the form sits on the right. To, Cc and a subject with a Fwd: prefix, a formatting bar, and the original message quoted with its attachments. Send and Cancel take the place of the viewing actions.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_recipient.jpg" alt="A dropdown of colleagues in the To field" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Choosing a recipient:</strong> Typing in the To field opens a list of colleagues with avatar, name and address. The message can be finished and sent without leaving the section or losing the message list.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_new.jpg" alt="A new message in SberQ" width="1440" height="900" loading="lazy">
+  <figcaption><strong>New message:</strong> A message from scratch: the recipient as a chip, Cc, subject and a formatting bar. Attach file appears next to Send and Cancel.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_attach_empty.jpg" alt="The attach-file dialog, empty state" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Attaching a file, empty state:</strong> A drop area with a hint, a Choose files button, and size and format limits. Attach stays disabled until there is at least one file.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_attach_loaded.jpg" alt="The attach dialog with uploaded files, progress and an error" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Uploaded files:</strong> Two files are in, one is uploading (64%), one failed on size and is marked with an error and a Retry button. The Attach (2) counter only counts the files that made it.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_with_files.jpg" alt="A message with attached files" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Message with attachments:</strong> Files sit under the text as chips with name, size and a remove cross. Add another file reopens the dialog, and a Files attached toast at the bottom offers an undo.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/mail_search.jpg" alt="Mail search with filters" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Search:</strong> An active field with the query and a clear button, with filters under it: has attachment, new, from. Matches are highlighted in blue and the first result is open on the right.</figcaption>
+</figure>
+</section>
+<section id="s5"><h2>Calendar</h2>
+<p>The day schedule, creating a meeting and answering an invitation. The right panel changes with the task while the day timeline stays on screen.</p>
+<figure class="fig">
+  <img src="/img/sberq/cal_day.jpg" alt="A day in the SberQ calendar with the meeting panel" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Day and meeting:</strong> A schedule on an hourly scale. Online calls carry a camera icon and their own color, a line marks the current time, and overlapping meetings split the width into columns. The side panel shows the meeting: type, description, time, files, organizer and attendees.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/cal_create.jpg" alt="The event form with a draft on the day timeline" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Creating an event:</strong> The form lives in the right panel: type, title, date and time, attendees, description and attachments. While it is being filled in, a draft shows on the timeline, so it is clear how the meeting fits the day.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/cal_invite.jpg" alt="The incoming meeting invitation panel" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Meeting invitation:</strong> Who invites, who else received it, the attachment and the reply: Accept, Decline or Propose another time. An unconfirmed meeting is dashed on the timeline and labeled as waiting for a reply.</figcaption>
+</figure>
+</section>
+<section id="s6"><h2>Team</h2>
+<p>A directory of colleagues and an employee card. You can reach a person without leaving the section.</p>
+<figure class="fig">
+  <img src="/img/sberq/team_cards.jpg" alt="The Team section: a grid of employee cards" width="1440" height="900" loading="lazy">
+  <figcaption><strong>People:</strong> A directory as a grid of cards: photo, name, role and work email. Hovering reveals quick actions next to the address: write a message and copy the address.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/team_detail.jpg" alt="An employee card in a modal" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Employee card:</strong> A modal over the tinted section, 660 px wide and 80% of the screen height. Photo, name, role, email and quick actions on top, upcoming meetings and shared files below. It closes with the cross or a click on the backdrop.</figcaption>
+</figure>
+</section>
+<section id="s7"><h2>Files</h2>
+<p>Company documents and a document viewer in a side panel. The four-column grid matches the Team section.</p>
+<figure class="fig">
+  <img src="/img/sberq/files_folders.jpg" alt="The Files section: document cards" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Document folders:</strong> Documents as cards with title, short description and page count. A card highlights on hover and shows a go-to arrow.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/files_drawer.jpg" alt="A document open in a side drawer" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Viewing a document:</strong> A right-hand drawer instead of a modal: 660 px wide and full height, with the folder list still visible and dimmed. Pages stack and scroll inside the panel, and the header shows the current page with previous and next controls.</figcaption>
+</figure>
+</section>
+<section id="s8"><h2>Call</h2>
+<p>Three call screens: joining, a one-on-one talk, and screen sharing with chat. Unlike the other sections, the call is designed in a dark theme.</p>
+<figure class="fig">
+  <img src="/img/sberq/call_join.jpg" alt="The call join screen" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Joining:</strong> The screen before entering: camera preview, microphone and camera toggles with a level meter, and device pickers. The other person is already in the meeting, as shown on the right. Joining without video is an option.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/call_talk.jpg" alt="A one-on-one call" width="1440" height="900" loading="lazy">
+  <figcaption><strong>One-on-one:</strong> Two equal tiles with a glow and large avatars. The speaker is marked with a blue ring and an equalizer. A timer, recording, encryption and connection quality sit on top, and the control bar sits below: microphone, camera, screen share, reactions, chat and end call.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="/img/sberq/call_share.jpg" alt="A call with a shared screen and chat open" width="1440" height="900" loading="lazy">
+  <figcaption><strong>Screen share and chat:</strong> When the other person shares a screen, the document takes most of the stage and participants move to a column on the right. Chat opens right inside the call, so short messages and files don’t interrupt the talk. Active controls turn blue.</figcaption>
+</figure>
+</section>
+<section id="s9"><h2>Components and grid</h2>
+<p>Every screen is assembled from components of a connected library on a shared grid. Below are the ones used in the layouts and how many times each appears.</p>
+<figure class="fig">
+  <img src="/img/sberq/components.jpg" alt="The SberQ components used in the layouts" width="1440" height="900" loading="lazy">
+  <figcaption><strong>SberQ components:</strong> Cells and lists, avatars and markers, icons. Each component shows how many times it appears in the layouts.</figcaption>
+</figure>
+</section>
+<section id="s10"><h2>What I took away</h2>
+<ul><li><strong>Familiar saves time</strong> <span>Mail, calendar, team and files work like tools people already know, so participants do not spend the simulation getting used to them.</span></li><li><strong>One layout per section</strong> <span>In mail the list stays on the left while the message, form and attachments change on the right. In the calendar the day scale stays put and the right panel adapts to the task.</span></li><li><strong>A shared grid ties sections together</strong> <span>Files and Team sit on the same four-column grid, and every screen is built from one component library.</span></li><li><strong>Data as in real work</strong> <span>Statuses, attachments and meeting attendees make a case believable: participants solve the task instead of decoding a mockup.</span></li></ul>
+<p>A workday simulation interface works when participants think about the case, not about the interface.</p>
+</section>
+
+</article>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/open-social">Open Social</a></div><div></div></footer>
+</main>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="Overview" data-label="Overview"><span></span></a></li><li><a href="#s2" aria-label="Brief" data-label="Brief"><span></span></a></li><li><a href="#s3" aria-label="Scope" data-label="Scope"><span></span></a></li><li><a href="#s4" aria-label="Mail" data-label="Mail"><span></span></a></li><li><a href="#s5" aria-label="Calendar" data-label="Calendar"><span></span></a></li><li><a href="#s6" aria-label="Team" data-label="Team"><span></span></a></li><li><a href="#s7" aria-label="Files" data-label="Files"><span></span></a></li><li><a href="#s8" aria-label="Call" data-label="Call"><span></span></a></li><li><a href="#s9" aria-label="Components and grid" data-label="Components and grid"><span></span></a></li><li><a href="#s10" aria-label="What I took away" data-label="What I took away"><span></span></a></li></ol></nav>
+<script src="/page.js?v=21"></script>
+</body>
+</html>

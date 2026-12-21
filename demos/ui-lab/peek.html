@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#171717}
+iframe{position:absolute;left:50%;top:50%;width:480px;height:360px;border:0;background:#171717;transform-origin:50% 50%;color-scheme:dark}</style>
+<iframe id="f" title="" tabindex="-1" aria-hidden="true"></iframe>
+<script>(()=>{const PICKS=['plan-switch','slosh-level','fm-tuner'];const f=document.getElementById('f');let last=-1;
+/* Fit the 480×360 experiment into whatever viewport we get (hover card is zoomed), centred both ways. */
+const fit=()=>{const s=Math.min(innerWidth/480,innerHeight/360);f.style.transform='translate(-50%,-50%) scale('+s+')'};
+const show=()=>{let i;do{i=Math.floor(Math.random()*PICKS.length)}while(i===last&&PICKS.length>1);last=i;f.src='/ui-lab/'+PICKS[i]+'.html?theme=dark'};
+/* Some experiments nudge their card off-centre to dodge the lab's corner buttons; the preview has none, so centre it. */
+f.addEventListener('load',()=>{try{const d=f.contentDocument,st=d.createElement('style');st.textContent='.card{transform:translate(-50%,-50%)!important}';d.head.appendChild(st)}catch(e){}});
+addEventListener('resize',fit);
+addEventListener('message',e=>{if(e.data&&e.data.type==='replay')show()});fit();show();})();</script>

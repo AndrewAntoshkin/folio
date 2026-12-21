@@ -93,18 +93,27 @@ iframe { display: block; width: 100%; aspect-ratio: var(--ar, 16 / 10); border: 
 .intro > :first-child { margin-top: 0; }
 .intro { margin-bottom: 52px; }
 .intro img, article > .fig img, .fig img { width: 100%; height: auto; }
+/* case pages: images and demos run 5% past the text column on each side; captions stay on the column.
+   On narrow screens the bleed is capped at the 24px page gutter so nothing scrolls sideways. */
+.case :is(.intro, .hero, .fig, figure) :is(img, iframe) { width: calc(100% + 2 * min(5%, 24px)); max-width: none; margin-inline: calc(-1 * min(5%, 24px)); }
+@media (min-width: 660px) { .case :is(.intro, .hero, .fig, figure) :is(img, iframe) { width: 110%; margin-inline: -5%; } }
 .stat { margin: 22px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat-big { display: block; margin-bottom: 18px; }
-.stat-big strong { display: block; font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.04em; color: var(--fg); }
-.stat-big span { display: block; margin-top: 6px; font-size: 14px; color: var(--fg2); }
-.stat-rows { margin: 0; }
-.stat-rows dt { display: inline; color: var(--fg); }
-.stat-rows small { display: block; font-size: 12.5px; color: var(--fg3); }
+.stat-big { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 22px; margin-bottom: 20px; }
+.stat-big strong { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat-big span { font-size: 14px; line-height: 1.45; color: var(--fg2); }
+.stat-rows { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+.stat-rows dt, .stat-rows dd { margin: 0; padding: 13px 0; border-top: 1px solid var(--line); }
+.stat-rows dt { color: var(--fg); padding-right: 24px; }
+.stat-rows dd { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; text-align: right; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat-rows small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--fg3); }
+@media (min-width: 561px) { .stat-rows dd { white-space: nowrap; } }
+.stat-big.word { grid-template-columns: 1fr; row-gap: 10px; }
+.stat-big.word strong { font-size: 40px; line-height: 1.05; }
+.stat-big.word span { max-width: 46ch; }
+@media (max-width: 480px) { .stat-big { grid-template-columns: 1fr; row-gap: 10px; } .stat-big strong { font-size: 48px; } .stat-big.word strong { font-size: 36px; } }
 dl { margin: 0 0 14px; }
 dt { color: var(--fg); }
 dd { margin: 0 0 12px; }
-.stat-rows > dt, .stat-rows dt { display: block; }
-.stat-rows dd { margin: 0 0 14px; color: var(--fg); }
 small { font-size: 12.5px; color: var(--fg3); }
 blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--fg2); }
 
@@ -158,3 +167,8 @@ blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--li
 .toc-tip.show { opacity: 1; }
 @media (max-width: 1023px) { .toc, .toc-tip { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Munkin: interactive HTML prototype in an iframe; overrides the case image bleed. */
+.app-demo { margin: 28px 0 32px; }
+.case figure.app-demo iframe { width: min(100%, 372px); max-width: none; margin: 0 auto; border-radius: 0; background: transparent; box-shadow: none; aspect-ratio: 409 / 920; color-scheme: light; }
+.app-demo figcaption { max-width: 460px; margin-inline: auto; text-align: center; }

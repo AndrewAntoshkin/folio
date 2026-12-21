@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Munkin — интерактивный прототип</title>
+<link rel="preload" href="f/cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="ph" id="ph">
+    <div class="hdr-bg"></div>
+
+    <div class="sb" id="sb">
+      <span class="time">9:41</span><span class="isl"></span>
+      <img class="net" src="a/net-w.svg" alt=""><img class="wifi" src="a/wifi-w.svg" alt=""><img class="bat" src="a/bat-w.svg" alt="">
+    </div>
+    <button class="hbtn l av" id="btnSettings" aria-label="Профиль"><img src="a/me.jpg" alt="" width="30" height="30"></button>
+    <div class="title">Munkin</div>
+    <button class="hbtn r" id="btnChat" aria-label="Помощник"><img src="a/chat-w.svg" alt=""></button>
+    <div class="tabs" role="tablist" aria-label="Разделы"><div class="row" id="tabRow"><i class="sel" id="tabSel"></i></div></div>
+
+    <div class="pages" id="pages"></div>
+
+    <div class="bottom">
+      <div class="fade"></div>
+      <button class="bglass a" id="btnAssist" aria-label="Открыть помощника"><img src="a/nav-bar.svg" alt=""></button>
+      <div class="bglass b"><button aria-label="Настройки" id="btnSet2"><img src="a/settings-d.svg" alt=""></button><button aria-label="Добавить"><img src="a/plus-d.svg" alt="" style="width:25px;height:25px"></button></div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Детали транзакции"></div>
+
+    <div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Помощник" inert>
+      <div class="tint"></div>
+      <div class="sb dark" style="z-index:5"><span class="time">9:41</span><span class="isl"></span>
+        <img class="net" src="a/net-d.svg" alt=""><img class="wifi" src="a/wifi-d.svg" alt=""><img class="bat" src="a/bat-d.svg" alt=""></div>
+      <button class="cbtn l" id="chatClose" aria-label="Свернуть"><img src="a/chevd.svg" alt=""></button>
+      <div class="hd"><b><img src="a/nav-hdr.svg" alt="">Помощник</b><span id="chatSub"></span></div>
+      <button class="cbtn r" aria-label="Настройки помощника"><img src="a/sliders-d.svg" alt=""></button>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="hints" id="hints"></div>
+      <form class="inp" id="inp" autocomplete="off">
+        <span class="pl"><img src="a/plus-g.svg" alt=""></span>
+        <input id="inpText" placeholder="Спросите о деньгах…" aria-label="Сообщение">
+        <img class="mic" src="a/mic.svg" alt="">
+        <button class="snd" type="submit" aria-label="Отправить"><img src="a/arrow-up.svg" alt=""></button>
+      </form>
+    </div>
+
+    <div class="home"></div>
+    <div class="finger" id="finger"></div>
+  </div>
+  <div class="ctl">
+    <p id="hintText">Это живой прототип — нажимайте</p>
+    <button id="btnTour" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="tourIcon" d="M2 1l9 5-9 5z"/></svg><span id="tourLabel">Сценарий</span></button>
+  </div>
+</div>
+<script src="app.js?v=3"></script>
+</body>
+</html>
