@@ -3,10 +3,10 @@
 <p>ds-coverage проходит по импортам и показывает три вещи: какие компоненты системы реально используются, какие лежат мёртвым грузом и где в продукте написали локальный дубль с тем же именем.</p></section>
 <section id="install"><h2>Установка</h2>
 <pre><code># Run directly (no install)
-npx @andrewaitken/ds-coverage src/ --ds @acme/ui
+npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui
 
 # Or install globally
-npm i -g @andrewaitken/ds-coverage</code></pre></section>
+npm i -g github:AndrewAntoshkin/ds-coverage</code></pre></section>
 <section id="usage"><h2>Запуск</h2>
 <pre><code># Basic scan
 ds-coverage src/ --ds @acme/ui
@@ -79,10 +79,10 @@ Tabs (1)</code></pre></section>
 <section id="ci"><h2>CI</h2>
 <pre><code># GitHub Actions
 - name: Check DS adoption
-  run: npx @andrewaitken/ds-coverage src/ --ds @acme/ui --inventory components.json --min 60
+  run: npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui --inventory components.json --min 60
 
 # Generate PR report
 - name: DS Coverage Report
-  run: npx @andrewaitken/ds-coverage src/ --ds @acme/ui --format markdown --out coverage.md</code></pre>
+  run: npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui --format markdown --out coverage.md</code></pre>
 <p><code>--min</code> завершается с кодом 1, если покрытие ниже порога.</p></section>
 <p><a href="https://github.com/AndrewAntoshkin/ds-coverage" target="_blank" rel="noopener noreferrer">Код на GitHub</a></p>

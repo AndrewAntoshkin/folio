@@ -35,10 +35,10 @@
 </section>
 <section id="s2"><h2>Installation</h2>
 <pre><code># Run directly (no install)
-npx @andrewaitken/ds-coverage src/ --ds @acme/ui
+npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui
 
 # Or install globally
-npm i -g @andrewaitken/ds-coverage</code></pre>
+npm i -g github:AndrewAntoshkin/ds-coverage</code></pre>
 </section>
 <section id="s3"><h2>Usage</h2>
 <pre><code># Basic scan
@@ -118,11 +118,11 @@ Tabs (1)</code></pre>
 <section id="s9"><h2>CI Integration</h2>
 <pre><code># GitHub Actions
 - name: Check DS adoption
-  run: npx @andrewaitken/ds-coverage src/ --ds @acme/ui --inventory components.json --min 60
+  run: npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui --inventory components.json --min 60
 
 # Generate PR report
 - name: DS Coverage Report
-  run: npx @andrewaitken/ds-coverage src/ --ds @acme/ui --format markdown --out coverage.md</code></pre>
+  run: npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui --format markdown --out coverage.md</code></pre>
 <p><code>--min</code> exits with code 1 when coverage is below the threshold.</p>
 <p><a href="https://github.com/AndrewAntoshkin/ds-coverage" target="_blank" rel="noopener">Source</a></p>
 </section>

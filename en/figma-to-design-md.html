@@ -45,23 +45,23 @@
 </section>
 <section id="s2"><h2>Installation</h2>
 <pre><code># Run directly
-npx figma-to-design-md extract --file &lt;key&gt; --token &lt;token&gt;
+npx github:AndrewAntoshkin/figma-to-design-md extract --file &lt;key&gt;
 
 # Or install globally
-npm i -g figma-to-design-md</code></pre>
+npm i -g github:AndrewAntoshkin/figma-to-design-md</code></pre>
 </section>
 <section id="s3"><h2>Setup</h2>
 <h3>1. Get a Figma token</h3>
 <p>Open <a href="https://www.figma.com/settings" target="_blank" rel="noopener">Figma Settings</a> → Personal access tokens → Create with <strong>File content: Read-only</strong> scope.</p>
+<p>Figma returns variables over the REST API only on the Enterprise plan. On other plans run with <code>--mode components</code>: you get component specs without token values.</p>
 <h3>2. Get the file key</h3>
 <p>From any Figma URL:</p>
 <pre><code>https://www.figma.com/design/ABC123xyz/My-Design-System
                               ^^^^^^^^^^^
                               this is the file key</code></pre>
 <h3>3. Run</h3>
-<pre><code>figma-to-design-md extract \
-  --file ABC123xyz \
-  --token figd_xxx</code></pre>
+<pre><code>read -rs FIGMA_TOKEN &amp;&amp; export FIGMA_TOKEN
+figma-to-design-md extract --file ABC123xyz</code></pre>
 </section>
 <section id="s4"><h2>CLI Options</h2>
 <table><thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>--file &lt;key&gt;</td><td>—</td><td>Figma file key (required)</td></tr><tr><td>--token &lt;token&gt;</td><td>$FIGMA_TOKEN</td><td>Figma personal access token</td></tr><tr><td>--out &lt;dir&gt;</td><td>./specs</td><td>Output directory</td></tr><tr><td>--mode &lt;mode&gt;</td><td>full</td><td>full | foundations | components</td></tr><tr><td>--node &lt;id&gt;</td><td>—</td><td>Scope to a specific page/frame</td></tr><tr><td>--version</td><td>Print version</td></tr><tr><td>--help</td><td>Print help</td></tr></tbody></table>

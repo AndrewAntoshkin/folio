@@ -34,10 +34,10 @@
 </section>
 <section id="s2"><h2>Установка</h2>
 <pre><code># Run directly (no install)
-npx @andrewaitken/ds-lint src/
+npx github:AndrewAntoshkin/ds-lint src/
 
 # Or install globally
-npm i -g @andrewaitken/ds-lint</code></pre>
+npm i -g github:AndrewAntoshkin/ds-lint</code></pre>
 </section>
 <section id="s3"><h2>Запуск</h2>
 <pre><code># Basic scan
@@ -110,11 +110,11 @@ const borderColor = "#333";</code></pre>
 <section id="s9"><h2>CI</h2>
 <pre><code># GitHub Actions
 - name: Check design tokens
-  run: npx @andrewaitken/ds-lint src/ --tokens tokens.css --strict
+  run: npx github:AndrewAntoshkin/ds-lint src/ --tokens tokens.css --strict
 
 # Generate PR report
 - name: DS Lint Report
-  run: npx @andrewaitken/ds-lint src/ --tokens tokens.css --format markdown --out ds-lint.md</code></pre>
+  run: npx github:AndrewAntoshkin/ds-lint src/ --tokens tokens.css --format markdown --out ds-lint.md</code></pre>
 <p><code>--strict</code> завершается с кодом 1, если нарушения есть, и шаг CI падает.</p>
 <p><a href="https://github.com/AndrewAntoshkin/ds-lint" target="_blank" rel="noopener">Код на GitHub</a></p>
 </section>

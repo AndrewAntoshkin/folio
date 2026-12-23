@@ -188,7 +188,7 @@ ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
             "A design-system context compiler for a coding agent.",
         ),
         "lead": ("", ""),
-        "github": "https://github.com/AndrewAntoshkin/ds-context",
+        "github": "",
         "github_label": ("Репозиторий на GitHub", "Repository on GitHub"),
         "legacy": "",
     },
@@ -206,7 +206,7 @@ ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
             "Rule-based repair of an interface onto a design system.",
         ),
         "lead": ("", ""),
-        "github": "https://github.com/AndrewAntoshkin/ui-repair",
+        "github": "",
         "github_label": ("Репозиторий на GitHub", "Repository on GitHub"),
         "legacy": "",
     },
@@ -254,16 +254,16 @@ ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
 <p>Переменные и&nbsp;стили, список компонентов и&nbsp;отдельный файл пробелов: то, что в&nbsp;макете есть, а&nbsp;в&nbsp;спеке ещё не&nbsp;описано. Это общий источник для дизайна, кода и&nbsp;агента.</p>
 <h2>Как запустить</h2>
 <p>Нужен personal access token Figma с&nbsp;правом читать содержимое файла и&nbsp;ключ файла из&nbsp;URL, кусок между <code>/design/</code> и&nbsp;названием.</p>
-<pre><code>npx figma-to-design-md extract --file ABC123xyz --token figd_xxx</code></pre>
-<p>Либо глобально: <code>npm i -g figma-to-design-md</code>.</p>
+<pre><code>npx github:AndrewAntoshkin/figma-to-design-md extract --file ABC123xyz</code></pre>
+<p>Либо глобально: <code>npm i -g github:AndrewAntoshkin/figma-to-design-md</code>.</p>
 """,
             "en": """
 <h2>What lands in the spec</h2>
 <p>Variables and styles, the component list, and a gaps file for things that exist in the file but are not described yet. Design, code, and the agent then share one source.</p>
 <h2>Run it</h2>
 <p>You need a Figma personal access token that can read file content, and the file key from the URL: the segment between <code>/design/</code> and the file name.</p>
-<pre><code>npx figma-to-design-md extract --file ABC123xyz --token figd_xxx</code></pre>
-<p>Or install it: <code>npm i -g figma-to-design-md</code>.</p>
+<pre><code>npx github:AndrewAntoshkin/figma-to-design-md extract --file ABC123xyz</code></pre>
+<p>Or install it: <code>npm i -g github:AndrewAntoshkin/figma-to-design-md</code>.</p>
 """,
         },
     },
@@ -292,7 +292,7 @@ ds-eval compare RUN_FIXTURE RUN_NAIVE</code></pre>
 <h2>Что ловит</h2>
 <p>Цвета, отступы и&nbsp;типографику, записанные числом или hex прямо в&nbsp;компоненте. Рядом можно положить <code>tokens.css</code>, и&nbsp;тогда в&nbsp;отчёте будет не&nbsp;только нарушение, но&nbsp;и&nbsp;кандидат на&nbsp;замену.</p>
 <h2>Как запустить</h2>
-<pre><code>npx @andrewaitken/ds-lint src/
+<pre><code>npx github:AndrewAntoshkin/ds-lint src/
 ds-lint src/ --tokens tokens.css
 ds-lint src/ --format markdown --out report.md
 ds-lint src/ --tokens tokens.css --strict</code></pre>
@@ -302,7 +302,7 @@ ds-lint src/ --tokens tokens.css --strict</code></pre>
 <h2>What it catches</h2>
 <p>Colors, spacing, and type written as a raw number or hex inside a component. Point it at <code>tokens.css</code> and the report includes a replacement candidate, not only the violation.</p>
 <h2>Run it</h2>
-<pre><code>npx @andrewaitken/ds-lint src/
+<pre><code>npx github:AndrewAntoshkin/ds-lint src/
 ds-lint src/ --tokens tokens.css
 ds-lint src/ --format markdown --out report.md
 ds-lint src/ --tokens tokens.css --strict</code></pre>
@@ -339,7 +339,7 @@ ds-lint src/ --tokens tokens.css --strict</code></pre>
 <li>где рядом с&nbsp;системой появляется местная копия</li>
 </ul>
 <h2>Как запустить</h2>
-<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui
+<pre><code>npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui
 ds-coverage src/ --ds @acme/ui --inventory components.json
 ds-coverage src/ --ds @acme/ui --inventory components.json --min 70</code></pre>
 <p><code>--min</code> задаёт порог для CI. Ниже него команда завершается с&nbsp;ошибкой.</p>
@@ -352,7 +352,7 @@ ds-coverage src/ --ds @acme/ui --inventory components.json --min 70</code></pre>
 <li>where a local copy appears next to the system</li>
 </ul>
 <h2>Run it</h2>
-<pre><code>npx @andrewaitken/ds-coverage src/ --ds @acme/ui
+<pre><code>npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui
 ds-coverage src/ --ds @acme/ui --inventory components.json
 ds-coverage src/ --ds @acme/ui --inventory components.json --min 70</code></pre>
 <p><code>--min</code> is the CI threshold. Below it, the command exits with an error.</p>

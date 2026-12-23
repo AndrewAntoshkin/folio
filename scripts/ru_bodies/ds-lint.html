@@ -2,10 +2,10 @@
 <p>Даже когда в проекте есть <code>tokens.css</code>, в компоненты всё равно пролезают случайные <code>#3b82f6</code> и <code>padding: 13px</code> — особенно после быстрой правки или генерации кода агентом. Если передать ds-lint файл токенов, он не просто укажет строку, а сразу подскажет подходящую переменную.</p></section>
 <section id="install"><h2>Установка</h2>
 <pre><code># Run directly (no install)
-npx @andrewaitken/ds-lint src/
+npx github:AndrewAntoshkin/ds-lint src/
 
 # Or install globally
-npm i -g @andrewaitken/ds-lint</code></pre></section>
+npm i -g github:AndrewAntoshkin/ds-lint</code></pre></section>
 <section id="usage"><h2>Запуск</h2>
 <pre><code># Basic scan
 ds-lint src/
@@ -71,10 +71,10 @@ const borderColor = "#333";</code></pre></section>
 <section id="ci"><h2>CI</h2>
 <pre><code># GitHub Actions
 - name: Check design tokens
-  run: npx @andrewaitken/ds-lint src/ --tokens tokens.css --strict
+  run: npx github:AndrewAntoshkin/ds-lint src/ --tokens tokens.css --strict
 
 # Generate PR report
 - name: DS Lint Report
-  run: npx @andrewaitken/ds-lint src/ --tokens tokens.css --format markdown --out ds-lint.md</code></pre>
+  run: npx github:AndrewAntoshkin/ds-lint src/ --tokens tokens.css --format markdown --out ds-lint.md</code></pre>
 <p><code>--strict</code> выходит с кодом 1, если нарушения есть. Шаг CI падает.</p></section>
 <p><a href="https://github.com/AndrewAntoshkin/ds-lint" target="_blank" rel="noopener noreferrer">Код на GitHub</a></p>

@@ -13,22 +13,22 @@
 └── gaps.md</code></pre></section>
 <section id="install"><h2>Установка</h2>
 <pre><code># Запустить сразу
-npx figma-to-design-md extract --file &lt;key&gt; --token &lt;token&gt;
+npx github:AndrewAntoshkin/figma-to-design-md extract --file &lt;key&gt;
 
 # Или установить глобально
-npm i -g figma-to-design-md</code></pre></section>
+npm i -g github:AndrewAntoshkin/figma-to-design-md</code></pre></section>
 <section id="setup"><h2>Настройка</h2>
 <h3>1. Возьми токен Figma</h3>
 <p>Открой <a href="https://www.figma.com/settings" target="_blank" rel="noopener noreferrer">настройки Figma</a>. Зайди в Personal access tokens и создай токен с правом <strong>File content: Read-only</strong>.</p>
-<h3>2. Возьми ключ файла</h3>
+<p>Переменные Figma отдаёт по REST API только на тарифе Enterprise. На остальных тарифах запускай с <code>--mode components</code>: получишь описание компонентов без значений токенов.</p>
+<p>Переменные Figma отдаёт по REST API только на тарифе Enterprise. На остальных тарифах запускай с <code>--mode components</code>: получишь описание компонентов без значений токенов.</p><h3>2. Возьми ключ файла</h3>
 <p>Из любой ссылки на файл в Figma:</p>
 <pre><code>https://www.figma.com/design/ABC123xyz/My-Design-System
                               ^^^^^^^^^^^
                               это ключ файла</code></pre>
 <h3>3. Запусти</h3>
-<pre><code>figma-to-design-md extract \
-  --file ABC123xyz \
-  --token figd_xxx</code></pre></section>
+<pre><code>read -rs FIGMA_TOKEN &amp;&amp; export FIGMA_TOKEN
+figma-to-design-md extract --file ABC123xyz</code></pre></section>
 <section id="cli"><h2>Параметры</h2>
 <table><thead><tr><th>Флаг</th><th>По умолчанию</th><th>Описание</th></tr></thead><tbody><tr><td>--file &lt;key&gt;</td><td>—</td><td>Ключ файла Figma (обязательно)</td></tr><tr><td>--token &lt;token&gt;</td><td>$FIGMA_TOKEN</td><td>Персональный токен Figma</td></tr><tr><td>--out &lt;dir&gt;</td><td>./specs</td><td>Папка для результата</td></tr><tr><td>--mode &lt;mode&gt;</td><td>full</td><td>full | foundations | components</td></tr><tr><td>--node &lt;id&gt;</td><td>—</td><td>Ограничить страницей или фреймом</td></tr><tr><td>--version</td><td></td><td>Показать версию</td></tr><tr><td>--help</td><td></td><td>Показать справку</td></tr></tbody></table></section>
 <section id="output"><h2>Структура файлов</h2>

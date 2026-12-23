@@ -256,7 +256,7 @@ Replace raw UI values with the project's existing tokens.
 1. Find the token file (`tokens.css`, `tokens.json`, or `DESIGN.md`). If there is none, stop and say so.
 2. Scan the files you changed:
 ```bash
-npx @andrewaitken/ds-lint src/ --tokens tokens.css
+npx github:AndrewAntoshkin/ds-lint src/ --tokens tokens.css
 ```
 3. For each finding, pick the token by meaning first (e.g. "primary action"), then by value.
 4. Replace only clear matches. Never invent a token.
@@ -282,7 +282,7 @@ Write a short file that tells a coding agent which colors, type, spacing, and co
 ## Steps
 1. If the system lives in Figma, extract it:
 ```bash
-npx figma-to-design-md extract --file <key> --token <token>
+npx github:AndrewAntoshkin/figma-to-design-md extract --file <key> --token <token>
 ```
 2. Otherwise read the token files and 3 to 5 core components.
 3. Write `DESIGN.md` with these sections: colors, type, spacing, radii, components, rules.
@@ -308,7 +308,7 @@ Find places where the code uses its own Button, Modal, or Input instead of the d
 ## Steps
 1. Measure usage:
 ```bash
-npx @andrewaitken/ds-coverage src/ --ds @acme/ui
+npx github:AndrewAntoshkin/ds-coverage src/ --ds @acme/ui
 ```
    Replace `@acme/ui` with the package name of your design system.
 2. List local components that share a name with a system export.
@@ -391,7 +391,7 @@ Migrate one screen at a time.
 4. After each replacement, check the states, events, and keyboard behavior.
 5. Run the token scan:
 ```bash
-npx @andrewaitken/ds-lint src/<screen> --tokens tokens.css
+npx github:AndrewAntoshkin/ds-lint src/<screen> --tokens tokens.css
 ```
 
 ## Done when

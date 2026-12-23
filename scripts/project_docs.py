@@ -779,6 +779,7 @@ def _spektr(lang: str) -> dict:
 <section id="install"><h2>Установка</h2>
 <p>Пакет ставится через менеджер пакетов.</p>
 <pre><code>npm install @andrewaitken/spektr</code></pre>
+<p>В npm пока версия 0.1.0: она показывает отступы, типографику и цвета. Совпавшие токены, подсветка расхождений и контраст есть в 0.2.0 в репозитории, в npm она ещё не выложена.</p>
 </section>
 <section id="start"><h2>Быстрый старт</h2>
 <p>Импортируй обёртку и положи в неё любое дерево React.</p>
@@ -848,6 +849,7 @@ console.log(specs.fontSize);</code></pre>
 <section id="install"><h2>Installation</h2>
 <p>Install via your package manager.</p>
 <pre><code>npm install @andrewaitken/spektr</code></pre>
+<p>npm still has 0.1.0, which inspects spacing, typography and colors. Token matching, drift highlighting and contrast are in 0.2.0 in the repository and not yet published.</p>
 </section>
 <section id="start"><h2>Quick Start</h2>
 <p>Import the wrapper and put it around any part of the React tree.</p>
