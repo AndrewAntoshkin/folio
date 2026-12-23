@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>inkkit: интерфейс от руки</title>
+<meta name="description" content="Кнопки, поля и другие элементы интерфейса в рукописном стиле. Работают на обычном HTML.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("inkkit-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.add("loading");setTimeout(function(){document.documentElement.classList.remove("loading")},4000)})()</script>
+<style>
+.loader { position: fixed; inset: 0; z-index: 100; display: none; place-content: center; }
+.loader path { fill: none; stroke: var(--accent, #ff4b1f); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; animation: loader 1.1s ease-in-out infinite; }
+html.loading .loader { display: grid; }
+html.loading body > :not(.loader) { opacity: 0; pointer-events: none; }
+@keyframes loader { from { stroke-dashoffset: 100; } 50% { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .loader path { animation: none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Pangolin&display=swap">
+<link rel="stylesheet" href="vendor/style.css">
+<link rel="stylesheet" href="theme.css?v=9">
+<link rel="stylesheet" href="sheet.css?v=12">
+</head>
+<body>
+<div class="loader" role="status" aria-label="Загрузка"><svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="100" d="M4 16C14 4 22 5 30 15S48 25 58 13 76 4 86 16s20 9 30-3"/></svg></div>
+<button type="button" class="theme-toggle" id="theme" aria-label="Сменить тему"></button>
+<section class="hero" id="top" aria-label="inkkit">
+  <div class="top-link"><button type="button" data-copy="agent"><span data-label>agent.md</span></button></div>
+  <div class="col col-left">
+    <p class="piece hand hint" id="hint">наведите — линии изменятся</p>
+    <div class="piece row"><button id="done" type="button">Готово</button><button id="cancel" type="button">Отмена</button></div>
+    <div class="piece row"><button id="save" type="button">Сохранить</button><button id="wait" type="button">Сохраняем</button></div>
+    <div class="piece row"><label class="pair"><span class="radio"><input type="radio" name="hero-r" checked></span>Перо</label><label class="pair"><span class="radio"><input type="radio" name="hero-r"></span>Карандаш</label></div>
+    <label class="piece pair"><span id="check"><input type="checkbox" checked></span>Опубликовать</label>
+    <div class="piece" id="name"><input type="text" placeholder="ваше имя" aria-label="Имя"></div>
+  </div>
+  <div class="brand">
+    <h1>inkkit</h1>
+    <p>Кнопки и поля <span id="fresh">от руки</span>.<br>Линии каждый раз новые.</p>
+    <span class="hand">рисуйте прямо на странице</span>
+  </div>
+  <div class="col col-right">
+    <div class="piece row"><button id="retry" type="button">Повторить</button><button id="ok" type="button">Сохранено</button></div>
+    <div class="piece row"><button id="del" type="button">Удалить</button><label class="pair"><span id="tog"><input type="checkbox" checked aria-label="Звук"></span></label></div>
+    <div class="piece" id="tool"><select aria-label="Инструмент"><option>Перо</option><option>Карандаш</option><option>Маркер</option></select></div>
+    <div class="piece" id="msg"><textarea rows="2" placeholder="заметка" aria-label="Заметка"></textarea></div>
+    <div class="piece rule accent" id="rule"></div>
+  </div>
+</section>
+<nav class="toc" aria-label="На странице"><a href="#top">inkkit</a><a href="#sheet">Элементы</a><a href="#install">Установка</a><a href="#api">API</a></nav>
+<section class="sheet" id="sheet" lang="ru" aria-labelledby="sheet-h"><div class="sheet-head"><h2 id="sheet-h">25 элементов<br>в одном стиле</h2><p>Рядом с курсором линии двигаются сильнее. Нажмите на название элемента, чтобы скопировать код с таким же рисунком.</p></div><div class="tools"><div><button type="button" data-ink="var(--fg)" style="--c:var(--fg)" aria-label="Основной цвет" aria-pressed="true"></button><button type="button" data-ink="var(--ink-orange)" style="--c:var(--ink-orange)" aria-label="Оранжевый" aria-pressed="false"></button><button type="button" data-ink="var(--ink-blue)" style="--c:var(--ink-blue)" aria-label="Синий" aria-pressed="false"></button><button type="button" data-ink="var(--ink-green)" style="--c:var(--ink-green)" aria-label="Зелёный" aria-pressed="false"></button><button type="button" data-ink="var(--ink-red)" style="--c:var(--ink-red)" aria-label="Красный" aria-pressed="false"></button></div><label>спокойно <input id="energy" type="range" min="0" max="4" step="0.1" value="1.6" aria-label="Насколько сильно двигаются линии"> живо</label><button type="button" id="rewrite">нарисовать заново · S</button></div></section>
+<section class="board" id="install" aria-labelledby="install-h">
+  <h2 id="install-h">Подключение</h2>
+  <p>Скопируйте папку в проект, подключите стили и импортируйте <code>ink</code>. Сборка не нужна.</p>
+  <div class="code"><pre>&lt;link rel="stylesheet" href="vendor/style.css"&gt;
+&lt;script type="module"&gt;
+  import { ink } from "./inkkit.js";
+&lt;/script&gt;</pre><button type="button" class="copy" data-copy="install"><span data-label>скопировать</span></button></div>
+</section>
+<section class="board" id="api" aria-labelledby="api-h">
+  <h2 id="api-h">API</h2>
+  <p>Передайте функции элемент и настройки. Она нарисует линии и вернёт объект: <code>resketch()</code> рисует заново, <code>destroy()</code> убирает.</p>
+  <div class="code"><pre>import { ink } from "./inkkit.js";
+
+ink.button(done, { variant: "solid" });
+ink.toggle(wrap, { seed: 42 });</pre><button type="button" class="copy" data-copy="usage"><span data-label>скопировать</span></button></div>
+  <ul class="calls"><li>ink.icon()</li><li>ink.button()</li><li>ink.checkbox()</li><li>ink.radio()</li><li>ink.toggle()</li><li>ink.chip()</li><li>ink.select()</li><li>ink.input()</li><li>ink.textarea()</li><li>ink.badge()</li><li>ink.card()</li><li>ink.list()</li><li>ink.alert()</li><li>ink.quote()</li><li>ink.steps()</li><li>ink.kbd()</li><li>ink.tooltip()</li><li>ink.underline()</li><li>ink.highlight()</li><li>ink.circle()</li><li>ink.arrow()</li><li>ink.divider()</li><li>ink.tabs()</li><li>ink.pager()</li></ul>
+</section>
+<script src="draw.js?v=16" defer></script>
+<script src="motion.js?v=2" defer></script>
+<script src="lively.js?v=1" defer></script>
+<script type="module" src="sheet.js?v=16"></script>
+<script type="module" src="theme.js?v=2"></script>
+<script type="module" src="slider.js?v=1"></script>
+<script type="module" src="picker.js?v=3"></script>
+<script type="module" src="page.js?v=12"></script>
+<script type="module" src="ready.js?v=2"></script>
+</body>
+</html>
