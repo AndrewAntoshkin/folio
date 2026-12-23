@@ -39,19 +39,21 @@ const usage = `import { ink } from "./inkkit.js";
 ink.button(done, { variant: "solid" });
 ink.toggle(wrap, { seed: 42 });`;
 
-const agent = `# inkkit\n\nHand-drawn UI over real HTML controls. A new seeded stroke on every mount.\n\n\`\`\`js\n${usage}\n\`\`\`\n\nink.<name>(el, { seed, roughness, stroke, fill, width }) returns { resketch(seed), destroy() }.\nink.arrow(from, to) and ink.tooltip(tip, target) take two elements.\n`;
-
 const install = `<link rel="stylesheet" href="vendor/style.css">
 <script type="module">
   import { ink } from "./inkkit.js";
 </script>`;
-const texts = { install, usage, agent };
+const texts = { install, usage };
+// грузим заранее: буфер обмена открыт только сразу после клика
+fetch("agent.md").then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => (texts.agent = t)).catch(() => {});
 each("[data-copy]", (btn) =>
   btn.addEventListener("click", async () => {
     const slot = btn.querySelector("[data-label]") ?? btn;
     const label = slot.textContent;
     try {
-      await navigator.clipboard.writeText(texts[btn.dataset.copy]);
+      const text = texts[btn.dataset.copy];
+      if (!text) throw new Error("not loaded");
+      await navigator.clipboard.writeText(text);
       slot.textContent = "скопировано";
     } catch {
       slot.textContent = "не скопировалось";
