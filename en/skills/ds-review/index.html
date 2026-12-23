@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/ds-review/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Review a change — Andrew Antoshkin">
-<meta property="og:description" content="Reviews a branch, PR, or uncommitted change for design-system violations it introduced.">
+<meta property="og:description" content="Reviews only what a branch, PR, or uncommitted change introduced, with a ship or fix verdict.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/ds-review/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Reviews a branch, PR, or uncommitted change for design-system violations it introduced.">
+<meta name="description" content="Reviews only what a branch, PR, or uncommitted change introduced, with a ship or fix verdict.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Review a change</h1>
 <p class="meta"><span class="mono">ds-review</span> · agent skill</p>
-<p class="lead">Reviews a branch, PR, or uncommitted change for design-system violations it introduced.</p>
+<p class="lead">Reviews only what a branch, PR, or uncommitted change introduced, with a ship or fix verdict.</p>
 <p class="links"><a href="/skills/ds-review/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Install</h2>
@@ -33,57 +33,115 @@
 </section>
 <section id="prompts"><h2>How to call it</h2>
 <div class="cmd p"><code>/ds-review</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ds-review staged</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ds-review check my uncommitted changes</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 <div class="cmd p"><code>/ds-review pr 482</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Steps</h2>
-<ol><li>Get the scope: a branch, a PR number, or <code>git diff</code> for uncommitted work. Say what you are reviewing.</li><li>List the UI files in the diff. Add the screens that render the changed components.</li><li>Read both sides of each hunk. Skip untouched code, even if it is bad.</li><li>Check the added lines against the design system: raw colors, spacing, font sizes, and radii instead of tokens; a new local copy of a component the system already has; missing states (loading, empty, error, disabled, long text); keyboard and focus (visible focus, names on icon buttons, Escape in overlays); motion without a reduced-motion fallback.</li><li>If <code>ds-lint</code> is available, run it on the changed files and use its output as evidence:<pre><code>npx @andrewaitken/ds-lint &lt;changed files&gt; --tokens tokens.css</code></pre></li><li>Group findings as <code>blocking</code> (breaks a user path or the system contract), <code>should-fix</code>, and <code>note</code>. Worst first, at most 10. Merge repeats into one finding with a list of places.</li><li>Correctness, tests, and security belong to the normal code review. Name such a problem once and move on.</li></ol>
+<section id="s1"><h2>1. Fix the scope</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Asked to review</th><th>Diff</th><th>Scanner flag</th></tr></thead><tbody><tr><td>a branch</td><td><code>git diff main...HEAD</code> plus uncommitted work</td><td><code>--diff main</code></td></tr><tr><td>uncommitted work</td><td><code>git diff HEAD</code> plus untracked files from <code>git status</code></td><td><code>--diff HEAD</code></td></tr><tr><td>a pull request</td><td>check it out (<code>gh pr checkout &lt;n&gt;</code>), then as a branch against its base</td><td><code>--diff &lt;base&gt;</code></td></tr></tbody></table></div><p>State the scope in the first line.</p>
 </section>
-<section id="s2"><h2>Each finding has</h2>
-<ul><li>the file and line</li><li>the rule it breaks: a token, a component, or a state</li><li>the fix in one line</li></ul>
+<section id="s2"><h2>2. Learn the system before judging</h2>
+<p>Read the token file and the source of every system component the diff imitates or wraps. The source tells you what a copy silently loses: a default <code>type</code>, a focus ring, Escape handling, focus return, a loading state.</p>
 </section>
-<section id="s3"><h2>Done when</h2>
-<ul><li>Every finding points to a line in the diff</li><li>Nothing outside the diff is reported</li><li>The verdict is one line: ship, fix first, or needs a decision</li></ul>
+<section id="s3"><h2>3. Scan the added lines</h2>
+<pre><code>node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens &lt;token file&gt; --diff &lt;base&gt;</code></pre><p>A match is evidence, not a finding: a one-off dimension may be fine. No match is not a pass: the script does not see behavior.</p>
+</section>
+<section id="s4"><h2>4. Read the hunks</h2>
+<ul><li>A new local version of a component the system already has</li><li>Dialogs and overlays: role, focus in and back, Escape, narrow screens</li><li>Controls: accessible name, visible focus, disabled while a request runs</li><li>Async work: what the user sees while it runs and when it fails</li><li>Motion: reduced-motion fallback</li><li>Theming: colors that will not follow another theme</li><li>Ripple effects the diff causes elsewhere, such as a new table cell without a header cell</li></ul><p>If you can run the app, confirm behavior there. If you cannot, say the review is from code only, and do not state contrast or layout results you did not measure.</p><p>Correctness and security bugs belong to code review, so list them under <code>note</code>. The exception: a bug that destroys data or shows success when the action failed is <code>should-fix</code> or higher.</p>
+</section>
+<section id="s5"><h2>Report</h2>
+<p>Worst first, at most ten findings, repeats merged into one. <code>blocking</code> means a user path breaks or a system contract is violated (a dialog keyboard users cannot leave). <code>should-fix</code> means drift that will cost later (a raw color with an exact token). <code>note</code> is optional.</p><p>The shape, from an unrelated project:</p><pre><code>Scope: feature/coupon-field vs main, 2 files. Code only, not run.
+Verdict: fix first.
+
+blocking
+- CouponPopover.tsx:22 hand-built popover: keyboard users cannot close it.
+  Fix: use the system Popover.
+
+should-fix
+- CouponField.css:4 border-color #d4d4d4 will not follow themes.
+  Fix: var(--color-border).
+
+note
+- CouponField.tsx:31 the code is sent without trimming spaces.</code></pre><p>Leave out problems that were already on the base branch. If one is serious enough that silence would mislead, add a single "Already on main" line after the report.</p>
 </section>
 <section id="related"><h2>Related</h2>
-<ul class="rel"><li><a href="/en/skills/token-map/">token-map</a> <span class="rsub">Replaces hardcoded colors, spacing, and radii with design tokens</span></li><li><a href="/en/skills/ui-review/">ui-review</a> <span class="rsub">Checks a screen at 390 and 1280 px, with keyboard and real data</span></li></ul>
+<ul class="rel"><li><a href="/en/skills/token-map/">token-map</a> <span class="rsub">Tokens instead of hardcoded values, same look</span></li><li><a href="/en/skills/ui-review/">ui-review</a> <span class="rsub">Measured at 320 to 1920 px, then used</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
-<p>Put the file in the agent's skills folder, for example <code>.cursor/skills/ds-review/SKILL.md</code>.</p><pre><code>---
+<p>This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/ds-review</code> folder.</p><pre><code>---
 name: ds-review
-description: Use to review a branch, pull request, or uncommitted change for design-system violations it introduced.
+description: Reviews what a branch, pull request or uncommitted change introduced against the design system (raw values instead of tokens, hand-rolled copies of system components, lost focus or dialog behavior, missing states) and returns file and line findings with a ship or fix verdict. Use before merging UI work or when asked to review a diff. To test a whole running screen use ui-review.
+license: MIT
+compatibility: Needs git. The bundled scanner needs Node 18+.
 ---
 
-# Review a change
+# Review a change against the design system
 
-Review the diff, not the whole codebase. Report only what this change introduced or made worse.
+The author asked about their change. Findings about code they did not touch bury the ones they can act on, so report only what this diff introduced or made worse.
 
-## Steps
-1. Get the scope: a branch, a PR number, or `git diff` for uncommitted work. Say what you are reviewing.
-2. List the UI files in the diff. Add the screens that render the changed components.
-3. Read both sides of each hunk. Skip untouched code, even if it is bad.
-4. Check the added lines against the design system: raw colors, spacing, font sizes, and radii instead of tokens; a new local copy of a component the system already has; missing states (loading, empty, error, disabled, long text); keyboard and focus (visible focus, names on icon buttons, Escape in overlays); motion without a reduced-motion fallback.
-5. If `ds-lint` is available, run it on the changed files and use its output as evidence:
+## 1. Fix the scope
+
+| Asked to review | Diff | Scanner flag |
+| --- | --- | --- |
+| a branch | `git diff main...HEAD` plus uncommitted work | `--diff main` |
+| uncommitted work | `git diff HEAD` plus untracked files from `git status` | `--diff HEAD` |
+| a pull request | check it out (`gh pr checkout &lt;n&gt;`), then as a branch against its base | `--diff &lt;base&gt;` |
+
+State the scope in the first line.
+
+## 2. Learn the system before judging
+
+Read the token file and the source of every system component the diff imitates or wraps. The source tells you what a copy silently loses: a default `type`, a focus ring, Escape handling, focus return, a loading state.
+
+## 3. Scan the added lines
+
 ```bash
-npx @andrewaitken/ds-lint &lt;changed files&gt; --tokens tokens.css
+node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens &lt;token file&gt; --diff &lt;base&gt;
 ```
-6. Group findings as `blocking` (breaks a user path or the system contract), `should-fix`, and `note`. Worst first, at most 10. Merge repeats into one finding with a list of places.
-7. Correctness, tests, and security belong to the normal code review. Name such a problem once and move on.
 
-## Each finding has
-- the file and line
-- the rule it breaks: a token, a component, or a state
-- the fix in one line
+A match is evidence, not a finding: a one-off dimension may be fine. No match is not a pass: the script does not see behavior.
 
-## Done when
-- Every finding points to a line in the diff
-- Nothing outside the diff is reported
-- The verdict is one line: ship, fix first, or needs a decision</code></pre>
+## 4. Read the hunks
+
+- A new local version of a component the system already has
+- Dialogs and overlays: role, focus in and back, Escape, narrow screens
+- Controls: accessible name, visible focus, disabled while a request runs
+- Async work: what the user sees while it runs and when it fails
+- Motion: reduced-motion fallback
+- Theming: colors that will not follow another theme
+- Ripple effects the diff causes elsewhere, such as a new table cell without a header cell
+
+If you can run the app, confirm behavior there. If you cannot, say the review is from code only, and do not state contrast or layout results you did not measure.
+
+Correctness and security bugs belong to code review, so list them under `note`. The exception: a bug that destroys data or shows success when the action failed is `should-fix` or higher.
+
+## Report
+
+Worst first, at most ten findings, repeats merged into one. `blocking` means a user path breaks or a system contract is violated (a dialog keyboard users cannot leave). `should-fix` means drift that will cost later (a raw color with an exact token). `note` is optional.
+
+The shape, from an unrelated project:
+
+```
+Scope: feature/coupon-field vs main, 2 files. Code only, not run.
+Verdict: fix first.
+
+blocking
+- CouponPopover.tsx:22 hand-built popover: keyboard users cannot close it.
+  Fix: use the system Popover.
+
+should-fix
+- CouponField.css:4 border-color #d4d4d4 will not follow themes.
+  Fix: var(--color-border).
+
+note
+- CouponField.tsx:31 the code is sent without trimming spaces.
+```
+
+Leave out problems that were already on the base branch. If one is serious enough that silence would mislead, add a single &quot;Already on main&quot; line after the report.</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/antoshkin-reanimate/">Port an animation</a></div><div class="fwd"><span>Next</span><a href="/en/skills/ui-review/">Review a screen</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/design-md/">Write DESIGN.md</a></div><div class="fwd"><span>Next</span><a href="/en/skills/ui-review/">Review a screen</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Each finding has" data-label="Each finding has"><span></span></a></li><li><a href="#s3" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="1. Fix the scope" data-label="1. Fix the scope"><span></span></a></li><li><a href="#s2" aria-label="2. Learn the system before judging" data-label="2. Learn the system before judging"><span></span></a></li><li><a href="#s3" aria-label="3. Scan the added lines" data-label="3. Scan the added lines"><span></span></a></li><li><a href="#s4" aria-label="4. Read the hunks" data-label="4. Read the hunks"><span></span></a></li><li><a href="#s5" aria-label="Report" data-label="Report"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

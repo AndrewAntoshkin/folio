@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Move a screen to the design system — Andrew Antoshkin</title>
+<title>Migrate to system components — Andrew Antoshkin</title>
 <link rel="canonical" href="https://antoshkin.tech/en/skills/ds-migrate/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Move a screen to the design system — Andrew Antoshkin">
-<meta property="og:description" content="Moves one screen to design-system components without changing behavior.">
+<meta property="og:title" content="Migrate to system components — Andrew Antoshkin">
+<meta property="og:description" content="Replaces hand-rolled buttons, inputs, and dialogs with system components, comparing how they behave first.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/ds-migrate/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Moves one screen to design-system components without changing behavior.">
+<meta name="description" content="Replaces hand-rolled buttons, inputs, and dialogs with system components, comparing how they behave first.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -22,9 +22,9 @@
 <main id="main" class="pg">
 <article>
 <header class="art-h">
-<h1>Move a screen to the design system</h1>
+<h1>Migrate to system components</h1>
 <p class="meta"><span class="mono">ds-migrate</span> · agent skill</p>
-<p class="lead">Moves one screen to design-system components without changing behavior.</p>
+<p class="lead">Replaces hand-rolled buttons, inputs, and dialogs with system components, comparing how they behave first.</p>
 <p class="links"><a href="/skills/ds-migrate/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Install</h2>
@@ -32,50 +32,94 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill ds-migrate</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>How to call it</h2>
-<div class="cmd p"><code>/ds-migrate move the profile screen to system components</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ds-migrate replace the custom tabs with Tabs without changing behavior</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ds-migrate replace our custom dropdown with the system one</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ds-migrate how many hand-made cards do we have instead of Card</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 <div class="cmd p"><code>/ds-migrate show the plan for the orders page, change nothing</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Steps</h2>
-<ol><li>Take a screenshot of the screen before you change anything.</li><li>List the controls on the screen: buttons, inputs, selects, modals.</li><li>Match each one to a system component. List gaps. Do not invent props.</li><li>Replace the controls one by one.</li><li>After each replacement, check the states, events, and keyboard behavior.</li><li>Run the token scan:<pre><code>npx @andrewaitken/ds-lint src/&lt;screen&gt; --tokens tokens.css</code></pre></li><li>Take a screenshot after and compare it with the first one.</li></ol>
+<section id="s1"><h2>1. Find candidates</h2>
+<p>Read the system's export list first. Then search for local components with the same role (names often differ: <code>ActionButton</code>, <code>Popup</code>, <code>TextField</code>) and for raw <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>role="dialog"</code> outside the system folder. If the request is only to find them, report and stop.</p>
 </section>
-<section id="s2"><h2>Done when</h2>
-<ul><li>The screen behaves exactly as before</li><li>No raw controls or hardcoded values are left</li><li>Missing system features are reported separately</li></ul>
+<section id="s2"><h2>2. Compare contracts before editing</h2>
+<p>Read both implementations and every call site. Write down each row that differs:</p><div style="overflow-x:auto"><table><thead><tr><th>Contract</th><th>Local</th><th>System</th><th>What to do</th></tr></thead><tbody><tr><td>default <code>type</code></td><td><code>submit</code></td><td><code>button</code></td><td>pass <code>type="submit"</code> in forms</td></tr><tr><td>change event</td><td><code>onChange(value)</code></td><td><code>onChange(event)</code></td><td>adapt each handler</td></tr><tr><td><code>icon</code></td><td>prop</td><td>none</td><td>pass it as a child, if the layout allows</td></tr></tbody></table></div><p>Also check: default variant and size, event signatures (<code>onChange(value)</code> vs <code>onChange(event)</code>), ref forwarding, spread props, <code>className</code> and which element receives it, disabled logic, keyboard and focus behavior.</p><p>Small gaps, such as custom busy text, can often be kept through the public props (<code>disabled</code> plus your own children); say what that loses. When the system component cannot express something the product needs, leave that call site and report the missing prop. Do not edit the system component or override its internals unless asked; that moves the duplicate somewhere harder to find.</p>
+</section>
+<section id="s3"><h2>3. Migrate one component at a time</h2>
+<p>Snapshot first if the app runs. The scripts need the <code>playwright</code> package. If the project does not have it, install it outside the project (<code>npm i --prefix &lt;tmp&gt;/pw playwright</code>, then <code>&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium</code>) and set <code>PLAYWRIGHT_DIR=&lt;tmp&gt;/pw</code>. Add <code>--theme attr=value</code> if there are themes.</p><pre><code>node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json</code></pre><p>Change the call sites, run typecheck and build, and delete the local files only once nothing imports them.</p>
+</section>
+<section id="s4"><h2>4. Verify behavior, then looks</h2>
+<p>Exercise every path that used the component: submit the form, click while busy, use Enter and Escape. A passing build does not cover any of these. If an action finishes too fast to observe, delay it in a scratch script (Playwright <code>page.route</code>, or a temporary timeout you revert).</p><p>Capture again and run <code>style-snapshot.mjs diff</code>. Differences are expected, because the system component looks like the system. Read them and name the visible ones. The snapshot covers rest, hover and focus, so compare disabled and busy looks yourself.</p>
+</section>
+<section id="s5"><h2>Report</h2>
+<p>The shape, from an unrelated project:</p><pre><code>Migrated TextField -&gt; Input (6 call sites), deleted 2 files.
+Behavior kept: validation messages, Enter to submit.
+Changed, please confirm: the label now sits above the field.
+Not migrated: the search box (system Input has no leading icon).
+Verified: typecheck, build, and both forms in the browser.</code></pre>
 </section>
 <section id="related"><h2>Related</h2>
-<ul class="rel"><li><a href="/en/skills/ui-states/">ui-states</a> <span class="rsub">Every state of a component, plus stress cases</span></li><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Reviews a diff or PR for design-system violations</span></li></ul>
+<ul class="rel"><li><a href="/en/skills/token-map/">token-map</a> <span class="rsub">Tokens instead of hardcoded values, same look</span></li><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Design-system review of a diff</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
-<p>Put the file in the agent's skills folder, for example <code>.cursor/skills/ds-migrate/SKILL.md</code>.</p><pre><code>---
+<p>This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/ds-migrate</code> folder.</p><pre><code>---
 name: ds-migrate
-description: Use when a screen with custom or raw controls should move to design-system components.
+description: Replaces local or hand-rolled UI (custom buttons, inputs, dialogs) with design-system components without breaking behavior, by comparing both contracts first (defaults, props, events, text and styles). Use when asked to adopt or migrate to the design system, delete duplicate components, or find places that reimplement system components. To swap raw values for tokens use token-map.
+license: MIT
+compatibility: The optional style diff needs Node 18+, Playwright with Chromium and a running app.
 ---
 
-# Move a screen to the design system
+# Migrate to design-system components
 
-Migrate one screen at a time.
+Two components that look alike rarely behave alike, and the differences live in defaults nobody wrote down. A local button that submits a form by default, replaced by a system button that defaults to `type=&quot;button&quot;`, typechecks, renders and silently stops submitting.
 
-## Steps
-1. Take a screenshot of the screen before you change anything.
-2. List the controls on the screen: buttons, inputs, selects, modals.
-3. Match each one to a system component. List gaps. Do not invent props.
-4. Replace the controls one by one.
-5. After each replacement, check the states, events, and keyboard behavior.
-6. Run the token scan:
+## 1. Find candidates
+
+Read the system&#x27;s export list first. Then search for local components with the same role (names often differ: `ActionButton`, `Popup`, `TextField`) and for raw `&lt;button&gt;`, `&lt;input&gt;`, `&lt;select&gt;`, `role=&quot;dialog&quot;` outside the system folder. If the request is only to find them, report and stop.
+
+## 2. Compare contracts before editing
+
+Read both implementations and every call site. Write down each row that differs:
+
+| Contract | Local | System | What to do |
+| --- | --- | --- | --- |
+| default `type` | `submit` | `button` | pass `type=&quot;submit&quot;` in forms |
+| change event | `onChange(value)` | `onChange(event)` | adapt each handler |
+| `icon` | prop | none | pass it as a child, if the layout allows |
+
+Also check: default variant and size, event signatures (`onChange(value)` vs `onChange(event)`), ref forwarding, spread props, `className` and which element receives it, disabled logic, keyboard and focus behavior.
+
+Small gaps, such as custom busy text, can often be kept through the public props (`disabled` plus your own children); say what that loses. When the system component cannot express something the product needs, leave that call site and report the missing prop. Do not edit the system component or override its internals unless asked; that moves the duplicate somewhere harder to find.
+
+## 3. Migrate one component at a time
+
+Snapshot first if the app runs. The scripts need the `playwright` package. If the project does not have it, install it outside the project (`npm i --prefix &lt;tmp&gt;/pw playwright`, then `&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium`) and set `PLAYWRIGHT_DIR=&lt;tmp&gt;/pw`. Add `--theme attr=value` if there are themes.
+
 ```bash
-npx @andrewaitken/ds-lint src/&lt;screen&gt; --tokens tokens.css
+node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json
 ```
-7. Take a screenshot after and compare it with the first one.
 
-## Done when
-- The screen behaves exactly as before
-- No raw controls or hardcoded values are left
-- Missing system features are reported separately</code></pre>
+Change the call sites, run typecheck and build, and delete the local files only once nothing imports them.
+
+## 4. Verify behavior, then looks
+
+Exercise every path that used the component: submit the form, click while busy, use Enter and Escape. A passing build does not cover any of these. If an action finishes too fast to observe, delay it in a scratch script (Playwright `page.route`, or a temporary timeout you revert).
+
+Capture again and run `style-snapshot.mjs diff`. Differences are expected, because the system component looks like the system. Read them and name the visible ones. The snapshot covers rest, hover and focus, so compare disabled and busy looks yourself.
+
+## Report
+
+The shape, from an unrelated project:
+
+```
+Migrated TextField -&gt; Input (6 call sites), deleted 2 files.
+Behavior kept: validation messages, Enter to submit.
+Changed, please confirm: the label now sits above the field.
+Not migrated: the search box (system Input has no leading icon).
+Verified: typecheck, build, and both forms in the browser.
+```</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/component-docs/">Document a component</a></div><div class="fwd"><span>Next</span><a href="/en/skills/ds-variants/">Compare variants</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/token-map/">Replace hardcoded values</a></div><div class="fwd"><span>Next</span><a href="/en/skills/design-md/">Write DESIGN.md</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="1. Find candidates" data-label="1. Find candidates"><span></span></a></li><li><a href="#s2" aria-label="2. Compare contracts before editing" data-label="2. Compare contracts before editing"><span></span></a></li><li><a href="#s3" aria-label="3. Migrate one component at a time" data-label="3. Migrate one component at a time"><span></span></a></li><li><a href="#s4" aria-label="4. Verify behavior, then looks" data-label="4. Verify behavior, then looks"><span></span></a></li><li><a href="#s5" aria-label="Report" data-label="Report"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/skills/ui-review/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Проверить экран — Андрей Антошкин">
-<meta property="og:description" content="Проверяет экран на 390 и 1280 px, с клавиатурой и реальными данными.">
+<meta property="og:description" content="Измеряет на пяти ширинах переполнение, контраст, имена, размер целей и фокус, потом проходит действия и состояния.">
 <meta property="og:url" content="https://antoshkin.tech/skills/ui-review/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Проверяет экран на 390 и 1280 px, с клавиатурой и реальными данными.">
+<meta name="description" content="Измеряет на пяти ширинах переполнение, контраст, имена, размер целей и фокус, потом проходит действия и состояния.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Проверить экран</h1>
 <p class="meta"><span class="mono">ui-review</span> · скилл для агента</p>
-<p class="lead">Проверяет экран на 390 и 1280 px, с клавиатурой и реальными данными.</p>
+<p class="lead">Измеряет на пяти ширинах переполнение, контраст, имена, размер целей и фокус, потом проходит действия и состояния.</p>
 <p class="links"><a href="/skills/ui-review/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Установка</h2>
@@ -32,54 +32,85 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill ui-review</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>Как вызвать</h2>
-<div class="cmd p"><code>/ui-review проверь экран настроек</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ui-review проверь оформление заказа с длинным адресом</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ui-review пройди форму входа только с клавиатуры</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review проверь экран настроек перед релизом</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review страница разъезжается на телефоне</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review проверь доступность формы входа</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Шаги</h2>
-<ol><li>Открой экран на 390 px и на 1280 px. Если на 390 px что-то странно переносится, проверь ещё и 320 px.</li><li>Используй реальные данные: самое длинное имя, число с большим количеством цифр, пустой список.</li><li>Пройди экран только с клавиатуры: порядок Tab, видимый фокус, Escape закрывает оверлеи.</li><li>Проверь состояния: загрузка, пусто, ошибка, длинный текст.</li><li>Сравни отступы, шрифты и цвета с дизайн-системой. Если в проекте есть <code>ds-lint</code>, запусти его.</li><li>Запиши находки в три группы: <code>blocking</code>, <code>should-fix</code>, <code>note</code>.</li></ol>
+<section id="s1"><h2>1. Измерить</h2>
+<pre><code>node &lt;skill&gt;/scripts/audit.mjs http://localhost:5173/&lt;route&gt; --out &lt;tmp&gt;/shots</code></pre><p>Скрипт проверяет переполнение, обрезанный текст, имена элементов, контраст, размер целей и фокус на 320–1920 px и сохраняет скриншоты. Ему нужен Playwright.</p>
 </section>
-<section id="s2"><h2>Что в каждой находке</h2>
-<ul><li>элемент</li><li>что не так</li><li>как исправить</li><li>как проверить</li></ul>
+<section id="s2"><h2>2. Пользоваться экраном</h2>
+<p>Самые серьёзные ошибки обычно здесь.</p><ul><li>Каждое основное действие с нормальным, пустым и бессмысленным вводом, дважды подряд</li><li>Диалоги и меню: фокус, Escape, возврат фокуса</li><li>Медленный, упавший и пустой ответ, ноль и очень много записей, длинное имя без пробелов</li><li>Смысл, переданный только цветом</li></ul>
 </section>
-<section id="s3"><h2>Готово, когда</h2>
-<ul><li>Не осталось находок <code>blocking</code></li><li>После исправлений проверены обе ширины</li></ul>
+<section id="s3"><h2>Без браузера</h2>
+<p>Отчёт помечается «только по коду», а вёрстка, контраст и фокус перечисляются как непроверенные.</p>
+</section>
+<section id="s4"><h2>Отчёт</h2>
+<p><code>blocking</code>: задачу нельзя закончить или данные неверны. <code>should-fix</code>: работает, но части людей будет трудно. <code>note</code>: шлифовка. К каждой находке доказательство.</p>
 </section>
 <section id="related"><h2>Рядом</h2>
-<ul class="rel"><li><a href="/skills/a11y-pass/">a11y-pass</a> <span class="rsub">Контраст, фокус и имена в живом UI</span></li><li><a href="/skills/viewport-sweep/">viewport-sweep</a> <span class="rsub">Маршруты на 320–1920 px, с исправлением поломок</span></li></ul>
+<ul class="rel"><li><a href="/skills/ds-review/">ds-review</a> <span class="rsub">Ревью диффа по дизайн-системе</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/ui-review/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
+<p>Это только <code>SKILL.md</code>. Скрипты лежат рядом в репозитории, поэтому ставь командой выше или копируй всю папку <code>skills/ui-review</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: ui-review
-description: Use before shipping a screen or flow to check layout, states, and keyboard access.
+description: Checks a running screen before release. A bundled Playwright script measures sideways scroll at 320 to 1920 px, control names, text contrast, target size and keyboard focus; then you exercise the main actions and the loading, empty, error and long-content states. Use for &quot;check this screen&quot;, mobile or responsive checks, accessibility passes and pre-ship QA. To review a code diff use ds-review.
+license: MIT
+compatibility: Node 18+, Playwright with Chromium, and a running app. Falls back to reading code.
 ---
 
-# Review a screen
+# Review a screen before release
 
-Review one screen the way a user would use it.
+Guessing layout and contrast from source is unreliable, and checking them by hand is where steps get skipped. Measure what can be measured, then spend your attention on what a script cannot judge.
 
-## Steps
-1. Open the screen at 390 px and at 1280 px. If anything wraps oddly at 390 px, check 320 px too.
-2. Use real data: the longest name, a number with many digits, an empty list.
-3. Use it with the keyboard only: Tab order, visible focus, Escape closes overlays.
-4. Check the states: loading, empty, error, long text.
-5. Compare spacing, type, and color with the design system. Run `ds-lint` if the project has it.
-6. Write findings in three groups: `blocking`, `should-fix`, `note`.
+## 1. Measure
 
-## Each finding has
-- the element
-- what is wrong
-- the fix
-- how to check it
+The script needs the `playwright` package. If the project does not have it, install it outside the project (`npm i --prefix &lt;tmp&gt;/pw playwright`, then `&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium`) and set `PLAYWRIGHT_DIR=&lt;tmp&gt;/pw`.
 
-## Done when
-- No `blocking` items remain
-- Both widths were checked after the fixes</code></pre>
+```bash
+node &lt;skill&gt;/scripts/audit.mjs http://localhost:5173/&lt;route&gt; --out &lt;tmp&gt;/shots
+```
+
+Add `--theme data-theme=dark` when there are themes. Open the screenshots: overlaps, awkward wrapping, broken alignment and a theme that did not apply are visible there and in no number. Treat each script line as a measurement to confirm and locate in code, not as a finished finding.
+
+## 2. Use the screen
+
+This is where the serious bugs usually are, so do not stop at the script&#x27;s list.
+
+- Do each main action (create, save, delete) with normal, empty and nonsense input. Do it twice in a row.
+- Open every dialog and menu: focus moves in, Escape closes, focus returns.
+- Force the states the happy path never shows: slow, failed and empty responses (Playwright `page.route`; if the data is stubbed in code, change the served module in the test browser), zero and very many items, a long unbroken name, a huge number.
+- Look for meaning carried by color alone.
+
+Do this in a scratch script or temporary story. Leave the app&#x27;s source as you found it.
+
+## Without a browser
+
+Read the markup and styles and report what the code proves: missing labels, `outline: none`, fixed widths, absent error handling. Head the report &quot;Code only&quot; and list layout, contrast and focus visibility as not verified.
+
+## Report
+
+`blocking`: a user cannot finish a task, or data is wrong. `should-fix`: it works, but some people will struggle. `note`: polish. Give evidence for each, worst first, repeats merged.
+
+The shape, from an unrelated screen:
+
+```
+Verdict: do not ship.
+Checked: 320-1920 px, keyboard, sign-up, slow and failed requests.
+
+blocking
+- A failed sign-up shows the success message (SignupForm.tsx:40: status is never checked).
+
+should-fix
+- The plan picker cannot be reached with Tab (PlanCard.tsx:12: clickable div). Use a radio group.
+
+Not checked: screen reader, Safari.
+```</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/ds-review/">Проверить изменение</a></div><div class="fwd"><span>Дальше</span><a href="/skills/viewport-sweep/">Прогнать по ширинам</a></div></footer>
+<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/ds-review/">Проверить изменение</a></div><div></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Что в каждой находке" data-label="Что в каждой находке"><span></span></a></li><li><a href="#s3" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="1. Измерить" data-label="1. Измерить"><span></span></a></li><li><a href="#s2" aria-label="2. Пользоваться экраном" data-label="2. Пользоваться экраном"><span></span></a></li><li><a href="#s3" aria-label="Без браузера" data-label="Без браузера"><span></span></a></li><li><a href="#s4" aria-label="Отчёт" data-label="Отчёт"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

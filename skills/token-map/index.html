@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/skills/token-map/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Убрать хардкод — Андрей Антошкин">
-<meta property="og:description" content="Заменяет цвета, отступы и радиусы, прописанные в коде, на токены.">
+<meta property="og:description" content="Заменяет прописанные в коде цвета, отступы и радиусы на токены, не меняя вид, и доказывает это сравнением стилей до и после.">
 <meta property="og:url" content="https://antoshkin.tech/skills/token-map/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Заменяет цвета, отступы и радиусы, прописанные в коде, на токены.">
+<meta name="description" content="Заменяет прописанные в коде цвета, отступы и радиусы на токены, не меняя вид, и доказывает это сравнением стилей до и после.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Убрать хардкод</h1>
 <p class="meta"><span class="mono">token-map</span> · скилл для агента</p>
-<p class="lead">Заменяет цвета, отступы и радиусы, прописанные в коде, на токены.</p>
+<p class="lead">Заменяет прописанные в коде цвета, отступы и радиусы на токены, не меняя вид, и доказывает это сравнением стилей до и после.</p>
 <p class="links"><a href="/skills/token-map/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Установка</h2>
@@ -32,49 +32,115 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill token-map</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>Как вызвать</h2>
-<div class="cmd p"><code>/token-map замени хардкод в Button.tsx</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/token-map проверь файлы, которые я менял сегодня</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/token-map найди цвета без токена в src/pages</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map замени хардкод на странице заказов</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map убери hex-цвета из src/features/billing</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map подготовь настройки к тёмной теме</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Шаги</h2>
-<ol><li>Найди файл токенов (<code>tokens.css</code>, <code>tokens.json</code> или <code>DESIGN.md</code>). Если его нет, остановись и скажи об этом.</li><li>Просканируй файлы, которые ты менял. Сам файл токенов и сгенерированные файлы пропусти:<pre><code>npx @andrewaitken/ds-lint src/ --tokens tokens.css</code></pre></li><li>Для каждой находки выбери токен сначала по смыслу (например, «основное действие»), потом по значению. Красный для ошибки заменяй токеном ошибки, а не ближайшим по hex.</li><li>Заменяй только очевидные совпадения. Не придумывай токены.</li><li>Если сырое значение сделано намеренно, оставь его и добавь комментарий <code>ds-lint-ignore</code> с причиной.</li><li>Запускай скан снова, пока изменённые файлы не станут чистыми.</li></ol>
+<section id="s1"><h2>1. Снимок до правок</h2>
+<p>Это рефакторинг: в основной теме экран должен выглядеть так же. Округлить <code>13px</code> до <code>12px</code> или затемнить бледный серый уже значит поменять дизайн. Такое предлагают в отчёте, а не делают молча.</p><pre><code>node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json</code></pre><p>Скрипт записывает стили всех элементов на 390 и 1280 px, включая наведение и фокус с клавиатуры. Ему нужен Playwright. Если приложение не запускается, так и скажи: совпадение вида не проверено.</p>
 </section>
-<section id="s2"><h2>Готово, когда</h2>
-<ul><li><code>ds-lint</code> не находит исправимых нарушений в изменённых файлах</li><li>Новых токенов не добавлено</li><li>Значения без совпадения перечислены с причиной</li></ul>
+<section id="s2"><h2>2. Найти значения</h2>
+<pre><code>node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens src/styles/tokens.css src/</code></pre><p>Скрипт показывает каждое сырое значение и токены с тем же значением. Сам ничего не правит.</p>
+</section>
+<section id="s3"><h2>3. Выбирать по роли, а не по значению</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Случай</th><th>Что делать</th></tr></thead><tbody><tr><td>Подходят семантический и примитивный токены</td><td>Брать семантический</td></tr><tr><td>Под роль токена нет</td><td>Оставить как есть и перечислить. Токены не придумывать</td></tr><tr><td>Точного значения нет</td><td>Оставить, назвать ближайший, решает разработчик</td></tr><tr><td><code>0</code>, рамки в <code>1px</code>, ширины макета</td><td>Оставить, если в системе нет токенов для них</td></tr><tr><td>Логотипы и иллюстрации</td><td>Не трогать</td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>4. Проверить</h2>
+<pre><code>node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/after.json
+node &lt;skill&gt;/scripts/style-snapshot.mjs diff &lt;tmp&gt;/before.json &lt;tmp&gt;/after.json</code></pre><ul><li>В основной теме различий быть не должно. Каждая строка это ошибка или намеренное изменение, о котором надо сказать.</li><li>Другие темы посмотри глазами: элемент, который должен был перекраситься и не перекрасился, в сравнении не появится.</li></ul>
+</section>
+<section id="s5"><h2>Отчёт</h2>
+<p>Сколько значений заменено, совпал ли вид, что не попало в снимок, что осталось литералом и что разработчику решить самому.</p>
 </section>
 <section id="related"><h2>Рядом</h2>
-<ul class="rel"><li><a href="/skills/ds-review/">ds-review</a> <span class="rsub">Проверяет дифф или PR на нарушения системы</span></li><li><a href="/skills/component-adoption/">component-adoption</a> <span class="rsub">Находит дубли компонентов системы</span></li></ul>
+<ul class="rel"><li><a href="/skills/ds-review/">ds-review</a> <span class="rsub">Ревью диффа по дизайн-системе</span></li><li><a href="/skills/ds-migrate/">ds-migrate</a> <span class="rsub">Самописные компоненты в системные без поломок</span></li></ul>
 </section>
 <section id="file"><h2>Файл</h2>
-<p>Положи файл в папку скиллов агента, например <code>.cursor/skills/token-map/SKILL.md</code>. Файл на английском: так его читает агент.</p><pre><code>---
+<p>Это только <code>SKILL.md</code>. Скрипты лежат рядом в репозитории, поэтому ставь командой выше или копируй всю папку <code>skills/token-map</code>. Файл на английском: так его читает агент.</p><pre><code>---
 name: token-map
-description: Use when code has hardcoded colors, spacing, font sizes, or radii that should use design tokens.
+description: Replaces hardcoded colors, spacing, radii and font sizes with the project&#x27;s design tokens without changing how the UI looks, and proves it with a before/after computed-style diff. Use whenever asked to tokenize styles, remove hex codes or magic numbers, adopt design tokens, or prepare a screen for theming or dark mode, even if tokens are not mentioned. To review a branch use ds-review; to swap components use ds-migrate.
+license: MIT
+compatibility: Node 18+. The style diff needs Playwright with Chromium and a running app.
 ---
 
-# Replace hardcoded values
+# Replace hardcoded values with tokens
 
-Replace raw UI values with the project&#x27;s existing tokens.
+This is a refactor: in the default theme the screen must look exactly the same afterwards. Snapping `13px` to `12px`, darkening a faint grey or restyling a focus ring are design changes. They are often good ideas, so propose them in the report instead of folding them into a cleanup the reader expects to be invisible.
 
-## Steps
-1. Find the token file (`tokens.css`, `tokens.json`, or `DESIGN.md`). If there is none, stop and say so.
-2. Scan the files you changed. Skip the token file itself and generated files:
+Both scripts are in this skill&#x27;s `scripts/` folder. Run them from the project root. The snapshot script needs the `playwright` package. If the project does not have it, install it outside the project (`npm i --prefix &lt;tmp&gt;/pw playwright`, then `&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium`) and set `PLAYWRIGHT_DIR=&lt;tmp&gt;/pw`. `&lt;tmp&gt;` is a fresh temporary folder (`mktemp -d`).
+
+## 1. Snapshot before editing
+
+Start the app, then:
+
 ```bash
-npx @andrewaitken/ds-lint src/ --tokens tokens.css
+node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json
 ```
-3. For each finding, pick the token by meaning first (e.g. &quot;primary action&quot;), then by value. A red used for an error must map to an error token, not to the nearest hex.
-4. Replace only clear matches. Never invent a token.
-5. If a raw value is intentional, keep it and add a `ds-lint-ignore` comment with the reason.
-6. Run the scan again until the changed files are clean.
 
-## Done when
-- `ds-lint` reports no fixable findings in the changed files
-- No new tokens were added
-- Values without a match are listed with a reason</code></pre>
+Add `--theme data-theme=dark` (attribute on `&lt;html&gt;`) if the project has themes, and one capture per affected route. The script records every element at 390 and 1280 px, including hover and keyboard focus. If the app cannot run, continue, and report that visual parity is unverified.
+
+## 2. Find the values
+
+```bash
+node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens src/styles/tokens.css src/
+```
+
+It lists each raw value with the tokens that have the same value, semantic aliases first. It never edits. It cannot see values computed in JavaScript or held in theme objects, so read those too.
+
+## 3. Choose by role, not by value
+
+Several tokens often share a value today and diverge in another theme. A white label on a filled button and a white panel may both equal `#fff`, but one is &quot;text on the accent&quot; and the other is &quot;surface&quot;. Swapping them looks fine until another theme makes the text invisible.
+
+| Case | Do |
+| --- | --- |
+| A semantic and a primitive token both match | Use the semantic one |
+| No token fits the role, or only a primitive matches | Keep the literal and list it. Do not add tokens unasked |
+| No token has the exact value | Keep the literal, name the nearest token, let the developer decide |
+| Translucent color (`rgba(…, .12)`) | Use an existing alpha token or the project&#x27;s `color-mix()` pattern; otherwise keep it |
+| Inside `calc()` | Replace the operand only |
+| Hover, focus, disabled | Use the state token if one exists; do not derive a new shade |
+| `0`, `1px` borders, layout widths | Keep literal unless the system has tokens for them |
+| Logos and illustrations | Keep. Add `ds-lint-ignore` with a reason if the team uses it |
+
+```diff
+-.tooltip { background: #1a1a1a; color: #fff; padding: 4px 8px; }
++.tooltip { background: var(--color-inverse-surface); color: var(--color-inverse-text); padding: var(--space-1) var(--space-2); }
+```
+
+## 4. Verify
+
+```bash
+node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/after.json
+node &lt;skill&gt;/scripts/style-snapshot.mjs diff &lt;tmp&gt;/before.json &lt;tmp&gt;/after.json
+```
+
+- `diff` exits 1 when the default theme differs.
+- Default theme: expect no differences. Each line is either a wrong token, to fix, or a deliberate change, to report.
+- Other themes: differences are listed separately and are the point. Then look at the screen in each theme: an element that should flip but did not never appears in a diff.
+
+Then run the project&#x27;s build or typecheck. Dialogs, error messages and other states that were not on screen are not in the snapshot; say which ones you only checked by reading.
+
+## Report
+
+The shape, from an unrelated project:
+
+```
+Replaced &lt;n&gt; values in &lt;n&gt; files.
+Parity: no computed-style differences in the default theme (390, 1280; rest, hover, focus).
+Not covered by the snapshot: the upload error banner.
+
+Left as literals
+- #7c3aed in the avatar gradient: no token for this role
+
+Your call (each one changes the look)
+- .caption color #a3a3a3 -&gt; --color-text-muted: improves contrast
+- .chip padding 5px -&gt; --space-1 (4px)
+```</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Назад</span><a href="/skills/design-md/">Написать DESIGN.md</a></div><div class="fwd"><span>Дальше</span><a href="/skills/component-adoption/">Найти дубли компонентов</a></div></footer>
+<footer class="next"><div></div><div class="fwd"><span>Дальше</span><a href="/skills/ds-migrate/">Перейти на компоненты системы</a></div></footer>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="Шаги" data-label="Шаги"><span></span></a></li><li><a href="#s2" aria-label="Готово, когда" data-label="Готово, когда"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#prompts" aria-label="Как вызвать" data-label="Как вызвать"><span></span></a></li><li><a href="#s1" aria-label="1. Снимок до правок" data-label="1. Снимок до правок"><span></span></a></li><li><a href="#s2" aria-label="2. Найти значения" data-label="2. Найти значения"><span></span></a></li><li><a href="#s3" aria-label="3. Выбирать по роли, а не по значению" data-label="3. Выбирать по роли, а не по значению"><span></span></a></li><li><a href="#s4" aria-label="4. Проверить" data-label="4. Проверить"><span></span></a></li><li><a href="#s5" aria-label="Отчёт" data-label="Отчёт"><span></span></a></li><li><a href="#related" aria-label="Рядом" data-label="Рядом"><span></span></a></li><li><a href="#file" aria-label="Файл" data-label="Файл"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Skills — Andrew Antoshkin">
-<meta property="og:description" content="Skills for agents: short instructions that make UI work repeatable.">
+<meta property="og:description" content="Agent skills for design systems: tokens without visual changes, diff and screen review, component migration.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Skills for agents: short instructions that make UI work repeatable.">
+<meta name="description" content="Agent skills for design systems: tokens without visual changes, diff and screen review, component migration.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -23,46 +23,32 @@
 <article>
 <header class="art-h">
 <h1>Skills</h1>
-<p class="lead">Short instructions for an AI agent. Install with one command, call by name, and the agent does the routine by the same rules.</p>
+<p class="lead">Five skills for working inside an existing design system. A strong model already knows the general advice, so these carry scripts that measure and rules about what not to change.</p>
 </header>
 <section id="install"><h2>Install</h2>
 <p>All skills at once:</p>
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<p>One skill: add <code>--skill name</code>. Or put <code>SKILL.md</code> in the agent's skills folder by hand.</p>
+<p>One skill: add <code>--skill name</code>. In Claude Code: <code>/plugin marketplace add AndrewAntoshkin/skills</code>, then <code>/plugin install design-system-skills@antoshkin-ds-skills</code>.</p>
 </section>
 <section id="system"><h2>System</h2>
 <p>Take the rules from the system and carry them into code.</p>
 <ul class="rows">
-<li><a class="w" href="/en/skills/design-md/">design-md</a><span class="sub">Builds a short DESIGN.md that agents can follow</span></li>
-<li><a class="w" href="/en/skills/token-map/">token-map</a><span class="sub">Replaces hardcoded colors, spacing, and radii with design tokens</span></li>
-<li><a class="w" href="/en/skills/component-adoption/">component-adoption</a><span class="sub">Finds local copies of design-system components and swaps them back</span></li>
-<li><a class="w" href="/en/skills/component-docs/">component-docs</a><span class="sub">Documents a component from its real code and usage</span></li>
-<li><a class="w" href="/en/skills/ds-migrate/">ds-migrate</a><span class="sub">Moves one screen to design-system components without changing behavior</span></li>
-</ul>
-</section>
-<section id="build"><h2>Build</h2>
-<p>Help build a component and finish it.</p>
-<ul class="rows">
-<li><a class="w" href="/en/skills/ds-variants/">ds-variants</a><span class="sub">Three different versions of a component in the real page</span></li>
-<li><a class="w" href="/en/skills/ui-states/">ui-states</a><span class="sub">Every state of a component, plus stress cases</span></li>
-<li><a class="w" href="/en/skills/motion/">motion</a><span class="sub">Adds motion only where it helps, and respects reduced motion</span></li>
-<li><a class="w" href="/en/skills/interaction-spec/">interaction-spec</a><span class="sub">Writes down what happens on click, on error, and on cancel</span></li>
-<li><a class="w" href="/en/skills/antoshkin-reanimate/">antoshkin-reanimate</a><span class="sub">Clones a motion from a site or video and checks it frame by frame</span></li>
+<li><a class="w" href="/en/skills/token-map/">token-map</a><span class="sub">Tokens instead of hardcoded values, same look</span></li>
+<li><a class="w" href="/en/skills/ds-migrate/">ds-migrate</a><span class="sub">Local components to system ones without breakage</span></li>
+<li><a class="w" href="/en/skills/design-md/">design-md</a><span class="sub">DESIGN.md from source, tokens checked</span></li>
 </ul>
 </section>
 <section id="review"><h2>Review</h2>
-<p>Check what is built: a screen, a change, widths, accessibility.</p>
+<p>Check what is built: a change in code and a running screen.</p>
 <ul class="rows">
-<li><a class="w" href="/en/skills/ds-review/">ds-review</a><span class="sub">Reviews a diff or PR for design-system violations</span></li>
-<li><a class="w" href="/en/skills/ui-review/">ui-review</a><span class="sub">Checks a screen at 390 and 1280 px, with keyboard and real data</span></li>
-<li><a class="w" href="/en/skills/viewport-sweep/">viewport-sweep</a><span class="sub">Routes from 320 to 1920 px, with fixes for what breaks</span></li>
-<li><a class="w" href="/en/skills/a11y-pass/">a11y-pass</a><span class="sub">Checks contrast, focus, names, and readable type in the running UI</span></li>
+<li><a class="w" href="/en/skills/ds-review/">ds-review</a><span class="sub">Design-system review of a diff</span></li>
+<li><a class="w" href="/en/skills/ui-review/">ui-review</a><span class="sub">Measured at 320 to 1920 px, then used</span></li>
 </ul>
 </section>
 <section id="source"><p>Source and license: <a href="https://github.com/AndrewAntoshkin/skills" target="_blank" rel="noopener" class="ext">github.com/AndrewAntoshkin/skills<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p></section>
 </article>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#system" aria-label="System" data-label="System"><span></span></a></li><li><a href="#build" aria-label="Build" data-label="Build"><span></span></a></li><li><a href="#review" aria-label="Review" data-label="Review"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#system" aria-label="System" data-label="System"><span></span></a></li><li><a href="#review" aria-label="Review" data-label="Review"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/token-map/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Replace hardcoded values — Andrew Antoshkin">
-<meta property="og:description" content="Replaces hardcoded colors, spacing, and radii with design tokens.">
+<meta property="og:description" content="Replaces hardcoded colors, spacing, and radii with tokens without changing the look, and proves it with a before and after style diff.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/token-map/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Replaces hardcoded colors, spacing, and radii with design tokens.">
+<meta name="description" content="Replaces hardcoded colors, spacing, and radii with tokens without changing the look, and proves it with a before and after style diff.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Replace hardcoded values</h1>
 <p class="meta"><span class="mono">token-map</span> · agent skill</p>
-<p class="lead">Replaces hardcoded colors, spacing, and radii with design tokens.</p>
+<p class="lead">Replaces hardcoded colors, spacing, and radii with tokens without changing the look, and proves it with a before and after style diff.</p>
 <p class="links"><a href="/skills/token-map/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Install</h2>
@@ -32,49 +32,125 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill token-map</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>How to call it</h2>
-<div class="cmd p"><code>/token-map replace the hardcoded values in Button.tsx</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/token-map check the files I changed today</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/token-map find colors without a token in src/pages</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map replace the hardcoded values on the orders page</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map remove the hex colors from src/features/billing</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/token-map get the settings screen ready for dark mode</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Steps</h2>
-<ol><li>Find the token file (<code>tokens.css</code>, <code>tokens.json</code>, or <code>DESIGN.md</code>). If there is none, stop and say so.</li><li>Scan the files you changed. Skip the token file itself and generated files:<pre><code>npx @andrewaitken/ds-lint src/ --tokens tokens.css</code></pre></li><li>For each finding, pick the token by meaning first (e.g. "primary action"), then by value. A red used for an error must map to an error token, not to the nearest hex.</li><li>Replace only clear matches. Never invent a token.</li><li>If a raw value is intentional, keep it and add a <code>ds-lint-ignore</code> comment with the reason.</li><li>Run the scan again until the changed files are clean.</li></ol>
+<section id="s1"><h2>1. Snapshot before editing</h2>
+<p>Start the app, then:</p><pre><code>node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json</code></pre><p>Add <code>--theme data-theme=dark</code> (attribute on <code>&lt;html&gt;</code>) if the project has themes, and one capture per affected route. The script records every element at 390 and 1280 px, including hover and keyboard focus. If the app cannot run, continue, and report that visual parity is unverified.</p>
 </section>
-<section id="s2"><h2>Done when</h2>
-<ul><li><code>ds-lint</code> reports no fixable findings in the changed files</li><li>No new tokens were added</li><li>Values without a match are listed with a reason</li></ul>
+<section id="s2"><h2>2. Find the values</h2>
+<pre><code>node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens src/styles/tokens.css src/</code></pre><p>It lists each raw value with the tokens that have the same value, semantic aliases first. It never edits. It cannot see values computed in JavaScript or held in theme objects, so read those too.</p>
+</section>
+<section id="s3"><h2>3. Choose by role, not by value</h2>
+<p>Several tokens often share a value today and diverge in another theme. A white label on a filled button and a white panel may both equal <code>#fff</code>, but one is "text on the accent" and the other is "surface". Swapping them looks fine until another theme makes the text invisible.</p><div style="overflow-x:auto"><table><thead><tr><th>Case</th><th>Do</th></tr></thead><tbody><tr><td>A semantic and a primitive token both match</td><td>Use the semantic one</td></tr><tr><td>No token fits the role, or only a primitive matches</td><td>Keep the literal and list it. Do not add tokens unasked</td></tr><tr><td>No token has the exact value</td><td>Keep the literal, name the nearest token, let the developer decide</td></tr><tr><td>Translucent color (<code>rgba(…, .12)</code>)</td><td>Use an existing alpha token or the project's <code>color-mix()</code> pattern; otherwise keep it</td></tr><tr><td>Inside <code>calc()</code></td><td>Replace the operand only</td></tr><tr><td>Hover, focus, disabled</td><td>Use the state token if one exists; do not derive a new shade</td></tr><tr><td><code>0</code>, <code>1px</code> borders, layout widths</td><td>Keep literal unless the system has tokens for them</td></tr><tr><td>Logos and illustrations</td><td>Keep. Add <code>ds-lint-ignore</code> with a reason if the team uses it</td></tr></tbody></table></div><pre><code>-.tooltip { background: #1a1a1a; color: #fff; padding: 4px 8px; }
++.tooltip { background: var(--color-inverse-surface); color: var(--color-inverse-text); padding: var(--space-1) var(--space-2); }</code></pre>
+</section>
+<section id="s4"><h2>4. Verify</h2>
+<pre><code>node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/after.json
+node &lt;skill&gt;/scripts/style-snapshot.mjs diff &lt;tmp&gt;/before.json &lt;tmp&gt;/after.json</code></pre><ul><li><code>diff</code> exits 1 when the default theme differs.</li><li>Default theme: expect no differences. Each line is either a wrong token, to fix, or a deliberate change, to report.</li><li>Other themes: differences are listed separately and are the point. Then look at the screen in each theme: an element that should flip but did not never appears in a diff.</li></ul><p>Then run the project's build or typecheck. Dialogs, error messages and other states that were not on screen are not in the snapshot; say which ones you only checked by reading.</p>
+</section>
+<section id="s5"><h2>Report</h2>
+<p>The shape, from an unrelated project:</p><pre><code>Replaced &lt;n&gt; values in &lt;n&gt; files.
+Parity: no computed-style differences in the default theme (390, 1280; rest, hover, focus).
+Not covered by the snapshot: the upload error banner.
+
+Left as literals
+- #7c3aed in the avatar gradient: no token for this role
+
+Your call (each one changes the look)
+- .caption color #a3a3a3 -&gt; --color-text-muted: improves contrast
+- .chip padding 5px -&gt; --space-1 (4px)</code></pre>
 </section>
 <section id="related"><h2>Related</h2>
-<ul class="rel"><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Reviews a diff or PR for design-system violations</span></li><li><a href="/en/skills/component-adoption/">component-adoption</a> <span class="rsub">Finds local copies of design-system components and swaps them back</span></li></ul>
+<ul class="rel"><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Design-system review of a diff</span></li><li><a href="/en/skills/ds-migrate/">ds-migrate</a> <span class="rsub">Local components to system ones without breakage</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
-<p>Put the file in the agent's skills folder, for example <code>.cursor/skills/token-map/SKILL.md</code>.</p><pre><code>---
+<p>This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/token-map</code> folder.</p><pre><code>---
 name: token-map
-description: Use when code has hardcoded colors, spacing, font sizes, or radii that should use design tokens.
+description: Replaces hardcoded colors, spacing, radii and font sizes with the project&#x27;s design tokens without changing how the UI looks, and proves it with a before/after computed-style diff. Use whenever asked to tokenize styles, remove hex codes or magic numbers, adopt design tokens, or prepare a screen for theming or dark mode, even if tokens are not mentioned. To review a branch use ds-review; to swap components use ds-migrate.
+license: MIT
+compatibility: Node 18+. The style diff needs Playwright with Chromium and a running app.
 ---
 
-# Replace hardcoded values
+# Replace hardcoded values with tokens
 
-Replace raw UI values with the project&#x27;s existing tokens.
+This is a refactor: in the default theme the screen must look exactly the same afterwards. Snapping `13px` to `12px`, darkening a faint grey or restyling a focus ring are design changes. They are often good ideas, so propose them in the report instead of folding them into a cleanup the reader expects to be invisible.
 
-## Steps
-1. Find the token file (`tokens.css`, `tokens.json`, or `DESIGN.md`). If there is none, stop and say so.
-2. Scan the files you changed. Skip the token file itself and generated files:
+Both scripts are in this skill&#x27;s `scripts/` folder. Run them from the project root. The snapshot script needs the `playwright` package. If the project does not have it, install it outside the project (`npm i --prefix &lt;tmp&gt;/pw playwright`, then `&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium`) and set `PLAYWRIGHT_DIR=&lt;tmp&gt;/pw`. `&lt;tmp&gt;` is a fresh temporary folder (`mktemp -d`).
+
+## 1. Snapshot before editing
+
+Start the app, then:
+
 ```bash
-npx @andrewaitken/ds-lint src/ --tokens tokens.css
+node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/before.json
 ```
-3. For each finding, pick the token by meaning first (e.g. &quot;primary action&quot;), then by value. A red used for an error must map to an error token, not to the nearest hex.
-4. Replace only clear matches. Never invent a token.
-5. If a raw value is intentional, keep it and add a `ds-lint-ignore` comment with the reason.
-6. Run the scan again until the changed files are clean.
 
-## Done when
-- `ds-lint` reports no fixable findings in the changed files
-- No new tokens were added
-- Values without a match are listed with a reason</code></pre>
+Add `--theme data-theme=dark` (attribute on `&lt;html&gt;`) if the project has themes, and one capture per affected route. The script records every element at 390 and 1280 px, including hover and keyboard focus. If the app cannot run, continue, and report that visual parity is unverified.
+
+## 2. Find the values
+
+```bash
+node &lt;skill&gt;/scripts/find-hardcoded.mjs --tokens src/styles/tokens.css src/
+```
+
+It lists each raw value with the tokens that have the same value, semantic aliases first. It never edits. It cannot see values computed in JavaScript or held in theme objects, so read those too.
+
+## 3. Choose by role, not by value
+
+Several tokens often share a value today and diverge in another theme. A white label on a filled button and a white panel may both equal `#fff`, but one is &quot;text on the accent&quot; and the other is &quot;surface&quot;. Swapping them looks fine until another theme makes the text invisible.
+
+| Case | Do |
+| --- | --- |
+| A semantic and a primitive token both match | Use the semantic one |
+| No token fits the role, or only a primitive matches | Keep the literal and list it. Do not add tokens unasked |
+| No token has the exact value | Keep the literal, name the nearest token, let the developer decide |
+| Translucent color (`rgba(…, .12)`) | Use an existing alpha token or the project&#x27;s `color-mix()` pattern; otherwise keep it |
+| Inside `calc()` | Replace the operand only |
+| Hover, focus, disabled | Use the state token if one exists; do not derive a new shade |
+| `0`, `1px` borders, layout widths | Keep literal unless the system has tokens for them |
+| Logos and illustrations | Keep. Add `ds-lint-ignore` with a reason if the team uses it |
+
+```diff
+-.tooltip { background: #1a1a1a; color: #fff; padding: 4px 8px; }
++.tooltip { background: var(--color-inverse-surface); color: var(--color-inverse-text); padding: var(--space-1) var(--space-2); }
+```
+
+## 4. Verify
+
+```bash
+node &lt;skill&gt;/scripts/style-snapshot.mjs capture http://localhost:5173 --out &lt;tmp&gt;/after.json
+node &lt;skill&gt;/scripts/style-snapshot.mjs diff &lt;tmp&gt;/before.json &lt;tmp&gt;/after.json
+```
+
+- `diff` exits 1 when the default theme differs.
+- Default theme: expect no differences. Each line is either a wrong token, to fix, or a deliberate change, to report.
+- Other themes: differences are listed separately and are the point. Then look at the screen in each theme: an element that should flip but did not never appears in a diff.
+
+Then run the project&#x27;s build or typecheck. Dialogs, error messages and other states that were not on screen are not in the snapshot; say which ones you only checked by reading.
+
+## Report
+
+The shape, from an unrelated project:
+
+```
+Replaced &lt;n&gt; values in &lt;n&gt; files.
+Parity: no computed-style differences in the default theme (390, 1280; rest, hover, focus).
+Not covered by the snapshot: the upload error banner.
+
+Left as literals
+- #7c3aed in the avatar gradient: no token for this role
+
+Your call (each one changes the look)
+- .caption color #a3a3a3 -&gt; --color-text-muted: improves contrast
+- .chip padding 5px -&gt; --space-1 (4px)
+```</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/design-md/">Write DESIGN.md</a></div><div class="fwd"><span>Next</span><a href="/en/skills/component-adoption/">Find duplicate components</a></div></footer>
+<footer class="next"><div></div><div class="fwd"><span>Next</span><a href="/en/skills/ds-migrate/">Migrate to system components</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="1. Snapshot before editing" data-label="1. Snapshot before editing"><span></span></a></li><li><a href="#s2" aria-label="2. Find the values" data-label="2. Find the values"><span></span></a></li><li><a href="#s3" aria-label="3. Choose by role, not by value" data-label="3. Choose by role, not by value"><span></span></a></li><li><a href="#s4" aria-label="4. Verify" data-label="4. Verify"><span></span></a></li><li><a href="#s5" aria-label="Report" data-label="Report"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

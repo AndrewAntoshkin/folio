@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/ui-review/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Review a screen — Andrew Antoshkin">
-<meta property="og:description" content="Checks a screen at 390 and 1280 px, with keyboard and real data.">
+<meta property="og:description" content="Measures overflow, contrast, names, target size, and focus at five widths, then exercises actions and states.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/ui-review/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Checks a screen at 390 and 1280 px, with keyboard and real data.">
+<meta name="description" content="Measures overflow, contrast, names, target size, and focus at five widths, then exercises actions and states.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Review a screen</h1>
 <p class="meta"><span class="mono">ui-review</span> · agent skill</p>
-<p class="lead">Checks a screen at 390 and 1280 px, with keyboard and real data.</p>
+<p class="lead">Measures overflow, contrast, names, target size, and focus at five widths, then exercises actions and states.</p>
 <p class="links"><a href="/skills/ui-review/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Install</h2>
@@ -32,54 +32,94 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill ui-review</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>How to call it</h2>
-<div class="cmd p"><code>/ui-review check the settings screen</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ui-review check checkout with a long address</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/ui-review go through the sign-in form with the keyboard only</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review check the settings screen before release</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review the page breaks on my phone</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/ui-review check the sign-in form for accessibility</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Steps</h2>
-<ol><li>Open the screen at 390 px and at 1280 px. If anything wraps oddly at 390 px, check 320 px too.</li><li>Use real data: the longest name, a number with many digits, an empty list.</li><li>Use it with the keyboard only: Tab order, visible focus, Escape closes overlays.</li><li>Check the states: loading, empty, error, long text.</li><li>Compare spacing, type, and color with the design system. Run <code>ds-lint</code> if the project has it.</li><li>Write findings in three groups: <code>blocking</code>, <code>should-fix</code>, <code>note</code>.</li></ol>
+<section id="s1"><h2>1. Measure</h2>
+<p>The script needs the <code>playwright</code> package. If the project does not have it, install it outside the project (<code>npm i --prefix &lt;tmp&gt;/pw playwright</code>, then <code>&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium</code>) and set <code>PLAYWRIGHT_DIR=&lt;tmp&gt;/pw</code>.</p><pre><code>node &lt;skill&gt;/scripts/audit.mjs http://localhost:5173/&lt;route&gt; --out &lt;tmp&gt;/shots</code></pre><p>Add <code>--theme data-theme=dark</code> when there are themes. Open the screenshots: overlaps, awkward wrapping, broken alignment and a theme that did not apply are visible there and in no number. Treat each script line as a measurement to confirm and locate in code, not as a finished finding.</p>
 </section>
-<section id="s2"><h2>Each finding has</h2>
-<ul><li>the element</li><li>what is wrong</li><li>the fix</li><li>how to check it</li></ul>
+<section id="s2"><h2>2. Use the screen</h2>
+<p>This is where the serious bugs usually are, so do not stop at the script's list.</p><ul><li>Do each main action (create, save, delete) with normal, empty and nonsense input. Do it twice in a row.</li><li>Open every dialog and menu: focus moves in, Escape closes, focus returns.</li><li>Force the states the happy path never shows: slow, failed and empty responses (Playwright <code>page.route</code>; if the data is stubbed in code, change the served module in the test browser), zero and very many items, a long unbroken name, a huge number.</li><li>Look for meaning carried by color alone.</li></ul><p>Do this in a scratch script or temporary story. Leave the app's source as you found it.</p>
 </section>
-<section id="s3"><h2>Done when</h2>
-<ul><li>No <code>blocking</code> items remain</li><li>Both widths were checked after the fixes</li></ul>
+<section id="s3"><h2>Without a browser</h2>
+<p>Read the markup and styles and report what the code proves: missing labels, <code>outline: none</code>, fixed widths, absent error handling. Head the report "Code only" and list layout, contrast and focus visibility as not verified.</p>
+</section>
+<section id="s4"><h2>Report</h2>
+<p><code>blocking</code>: a user cannot finish a task, or data is wrong. <code>should-fix</code>: it works, but some people will struggle. <code>note</code>: polish. Give evidence for each, worst first, repeats merged.</p><p>The shape, from an unrelated screen:</p><pre><code>Verdict: do not ship.
+Checked: 320-1920 px, keyboard, sign-up, slow and failed requests.
+
+blocking
+- A failed sign-up shows the success message (SignupForm.tsx:40: status is never checked).
+
+should-fix
+- The plan picker cannot be reached with Tab (PlanCard.tsx:12: clickable div). Use a radio group.
+
+Not checked: screen reader, Safari.</code></pre>
 </section>
 <section id="related"><h2>Related</h2>
-<ul class="rel"><li><a href="/en/skills/a11y-pass/">a11y-pass</a> <span class="rsub">Checks contrast, focus, names, and readable type in the running UI</span></li><li><a href="/en/skills/viewport-sweep/">viewport-sweep</a> <span class="rsub">Routes from 320 to 1920 px, with fixes for what breaks</span></li></ul>
+<ul class="rel"><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Design-system review of a diff</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
-<p>Put the file in the agent's skills folder, for example <code>.cursor/skills/ui-review/SKILL.md</code>.</p><pre><code>---
+<p>This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/ui-review</code> folder.</p><pre><code>---
 name: ui-review
-description: Use before shipping a screen or flow to check layout, states, and keyboard access.
+description: Checks a running screen before release. A bundled Playwright script measures sideways scroll at 320 to 1920 px, control names, text contrast, target size and keyboard focus; then you exercise the main actions and the loading, empty, error and long-content states. Use for &quot;check this screen&quot;, mobile or responsive checks, accessibility passes and pre-ship QA. To review a code diff use ds-review.
+license: MIT
+compatibility: Node 18+, Playwright with Chromium, and a running app. Falls back to reading code.
 ---
 
-# Review a screen
+# Review a screen before release
 
-Review one screen the way a user would use it.
+Guessing layout and contrast from source is unreliable, and checking them by hand is where steps get skipped. Measure what can be measured, then spend your attention on what a script cannot judge.
 
-## Steps
-1. Open the screen at 390 px and at 1280 px. If anything wraps oddly at 390 px, check 320 px too.
-2. Use real data: the longest name, a number with many digits, an empty list.
-3. Use it with the keyboard only: Tab order, visible focus, Escape closes overlays.
-4. Check the states: loading, empty, error, long text.
-5. Compare spacing, type, and color with the design system. Run `ds-lint` if the project has it.
-6. Write findings in three groups: `blocking`, `should-fix`, `note`.
+## 1. Measure
 
-## Each finding has
-- the element
-- what is wrong
-- the fix
-- how to check it
+The script needs the `playwright` package. If the project does not have it, install it outside the project (`npm i --prefix &lt;tmp&gt;/pw playwright`, then `&lt;tmp&gt;/pw/node_modules/.bin/playwright install chromium`) and set `PLAYWRIGHT_DIR=&lt;tmp&gt;/pw`.
 
-## Done when
-- No `blocking` items remain
-- Both widths were checked after the fixes</code></pre>
+```bash
+node &lt;skill&gt;/scripts/audit.mjs http://localhost:5173/&lt;route&gt; --out &lt;tmp&gt;/shots
+```
+
+Add `--theme data-theme=dark` when there are themes. Open the screenshots: overlaps, awkward wrapping, broken alignment and a theme that did not apply are visible there and in no number. Treat each script line as a measurement to confirm and locate in code, not as a finished finding.
+
+## 2. Use the screen
+
+This is where the serious bugs usually are, so do not stop at the script&#x27;s list.
+
+- Do each main action (create, save, delete) with normal, empty and nonsense input. Do it twice in a row.
+- Open every dialog and menu: focus moves in, Escape closes, focus returns.
+- Force the states the happy path never shows: slow, failed and empty responses (Playwright `page.route`; if the data is stubbed in code, change the served module in the test browser), zero and very many items, a long unbroken name, a huge number.
+- Look for meaning carried by color alone.
+
+Do this in a scratch script or temporary story. Leave the app&#x27;s source as you found it.
+
+## Without a browser
+
+Read the markup and styles and report what the code proves: missing labels, `outline: none`, fixed widths, absent error handling. Head the report &quot;Code only&quot; and list layout, contrast and focus visibility as not verified.
+
+## Report
+
+`blocking`: a user cannot finish a task, or data is wrong. `should-fix`: it works, but some people will struggle. `note`: polish. Give evidence for each, worst first, repeats merged.
+
+The shape, from an unrelated screen:
+
+```
+Verdict: do not ship.
+Checked: 320-1920 px, keyboard, sign-up, slow and failed requests.
+
+blocking
+- A failed sign-up shows the success message (SignupForm.tsx:40: status is never checked).
+
+should-fix
+- The plan picker cannot be reached with Tab (PlanCard.tsx:12: clickable div). Use a radio group.
+
+Not checked: screen reader, Safari.
+```</code></pre>
 </section>
 </article>
-<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ds-review/">Review a change</a></div><div class="fwd"><span>Next</span><a href="/en/skills/viewport-sweep/">Sweep widths</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ds-review/">Review a change</a></div><div></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Each finding has" data-label="Each finding has"><span></span></a></li><li><a href="#s3" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="1. Measure" data-label="1. Measure"><span></span></a></li><li><a href="#s2" aria-label="2. Use the screen" data-label="2. Use the screen"><span></span></a></li><li><a href="#s3" aria-label="Without a browser" data-label="Without a browser"><span></span></a></li><li><a href="#s4" aria-label="Report" data-label="Report"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

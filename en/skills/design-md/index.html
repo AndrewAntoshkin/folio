@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/en/skills/design-md/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Write DESIGN.md — Andrew Antoshkin">
-<meta property="og:description" content="Builds a short DESIGN.md that agents can follow.">
+<meta property="og:description" content="Writes a short DESIGN.md with exact tokens and props from source, and checks the tokens it names.">
 <meta property="og:url" content="https://antoshkin.tech/en/skills/design-md/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Builds a short DESIGN.md that agents can follow.">
+<meta name="description" content="Writes a short DESIGN.md with exact tokens and props from source, and checks the tokens it names.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -24,7 +24,7 @@
 <header class="art-h">
 <h1>Write DESIGN.md</h1>
 <p class="meta"><span class="mono">design-md</span> · agent skill</p>
-<p class="lead">Builds a short DESIGN.md that agents can follow.</p>
+<p class="lead">Writes a short DESIGN.md with exact tokens and props from source, and checks the tokens it names.</p>
 <p class="links"><a href="/skills/design-md/SKILL.md">SKILL.md<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
 </header>
 <section id="install"><h2>Install</h2>
@@ -32,49 +32,74 @@
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills --skill design-md</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="prompts"><h2>How to call it</h2>
-<div class="cmd p"><code>/design-md build DESIGN.md from the tokens in src/styles</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<div class="cmd p"><code>/design-md export the system from Figma and compare it with the code</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/design-md build DESIGN.md from our tokens and components</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+<div class="cmd p"><code>/design-md agents keep inventing button variants, fix it with rules</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 <div class="cmd p"><code>/design-md update DESIGN.md after the palette change</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
-<section id="s1"><h2>Steps</h2>
-<ol><li>If the system lives in Figma, ask for the file key and a Figma access token if you do not have them. Never write the token into a file. Then extract it:<pre><code>npx figma-to-design-md extract --file &lt;key&gt; --token &lt;token&gt;</code></pre></li><li>Otherwise read the token files and 3 to 5 core components.</li><li>Write <code>DESIGN.md</code> with these sections: colors, type, spacing, radii, components, rules.</li><li>Every value must come from a token or a component in the code. Mark guesses as <code>unverified</code>.</li><li>Keep it under 150 lines.</li><li>Put the file in the repo root and point the agent rules at it (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, or <code>.cursor/rules</code>).</li></ol>
+<section id="s1"><h2>1. Read the sources</h2>
+<ul><li>Token files, including theme overrides</li><li>The system's export list, then the source of each core component: types, defaults, behavior</li><li>A few product screens, to see what agents would copy and should not</li><li>Existing <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules</code></li></ul><p>If the system lives only in Figma and <code>FIGMA_TOKEN</code> is already set in the environment, extract first:</p><pre><code>npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --out ./figma-export</code></pre><p>Never pass the token as a flag, print it, or write it to a file: flags end up in shell history, process lists and agent logs. If the variable is not set, ask the developer to set it themselves.</p>
 </section>
-<section id="s2"><h2>Done when</h2>
-<ul><li>Each rule points to a token or file</li><li>No section is empty or copied from another project</li><li>The agent rules mention <code>DESIGN.md</code></li></ul>
+<section id="s2"><h2>2. Write</h2>
+<p>Follow <a href="https://github.com/AndrewAntoshkin/skills/blob/main/skills/design-md/references/design-md-template.md" target="_blank" rel="noopener">references/design-md-template.md</a>. Aim for under 150 lines, because the file is loaded into every UI task. Document the components agents reach for most and point to source for the rest.</p><p>Spend the lines on what an agent would get wrong by guessing: defaults that surprise, what the system does not have, legacy code that must not be copied. Separate what the code shows from rules you are proposing, and ask the developer to confirm the latter.</p>
+</section>
+<section id="s3"><h2>3. Check</h2>
+<pre><code>node &lt;skill&gt;/scripts/check-design-md.mjs DESIGN.md --tokens src/styles/tokens.css</code></pre><p>It fails on tokens that do not exist and on values that disagree with the token file. It does not check props, so compare each table row with the component's types yourself. To catch drift in CI, copy the script into the repository and run it there.</p>
+</section>
+<section id="s4"><h2>4. Connect it</h2>
+<p>Add one line to the project's agent instructions (<code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>.cursor/rules</code>): read <code>DESIGN.md</code> before UI work. A file nothing loads changes nothing.</p>
 </section>
 <section id="related"><h2>Related</h2>
-<ul class="rel"><li><a href="/en/skills/token-map/">token-map</a> <span class="rsub">Replaces hardcoded colors, spacing, and radii with design tokens</span></li><li><a href="/en/skills/component-docs/">component-docs</a> <span class="rsub">Documents a component from its real code and usage</span></li></ul>
+<ul class="rel"><li><a href="/en/skills/token-map/">token-map</a> <span class="rsub">Tokens instead of hardcoded values, same look</span></li><li><a href="/en/skills/ds-review/">ds-review</a> <span class="rsub">Design-system review of a diff</span></li></ul>
 </section>
 <section id="file"><h2>File</h2>
-<p>Put the file in the agent's skills folder, for example <code>.cursor/skills/design-md/SKILL.md</code>.</p><pre><code>---
+<p>This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/design-md</code> folder.</p><pre><code>---
 name: design-md
-description: Use when a project needs a DESIGN.md so coding agents follow the design system.
+description: Writes or updates a short DESIGN.md that tells coding agents which tokens and components to use, with exact prop names and variants read from source, and checks every token it names against the token file. Use when asked for a DESIGN.md, UI rules for AI agents, or why agents keep ignoring the design system. Not for documenting how to use a single component.
+license: MIT
+compatibility: The bundled check needs Node 18+.
 ---
 
 # Write DESIGN.md
 
-Write a short file that tells a coding agent which colors, type, spacing, and components to use.
+An agent copies what it reads. &quot;Buttons come in several styles&quot; invites an invented `variant=&quot;outline&quot;`; a table with the three real values does not. Every token, prop and default in the file must come from source you opened.
 
-## Steps
-1. If the system lives in Figma, ask for the file key and a Figma access token if you do not have them. Never write the token into a file. Then extract it:
+## 1. Read the sources
+
+- Token files, including theme overrides
+- The system&#x27;s export list, then the source of each core component: types, defaults, behavior
+- A few product screens, to see what agents would copy and should not
+- Existing `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`
+
+If the system lives only in Figma and `FIGMA_TOKEN` is already set in the environment, extract first:
+
 ```bash
-npx figma-to-design-md extract --file &lt;key&gt; --token &lt;token&gt;
+npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --out ./figma-export
 ```
-2. Otherwise read the token files and 3 to 5 core components.
-3. Write `DESIGN.md` with these sections: colors, type, spacing, radii, components, rules.
-4. Every value must come from a token or a component in the code. Mark guesses as `unverified`.
-5. Keep it under 150 lines.
-6. Put the file in the repo root and point the agent rules at it (`AGENTS.md`, `CLAUDE.md`, or `.cursor/rules`).
 
-## Done when
-- Each rule points to a token or file
-- No section is empty or copied from another project
-- The agent rules mention `DESIGN.md`</code></pre>
+Never pass the token as a flag, print it, or write it to a file: flags end up in shell history, process lists and agent logs. If the variable is not set, ask the developer to set it themselves.
+
+## 2. Write
+
+Follow [references/design-md-template.md](references/design-md-template.md). Aim for under 150 lines, because the file is loaded into every UI task. Document the components agents reach for most and point to source for the rest.
+
+Spend the lines on what an agent would get wrong by guessing: defaults that surprise, what the system does not have, legacy code that must not be copied. Separate what the code shows from rules you are proposing, and ask the developer to confirm the latter.
+
+## 3. Check
+
+```bash
+node &lt;skill&gt;/scripts/check-design-md.mjs DESIGN.md --tokens src/styles/tokens.css
+```
+
+It fails on tokens that do not exist and on values that disagree with the token file. It does not check props, so compare each table row with the component&#x27;s types yourself. To catch drift in CI, copy the script into the repository and run it there.
+
+## 4. Connect it
+
+Add one line to the project&#x27;s agent instructions (`AGENTS.md`, `CLAUDE.md` or `.cursor/rules`): read `DESIGN.md` before UI work. A file nothing loads changes nothing.</code></pre>
 </section>
 </article>
-<footer class="next"><div></div><div class="fwd"><span>Next</span><a href="/en/skills/token-map/">Replace hardcoded values</a></div></footer>
+<footer class="next"><div class="prev"><span>Back</span><a href="/en/skills/ds-migrate/">Migrate to system components</a></div><div class="fwd"><span>Next</span><a href="/en/skills/ds-review/">Review a change</a></div></footer>
 </main>
-<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="Steps" data-label="Steps"><span></span></a></li><li><a href="#s2" aria-label="Done when" data-label="Done when"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#install" aria-label="Install" data-label="Install"><span></span></a></li><li><a href="#prompts" aria-label="How to call it" data-label="How to call it"><span></span></a></li><li><a href="#s1" aria-label="1. Read the sources" data-label="1. Read the sources"><span></span></a></li><li><a href="#s2" aria-label="2. Write" data-label="2. Write"><span></span></a></li><li><a href="#s3" aria-label="3. Check" data-label="3. Check"><span></span></a></li><li><a href="#s4" aria-label="4. Connect it" data-label="4. Connect it"><span></span></a></li><li><a href="#related" aria-label="Related" data-label="Related"><span></span></a></li><li><a href="#file" aria-label="File" data-label="File"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

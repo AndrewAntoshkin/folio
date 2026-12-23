@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://antoshkin.tech/skills/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Скиллы — Андрей Антошкин">
-<meta property="og:description" content="Скиллы для агентов: короткие инструкции, которые делают работу над UI повторяемой.">
+<meta property="og:description" content="Скиллы для агентов: токены без изменения вида, ревью диффа и экрана, миграция на компоненты системы.">
 <meta property="og:url" content="https://antoshkin.tech/skills/">
 <meta property="og:image" content="https://antoshkin.tech/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Скиллы для агентов: короткие инструкции, которые делают работу над UI повторяемой.">
+<meta name="description" content="Скиллы для агентов: токены без изменения вида, ревью диффа и экрана, миграция на компоненты системы.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/page.css?v=26">
@@ -23,46 +23,32 @@
 <article>
 <header class="art-h">
 <h1>Скиллы</h1>
-<p class="lead">Короткие инструкции для AI-агента. Ставишь одной командой, вызываешь по имени, и агент делает рутину по одним и тем же правилам.</p>
+<p class="lead">Пять скиллов для работы внутри готовой дизайн-системы. Общие советы сильная модель знает и так, поэтому здесь скрипты, которые измеряют, и правила о том, чего не менять.</p>
 </header>
 <section id="install"><h2>Установка</h2>
 <p>Все скиллы сразу:</p>
 <div class="cmd"><code>npx skills add AndrewAntoshkin/skills</code><button type="button" class="cp" aria-label="Скопировать" data-done="Скопировано" data-label="Скопировать"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-<p>Один скилл: добавь <code>--skill имя</code>. Или положи <code>SKILL.md</code> в папку скиллов агента вручную.</p>
+<p>Один скилл: добавь <code>--skill имя</code>. В Claude Code: <code>/plugin marketplace add AndrewAntoshkin/skills</code>, затем <code>/plugin install design-system-skills@antoshkin-ds-skills</code>.</p>
 </section>
 <section id="system"><h2>Система</h2>
 <p>Берут правила из системы и переносят их в код.</p>
 <ul class="rows">
-<li><a class="w" href="/skills/design-md/">design-md</a><span class="sub">Собирает DESIGN.md, по которому работает агент</span></li>
-<li><a class="w" href="/skills/token-map/">token-map</a><span class="sub">Заменяет хардкод на токены системы</span></li>
-<li><a class="w" href="/skills/component-adoption/">component-adoption</a><span class="sub">Находит дубли компонентов системы</span></li>
-<li><a class="w" href="/skills/component-docs/">component-docs</a><span class="sub">Описывает компонент по реальному коду</span></li>
-<li><a class="w" href="/skills/ds-migrate/">ds-migrate</a><span class="sub">Переводит экран на компоненты системы</span></li>
-</ul>
-</section>
-<section id="build"><h2>Сборка</h2>
-<p>Помогают собрать и довести компонент.</p>
-<ul class="rows">
-<li><a class="w" href="/skills/ds-variants/">ds-variants</a><span class="sub">Три разных варианта компонента на живой странице</span></li>
-<li><a class="w" href="/skills/ui-states/">ui-states</a><span class="sub">Все состояния компонента и стресс-кейсы</span></li>
-<li><a class="w" href="/skills/motion/">motion</a><span class="sub">Добавляет анимацию только там, где она нужна</span></li>
-<li><a class="w" href="/skills/interaction-spec/">interaction-spec</a><span class="sub">Фиксирует поведение клика, ошибки и отмены</span></li>
-<li><a class="w" href="/skills/antoshkin-reanimate/">antoshkin-reanimate</a><span class="sub">Клонирует анимацию с сайта или видео и сверяет по кадрам</span></li>
+<li><a class="w" href="/skills/token-map/">token-map</a><span class="sub">Токены вместо хардкода, вид не меняется</span></li>
+<li><a class="w" href="/skills/ds-migrate/">ds-migrate</a><span class="sub">Самописные компоненты в системные без поломок</span></li>
+<li><a class="w" href="/skills/design-md/">design-md</a><span class="sub">DESIGN.md из кода, с проверкой токенов</span></li>
 </ul>
 </section>
 <section id="review"><h2>Проверка</h2>
-<p>Проверяют готовое: экран, изменение, ширины, доступность.</p>
+<p>Проверяют готовое: изменение в коде и работающий экран.</p>
 <ul class="rows">
-<li><a class="w" href="/skills/ds-review/">ds-review</a><span class="sub">Проверяет дифф или PR на нарушения системы</span></li>
-<li><a class="w" href="/skills/ui-review/">ui-review</a><span class="sub">Проверяет экран на 390 и 1280 px</span></li>
-<li><a class="w" href="/skills/viewport-sweep/">viewport-sweep</a><span class="sub">Маршруты на 320–1920 px, с исправлением поломок</span></li>
-<li><a class="w" href="/skills/a11y-pass/">a11y-pass</a><span class="sub">Контраст, фокус и имена в живом UI</span></li>
+<li><a class="w" href="/skills/ds-review/">ds-review</a><span class="sub">Ревью диффа по дизайн-системе</span></li>
+<li><a class="w" href="/skills/ui-review/">ui-review</a><span class="sub">Измерения на 320–1920 px и проход по сценариям</span></li>
 </ul>
 </section>
 <section id="source"><p>Исходники и лицензия: <a href="https://github.com/AndrewAntoshkin/skills" target="_blank" rel="noopener" class="ext">github.com/AndrewAntoshkin/skills<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p></section>
 </article>
 </main>
-<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#system" aria-label="Система" data-label="Система"><span></span></a></li><li><a href="#build" aria-label="Сборка" data-label="Сборка"><span></span></a></li><li><a href="#review" aria-label="Проверка" data-label="Проверка"><span></span></a></li></ol></nav>
-<script src="/page.js?v=23"></script>
+<nav class="toc" aria-label="Оглавление"><ol><li><a href="#install" aria-label="Установка" data-label="Установка"><span></span></a></li><li><a href="#system" aria-label="Система" data-label="Система"><span></span></a></li><li><a href="#review" aria-label="Проверка" data-label="Проверка"><span></span></a></li></ol></nav>
+<script src="/page.js?v=26"></script>
 </body>
 </html>

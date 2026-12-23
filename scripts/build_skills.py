@@ -27,9 +27,8 @@ COPY_ICON = ('<svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16
 
 # group -> slugs (the order here is the order of prev / next)
 GROUPS = [
-    ("system", ["design-md", "token-map", "component-adoption", "component-docs", "ds-migrate"]),
-    ("build", ["ds-variants", "ui-states", "motion", "interaction-spec", "antoshkin-reanimate"]),
-    ("review", ["ds-review", "ui-review", "viewport-sweep", "a11y-pass"]),
+    ("system", ["token-map", "ds-migrate", "design-md"]),
+    ("review", ["ds-review", "ui-review"]),
 ]
 ORDER = [s for _, items in GROUPS for s in items]
 
@@ -40,21 +39,20 @@ UI = {
         "back_to": "Назад: Скиллы", "copy": "Скопировать ссылку", "prev": "Назад", "next": "Дальше",
         "lang_label": "English", "lang_attr": "en", "lang_prefix": "/en",
         "title": "Скиллы",
-        "desc": "Скиллы для агентов: короткие инструкции, которые делают работу над UI повторяемой.",
-        "lead": "Короткие инструкции для AI-агента. Ставишь одной командой, вызываешь по имени, и агент делает рутину по одним и тем же правилам.",
+        "desc": "Скиллы для агентов: токены без изменения вида, ревью диффа и экрана, миграция на компоненты системы.",
+        "lead": "Пять скиллов для работы внутри готовой дизайн-системы. Общие советы сильная модель знает и так, поэтому здесь скрипты, которые измеряют, и правила о том, чего не менять.",
         "install": "Установка",
         "install_all": "Все скиллы сразу:",
-        "install_one": "Один скилл: добавь <code>--skill имя</code>. Или положи <code>SKILL.md</code> в папку скиллов агента вручную.",
+        "install_one": "Один скилл: добавь <code>--skill имя</code>. В Claude Code: <code>/plugin marketplace add AndrewAntoshkin/skills</code>, затем <code>/plugin install design-system-skills@antoshkin-ds-skills</code>.",
         "install_page": "Команда для этого скилла. Агент подхватит его сам или по имени: <code>/{slug}</code>.",
         "prompts": "Как вызвать", "related": "Рядом", "file": "Файл",
-        "file_lead": "Положи файл в папку скиллов агента, например <code>.cursor/skills/{slug}/SKILL.md</code>. Файл на английском: так его читает агент.",
+        "file_lead": "Это только <code>SKILL.md</code>. Скрипты лежат рядом в репозитории, поэтому ставь командой выше или копируй всю папку <code>skills/{slug}</code>. Файл на английском: так его читает агент.",
         "meta": "скилл для агента", "cp": "Скопировать", "cp_done": "Скопировано",
         "h2": {"Steps": "Шаги", "Done when": "Готово, когда", "Each finding has": "Что в каждой находке"},
-        "groups": {"system": "Система", "build": "Сборка", "review": "Проверка"},
+        "groups": {"system": "Система", "review": "Проверка"},
         "group_lead": {
             "system": "Берут правила из системы и переносят их в код.",
-            "build": "Помогают собрать и довести компонент.",
-            "review": "Проверяют готовое: экран, изменение, ширины, доступность.",
+            "review": "Проверяют готовое: изменение в коде и работающий экран.",
         },
         "source": "Исходники и лицензия: ",
     },
@@ -64,21 +62,20 @@ UI = {
         "back_to": "Back: Skills", "copy": "Copy link", "prev": "Back", "next": "Next",
         "lang_label": "Русский", "lang_attr": "ru", "lang_prefix": "",
         "title": "Skills",
-        "desc": "Skills for agents: short instructions that make UI work repeatable.",
-        "lead": "Short instructions for an AI agent. Install with one command, call by name, and the agent does the routine by the same rules.",
+        "desc": "Agent skills for design systems: tokens without visual changes, diff and screen review, component migration.",
+        "lead": "Five skills for working inside an existing design system. A strong model already knows the general advice, so these carry scripts that measure and rules about what not to change.",
         "install": "Install",
         "install_all": "All skills at once:",
-        "install_one": "One skill: add <code>--skill name</code>. Or put <code>SKILL.md</code> in the agent's skills folder by hand.",
+        "install_one": "One skill: add <code>--skill name</code>. In Claude Code: <code>/plugin marketplace add AndrewAntoshkin/skills</code>, then <code>/plugin install design-system-skills@antoshkin-ds-skills</code>.",
         "install_page": "The command for this skill. The agent picks it up on its own, or call it by name: <code>/{slug}</code>.",
         "prompts": "How to call it", "related": "Related", "file": "File",
-        "file_lead": "Put the file in the agent's skills folder, for example <code>.cursor/skills/{slug}/SKILL.md</code>.",
+        "file_lead": "This is <code>SKILL.md</code> only. Its scripts live next to it in the repo, so use the command above or copy the whole <code>skills/{slug}</code> folder.",
         "meta": "agent skill", "cp": "Copy", "cp_done": "Copied",
         "h2": {},
-        "groups": {"system": "System", "build": "Build", "review": "Review"},
+        "groups": {"system": "System", "review": "Review"},
         "group_lead": {
             "system": "Take the rules from the system and carry them into code.",
-            "build": "Help build a component and finish it.",
-            "review": "Check what is built: a screen, a change, widths, accessibility.",
+            "review": "Check what is built: a change in code and a running screen.",
         },
         "source": "Source and license: ",
     },
@@ -86,165 +83,76 @@ UI = {
 
 # slug -> lang -> (title, description, list subtitle)
 DATA = {
-    "design-md": {
-        "ru": ("Написать DESIGN.md", "Собирает короткий DESIGN.md, по которому работает агент.", "Собирает DESIGN.md, по которому работает агент"),
-        "en": ("Write DESIGN.md", "Builds a short DESIGN.md that agents can follow.", "Builds a short DESIGN.md that agents can follow"),
-    },
     "token-map": {
-        "ru": ("Убрать хардкод", "Заменяет цвета, отступы и радиусы, прописанные в коде, на токены.", "Заменяет хардкод на токены системы"),
-        "en": ("Replace hardcoded values", "Replaces hardcoded colors, spacing, and radii with design tokens.", "Replaces hardcoded colors, spacing, and radii with design tokens"),
-    },
-    "component-adoption": {
-        "ru": ("Найти дубли компонентов", "Находит свои копии компонентов системы и заменяет их компонентами из системы.", "Находит дубли компонентов системы"),
-        "en": ("Find duplicate components", "Finds local copies of design-system components and swaps them back.", "Finds local copies of design-system components and swaps them back"),
-    },
-    "component-docs": {
-        "ru": ("Описать компонент", "Описывает компонент по реальному коду и местам использования.", "Описывает компонент по реальному коду"),
-        "en": ("Document a component", "Documents a component from its real code and usage.", "Documents a component from its real code and usage"),
+        "ru": ("Убрать хардкод", "Заменяет прописанные в коде цвета, отступы и радиусы на токены, не меняя вид, и доказывает это сравнением стилей до и после.", "Токены вместо хардкода, вид не меняется"),
+        "en": ("Replace hardcoded values", "Replaces hardcoded colors, spacing, and radii with tokens without changing the look, and proves it with a before and after style diff.", "Tokens instead of hardcoded values, same look"),
     },
     "ds-migrate": {
-        "ru": ("Перевести экран на дизайн-систему", "Переводит один экран на компоненты системы, не меняя поведение.", "Переводит экран на компоненты системы"),
-        "en": ("Move a screen to the design system", "Moves one screen to design-system components without changing behavior.", "Moves one screen to design-system components without changing behavior"),
+        "ru": ("Перейти на компоненты системы", "Заменяет самописные кнопки, поля и диалоги компонентами системы и сначала сравнивает, чем они отличаются в поведении.", "Самописные компоненты в системные без поломок"),
+        "en": ("Migrate to system components", "Replaces hand-rolled buttons, inputs, and dialogs with system components, comparing how they behave first.", "Local components to system ones without breakage"),
     },
-    "ds-variants": {
-        "ru": ("Сравнить варианты", "Строит три разных варианта одного компонента на реальной странице, чтобы выбрать.", "Три разных варианта компонента на живой странице"),
-        "en": ("Compare variants", "Builds three different versions of one component in the real page so you can pick.", "Three different versions of a component in the real page"),
-    },
-    "ui-states": {
-        "ru": ("Проверить все состояния", "Показывает все состояния компонента и ломает их длинным текстом, нулём и 200% зумом.", "Все состояния компонента и стресс-кейсы"),
-        "en": ("Check every state", "Renders every state of a component, then breaks it with long text, empty data, and 200% zoom.", "Every state of a component, plus stress cases"),
-    },
-    "motion": {
-        "ru": ("Добавить анимацию", "Добавляет анимацию только там, где она помогает, и учитывает настройку «уменьшить движение».", "Добавляет анимацию только там, где она нужна"),
-        "en": ("Add animation", "Adds motion only where it helps, and respects reduced motion.", "Adds motion only where it helps, and respects reduced motion"),
-    },
-    "interaction-spec": {
-        "ru": ("Описать поведение действия", "Фиксирует, что происходит при клике, ошибке и отмене.", "Фиксирует поведение клика, ошибки и отмены"),
-        "en": ("Describe an action", "Writes down what happens on click, on error, and on cancel.", "Writes down what happens on click, on error, and on cancel"),
-    },
-    "antoshkin-reanimate": {
-        "ru": ("Перенести анимацию", "Разбирает анимацию с сайта, видео или gif и пересобирает её в стиле сайта, сверяя тайминги по кадрам.", "Клонирует анимацию с сайта или видео и сверяет по кадрам"),
-        "en": ("Port an animation", "Takes an animation from a site, video, or gif and rebuilds it in the site's style, checking timing frame by frame.", "Clones a motion from a site or video and checks it frame by frame"),
+    "design-md": {
+        "ru": ("Написать DESIGN.md", "Пишет короткий DESIGN.md с точными токенами и пропсами из кода и проверяет названные токены по файлу.", "DESIGN.md из кода, с проверкой токенов"),
+        "en": ("Write DESIGN.md", "Writes a short DESIGN.md with exact tokens and props from source, and checks the tokens it names.", "DESIGN.md from source, tokens checked"),
     },
     "ds-review": {
-        "ru": ("Проверить изменение", "Проверяет ветку, PR или незакоммиченные правки на нарушения дизайн-системы.", "Проверяет дифф или PR на нарушения системы"),
-        "en": ("Review a change", "Reviews a branch, PR, or uncommitted change for design-system violations it introduced.", "Reviews a diff or PR for design-system violations"),
+        "ru": ("Проверить изменение", "Проверяет только то, что принесли ветка, PR или незакоммиченные правки, и даёт вердикт: мержить или чинить.", "Ревью диффа по дизайн-системе"),
+        "en": ("Review a change", "Reviews only what a branch, PR, or uncommitted change introduced, with a ship or fix verdict.", "Design-system review of a diff"),
     },
     "ui-review": {
-        "ru": ("Проверить экран", "Проверяет экран на 390 и 1280 px, с клавиатурой и реальными данными.", "Проверяет экран на 390 и 1280 px"),
-        "en": ("Review a screen", "Checks a screen at 390 and 1280 px, with keyboard and real data.", "Checks a screen at 390 and 1280 px, with keyboard and real data"),
-    },
-    "viewport-sweep": {
-        "ru": ("Прогнать по ширинам", "Проверяет ключевые маршруты на пяти ширинах и чинит то, что ломается.", "Маршруты на 320–1920 px, с исправлением поломок"),
-        "en": ("Sweep widths", "Checks key routes at five widths and fixes what breaks.", "Routes from 320 to 1920 px, with fixes for what breaks"),
-    },
-    "a11y-pass": {
-        "ru": ("Проверить доступность", "Проверяет контраст, фокус, имена и читаемость текста в работающем UI.", "Контраст, фокус и имена в живом UI"),
-        "en": ("Check accessibility", "Checks contrast, focus, names, and readable type in the running UI.", "Checks contrast, focus, names, and readable type in the running UI"),
+        "ru": ("Проверить экран", "Измеряет на пяти ширинах переполнение, контраст, имена, размер целей и фокус, потом проходит действия и состояния.", "Измерения на 320–1920 px и проход по сценариям"),
+        "en": ("Review a screen", "Measures overflow, contrast, names, target size, and focus at five widths, then exercises actions and states.", "Measured at 320 to 1920 px, then used"),
     },
 }
 
 PROMPTS = {
-    "design-md": {
-        "ru": ["/design-md собери DESIGN.md из токенов в src/styles", "/design-md выгрузи систему из Figma и сверь с кодом", "/design-md обнови DESIGN.md после смены палитры"],
-        "en": ["/design-md build DESIGN.md from the tokens in src/styles", "/design-md export the system from Figma and compare it with the code", "/design-md update DESIGN.md after the palette change"],
-    },
     "token-map": {
-        "ru": ["/token-map замени хардкод в Button.tsx", "/token-map проверь файлы, которые я менял сегодня", "/token-map найди цвета без токена в src/pages"],
-        "en": ["/token-map replace the hardcoded values in Button.tsx", "/token-map check the files I changed today", "/token-map find colors without a token in src/pages"],
-    },
-    "component-adoption": {
-        "ru": ["/component-adoption найди свои копии Button и Input", "/component-adoption сколько у нас самописных карточек вместо Card", "/component-adoption замени дубли в src/features/billing"],
-        "en": ["/component-adoption find local copies of Button and Input", "/component-adoption how many hand-made cards do we have instead of Card", "/component-adoption replace the duplicates in src/features/billing"],
-    },
-    "component-docs": {
-        "ru": ["/component-docs опиши Select по коду и местам использования", "/component-docs обнови описание Modal после правок", "/component-docs найди в Tooltip то, что не описано"],
-        "en": ["/component-docs document Select from its code and usage", "/component-docs update the Modal docs after my changes", "/component-docs find what is undocumented in Tooltip"],
+        "ru": ["/token-map замени хардкод на странице заказов", "/token-map убери hex-цвета из src/features/billing", "/token-map подготовь настройки к тёмной теме"],
+        "en": ["/token-map replace the hardcoded values on the orders page", "/token-map remove the hex colors from src/features/billing", "/token-map get the settings screen ready for dark mode"],
     },
     "ds-migrate": {
-        "ru": ["/ds-migrate переведи экран профиля на компоненты системы", "/ds-migrate замени самописные табы на Tabs без смены поведения", "/ds-migrate покажи план для страницы заказов, ничего не меняя"],
-        "en": ["/ds-migrate move the profile screen to system components", "/ds-migrate replace the custom tabs with Tabs without changing behavior", "/ds-migrate show the plan for the orders page, change nothing"],
+        "ru": ["/ds-migrate замени наш самописный Dropdown на компонент из системы", "/ds-migrate сколько у нас своих карточек вместо Card", "/ds-migrate покажи план для страницы заказов, ничего не меняя"],
+        "en": ["/ds-migrate replace our custom dropdown with the system one", "/ds-migrate how many hand-made cards do we have instead of Card", "/ds-migrate show the plan for the orders page, change nothing"],
     },
-    "ds-variants": {
-        "ru": ["/ds-variants пустое состояние списка заказов", "/ds-variants карточка тарифа: три разных подхода", "/ds-variants форма входа: одна страница и по шагам"],
-        "en": ["/ds-variants the empty state of the orders list", "/ds-variants the plan card: three different approaches", "/ds-variants the sign-in form: one page and in steps"],
-    },
-    "ui-states": {
-        "ru": ["/ui-states покажи все состояния Select", "/ui-states проверь карточку заказа с очень длинным названием", "/ui-states что ломается у таблицы при 0 и 1000 строк"],
-        "en": ["/ui-states show every state of Select", "/ui-states check the order card with a very long title", "/ui-states what breaks in the table with 0 and 1000 rows"],
-    },
-    "motion": {
-        "ru": ["/motion добавь появление тоста", "/motion проверь, что анимации в меню учитывают reduced motion", "/motion убери лишнюю анимацию у частых действий"],
-        "en": ["/motion add an enter animation to the toast", "/motion check that the menu animations respect reduced motion", "/motion remove the animation from frequent actions"],
-    },
-    "interaction-spec": {
-        "ru": ["/interaction-spec опиши, что происходит при удалении проекта", "/interaction-spec зафиксируй поведение формы при ошибке сети", "/interaction-spec опиши отмену загрузки файла"],
-        "en": ["/interaction-spec describe what happens when a project is deleted", "/interaction-spec write down how the form behaves on a network error", "/interaction-spec describe canceling a file upload"],
-    },
-    "antoshkin-reanimate": {
-        "ru": ["/antoshkin-reanimate перенеси hover карточек с https://example.com в блок проектов", "/antoshkin-reanimate склонируй появление героя из этого gif", "/antoshkin-reanimate движение один в один: бегущая строка как в этом видео"],
-        "en": ["/antoshkin-reanimate port the card hover from https://example.com into the projects block", "/antoshkin-reanimate clone the hero reveal from this gif", "/antoshkin-reanimate motion exact: the marquee from this video"],
+    "design-md": {
+        "ru": ["/design-md собери DESIGN.md из токенов и компонентов", "/design-md агенты выдумывают варианты кнопок, исправь правилами", "/design-md обнови DESIGN.md после смены палитры"],
+        "en": ["/design-md build DESIGN.md from our tokens and components", "/design-md agents keep inventing button variants, fix it with rules", "/design-md update DESIGN.md after the palette change"],
     },
     "ds-review": {
-        "ru": ["/ds-review", "/ds-review staged", "/ds-review pr 482"],
-        "en": ["/ds-review", "/ds-review staged", "/ds-review pr 482"],
+        "ru": ["/ds-review", "/ds-review проверь незакоммиченные правки", "/ds-review pr 482"],
+        "en": ["/ds-review", "/ds-review check my uncommitted changes", "/ds-review pr 482"],
     },
     "ui-review": {
-        "ru": ["/ui-review проверь экран настроек", "/ui-review проверь оформление заказа с длинным адресом", "/ui-review пройди форму входа только с клавиатуры"],
-        "en": ["/ui-review check the settings screen", "/ui-review check checkout with a long address", "/ui-review go through the sign-in form with the keyboard only"],
-    },
-    "viewport-sweep": {
-        "ru": ["/viewport-sweep", "/viewport-sweep проверь главную и тарифы на телефоне", "/viewport-sweep найди, где текст обрезается на 320 px"],
-        "en": ["/viewport-sweep", "/viewport-sweep check the home page and pricing on a phone", "/viewport-sweep find where text gets cut off at 320 px"],
-    },
-    "a11y-pass": {
-        "ru": ["/a11y-pass проверь контраст на главной", "/a11y-pass проверь диалог удаления: фокус и Escape", "/a11y-pass найди кнопки-иконки без имени"],
-        "en": ["/a11y-pass check the contrast on the home page", "/a11y-pass check the delete dialog: focus and Escape", "/a11y-pass find icon buttons without a name"],
+        "ru": ["/ui-review проверь экран настроек перед релизом", "/ui-review страница разъезжается на телефоне", "/ui-review проверь доступность формы входа"],
+        "en": ["/ui-review check the settings screen before release", "/ui-review the page breaks on my phone", "/ui-review check the sign-in form for accessibility"],
     },
 }
 
 RELATED = {
-    "design-md": ["token-map", "component-docs"],
-    "token-map": ["ds-review", "component-adoption"],
-    "component-adoption": ["ds-migrate", "ds-review"],
-    "component-docs": ["design-md"],
-    "ds-migrate": ["ui-states", "ds-review"],
-    "ds-variants": ["ui-states"],
-    "ui-states": ["viewport-sweep", "ui-review"],
-    "motion": ["a11y-pass", "interaction-spec"],
-    "antoshkin-reanimate": ["motion", "a11y-pass"],
-    "interaction-spec": ["ui-states"],
+    "token-map": ["ds-review", "ds-migrate"],
+    "ds-migrate": ["token-map", "ds-review"],
+    "design-md": ["token-map", "ds-review"],
     "ds-review": ["token-map", "ui-review"],
-    "ui-review": ["a11y-pass", "viewport-sweep"],
-    "viewport-sweep": ["ui-review"],
-    "a11y-pass": ["ui-review"],
+    "ui-review": ["ds-review"],
 }
 
-
-# skills whose SKILL.md is not a short procedure: the page shows hand-written sections instead of the file body
-CUSTOM = {
-    "antoshkin-reanimate": {
-        "ru": [
-            ("Как работает", "<ol><li><strong>Запись.</strong> Открывает референс в headless Chromium и пишет кадры, CSS- и WAAPI-анимации и положение элементов на каждом кадре. Источником может быть сайт, видео, gif или Lottie.</li><li><strong>Спек.</strong> Раскладывает движение в таблицу: старт, длительность, стаггер, кривая. Рядом пишет, во что это превращается на сайте.</li><li><strong>Сборка.</strong> Пишет на HTML, CSS и JS, только на токенах: <code>--glass</code>, <code>--mint</code>, <code>--ease</code>. Ветка «уменьшить движение» обязательна.</li><li><strong>Проверка.</strong> Снимает клон той же командой и сравнивает треки. Чинит, пока тайминги не сойдутся в пределах 80&nbsp;мс, обычно за 2–5 кругов.</li></ol>"),
-            ("Режимы", "<table><thead><tr><th>Режим</th><th>Совпадает</th><th>Своё</th></tr></thead><tbody><tr><td>в стиле сайта (по умолчанию)</td><td>триггер, порядок, стаггер, тайминги, дистанции</td><td>цвета, шрифт, стекло, кривая <code>--ease</code></td></tr><tr><td>движение один в один</td><td>всё выше плюс кривая референса</td><td>вид</td></tr><tr><td>1:1</td><td>всё, включая пиксели</td><td>ничего</td></tr></tbody></table>"),
-            ("Требования", "<p>Нужен Bun 1.1+. Один раз поставь зависимости (около 250 MB: Chromium и ffmpeg), запустив <code>scripts/setup.sh</code> в папке скилла. Артефакты складываются в <code>.reanimate/</code>, добавь её в <code>.gitignore</code>.</p><p>Скилл заточен под дом-стиль antoshkin.tech. Для своего сайта поменяй <code>references/antoshkin-style.md</code>.</p>"),
-            ("Источник", "<p>Адаптация <a href=\"https://github.com/NiazMorshed2007/reanimate\" target=\"_blank\" rel=\"noopener\">reanimate</a> Niaz Morshed под лицензией MIT. Скрипты записи и сравнения взяты оттуда без изменений. Моё: дом-стиль, режим «в стиле сайта» и проверка по трекам. Инструкции скилла написаны по-русски.</p>"),
-        ],
-        "en": [
-            ("How it works", "<ol><li><strong>Record.</strong> Opens the reference in headless Chromium and records frames, CSS and WAAPI animations, and where each element is on every frame. The source can be a site, a video, a gif, or a Lottie file.</li><li><strong>Spec.</strong> Breaks the motion into a table: start, duration, stagger, easing. Next to each value it notes what that becomes on the site.</li><li><strong>Build.</strong> Writes plain HTML, CSS, and JS using only tokens: <code>--glass</code>, <code>--mint</code>, <code>--ease</code>. A reduced-motion fallback is required.</li><li><strong>Verify.</strong> Records the clone with the same command and compares the tracks. It keeps fixing until timings match within 80&nbsp;ms, usually in 2 to 5 rounds.</li></ol>"),
-            ("Modes", "<table><thead><tr><th>Mode</th><th>Matches</th><th>Stays yours</th></tr></thead><tbody><tr><td>site style (default)</td><td>trigger, order, stagger, timing, distances</td><td>colors, font, glass, the <code>--ease</code> curve</td></tr><tr><td>motion exact</td><td>all of the above plus the reference curve</td><td>the look</td></tr><tr><td>1:1</td><td>everything, down to pixels</td><td>nothing</td></tr></tbody></table>"),
-            ("Requirements", "<p>Needs Bun 1.1+. Run <code>scripts/setup.sh</code> in the skill folder once to install the dependencies (about 250 MB: Chromium and ffmpeg). Artifacts go to <code>.reanimate/</code>, so add it to <code>.gitignore</code>.</p><p>The skill is tuned to the antoshkin.tech house style. For your own site, change <code>references/antoshkin-style.md</code>.</p>"),
-            ("Credit", "<p>An adaptation of <a href=\"https://github.com/NiazMorshed2007/reanimate\" target=\"_blank\" rel=\"noopener\">reanimate</a> by Niaz Morshed, under the MIT license. The recording and comparison scripts come from it unchanged. My part is the house style, the site style mode, and track-based verification. The skill instructions are written in Russian.</p>"),
-        ],
-    },
-}
+# skills whose page shows hand-written sections instead of the file body
+CUSTOM = {}
 
 
 # --------------------------------------------------------------------------- markdown -> html (SKILL.md body)
 
 def inline(s: str) -> str:
     s = escape(s, quote=False)
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+
+
+def table(rows: list) -> str:
+    cells = [[inline(c.strip().replace("\\|", "|")) for c in re.split(r"(?<!\\)\|", r.strip()[1:-1])] for r in rows]
+    head = "".join(f"<th>{c}</th>" for c in cells[0])
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in cells[2:])
+    return f'<div style="overflow-x:auto"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def md_sections(md: str, h2: dict):
@@ -263,6 +171,14 @@ def md_sections(md: str, h2: dict):
 
         while n < len(lines):
             ln = lines[n]
+            if ln.startswith("|"):
+                flush()
+                rows = []
+                while n < len(lines) and lines[n].startswith("|"):
+                    rows.append(lines[n])
+                    n += 1
+                html.append(table(rows))
+                continue
             if ln.startswith("```"):
                 code = []
                 n += 1
@@ -380,7 +296,8 @@ def build_item(lang: str, slug: str):
     if slug in CUSTOM:
         parts = CUSTOM[slug][lang]
     else:
-        parts = md_sections(RU[slug] if lang == "ru" else raw, u["h2"])
+        folder = f"https://github.com/{REPO}/blob/main/skills/{slug}/references/"
+        parts = md_sections((RU[slug] if lang == "ru" else raw).replace("](references/", f"]({folder}"), u["h2"])
     for st, sh in parts:
         sections.append((f"s{len(sections) - 1}", st, sh))
     rel = "".join(
