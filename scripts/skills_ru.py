@@ -62,9 +62,11 @@ node <skill>/scripts/style-snapshot.mjs diff <tmp>/before.json <tmp>/after.json
 """,
     "design-md": """
 ## 1. Прочитать источники
-Файлы токенов, экспорты системы, код основных компонентов и пару продуктовых экранов. Если система живёт только в Figma и `FIGMA_TOKEN` уже задан в окружении:
+Файлы токенов, экспорты системы, код основных компонентов и пару продуктовых экранов. Если система живёт только в Figma, сначала достань значения токенов: возьми у разработчика экспорт переменных в JSON или вызови `get_variable_defs` в Figma MCP для выбранного фрейма. По REST API Figma отдаёт переменные только на тарифе Enterprise.
+
+Список компонентов файла, если `FIGMA_TOKEN` уже задан в окружении:
 ```bash
-npx figma-to-design-md@0.1.0 extract --file <key> --out ./figma-export
+npx figma-to-design-md@0.1.0 extract --file <key> --mode components --out ./figma-export
 ```
 Токен не передавай флагом и не пиши в файл.
 

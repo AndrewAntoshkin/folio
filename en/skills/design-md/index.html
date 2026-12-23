@@ -37,7 +37,7 @@
 <div class="cmd p"><code>/design-md update DESIGN.md after the palette change</code><button type="button" class="cp" aria-label="Copy" data-done="Copied" data-label="Copy"><svg class="i-cp" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V7a3 3 0 0 1 3-3h8"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
 </section>
 <section id="s1"><h2>1. Read the sources</h2>
-<ul><li>Token files, including theme overrides</li><li>The system's export list, then the source of each core component: types, defaults, behavior</li><li>A few product screens, to see what agents would copy and should not</li><li>Existing <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules</code></li></ul><p>If the system lives only in Figma and <code>FIGMA_TOKEN</code> is already set in the environment, extract first:</p><pre><code>npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --out ./figma-export</code></pre><p>Never pass the token as a flag, print it, or write it to a file: flags end up in shell history, process lists and agent logs. If the variable is not set, ask the developer to set it themselves.</p>
+<ul><li>Token files, including theme overrides</li><li>The system's export list, then the source of each core component: types, defaults, behavior</li><li>A few product screens, to see what agents would copy and should not</li><li>Existing <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules</code></li></ul><p>If the system lives only in Figma, get the token values first. Use whichever is available: a variables export (JSON) from the developer, or the Figma MCP server's <code>get_variable_defs</code> for a selected frame. Figma's REST API serves variables only to Enterprise organizations, so do not count on a script to fetch them.</p><p>To list the components in a Figma file, when <code>FIGMA_TOKEN</code> is already set in the environment:</p><pre><code>npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --mode components --out ./figma-export</code></pre><p>Never pass the token as a flag, print it, or write it to a file: flags end up in shell history, process lists and agent logs. If the variable is not set, ask the developer to set it themselves.</p>
 </section>
 <section id="s2"><h2>2. Write</h2>
 <p>Follow <a href="https://github.com/AndrewAntoshkin/skills/blob/main/skills/design-md/references/design-md-template.md" target="_blank" rel="noopener">references/design-md-template.md</a>. Aim for under 150 lines, because the file is loaded into every UI task. Document the components agents reach for most and point to source for the rest.</p><p>Spend the lines on what an agent would get wrong by guessing: defaults that surprise, what the system does not have, legacy code that must not be copied. Separate what the code shows from rules you are proposing, and ask the developer to confirm the latter.</p>
@@ -70,10 +70,12 @@ An agent copies what it reads. &quot;Buttons come in several styles&quot; invite
 - A few product screens, to see what agents would copy and should not
 - Existing `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`
 
-If the system lives only in Figma and `FIGMA_TOKEN` is already set in the environment, extract first:
+If the system lives only in Figma, get the token values first. Use whichever is available: a variables export (JSON) from the developer, or the Figma MCP server&#x27;s `get_variable_defs` for a selected frame. Figma&#x27;s REST API serves variables only to Enterprise organizations, so do not count on a script to fetch them.
+
+To list the components in a Figma file, when `FIGMA_TOKEN` is already set in the environment:
 
 ```bash
-npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --out ./figma-export
+npx figma-to-design-md@0.1.0 extract --file &lt;key&gt; --mode components --out ./figma-export
 ```
 
 Never pass the token as a flag, print it, or write it to a file: flags end up in shell history, process lists and agent logs. If the variable is not set, ask the developer to set it themselves.
