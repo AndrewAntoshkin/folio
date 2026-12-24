@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X Money — Andrew Antoshkin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23000%22/><rect x=%221%22 y=%221%22 width=%2262%22 height=%2262%22 rx=%2213%22 fill=%22none%22 stroke=%22%23ffffff30%22 stroke-width=%222%22/><text x=%2210%22 y=%2243%22 font-family=%22Inter,system-ui,sans-serif%22 font-size=%2234%22 font-weight=%22700%22 letter-spacing=%22-3%22 fill=%22%23fff%22>aa</text><circle cx=%2253%22 cy=%2239%22 r=%225.5%22 fill=%22%235b86ff%22/></svg>">
+<link rel="canonical" href="https://antoshkin.tech/en/x-money">
+<meta property="og:type" content="website">
+<meta property="og:title" content="X Money — Andrew Antoshkin">
+<meta property="og:description" content="An unofficial X Money wallet concept, built in code. Balance, transfers, cards and gifts you handle directly: pull, hold, tear.">
+<meta property="og:url" content="https://antoshkin.tech/en/x-money">
+<meta property="og:image" content="https://antoshkin.tech/og/x-money.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="An unofficial X Money wallet concept, built in code. Balance, transfers, cards and gifts you handle directly: pull, hold, tear.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/courses/fonts/Inter-Variable-latin-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css?v=26">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="pg-top"><a class="back" href="/en/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M9.70711 4.70711C10.0976 4.31658 10.0976 3.68342 9.70711 3.29289C9.31658 2.90237 8.68342 2.90237 8.29289 3.29289L3.29289 8.29289C2.90237 8.68342 2.90237 9.31658 3.29289 9.70711L8.29289 14.7071C8.68342 15.0976 9.31658 15.0976 9.70711 14.7071C10.0976 14.3166 10.0976 13.6834 9.70711 13.2929L6.41421 10H10.4C12.0967 10 13.309 10.0008 14.2594 10.0784C15.198 10.1551 15.7927 10.3018 16.27 10.545C17.2108 11.0243 17.9757 11.7892 18.455 12.73C18.6982 13.2073 18.8449 13.802 18.9216 14.7406C18.9992 15.691 19 16.9033 19 18.6V20C19 20.5523 19.4477 21 20 21C20.5523 21 21 20.5523 21 20V18.5556C21 16.913 21 15.6191 20.9149 14.5778C20.8281 13.5154 20.6478 12.6283 20.237 11.8221C19.5659 10.5049 18.4951 9.43407 17.1779 8.76295C16.3717 8.35217 15.4846 8.17186 14.4222 8.08507C13.3809 7.99999 12.087 7.99999 10.4444 8L6.41421 8L9.70711 4.70711Z" fill="currentColor"/></svg></a><a class="lang" href="/x-money" lang="ru">Русский</a><button type="button" class="copy" aria-label="Copy link"><svg class="i-link" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.46447 9.12169C8.4171 7.16907 11.5829 7.16907 13.5355 9.12169L13.8787 9.46484C14.695 10.2811 15.1709 11.3121 15.3042 12.3761C15.3729 12.9241 14.9843 13.424 14.4363 13.4926C13.8883 13.5613 13.3884 13.1727 13.3197 12.6247C13.2397 11.9862 12.9554 11.37 12.4645 10.8791L12.1213 10.5359C10.9498 9.36433 9.05026 9.36433 7.87869 10.5359L4.53554 13.8791C3.36397 15.0506 3.36397 16.9501 4.53554 18.1217L4.87869 18.4648C6.05026 19.6364 7.94976 19.6364 9.12133 18.4648L9.29287 18.2933C9.68338 17.9027 10.3165 17.9027 10.7071 18.2932C11.0976 18.6837 11.0976 19.3169 10.7071 19.7074L10.5356 19.879C8.58295 21.8316 5.41709 21.8317 3.46447 19.879L3.12133 19.5359C1.16871 17.5833 1.1687 14.4175 3.12133 12.4648L6.46447 9.12169Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.4644 5.12169C15.417 3.16907 18.5829 3.16907 20.5355 5.12169L20.8786 5.46484C22.8313 7.41746 22.8313 10.5833 20.8786 12.5359L17.5355 15.8791C15.5829 17.8317 12.417 17.8317 10.4644 15.879L10.1213 15.5359C9.30499 14.7196 8.82903 13.6887 8.69574 12.6247C8.62709 12.0767 9.01569 11.5768 9.56369 11.5081C10.1117 11.4395 10.6116 11.8281 10.6802 12.3761C10.7602 13.0146 11.0445 13.6307 11.5355 14.1217L11.8786 14.4648C13.0502 15.6364 14.9497 15.6364 16.1213 14.4648L19.4644 11.1217C20.636 9.95012 20.636 8.05062 19.4644 6.87905L19.1213 6.53591C17.9497 5.36436 16.0503 5.36433 14.8787 6.53581L14.7072 6.70738C14.3167 7.09796 13.6836 7.09804 13.293 6.70757C12.9024 6.31709 12.9023 5.68393 13.2928 5.29335L13.4644 5.12169Z" fill="currentColor"/></svg><svg class="i-ok" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></header>
+<main id="main" class="pg case">
+<article>
+<header class="art-h">
+<h1>X Money</h1>
+<p class="meta">Interactive prototype · Personal project · React · TypeScript · Motion · WebGL · Cursor</p>
+<p class="lead">An unofficial X Money wallet concept, built in code. Balance, transfers, cards and gifts you handle directly: pull, hold, tear.</p>
+<p class="links"><a href="/demos/x-money/" target="_blank" rel="noopener">Prototype<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</header>
+
+<div class="intro"><img src="/img/x-money/cover.jpg" alt="Three X Money screens: home, a gift and subscriptions" width="1980" height="1354"></div>
+<section id="s1"><h2>The idea</h2>
+<p>A wallet usually looks like a bank statement: a list, a total, a Send button. I wanted to see what happens when every action has its own gesture and physics.</p>
+<p>This is not an X product or a copy of the real app. The prototype runs on test data and no money moves.</p>
+<div class="stat"><div class="stat-big word"><strong>Gestures</strong> <span>Pulling, holding and tearing where you would usually fill in a form</span></div><dl class="stat-rows"><dt>Behind the plus</dt><dd>Split, gift, cards, subscriptions</dd><dt>Effects</dt><dd>SVG goo, WebGL, dot matrix</dd><dt>Themes</dt><dd>Dark and light</dd><dt>Data</dt><dd>Test data</dd></dl></div>
+</section>
+<section id="s2"><h2>Home</h2>
+<p>A large balance, a chart, cards and activity. You can scrub the chart, and the Ahead tab shows upcoming payments, income and the tightest day. Activity is grouped by day, with logos, and on scroll the balance moves into the header.</p>
+<figure class="fig">
+  <img src="/img/x-money/home.jpg" alt="X Money home: balance with chart, the Ahead forecast and hidden amounts" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Balance, forecast, privacy:</strong> a tap on the balance breaks every amount into a twinkling dot grid, and another puts them back.</figcaption>
+</figure>
+</section>
+<section id="s3"><h2>Sending</h2>
+<p>You confirm a transfer by holding, not tapping. Then there are five seconds to change your mind: press Undo or pull the notification down. Money moves when that window closes.</p>
+<figure class="fig">
+  <img src="/img/x-money/send.jpg" alt="Sending in X Money: holding the button, the undo notification and the receipt" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Hold, undo, check:</strong> a tap on a row opens its receipt, where you can repeat the transfer or message the person.</figcaption>
+</figure>
+</section>
+<section id="s4"><h2>Cards</h2>
+<p>Cards sit on a shelf on the home screen. A tap opens a large one that flips, frosts over when frozen and shines as you tilt it. Every virtual card has its own limit and payment history.</p>
+<figure class="fig">
+  <img src="/img/x-money/cards.jpg" alt="X Money cards: the main card, a frozen one and issuing a new one" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Open, freeze, pinch off:</strong> a frozen card frosts over, and a new one is born from the main card.</figcaption>
+</figure>
+<p>You pinch a new card off the main one like a drop. Type your own name or take a ready one, then set the limit with the slider from my UI Lab: the thumb trails your finger and a drop with the amount rises above it. Tapping an issued card opens the same settings.</p>
+<figure class="fig">
+  <img src="/img/x-money/limit.jpg" alt="Setting up a temporary X Money card: the neck as it tears, the limit slider and editing" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Pull, name, adjust:</strong> the limit runs from $5 to $500, with finer steps at the small end.</figcaption>
+</figure>
+</section>
+<section id="s5"><h2>Splitting</h2>
+<p>Swipe to the payment; a tap on the circle shows its details. Then pick who was there and their shares pinch off the total like drops. Anyone missing from the row is a search away, and you can add a new @handle right there.</p>
+<figure class="fig">
+  <img src="/img/x-money/split.jpg" alt="Splitting a payment in X Money: picking it, shares as drops and searching for friends" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Pick, tag, request:</strong> tap a drop and it flows back into the total.</figcaption>
+</figure>
+</section>
+<section id="s6"><h2>Behind the plus</h2>
+<p>Everything you don't need daily springs out of the plus. Subscriptions float as orbs sized by price: drag one into the half-circle at the bottom to cancel it and see what that saves in a year.</p>
+<figure class="fig">
+  <img src="/img/x-money/tools.jpg" alt="The tool menu and subscriptions in X Money: the orbs and a cancelled one" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Menu and subscriptions:</strong> a cancelled subscription comes back with one button.</figcaption>
+</figure>
+</section>
+<section id="s7"><h2>Gift</h2>
+<p>Money sent as a gift arrives in a holographic wrap drawn with WebGL. The wrap stays put while its edge tears along the dotted line and curls after your finger. You can wrap one back: pick the paper, the amount and the person.</p>
+<figure class="fig">
+  <img src="/img/x-money/gift.jpg" alt="A gift in X Money: the wrap, the torn edge and choosing paper" width="1980" height="1354" loading="lazy">
+  <figcaption><strong>Tear and wrap:</strong> six papers, from holographic to dark.</figcaption>
+</figure>
+</section>
+<section id="s8"><h2>What I threw out</h2>
+<p>Some ideas sounded good and worked badly.</p>
+<ul>
+  <li><strong>Confetti</strong> <span>It made everything look childish.</span></li>
+  <li><strong>Goo that was too sticky</strong> <span>The orbs clumped and stopped reading as separate things. I went back to the softer first version.</span></li>
+  <li><strong>A flying gift wrap</strong> <span>You couldn't tell what it was or what was inside. Now a card stays put and only its edge tears.</span></li>
+  <li><strong>Blurred amounts</strong> <span>They looked crooked. Dots read as hidden on purpose.</span></li>
+  <li><strong>A spending wheel by category</strong> <span>I built it and removed it: it didn't fit the concept or the design.</span></li>
+  <li><strong>A split with no choice of payment</strong> <span>It wasn't clear what was being split. Now you swipe between payments and the chosen one sits in the middle with its logo.</span></li>
+</ul>
+</section>
+
+</article>
+<footer class="next"><div></div><div class="fwd"><span>Next</span><a href="/en/garry">Garry</a></div></footer>
+</main>
+<nav class="toc" aria-label="Contents"><ol><li><a href="#s1" aria-label="The idea" data-label="The idea"><span></span></a></li><li><a href="#s2" aria-label="Home" data-label="Home"><span></span></a></li><li><a href="#s3" aria-label="Sending" data-label="Sending"><span></span></a></li><li><a href="#s4" aria-label="Cards" data-label="Cards"><span></span></a></li><li><a href="#s5" aria-label="Splitting" data-label="Splitting"><span></span></a></li><li><a href="#s6" aria-label="Behind the plus" data-label="Behind the plus"><span></span></a></li><li><a href="#s7" aria-label="Gift" data-label="Gift"><span></span></a></li><li><a href="#s8" aria-label="What I threw out" data-label="What I threw out"><span></span></a></li></ol></nav>
+<script src="/page.js?v=21"></script>
+</body>
+</html>
