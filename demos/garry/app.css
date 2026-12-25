@@ -188,6 +188,7 @@ img{display:block}
 .av{border-radius:50%;object-fit:cover;background:var(--s5);flex:none}
 .s16{width:16px;height:16px}.s18{width:18px;height:18px}.s20{width:20px;height:20px}.s22{width:22px;height:22px}.s24{width:24px;height:24px}.s28{width:28px;height:28px}.s32{width:32px;height:32px}.s36{width:36px;height:36px}
 .mono{border-radius:50%;background:var(--s5);color:var(--t2);display:grid;place-items:center;font-weight:600;flex:none}
+.av.mono svg{display:block}
 .mono.sq{border-radius:8px}
 
 /* generic buttons */
@@ -286,6 +287,8 @@ img{display:block}
 .card{background:var(--s3);border-radius:var(--r2);padding:14px}
 .card-h{display:flex;align-items:center;gap:8px;color:var(--t1);font-weight:600;font-size:12.5px;margin-bottom:10px}
 .card-h svg{color:var(--t3)}
+.gcard .card-h svg{color:var(--t1)}
+.gcard .card-h span{font-weight:400;color:var(--t3)}
 .card-h em{margin-left:auto;font-style:normal;font-weight:400;font-size:11px;color:var(--t3)}
 .card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .card li{position:relative;padding-left:12px;font-size:12.5px;line-height:1.45;color:var(--t2)}
@@ -398,7 +401,7 @@ img{display:block}
 .dr-h{height:var(--ph-h);flex:none;display:flex;align-items:center;padding:0 var(--ph-pr) 0 var(--dr-px);gap:2px;color:var(--t3);font-size:12px}
 .dr-h .crumb{gap:6px}
 .dr-h>span:empty{display:none}
-/* Fixed slots, same x on every drawer. Missing actions stay as .ib-ph (see drSlots).
+/* Actions pack against the right edge with no empty slots.
    Left → right: watch · previous · next · open-in-section · copy-link · star · close. Star sits against close. */
 .dr-h .ib,.dr-h .ib.sm,.dr-h .bmk{width:var(--ctl);height:var(--ctl)}
 .dr-h>[data-a="pkback"]{order:-1}
@@ -533,7 +536,6 @@ img{display:block}
 .pk-f{display:flex;justify-content:flex-end;align-items:flex-start;padding-top:6px}
 .pk-f .btn{height:32px;padding:0 14px}
 .dr-h .ib[disabled]{opacity:.35;pointer-events:none}
-.dr-h .ib-ph{width:var(--ctl);height:var(--ctl);flex:none;pointer-events:none}
 .cin{height:44px;border-radius:var(--r2);background:var(--s3);display:flex;align-items:center;gap:6px;padding:0 10px 0 16px}
 .cin input{flex:1;font-size:12.5px}
 
@@ -627,7 +629,7 @@ img{display:block}
 .av.s26{width:26px;height:26px}.av.s28{width:28px;height:28px}
 /* ---------- Home view (stacked 2-column narrative) ---------- */
 .homewrap{max-width:var(--cw-home);margin:0 auto;padding:var(--pg-top) var(--pg-x) 88px;container:home/inline-size}
-.home-head{margin-bottom:40px;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.home-head{margin-bottom:48px;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
 .home-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--t3);margin-bottom:8px}
 .home-kicker i{width:6px;height:6px;border-radius:50%;background:var(--t3)}
 .home-head h1{font-size:26px;font-weight:600;color:var(--t1);letter-spacing:-.025em;line-height:32px}
@@ -639,17 +641,19 @@ img{display:block}
 .hstat:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .hstat b{color:var(--t1);font-weight:600}
 .hstat svg{color:var(--t3)}
-/* Home rhythm (8px grid, no rules): header 40 → hero → 32 → «Сейчас» cards → 64 → story bands 48 apart.
+/* Home rhythm (8px grid, no rules): header 48 → hero → 64 → «Сейчас» cards (32 between rows) → 96 → story bands 80 apart.
    Bands share one two-column grid with the cards (24px gutter), so story text, card edges and labels line up down the page. */
 .home-stack{display:flex;flex-direction:column}
-.hband{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px;align-items:start}
+.hband{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:80px;align-items:start}
 .hband:first-child{margin-top:0}
 .hband.solo{grid-template-columns:minmax(0,1fr)}
 .hband.solo .hb-story{max-width:640px}
-.hcells+.hband{margin-top:64px}
+.hcells+.hband{margin-top:96px}
 .hb-story{padding-top:16px;min-width:0}
 .hb-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:500;color:var(--t3);margin-bottom:8px}
 .hb-k svg{color:var(--t3)}
+.hb-k b{color:var(--t1);font-weight:600}
+.hb-k svg[aria-hidden]{color:var(--t1)}
 .hb-story h2{font-size:18px;font-weight:600;color:var(--t1);letter-spacing:-.015em;line-height:24px;margin:0 0 8px}
 .hb-story p{font-size:13.5px;line-height:22px;color:var(--t2);margin:0;max-width:62ch}
 .hb-story p b{color:var(--t1);font-weight:500}
@@ -688,16 +692,25 @@ img{display:block}
 .gp-brief{display:flex;flex-direction:column;animation:rise .3s}
 .gp-brief .brief{max-width:none}
 .gp-brief .brief p{font-size:13px;line-height:1.7;margin:0 0 12px}
+.gp-brief .brief ul{font-size:13px;line-height:1.7;color:var(--t2);margin:-4px 0 12px;padding-left:18px}
+.gp-brief .brief li{margin:0 0 4px}
+.gp-brief .brief li::marker{color:var(--t3)}
+.gp-brief .brief>.card{margin:0 0 12px}
 .gp-brief .mn{height:20px;font-size:12px;margin:0 1px;top:-1px}
 .gp-brief .brief-cards{grid-template-columns:1fr;gap:6px;margin:0 0 14px}
 .gp-brief .brief-card{padding:8px 10px}
-.gp-brief .brief-by{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px;font-size:12.5px;color:var(--t3)}
+.gp-brief .brief-by,.brief-by{display:flex;align-items:center;gap:7px;margin:2px 0 12px;font-size:12.5px;color:var(--t3)}
+.brief-by svg,.gp-brief .brief-by svg{color:var(--t1);flex:none}
 .brief-by b{color:var(--t1);font-weight:600}
 .brief-mark{width:22px;height:22px;border-radius:7px;background:var(--s4);color:var(--t1);display:grid;place-items:center;flex:none}
 .brief p{font-size:15px;line-height:1.75;color:var(--t2);margin:0 0 16px}
 .brief p b{color:var(--t1);font-weight:550}
 .mn{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px 0 4px;margin:0 1px;border-radius:999px;background:var(--s4);color:var(--t1);font:inherit;font-size:13px;font-weight:500;line-height:1;vertical-align:middle;position:relative;top:-1px;cursor:pointer;white-space:nowrap}
 .mn:hover{background:var(--s6)}
+/* mentions in running text: a lighter fill and a hairline so they read as chips on the near-black panel */
+button.mn{background:#313131;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+button.mn:hover{background:#3c3c3c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+button.mn:not(:has(img,svg,.av)){padding-left:7px}
 .mn img{width:16px;height:16px;border-radius:50%}
 .mn svg{color:var(--t3)}
 .brief-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 18px}
@@ -775,6 +788,8 @@ img{display:block}
 .cmsg .c-acts .btn:hover{background:var(--s6)}
 .chat-foot{flex:none;padding-bottom:56px}
 .chat-foot .cin{max-width:100%}
+.cx-ask{flex:none;height:24px;padding:0 8px;border-radius:7px;font-size:11.5px;font-weight:500;color:var(--t2)}
+.cx-ask:hover,.cx-ask:focus-visible{background:var(--s5);color:var(--t1);outline:0}
 .chat-typing{font-size:11.5px;color:var(--t3);padding:4px 0 6px}
 .dm-dot{position:relative;display:inline-flex;flex:none}
 .dm-dot i{position:absolute;right:-1px;bottom:-1px;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--s1)}
@@ -1066,33 +1081,32 @@ img{display:block}
 .hb-info-h span{white-space:nowrap;flex:none}
 .hb-info-h b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* «Сейчас»: 2×2 cards, one anatomy — label row 16 (+8), rows of 48: lead 28 · title 18 / sub 16 · meta (time, then state) */
-.hcells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.hcells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin-top:64px}
 .hcell{background:var(--s3);border-radius:var(--r3);padding:16px 16px 8px;display:flex;flex-direction:column;min-width:0}
 .hcell-k{display:flex;align-items:center;gap:8px;height:16px;margin-bottom:8px;font-size:12px;line-height:16px;color:var(--t3);min-width:0}
 .hcell-k svg{color:var(--t3)}
 .hcell-k span{font-weight:500;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hcell-k em{margin-left:auto;font-style:normal;white-space:nowrap;flex:none}
+.hcell-a{margin-left:auto;font-size:12px;line-height:16px;color:var(--t3);border-radius:6px;white-space:nowrap;flex:none;transition:color .12s}
+.hcell-a:hover{color:var(--t1)}
+.hcell-a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .hcell-e{font-size:12.5px;line-height:1.5;color:var(--t3);padding:4px 2px 6px}
 .hpi{display:flex;align-items:center;gap:12px;width:calc(100% + 16px);min-height:48px;margin:0 -8px;padding:6px 8px;border-radius:var(--r1);text-align:left;color:var(--t1);min-width:0;transition:background .12s}
 .hpi:hover{background:var(--s4)}
 .hpi:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.hpi.mut .hpi-tx>b{color:var(--t2);font-weight:400}
 .hpi-l{flex:none;width:28px;height:28px;display:grid;place-items:center}
 .hpi-ic{width:28px;height:28px;border-radius:var(--r1);background:var(--s4);color:var(--t2);display:grid;place-items:center}
 .hpi-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .hpi-tx>b{font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hpi-tx>span{font-size:11.5px;line-height:16px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hpi-u{color:var(--amber)}
+.hpi-at{color:var(--blue)}
 .hpi-m{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
 .hpi-m em{font-style:normal;font-size:12px;line-height:18px;color:var(--t2)}
 .hpi-m i{font-style:normal;font-size:11.5px;line-height:16px;color:var(--t3)}
 .hpi.soon .hpi-m>:last-child{color:var(--amber)}
 .hpi.live .hpi-m>:last-child{color:var(--blue)}
-.hsums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 -8px}
-.hsum{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:48px;padding:4px 8px;border-radius:var(--r1);text-align:left;transition:background .12s}
-.hsum:hover{background:var(--s4)}
-.hsum:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.hsum b{font-size:20px;line-height:24px;font-weight:600;color:var(--t1);letter-spacing:-.01em}
-.hsum span{font-size:12px;line-height:16px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stack .av+.av{margin-left:-6px;box-shadow:0 0 0 2px var(--s3)}
 @container home (max-width:960px){
   .home-stats{justify-content:flex-start;flex-wrap:wrap}
@@ -1100,12 +1114,12 @@ img{display:block}
 @container home (max-width:760px){
   .hband{grid-template-columns:minmax(0,1fr);gap:16px}
   .hb-story{padding-top:0}
-  .hcells{gap:16px}
+  .hcells{gap:24px 16px}
 }
 @container home (max-width:600px){
   .hcells{grid-template-columns:minmax(0,1fr)}
-  .hcells+.hband{margin-top:48px}
-  .hband{margin-top:40px}
+  .hcells+.hband{margin-top:64px}
+  .hband{margin-top:56px}
 }
 @container home (max-width:520px){
   .home-stats .hstat{flex:1 1 auto;justify-content:center}
@@ -1648,6 +1662,8 @@ button.cx-row:hover>svg{opacity:1}
 /* Agent digest at the top of Unread */
 .ag-dig{padding:16px 18px 6px;border-radius:var(--r3);background:var(--s3);font-size:13px;line-height:1.62;color:var(--t2)}
 .ag-dig-k{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:11.5px;font-weight:500;color:var(--t3)}
+.ag-dig-k svg{color:var(--t1);flex:none}
+.ag-dig-k b{color:var(--t1);font-weight:600}
 .ag-dig-k em{font-style:normal;font-weight:400;margin-left:auto;font-variant-numeric:proportional-nums}
 .ag-dig p{margin:0 0 10px}
 .ag-dig .mn{font-size:12.5px}

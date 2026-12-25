@@ -26,7 +26,6 @@ const P = {
   chat:'<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
   tasks:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
-  spark:'<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 16.5v3M17.5 18h3"/>',
   phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   dots:'<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
   download:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
@@ -438,8 +437,10 @@ const S = {
 if (MOD.ensureState) MOD.ensureState(S);
 const isMobileish = () => window.innerWidth <= 1020;
 const curCall = () => (MOD.CALLS_LIST && MOD.CALLS_LIST.find(c => c.id === S.callId)) || (MOD.CALLS_LIST && MOD.CALLS_LIST[0]) || { id:'standup', title:['Утренний стендап','Morning standup'], date:['3 ноября 2026','November 3, 2026'], time:'9:48', dur:1080, durLabel:['18 мин','18 min'], speakers:['timofey','yulia','valentina'], summary:[], tasks:CALL_TASKS, utt:UTT };
+const agentIc = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg>`;
+const agentBy = sub => `${agentIc(13)}<b>Agent</b>${sub ? `<span>${sub}</span>` : ''}`;
 function agentBtn() {
-  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" data-tip-pos="bottom" aria-pressed="${!!S.garryOpen}" ${tipA('Спросить Agent','Ask Agent')}><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 2.7 2.8 10.2c-.8.3-.7 1.4.1 1.6l6.7 1.6 1.6 6.7c.2.8 1.3.9 1.6.1l7.5-17.6c.3-.7-.4-1.4-1.1-1.1z"/></svg><span>Agent</span></button>`;
+  return `<button class="agent ${S.garryOpen ? 'on' : ''}" data-a="garry" data-tip-pos="bottom" aria-pressed="${!!S.garryOpen}" ${tipA('Спросить Agent','Ask Agent')}>${agentIc(15)}<span>Agent</span></button>`;
 }
 const modCtx = (extra) => Object.assign({ S, lang, t, T, esc, ic, av, pn, tag, sbHead, agentBtn, bmBtn }, extra || {});
 /* editor.js (Files menu + page editor) pulls the live helpers through this factory */
@@ -816,7 +817,7 @@ function renderCallSummary(c) {
   };
   return `<div class="sum-wrap">
     <div class="sum-card">
-      <div class="sum-h">${ic('spark', 14)}<span>${t('Ключевые итоги встречи','Key meeting takeaways')}</span><em>${t('выделил Agent','extracted by Agent')}</em></div>
+      <div class="sum-h"><span>${t('Ключевые итоги встречи','Key meeting takeaways')}</span><em>${t('выделил Agent','extracted by Agent')}</em></div>
       <ul class="sum-list">${sumItems}</ul>
     </div>
     ${tasks.length ? `<div class="sum-card">
@@ -836,7 +837,7 @@ function renderCallSummary(c) {
       <div class="ai-grid">${files.map(f => `<button class="ai-card" data-a="fdoc" data-d="${f.id}"><span class="ic">${ic(f.icon || 'doc', 15)}</span><span class="tx"><b>${esc(T(f.label))}</b><span>${esc(T(f.meta))}</span></span><span class="ar">${ic('arrow', 13)}</span></button>`).join('')}</div>
     </div>` : ''}
     ${mentions.length ? `<div>
-      <div class="ai-lbl">${ic('spark', 13)}<span>${t('Упоминания: письма, чаты, встречи','Mentions: mail, chats & events')}</span><em>${mentions.length}</em></div>
+      <div class="ai-lbl"><span>${t('Упоминания: письма, чаты, встречи','Mentions: mail, chats & events')}</span><em>${mentions.length}</em></div>
       <div class="ai-grid">${mentions.map(m => { const mm = mentionMap(m); return `<button class="ai-card" data-a="${mm.a}" data-d="${mm.d}"><span class="ic">${ic(mm.icn, 15)}</span><span class="tx"><b>${esc(T(m.label))}</b><span>${esc(T(m.meta))}</span></span><span class="ar">${ic('arrow', 13)}</span></button>`; }).join('')}</div>
     </div>` : ''}
   </div>`;
@@ -958,58 +959,66 @@ function focusBack(f) {
   n.focus({ preventScroll:true });
   try { n.setSelectionRange(f.s, f.e); } catch (_) {}
 }
+/* The Agent follows the open object first (task, meeting, peek), then the section. Content lives in agentctx.js; Home keeps briefHtml(). */
+function gpContext() {
+  return window.GARRY_AGENT ? window.GARRY_AGENT({ S, t, T, esc, ic, av, pn, MOD, MAILS, PROJ, stName, prioName, taskById, curCall, hclock }, pkCur()) : null;
+}
+const gpInCall = cx => S.section === 'calls' && (!cx || cx.key === 'call:' + curCall().id);
+const gpHistory = cx => gpInCall(cx) ? S.chatCall.filter(m => !m.call || m.call === curCall().id) : S.chatGen.filter(m => m.ctx === (cx ? cx.key : 'home'));
+const nxIc = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v3.5A2.5 2.5 0 0 0 5.5 9H13"/><path d="M10 6l3 3-3 3"/></svg>';
+const gpSugg = list => list.length ? `<div class="sugg">${list.map(x => `<button data-a="suggest" data-d="${esc(T(x))}">${esc(T(x))}</button>`).join('')}</div>` : '';
+/* one brief layout for every context: lead paragraph · cards · detail · next steps */
+function ctxBriefHtml(cx, extra) {
+  const para = x => x.startsWith('<ul>') ? x : `<p>${x}</p>`;
+  const cards = cx.cards.length ? `<div class="brief-cards">${cx.cards.map(c => `<button class="brief-card" data-a="${c.a}" data-d="${c.d}"><span class="ic">${ic(c.icon, 16)}</span><span class="tx"><b>${c.title}</b><span>${c.meta}</span></span>${ic('arrow', 13)}</button>`).join('')}</div>` : '';
+  const next = cx.next.length ? `<p class="nx-lead">${cx.nextLead || t('Что я бы сделал дальше:','What I’d do next:')}</p><div class="nx-list" data-pkscope>${cx.next.map(n => `<button class="nx" data-a="${n.a}" data-d="${n.d}"><span class="nx-ar">${nxIc}</span><span class="nx-tx"><b>${n.title}</b> ${n.text}</span></button>`).join('')}</div>` : '';
+  return `<div class="gp-brief"><div class="brief-by">${agentBy(cx.sub)}</div><article class="brief">${extra || ''}${cx.ps.slice(0, 1).map(para).join('')}${cards}${cx.ps.slice(1).map(para).join('')}${next}</article></div>`;
+}
 function renderGp() {
   const fs = focusSnap();
-  const call = S.section === 'calls';
+  const cx = gpContext(), ctxKey = cx ? cx.key : 'home';
+  const call = gpInCall(cx);
   const c = curCall();
-  const chat = call ? S.chatCall.filter(m => !m.call || m.call === c.id) : S.chatGen;
+  const chat = gpHistory(cx);
+  const chip = (cx && cx.label) || ctxChip();
   const picks = callPickArr(c), created = isCallCreated(c);
   const nPick = picks.filter(Boolean).length;
   let body = '';
-  if (call) {
-    const sumHtml = (c.summary && c.summary.length)
-      ? c.summary.map(x => `<li>${esc(typeof x === 'object' && !Array.isArray(x) ? T(x.text) : T(x))}</li>`).join('')
-      : '';
-    const ctasks = c.tasks || [];
-    body = `
-    <div class="card"><div class="card-h">${ic('list', 14)}${t('Итоги встречи','Meeting summary')}<em>${t('готово за 1 мин','ready in 1 min')}</em></div><ul>${sumHtml}</ul></div>
-    ${ctasks.length ? `<div class="card"><div class="card-h">${ic('tasks', 14)}${t(`Нашёл ${ctasks.length} ${plural(ctasks.length)}`, `Found ${ctasks.length} ${plural(ctasks.length)}`)}<em>${t('из транскрипта','from the transcript')}</em></div>
-      ${ctasks.map((it, i) => `<div class="tk ${created ? 'lock' : ''}" ${!created ? `data-a="cpick" data-d="${c.id}:${i}"` : ''}><span class="cb ${(picks[i] || created) ? 'on' : ''}">${ic('check', 10, 'stroke-width="2.6"')}</span><span class="tt">${T(it.n)}</span><span class="dd">${T(it.due)}</span>${av(it.p, 18)}</div>`).join('')}
-      <div class="acts">${created
-        ? `<button class="btn done" data-a="sec" data-d="tasks">${ic('check', 13, 'stroke-width="2"')}${t('Создано · Открыть задачи','Created · Open tasks')}${ic('arrow', 13)}</button>`
-        : `<button class="btn pri" data-a="cmktasks" data-d="${c.id}" ${nPick ? '' : 'disabled'}>${ic('check', 13, 'stroke-width="2"')}${nPick ? createLabel(nPick) : createLabel(0)}</button><button class="btn" data-a="editpick">${t('Изменить','Edit')}</button>`}</div></div>` : ''}`;
-  } else if (S.section === 'home') {
+  if (!cx) {
     const q = t('Что сегодня происходит?','What’s happening today?');
     const thinking = S.homeBrief === 'think';
     body = `<div class="msg-u">${esc(q)}</div>` + (thinking
       ? `<div class="msg-g"><span class="think"><i></i><i></i><i></i></span></div>`
-      : `<div class="gp-brief"><div class="brief-by"><b>Agent</b><span>${t('сводка за сегодня · 14:25','today’s brief · 14:25')}</span></div>${briefHtml()}</div>${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`);
+      : `<div class="gp-brief"><div class="brief-by">${agentBy(t('сводка за сегодня · 14:25','today’s brief · 14:25'))}</div>${briefHtml()}</div>${chat.length ? '' : gpSugg([['Что срочное на сегодня?','What is urgent today?'], ['Откуда задача GAR-142?','Where does GAR-142 come from?'], ['Сверить бюджет Q4','Check Q4 budget']])}`);
   } else {
-    const helpTxt = S.section === 'files'
-      ? t('Я вижу открытые документы и таблицы. Могу сделать выжимку, сверить смету или создать задачу по документу.','I can see your open documents and sheets. I can summarize, check the budget, or create a task.')
-      : S.section === 'cal'
-      ? t('Я вижу расписание на неделю и связанные материалы. Могу подготовить повестку встречи или найти свободный слот.','I can see your week schedule and linked items. I can draft a meeting agenda or find a free slot.')
-      : S.section === 'chat'
-      ? t('Я вижу сообщения канала и связанные задачи. Спросите про итоги треда или попросите создать задачу.','I can see this channel and linked tasks. Ask for a thread recap or create a task.')
-      : S.section === 'tasks'
-      ? t('Я вижу ваши задачи и их источники. Спросите про сроки, приоритеты или связанные письма.','I can see your tasks and where they came from. Ask about deadlines, priorities or related emails.')
-      : t('Я вижу ваш рабочий контекст: звонки, задачи, почту и документы. Спросите про сроки или приоритеты.','I can see your workspace across calls, tasks, mail and docs. Ask about deadlines or priorities.');
-    const fileOpen = S.section === 'files' && S.fileId && MOD.docRecap && MOD.findNode && MOD.findNode(S, S.fileId);
-    body = (fileOpen
-      ? `<div class="gp-brief"><div class="brief-by"><b>Agent</b><span>${t('кратко по файлу','file recap')}</span></div><div class="msg-g" style="font-size:13px;line-height:1.7">${esc(T(MOD.docRecap(S.fileId)))}</div></div>`
-      : `<div class="card"><div class="card-h">${ic('spark', 14)}${t('Чем помочь?','How can I help?')}</div><div class="desc" style="font-size:12.5px;color:var(--t2);line-height:1.5">${helpTxt}</div></div>`) + `
-    ${chat.length ? '' : `<div class="sugg">${[t('Что срочное на сегодня?','What is urgent today?'), t('Откуда задача GAR-142?','Where does GAR-142 come from?'), t('Сверить бюджет Q4','Check Q4 budget')].map(s => `<button data-a="suggest" data-d="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}`;
+    let cards = '';
+    if (call) {
+      const sumHtml = (c.summary && c.summary.length)
+        ? c.summary.map(x => `<li>${esc(typeof x === 'object' && !Array.isArray(x) ? T(x.text) : T(x))}</li>`).join('')
+        : '';
+      const ctasks = c.tasks || [];
+      cards = `
+      <div class="card"><div class="card-h">${ic('list', 14)}${t('Итоги встречи','Meeting summary')}<em>${t('готово за 1 мин','ready in 1 min')}</em></div><ul>${sumHtml}</ul></div>
+      ${ctasks.length ? `<div class="card"><div class="card-h">${ic('tasks', 14)}${t(`Нашёл ${ctasks.length} ${plural(ctasks.length)}`, `Found ${ctasks.length} ${plural(ctasks.length)}`)}<em>${t('из транскрипта','from the transcript')}</em></div>
+        ${ctasks.map((it, i) => `<div class="tk ${created ? 'lock' : ''}" ${!created ? `data-a="cpick" data-d="${c.id}:${i}"` : ''}><span class="cb ${(picks[i] || created) ? 'on' : ''}">${ic('check', 10, 'stroke-width="2.6"')}</span><span class="tt">${T(it.n)}</span><span class="dd">${T(it.due)}</span>${av(it.p, 18)}</div>`).join('')}
+        <div class="acts">${created
+          ? `<button class="btn done" data-a="sec" data-d="tasks">${ic('check', 13, 'stroke-width="2"')}${t('Создано · Открыть задачи','Created · Open tasks')}${ic('arrow', 13)}</button>`
+          : `<button class="btn pri" data-a="cmktasks" data-d="${c.id}" ${nPick ? '' : 'disabled'}>${ic('check', 13, 'stroke-width="2"')}${nPick ? createLabel(nPick) : createLabel(0)}</button><button class="btn" data-a="editpick">${t('Изменить','Edit')}</button>`}</div></div>` : ''}`;
+    }
+    body = `<div class="msg-u">${esc(T(cx.q))}</div>` + ctxBriefHtml(cx, cards) + (chat.length ? '' : gpSugg(cx.sugg.map(x => x.q)));
   }
+  const gpb = $('#gpbody'), prevKey = gpb && gpb.dataset.ctx, prevTop = gpb ? gpb.scrollTop : 0;
   $('#gpin').innerHTML = `
     <div class="gp-h"><b>Agent</b><button class="ib sm" data-a="spot" ${tipA('Поиск','Search','⌘ K')}>${ic('search', 14)}</button><button class="ib sm" data-a="garry" ${tipA('Закрыть','Close')}>${ic('x', 14)}</button></div>
-    <div class="gp-ctx">${t('Контекст','Context')}<span class="chip" data-tip="${esc(ctxChip())}">${esc(ctxChip())}</span></div>
-    <div class="gp-body" data-sc="gp" id="gpbody">${body}${chat.map(msgHtml).join('')}</div>
-    <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill" data-tip="${esc(call ? t('Транскрипт','Transcript') : ctxChip())}">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(ctxChip().slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+    <div class="gp-ctx">${t('Контекст','Context')}<span class="chip" data-tip="${esc(chip)}">${esc(chip)}</span></div>
+    <div class="gp-body" data-ctx="${ctxKey}" id="gpbody">${body}${chat.map(msgHtml).join('')}</div>
+    <div class="composer"><div class="gin-w"><input id="gin" data-in="chat" placeholder=" " autocomplete="off" aria-label="${esc(t('Спросить Agent','Ask Agent'))}"><span class="gph" id="gph" aria-hidden="true">${esc(phList()[S.phIdx % phList().length])}</span></div><div class="r"><span class="ctxpill" data-tip="${esc(call ? t('Транскрипт','Transcript') : chip)}">${ic('doc', 12)}${call ? t('Транскрипт','Transcript') : esc(chip.slice(0, 22))}</span><span class="sp"></span><button class="send" data-a="chat" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+  $('#gpbody').scrollTop = prevKey === ctxKey ? prevTop : 0;
   focusBack(fs);
 }
-function answer(q) {
+function answer(q, inCall) {
   const s = q.toLowerCase(); const A = (ru, en, stamps) => ({ w:'g', text:[ru, en], stamps });
-  if (S.section === 'cal' && MOD.dayIndex && MOD.NOW) {
+  if (!inCall && S.section === 'cal' && MOD.dayIndex && MOD.NOW) {
     /* calendar questions read the live data: today, tomorrow, Friday, free slots, month totals */
     const dl = n => { const r = MOD.dayIndex(S).days.get(n); return (r ? r.list : []).filter(e => !(S.rsvp && S.rsvp[e.id] === 'no')); };
     const dn = /пятниц|friday/.test(s) ? 6 : /завтра|tomorrow/.test(s) ? HOME_DAY + 1 : /сегодня|today|сейчас/.test(s) ? HOME_DAY : null;
@@ -1033,7 +1042,7 @@ function answer(q) {
       return A(`В ноябре ${n} ${hplural(n, 'встреча', 'встречи', 'встреч')}. Самый плотный день — ${busy[0]} ноября, ${busy[1]} ${hplural(busy[1], 'встреча', 'встречи', 'встреч')}. 12–14 ноября — выезд команды.`, `November has ${n} meetings. The busiest day is November ${busy[0]} with ${busy[1]}. November 12–14 is the team offsite.`);
     }
   }
-  if (S.section !== 'calls') {
+  if (!inCall) {
     if (/срочн|urgent|сегодня|today/.test(s)) return A('Срочных две задачи: «Отправить Дане план запуска» (завтра) и «Исправить синк календаря». В почте — письма Рави и Лены.','Two urgent tasks: "Send Dana the launch plan" (tomorrow) and "Fix calendar sync". In your inbox: emails from Ravi and Lena.');
     if (/итог|кратко|summary|recap|резюме|сводк|brief|overview/.test(s)) return A('Коротко: Дана ждёт план запуска Q4 до пятницы — по задаче GAR-142 готово 2 из 4 шагов. В 15:00 разбор синка календаря, по NDA Northpeak открыты п. 7.2 и 9.1.','In short: Dana needs the Q4 launch plan by Friday — GAR-142 is 2 of 4 steps done. At 15:00 is the calendar sync review, and NDA clauses 7.2 and 9.1 for Northpeak are still open.');
     if (/142|дан|dana|откуда|where|письм|email/.test(s)) return A('GAR-142 создана Agent из письма Даны «План запуска Q4»: она просит подтвердить дату анонса, бюджет и выступающих до пятницы.','GAR-142 was created by Agent from Dana\'s email "Q4 launch plan": she asks you to confirm the announcement date, budget and presenters by Friday.');
@@ -1050,12 +1059,15 @@ function answer(q) {
 }
 function ask(q) {
   q = q.trim(); if (!q) return;
-  const inCall = S.section === 'calls', cid = inCall ? curCall().id : undefined;
+  const cx = gpContext(), inCall = gpInCall(cx), cid = inCall ? curCall().id : undefined, ctx = inCall ? undefined : (cx ? cx.key : 'home');
   const chat = inCall ? S.chatCall : S.chatGen;
-  chat.push({ w:'u', text:q, call:cid });
-  const th = { w:'g', think:true, call:cid }; chat.push(th);
+  /* a suggested question carries its own answer for this context; free text goes to answer() */
+  const sg = cx && cx.sugg.find(x => x.q.includes(q));
+  chat.push({ w:'u', text:sg ? sg.q : q, call:cid, ctx });
+  const th = { w:'g', think:true, call:cid, ctx }; chat.push(th);
   renderGp(); scrollGp();
-  setTimeout(() => { const i = chat.indexOf(th); if (i >= 0) chat[i] = Object.assign(answer(q), { call:cid }); renderGp(); scrollGp(); }, 750);
+  const reply = sg && sg.a ? { w:'g', text:sg.a } : answer(q, inCall);
+  setTimeout(() => { const i = chat.indexOf(th); if (i >= 0) chat[i] = Object.assign({}, reply, { call:cid, ctx }); renderGp(); scrollGp(); }, 750);
 }
 function scrollGp() { const b = $('#gpbody'); if (b) b.scrollTop = b.scrollHeight; }
 
@@ -1248,7 +1260,7 @@ function renderDrawer() {
     : `<span class="stack">${x.as.slice(0, 3).map(p => av(p, 18)).join('')}</span><span class="vt">${asN(x.as.length)}</span>`;
   const acts = [];
   if (srcMail) acts.push(`<div class="act sys">${av('dana', 20)}<span>${t('Дана Уитфилд попросила план в письме · сегодня, 14:24','Dana Whitfield asked for the plan in an email · today, 14:24')}</span></div>`);
-  if (srcCall) acts.push(`<div class="act sys">${ic('spark', 16)}<span>${t('Agent создал задачу из звонка «Утренний стендап» · только что','Agent created this task from the call "Morning standup" · just now')}</span></div>`);
+  if (srcCall) acts.push(`<div class="act sys">${avAgent(20)}<span>${t('Agent создал задачу из звонка «Утренний стендап» · только что','Agent created this task from the call "Morning standup" · just now')}</span></div>`);
   x.act.forEach(a => acts.push(`<div class="act">${av(a.p, 22)}<div class="tx"><b>${pn(a.p)}<small>${a.time}</small></b><p>${esc(T(a.text))}</p></div></div>`));
   const prov = srcMail ? `<div class="prov" data-a="srcmail"><span class="ic">${ic('mail', 15)}</span><div class="tx"><b>${t('Из письма «План запуска Q4»','From the email "Q4 launch plan"')}</b><span>${t('Дана Уитфилд, сегодня в 14:24 · задачу создал Agent','Dana Whitfield, today at 14:24 · task created by Agent')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
     : srcCall ? `<div class="prov" data-a="srccall" data-d="${x.src.ts}"><span class="ic">${ic('phone', 15)}</span><div class="tx"><b>${t('Из звонка «Утренний стендап»','From the call "Morning standup"')}</b><span>${esc(x.srcText || '')}</span></div><span class="btn">${t('Открыть','Open')}${ic('arrow', 13)}</span></div>`
@@ -1352,7 +1364,7 @@ function draftDetail(dr) {
     <h2 class="mh1">${esc(subj)}</h2>
     <div class="mtg"><span class="tag">${t('Черновик','Draft')}</span></div>
     <div class="who">${av('yakov', 32)}<div class="i"><b>${t('Вы','You')}<span>yakov@northpeak.com</span></b><small>${t('кому: ','to: ')}${esc(to)}</small></div><span class="dt">${esc(T(dr.time))}</span></div>
-    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Agent','Agent\'s summary')}</div><p>${esc(body.split('\n')[0])}</p></div>
+    <div class="gcard"><div class="card-h">${agentBy(t('кратко','summary'))}</div><p>${esc(body.split('\n')[0])}</p></div>
     <div class="body-t">${esc(body)}</div>
     ${atts}
   </div></div>`;
@@ -1385,7 +1397,7 @@ function mailDetail() {
     <h2 class="mh1">${esc(T(m.subj))}</h2>
     <div class="mtg">${m.tags.map(tag).join('')}</div>
     <div class="who">${mavatar(m, 32)}<div class="i"><b>${mfrom(m)}${email ? `<span>${email}</span>` : ''}</b><small>${toLine}${ic('chd', 11)}</small></div><span class="dt">${typeof m.time === 'string' ? t('Сегодня, ', 'Today, ') + m.time : T(m.time)}</span></div>
-    <div class="gcard"><div class="card-h">${ic('spark', 14)}${t('Кратко от Agent','Agent\'s summary')}</div><p>${esc(summary)}</p>
+    <div class="gcard"><div class="card-h">${agentBy(t('кратко','summary'))}</div><p>${esc(summary)}</p>
       <div class="acts">
         <button class="btn ${hasTask ? 'ok' : ''}" data-a="mtask">${hasTask ? ic('check', 13, 'stroke-width="2"') : ic('tasks', 13)}${hasTask ? t('Задача создана','Task created') : t('Создать задачу','Create task')}</button>
         <button class="btn ${rp.length ? 'ok' : ''}" data-a="mconfirm">${rp.length ? ic('check', 13, 'stroke-width="2"') : ic('reply', 13)}${t('Ответить: Подтверждаю','Reply: Confirmed')}</button>
@@ -1394,7 +1406,7 @@ function mailDetail() {
     ${dana ? `<div class="atts"><div class="att" data-a="fdoc" data-d="d-plan"><span class="ic">${ic('doc', 16)}</span><div><b>${t('План запуска Q4.pdf','Q4 launch plan.pdf')}</b><span>${t('Открыть в Файлах · 1,2 МБ','Open in Files · 1.2 MB')}</span></div></div><div class="att" data-a="fdoc" data-d="d-budget"><span class="ic">${ic('xls', 16)}</span><div><b>${t('Смета Q4.xlsx','Q4 estimate.xlsx')}</b><span>${t('Открыть в Файлах · 84 КБ','Open in Files · 84 KB')}</span></div></div></div>` : ''}
     ${rp.length ? `<div class="thread">${rp.map(r => `<div class="bub"><div class="m">${av('yakov', 18)}<b>${t('Вы','You')}</b><span>${t('только что','just now')}</span></div><p>${esc(r.text)}</p></div>`).join('')}</div>` : ''}
   </div></div>
-  <div class="mdf"><div class="cin"><input id="rep" data-in="reply" placeholder="${dana ? t('Ответить Дане...','Reply to Dana...') : t('Ответить ' + mfrom(m) + '...', 'Reply to ' + mfrom(m) + '...')}" autocomplete="off"><button class="ib sm" data-a="mconfirm" ${tipA('Подставить быстрый ответ','Insert quick reply')}>${ic('spark', 14)}</button><button class="send" data-a="reply" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
+  <div class="mdf"><div class="cin"><input id="rep" data-in="reply" placeholder="${dana ? t('Ответить Дане...','Reply to Dana...') : t('Ответить ' + mfrom(m) + '...', 'Reply to ' + mfrom(m) + '...')}" autocomplete="off"><button class="ib sm" data-a="mconfirm" ${tipA('Подставить быстрый ответ','Insert quick reply')}>${ic('reply', 14)}</button><button class="send" data-a="reply" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button></div></div>`;
 }
 function renderMail() {
   const folderTitles = { inbox:t('Входящие','Inbox'), star:t('Избранное','Starred'), drafts:t('Черновики','Drafts'), sent:t('Отправленные','Sent'), sched:t('Запланированные','Scheduled'), all:t('Вся почта','All mail'), arch:t('Архив','Archive'), shared:t('Общий доступ','Shared'), spam:t('Спам','Spam'), trash:t('Корзина','Trash') };
@@ -1750,13 +1762,6 @@ const taskInsight = x => {
   if (left) return t(`Осталось ${left} из ${x.sub.length} подзадач`, `${left} of ${x.sub.length} subtasks left`);
   return t(`${stName(x.st)} · срок ${homeDue(x)}`, `${stName(x.st)} · due ${homeDue(x)}`);
 };
-const homeRisk = () => S.tasks.filter(x => { if (x.st === 'done') return false; const r = x.day - HOME_DAY; return r <= 0 || (r === 1 && x.st !== 'rev'); }).sort((a, b) => a.day - b.day);
-const homeSince = () => {
-  const chats = S.chats.reduce((n, c) => n + (c.un || 0), 0);
-  const mails = MAILS.filter(m => m.tab === 'imp' && typeof m.time === 'string' && hmin(m.time) >= HOME_MORNING && hmin(m.time) <= HOME_NOW).length;
-  const tasks = S.tasks.filter(x => Array.isArray(x.upd) ? x.upd[0] === 'сейчас' : (hmin(x.upd) !== null && hmin(x.upd) >= HOME_MORNING && hmin(x.upd) <= HOME_NOW)).length;
-  return { chats, mails, tasks };
-};
 const homeTop = () => S.tasks.filter(x => x.st !== 'done' && (x.prio === 'urgent' || x.prio === 'high')).sort((a, b) => (a.prio === 'urgent' ? 0 : 1) - (b.prio === 'urgent' ? 0 : 1) || a.day - b.day)[0] || null;
 const homeAgo = n => {
   if (n < 1) return t('Только что', 'Just now');
@@ -1778,7 +1783,7 @@ const homeFileTime = id => { const f = MOD.findNode && MOD.findNode(S, id), u = 
 /* Hero: the top task (homeTop) with every fact about it in one place — deadline, progress, who we wait on, and the material for the reply */
 function homeHero() {
   const top = homeTop();
-  const kicker = `<div class="hb-k">${ic('spark', 13)}<span>${t('Agent · приоритет дня', 'Agent · priority of the day')}</span></div>`;
+  const kicker = `<div class="hb-k">${agentBy(t('приоритет дня', 'priority of the day'))}</div>`;
   if (!top) return `
         <section class="hband hhero solo" aria-label="${esc(t('Приоритет дня', 'Priority of the day'))}">
           <div class="hb-story">${kicker}
@@ -1831,12 +1836,15 @@ function homeHero() {
           </div>` : ''}
         </section>`;
 }
-/* «Сейчас»: four cards with one anatomy — label row, then rows of lead 28 · title/sub · meta. The hero task is left out: its facts live in the hero. */
+/* «Сейчас»: two focused cards — today's schedule on the left, people waiting for your reply (mentions + urgent mail) on the right. */
 function homeNow() {
-  const top = homeTop(), unread = homeUnread(), since = homeSince();
+  const unread = homeUnread();
   const row = (a, d, lead, title, sub, meta, metaSub, cls) => `<button class="hpi${cls ? ' ' + cls : ''}" data-a="${a}" data-d="${esc(d)}"><span class="hpi-l">${lead}</span><span class="hpi-tx"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${meta || metaSub ? `<span class="hpi-m">${meta ? `<em>${meta}</em>` : ''}${metaSub ? `<i>${metaSub}</i>` : ''}</span>` : ''}</button>`;
   const glyph = n => `<span class="hpi-ic">${ic(n, 14)}</span>`;
-  const cell = (icon, label, meta, body, cls) => `<div class="hcell${cls ? ' ' + cls : ''}"><div class="hcell-k">${ic(icon, 14)}<span>${label}</span>${meta ? `<em>${meta}</em>` : ''}</div>${body}</div>`;
+  const act = (d, label) => `<button class="hcell-a" data-a="sec" data-d="${d}">${label}</button>`;
+  const cell = (icon, label, meta, body) => `<div class="hcell"><div class="hcell-k">${ic(icon, 14)}<span>${label}</span>${meta || ''}</div>${body}</div>`;
+
+  /* left: remaining meetings today + when the calendar opens up */
   const people = e => (e.who || []).filter(p => p !== 'yakov' && PEOPLE[p]).map(pn).join(', ');
   const host = e => (e.who || []).find(p => p !== 'yakov' && PEOPLE[p]) || e.org;
   const evEnd = e => e.d * 1440 + Math.round((typeof e.e === 'number' ? e.e : e.s + 1) * 60);
@@ -1845,35 +1853,47 @@ function homeNow() {
   const later = today.length ? [] : homeEvents().filter(e => e.d > HOME_DAY).sort(byStart);
   const evs = today.length ? today : later.filter(e => later.length && e.d === later[0].d);
   const joinBefore = MOD.JOIN_BEFORE || 10;
-  const meetBody = evs.slice(0, 2).map(e => {
+  const freeRow = today.length && today.length < 3
+    ? row('sec', 'cal', glyph('clock'), t(`Свободно с ${hclock((Math.max(...today.map(evEnd)) % 1440) / 60)}`, `Free from ${hclock((Math.max(...today.map(evEnd)) % 1440) / 60)}`), t('Больше встреч сегодня нет', 'No more meetings today'), '', '', 'mut')
+    : '';
+  const meetBody = (evs.slice(0, 3).map(e => {
     const m = evAbs(e) - HOME_ABS;
     const rel = m <= 0 ? [t(`идёт, ещё ${evEnd(e) - HOME_ABS} мин`, `now, ${evEnd(e) - HOME_ABS} min left`), 'live'] : [evIn(e), m <= joinBefore ? 'soon' : ''];
     return row('calev', e.id, homeAv(host(e), 28) || glyph('cal'), esc(T(e.title)), esc(people(e)), hclock(e.s), esc(rel[0]), rel[1]);
-  }).join('') || row('sec', 'cal', glyph('cal'), t('Встреч больше нет', 'No more meetings'), t('Календарь свободен', 'Your calendar is free'), '');
+  }).join('') + freeRow) || row('sec', 'cal', glyph('cal'), t('Встреч больше нет', 'No more meetings'), t('Календарь свободен', 'Your calendar is free'), '');
   const meetLabel = today.length ? t('Встречи сегодня', 'Meetings today') : evs.length && evs[0].d === HOME_DAY + 1 ? t('Встречи завтра', 'Meetings tomorrow') : t('Следующие встречи', 'Next meetings');
-  const meetMeta = today.length ? (today.length > 2 ? t(`ещё ${today.length - 2}`, `${today.length - 2} more`) : '') : t('сегодня всё', 'done for today');
-  const urg = m => (m.tags || []).includes('urgent');
-  const mails = unread.slice().sort((a, b) => urg(b) - urg(a) || (hmin(b.time) || 0) - (hmin(a.time) || 0));
-  const mailBody = mails.slice(0, 2).map(m => row('mopen', m.id, mavatar(m, 28), esc(T(m.subj)), (urg(m) ? `<span class="hpi-u">${t('Срочно', 'Urgent')}</span> · ` : '') + esc(mfrom(m)), esc(mailClock(m)))).join('')
-    || row('sec', 'mail', glyph('check'), t('Важные письма разобраны', 'Important mail is clear'), t('Новые появятся здесь', 'New ones will show up here'), '');
-  const risks = [];
-  S.tasks.filter(x => x.st !== 'done' && (!top || x.id !== top.id)).forEach(x => {
-    const b = taskBlocker(x), r = x.day - HOME_DAY, late = r <= 0 || (r === 1 && x.st !== 'rev');
-    if (b || late) risks.push({ a:'opentask', d:x.id, day:x.day, lead:homeAv(b ? b.p : (x.as || [])[0], 28), title:esc(T(x.n)), sub:esc(b ? `${pn(b.p)} · ${hlc(b.what)}` : stName(x.st)), meta:homeDue(x, true), cls:late ? 'soon' : '' });
+  const meetMeta = today.length > 3 ? act('cal', t(`ещё ${today.length - 3}`, `${today.length - 3} more`)) : act('cal', t('Календарь', 'Calendar'));
+
+  /* right: waiting for your reply — direct @mentions and unread chat messages merged with unread important mail */
+  const inbox = [];
+  const stripAt = s => { const z = s.replace(/^@(Яков|Yakov)[,:\s]+/i, ''); return z ? z.charAt(0).toUpperCase() + z.slice(1) : s; };
+  S.chats.forEach(c => {
+    const pushMsg = (x, idx, ri) => {
+      if (!x.nw || x.p === 'yakov' || x.p === 'garry' || !PEOPLE[x.p]) return;
+      const ment = mentionsMe(x);
+      const where = c.type === 'ch' ? ' · ' + esc(chLabel(c)) : '';
+      inbox.push({
+        sec:'chat', tier:ment ? 0 : 1, tm:hmin(x.time) || 0,
+        html:row('unopen', `${c.id}:${idx}:${ri}`, av(x.p, 28), esc(stripAt(T(x.text))), (ment ? `<span class="hpi-at">${t('@Яков', '@Yakov')}</span> · ` : '') + esc(pn(x.p)) + where, esc(x.time))
+      });
+    };
+    c.msgs.forEach((m, idx) => { pushMsg(m, idx, -1); (m.replies || []).forEach((r, ri) => pushMsg(r, idx, ri)); });
   });
-  const lg = homeEvents().find(e => e.id === 'ev-legal');
-  if (lg && evAbs(lg) > HOME_ABS) risks.push({ a:'fdoc', d:'d-nda', day:lg.d, lead:homeAv('sam', 28), title:t('NDA Northpeak: п. 7.2 и 9.1', 'Northpeak NDA: clauses 7.2 and 9.1'), sub:esc(t(`${pn('sam')} ждёт юристов`, `${pn('sam')} is waiting on legal`)), meta:esc(evClock(lg)), metaSub:t('юристы', 'legal') });
-  risks.sort((a, b) => a.day - b.day);
-  const riskBody = risks.slice(0, 2).map(r => row(r.a, r.d, r.lead || glyph('flag'), r.title, r.sub, r.meta, r.metaSub, r.cls)).join('')
-    || row('sec', 'tasks', glyph('check'), t('Всё идёт по плану', 'On track'), t('Блокеры и сроки под контролем', 'Blockers and deadlines are under control'), '');
-  const sum = (d, n, label) => `<button class="hsum" data-a="sec" data-d="${d}"><b>${n}</b><span>${label}</span></button>`;
-  const sinceBody = `<div class="hsums">${sum('mail', since.mails, t(hplural(since.mails, 'письмо', 'письма', 'писем'), since.mails === 1 ? 'email' : 'emails'))}${sum('chat', since.chats, t('в чатах', 'in chats'))}${sum('tasks', since.tasks, t(hplural(since.tasks, 'задача', 'задачи', 'задач'), since.tasks === 1 ? 'task' : 'tasks'))}</div>`;
+  unread.forEach(m => {
+    const isUrg = (m.tags || []).includes('urgent');
+    inbox.push({
+      sec:'mail', tier:isUrg ? 0 : 1, tm:hmin(m.time) || 0,
+      html:row('mopen', m.id, mavatar(m, 28), esc(T(m.subj)), (isUrg ? `<span class="hpi-u">${t('Срочно', 'Urgent')}</span> · ` : '') + esc(mfrom(m)) + ' · ' + t('Почта', 'Mail'), esc(mailClock(m)))
+    });
+  });
+  inbox.sort((a, b) => a.tier - b.tier || b.tm - a.tm);
+  const replyBody = inbox.slice(0, 3).map(x => x.html).join('')
+    || row('sec', 'mail', glyph('check'), t('Всё разобрано', 'All caught up'), t('Новые письма и упоминания появятся здесь', 'New mail and mentions will show up here'), '');
+  const replyMeta = inbox.length > 3 ? act(inbox[3].sec, t(`ещё ${inbox.length - 3}`, `${inbox.length - 3} more`)) : '';
   return `
         <section class="hcells" aria-label="${esc(t('Сейчас', 'Right now'))}">
           ${cell('cal', meetLabel, meetMeta, meetBody)}
-          ${cell('mail', t('Непрочитанные', 'Unread'), mails.length > 2 ? t(`ещё ${mails.length - 2}`, `${mails.length - 2} more`) : '', mailBody)}
-          ${cell('flag', t('Риски', 'Risks'), risks.length > 2 ? t(`ещё ${risks.length - 2}`, `${risks.length - 2} more`) : '', riskBody)}
-          ${cell('clock', t('С утра', 'Since morning'), t('после стендапа в 9:48', 'since the 9:48 standup'), sinceBody, 'sum')}
+          ${cell('chat', t('Ждут ответа', 'Waiting for reply'), replyMeta, replyBody)}
         </section>`;
 }
 function homePopHtml(kind) {
@@ -1886,7 +1906,7 @@ function homePopHtml(kind) {
       + `<div class="hpop-l" data-pkscope>${list.length ? list.map(x => `<button class="hpop-it" data-a="opentask" data-d="${x.id}">
           ${homeStack(x.as, 24, 2)}
           <span class="hpop-tx"><span class="hpop-r"><b>${esc(T(x.n))}</b><em class="${x.day <= HOME_DAY + 1 ? 'soon' : ''}">${homeDue(x, true)}</em></span>
-          <span class="hpop-s">${ic('spark', 11)}<span>${esc(taskInsight(x))}</span></span></span></button>`).join('') : empty(t('Срочных задач нет.', 'No urgent tasks.'))}</div>`
+          <span class="hpop-s"><span>${esc(taskInsight(x))}</span></span></span></button>`).join('') : empty(t('Срочных задач нет.', 'No urgent tasks.'))}</div>`
       + foot('sec', 'tasks', t('Все срочные', 'All urgent'));
   }
   if (kind === 'unread') {
@@ -1907,7 +1927,7 @@ function homePopHtml(kind) {
           <span class="hpop-tx"><span class="hpop-r"><b>${esc(T(e.title))}</b></span>
           <span class="hpop-m">${esc(evClock(e) + end)} · <span class="soon">${esc(evIn(e))}</span></span>
           <span class="hpop-ppl">${homeStack(e.who, 22, 5)}<span>${esc((e.who || []).filter(p => PEOPLE[p]).map(pn).join(', '))}</span></span>
-          <span class="hpop-s">${ic('spark', 11)}<span>${esc(evPrep(e))}</span></span></span></button></div>`
+          <span class="hpop-s"><span>${esc(evPrep(e))}</span></span></span></button></div>`
       + `<div class="hpop-f"><button class="hpop-all" data-a="sec" data-d="cal">${t('Календарь', 'Calendar')}${ic('arrow', 12)}</button>${j ? `<a class="hpop-join" href="${esc(j)}" target="_blank" rel="noopener noreferrer">${ic('phone', 13)}${t('Подключиться', 'Join')}</a>` : ''}</div>`;
   }
   return '';
@@ -1995,7 +2015,7 @@ function renderHome() {
               ? t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Все три задачи со стендапа уже перенесены в трекер.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. All three call tasks are already in your tracker.')
               : t('Команда сверила три трека: <b>Тимофей</b> сдаёт песочницу Northpeak к четвергу, <b>Юлия</b> переносит пресс-релиз на 18-е и обновляет пресс-кит, а <b>Валентина</b> выкладывает лендинг на стейджинг сегодня в 19:00. Agent разобрал запись на транскрипт, саммари и <b>3 задачи</b> — их можно подтвердить в один клик.', 'The team aligned on three tracks: <b>Timofey</b> ships the Northpeak sandbox by Thursday, <b>Yulia</b> moves the press release to the 18th, and <b>Valentina</b> pushes the landing page to staging tonight at 19:00. Agent extracted a transcript, summary, and <b>3 tasks</b> ready to create in one click.')}</p>
             <div class="hb-acts">
-              <button class="btn" data-a="callsum" data-d="standup">${ic('spark', 13)}${t('Открыть саммари','Open summary')}</button>
+              <button class="btn" data-a="callsum" data-d="standup">${t('Открыть саммари','Open summary')}</button>
               <button class="btn" data-a="srccall" data-d="14">${ic('phone', 13)}${t('Транскрипт','Transcript')}</button>
             </div>
           </div>
@@ -2061,7 +2081,8 @@ const whenLbl = at => { const d = dayOfAt(at); return d === 0 ? hhmm(at) : d ===
 const shortWhen = at => { const d = dayOfAt(at); return d >= 0 ? hhmm(at) : d === -1 ? t('Вчера', 'Yesterday') : dateLbl(d); };
 const nextAt = () => { S.atN = Math.max(S.atN || NOWM, NOWM) + 1; return S.atN; };
 const who = x => x.p === 'garry' ? 'Agent' : pn(x.p);
-const avx = (p, s) => p === 'garry' ? `<span class="av mono s${s}" style="background:var(--s5);color:var(--t1)">${ic('spark', Math.round(s / 2))}</span>` : av(p, s);
+const avAgent = (s = 26) => `<span class="av mono s${s}" style="color:var(--t1)" aria-hidden="true">${agentIc(Math.round(s * .5))}</span>`;
+const avx = (p, s) => p === 'garry' ? avAgent(s) : av(p, s);
 const flagsOf = m => [m].concat(m.replies || []);
 const mentionsMe = x => x.p !== 'yakov' && /@(Яков|Yakov)/i.test((x.text[0] || '') + ' ' + (x.text[1] || ''));
 const recount = () => S.chats.forEach(c => { c.un = c.msgs.reduce((n, m) => n + flagsOf(m).filter(x => x.nw).length, 0); });
@@ -2122,7 +2143,7 @@ function thRowHtml(th, q) {
       <div class="thr-top">${where}${bmHas('thr', th.key) ? `<span class="bm-flag" data-tip="${esc(t('В избранном', 'Favorited'))}">${ic('star', 12)}</span>` : ''}<span class="thr-tm">${esc(shortWhen(th.lastAt))}</span></div>
       <div class="thr-root" data-cx="${esc(th.key)}">${avx(m.p, 24)}<div class="thr-rb"><div class="thr-nm"><b>${hlTxt(who(m), ql)}</b><span>${esc(whenLbl(th.rootAt))}</span></div><p>${hlTxt(T(m.text), ql)}</p></div></div>
       <div class="thr-reps">${prev.map(x => `<div class="thr-rep" data-cx="${esc(c.id + ':' + th.idx + ':' + x.i)}">${avx(x.r.p, 18)}<b>${hlTxt(who(x.r), ql)}</b><span class="tm">${esc(shortWhen(atOf(x.r, m)))}</span><span class="tx">${hlTxt(T(x.r.text), ql)}</span></div>`).join('')}</div>
-      ${th.agent ? `<div class="thr-ag">${ic('spark', 12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
+      ${th.agent ? `<div class="thr-ag">${agentIc(12)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
       <div class="thr-foot"><span class="stack">${people.slice(0, 4).map(p => avx(p, 18)).join('')}</span><span class="n">${cntLbl}</span>${th.unread ? `<span class="new">${t(`${th.unread} ${hplural(th.unread, 'новый', 'новых', 'новых')}`, `${th.unread} new`)}</span>` : ''}${th.ment ? `<span class="mn">${t('Упоминание','Mention')}</span>` : ''}<span class="lt">${t('последний ответ','last reply')} ${esc(whenLbl(th.lastAt))}</span></div>
     </div>
     <div class="thr-acts">
@@ -2140,7 +2161,7 @@ function thAgentLine(all) {
   const what = task || '«' + snip(T(main.m.text), 28) + '»';
   const n = w.length;
   const txt = t(`${n} ${hplural(n, 'тред ждёт', 'треда ждут', 'тредов ждут')} твоего ответа — главный: ${what} ${where}`, `${n} ${n === 1 ? 'thread is' : 'threads are'} waiting for your reply — top one: ${what} ${where}`);
-  return `<div class="thv-ag">${ic('spark', 14)}<span class="tx"><b>Agent:</b> ${esc(txt)}</span><button class="btn" data-a="thvopen" data-d="${main.key}">${t('Открыть','Open')}</button></div>`;
+  return `<div class="thv-ag">${agentIc(14)}<span class="tx"><b>Agent:</b> ${esc(txt)}</span><button class="btn" data-a="thvopen" data-d="${main.key}">${t('Открыть','Open')}</button></div>`;
 }
 function thListHtml(all, list) {
   const q = S.thQ;
@@ -2172,7 +2193,7 @@ function thDetailHtml(th) {
       <button class="ib sm thd-x" data-a="thvclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button>
     </div>
     <div class="thd-msgs" id="thvmsgs">
-      ${th.agent ? `<div class="thd-ag">${ic('spark', 13)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
+      ${th.agent ? `<div class="thd-ag">${agentIc(13)}<span><b>Agent:</b> ${esc(T(th.agent))}</span></div>` : ''}
       ${msg(m, 26, m, -1)}
       <div class="ct-div">${lbl}</div>
       ${reps.map((r, i) => (i === S.thNewFrom ? `<div class="thd-new"><span>${t('Новые','New')}</span></div>` : '') + msg(r, 24, m, i)).join('')}
@@ -2313,10 +2334,10 @@ function renderChats() {
   const replyEdit = !!(thMsg && S.cxEdit && S.cxEdit.ri >= 0 && S.cxEdit.cid === ch.id && S.cxEdit.idx === thIdx);
   const threadHtml = thMsg ? `
     <div class="chat-thread">${thResHtml()}
-      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${(thMsg.replies || []).length >= 4 ? `<button class="cx-sumb ${S.thSum === ch.id + ':' + thIdx ? 'on' : ''}" data-a="cxthsum" aria-pressed="${S.thSum === ch.id + ':' + thIdx}" ${tipA('Кратко от Agent', 'Agent recap')}>${ic('spark', 13)}<span>${t('Кратко', 'Recap')}</span></button>` : ''}${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
+      <div class="ct-head"><b>${t('Тред','Thread')}</b><span style="color:var(--t3);font-size:11.5px;margin-left:6px">${(thMsg.replies || []).length} ${t('отв.','repl.')}</span><span class="sp" style="flex:1"></span>${(thMsg.replies || []).length >= 4 ? `<button class="cx-sumb ${S.thSum === ch.id + ':' + thIdx ? 'on' : ''}" data-a="cxthsum" aria-pressed="${S.thSum === ch.id + ':' + thIdx}" ${tipA('Кратко от Agent', 'Agent recap')}><span>${t('Кратко', 'Recap')}</span></button>` : ''}${bmBtn('thr', ch.id + ':' + thIdx)}<button class="ib sm" data-a="thclose" ${tipA('Закрыть','Close','Esc')}>${ic('x', 14)}</button></div>
       <div class="ct-msgs" id="thmsgs">
         <div class="cmsg ${cxEditing(ch.id, thIdx, -1) ? 'cx-editing' : ''}" data-cx="${esc(ch.id + ':' + thIdx)}">
-          ${thMsg.p === 'garry' ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(thMsg.p, 26)}
+          ${avx(thMsg.p, 26)}
           <div class="cbod"><div class="ch"><b>${thMsg.p === 'garry' ? 'Agent' : esc(pn(thMsg.p))}</b><span>${esc(thMsg.time)}</span>${thMsg.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${cxFmt(T(thMsg.text))}</p>${cxLinksHtml(thMsg)}<div class="rx-slot" data-rx="${esc(ch.id + ':' + thIdx)}">${cxRxRow(ch.id, thIdx, thMsg)}</div></div>
         </div>
         ${S.thSum === ch.id + ':' + thIdx ? cxThSumHtml(thMsg) : ''}
@@ -2350,7 +2371,7 @@ function renderChats() {
             const isG = m.p === 'garry';
             const dh = idx === 0 || (m.d || 0) !== (ch.msgs[idx - 1].d || 0) ? `<div class="chat-day">${dayHead(m.d || 0)}</div>` : '';
             const hl = hlIdx === idx ? 'hl' : '';
-            const ava = isG ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(m.p, 26);
+            const ava = avx(m.p, 26);
             const rcnt = (m.replies || []).length;
             return `${dh}
             <div class="cmsg ${isG ? 'is-garry' : ''} ${thIdx === idx ? 'th-sel' : ''} ${hl} ${cxEditing(ch.id, idx, -1) ? 'cx-editing' : ''}" data-mi="${idx}" data-cx="${esc(ch.id + ':' + idx)}" tabindex="0" role="article" aria-label="${esc(who(m) + ', ' + m.time + ': ' + snip(T(m.text), 80))}">
@@ -2373,7 +2394,7 @@ function renderChats() {
           <div class="cin ${rootEdit ? 'editing' : ''}">
             ${rootEdit ? `<div class="cx-editbar">${ic('draft', 12)}<span>${t('Изменение сообщения', 'Editing message')}</span><em>${t('Enter — сохранить · Esc — отмена', 'Enter to save · Esc to cancel')}</em></div>` : ''}
             <input id="chatin" data-in="chatmsg" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="${t(`Написать в ${title} · @ упомянуть, / команды`, `Message ${title} · @ to mention, / for commands`)}" autocomplete="off">
-            <button class="ib sm" data-a="chatgarry" ${tipA('Спросить Agent в чате','Ask Agent in chat')}>${ic('spark', 14)}</button>
+            <button class="cx-ask" data-a="chatgarry" ${tipA('Спросить Agent в чате','Ask Agent in chat')}>Agent</button>
             <button class="send" data-a="chatsend" ${tipA('Отправить','Send','↵')}>${ic('up', 14, 'stroke-width="2"')}</button>
           </div>
         </div>
@@ -2880,11 +2901,11 @@ function cxTaskHtml(d) {
   const c = cxChat(d.c), m = cxDraftMsg(d);
   const ppl = [...new Set([d.as].concat(cxMentions(d.raw), m && m.p !== 'garry' ? [m.p] : [], ['yakov'], c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 5);
   const days = [...new Set([HOME_DAY, HOME_DAY + 1, d.pday || HOME_DAY, HOME_DAY + 3])].sort((a, b) => a - b);
-  return `<div class="cx-h">${ic('spark', 13)}<span>${t('Agent подготовил задачу', 'Agent drafted a task')}</span></div>
+  return `<div class="cx-h"><span>${t('Agent подготовил задачу', 'Agent drafted a task')}</span></div>
     <input class="cx-in" data-cxin="title" data-cxf value="${esc(d.title)}" placeholder="${esc(t('Что сделать', 'What needs doing'))}" aria-label="${esc(t('Название задачи', 'Task title'))}" autocomplete="off">
     <div class="cx-f"><span class="k">${t('Исполнитель', 'Assignee')}</span><div class="v">${ppl.map(p => cxPersonChip('cxset', 'as:' + p, p, d.as === p)).join('')}</div></div>
     <div class="cx-f"><span class="k">${t('Срок', 'Due')}</span><div class="v">${days.map(x => cxChip('cxset', 'day:' + x, d.day === x, `<span>${esc(cxDay(x))}${x === d.pday && d.dueT ? ', ' + d.dueT : ''}</span>`)).join('')}</div></div>
-    ${d.found ? `<div class="cx-hint">${ic('spark', 12)}<span>${esc(t(`Срок из текста: «${d.found}»`, `Due from the text: “${d.found}”`))}</span></div>` : ''}
+    ${d.found ? `<div class="cx-hint"><span>${esc(t(`Срок из текста: «${d.found}»`, `Due from the text: “${d.found}”`))}</span></div>` : ''}
     <div class="cx-f"><span class="k">${t('Проект', 'Project')}</span><div class="v">${Object.keys(PROJ).map(k => cxChip('cxset', 'proj:' + k, d.proj === k, `<span>${esc(T(PROJ[k]))}</span>`)).join('')}</div></div>
     <div class="cx-foot"><span class="cx-src">${esc(cxSrcLbl(d))}</span><button class="btn" data-a="cxclose">${t('Отмена', 'Cancel')}</button><button class="btn pri" data-a="cxtaskok">${t('Создать задачу', 'Create task')}</button></div>`;
 }
@@ -2936,11 +2957,11 @@ function cxMeetDraft(c, idx, text, ri) {
 }
 function cxMeetHtml(d) {
   const c = cxChat(d.c), ppl = [...new Set(d.who.concat(c.type === 'ch' ? chMeta(c).members : [c.p]))].slice(0, 6);
-  return `<div class="cx-h">${ic('spark', 13)}<span>${t('Agent подготовил встречу', 'Agent drafted a meeting')}</span></div>
+  return `<div class="cx-h"><span>${t('Agent подготовил встречу', 'Agent drafted a meeting')}</span></div>
     <input class="cx-in" data-cxin="title" data-cxf value="${esc(d.title)}" placeholder="${esc(t('Тема встречи', 'Meeting topic'))}" aria-label="${esc(t('Тема встречи', 'Meeting topic'))}" autocomplete="off">
     <div class="cx-f"><span class="k">${t('Участники', 'People')}</span><div class="v">${ppl.map(p => cxPersonChip('cxset', 'who:' + p, p, d.who.includes(p))).join('')}</div></div>
     <div class="cx-f"><span class="k">${t('Когда', 'When')}</span><div class="v">${d.slots.length ? d.slots.map((s, i) => cxChip('cxset', 'slot:' + i, d.slot === i, `<span>${esc(cxDay(s.d))}, ${hclock(s.s)}</span>`)).join('') : `<span class="cx-none">${t('Свободные окна — после пятницы', 'Free slots open after Friday')}</span>`}</div></div>
-    <div class="cx-hint">${ic('spark', 12)}<span>${t('Свободно у всех · 30 мин · ссылка на звонок', 'Everyone is free · 30 min · call link')}</span></div>
+    <div class="cx-hint"><span>${t('Свободно у всех · 30 мин · ссылка на звонок', 'Everyone is free · 30 min · call link')}</span></div>
     <div class="cx-foot"><span class="cx-src">${esc(cxSrcLbl(d))}</span><button class="btn" data-a="cxclose">${t('Отмена', 'Cancel')}</button><button class="btn pri" data-a="cxmeetok" ${d.slots.length ? '' : 'disabled'}>${t('В календарь', 'Add to calendar')}</button></div>`;
 }
 function cxMeetCreate() {
@@ -2999,7 +3020,7 @@ function cxTok(s, it) {
 }
 const cxPlain = s => s.replace(DG_TOK, (_, k, id, lbl) => lbl || (k === 'p' ? firstName(id) : k === 'task' ? ((taskById(id) || {}).key || id) : docName(id)));
 const dgOf = it => it.x.dg ? { k:it.x.dg.k, s:t(it.x.dg.ru, it.x.dg.en), nx:it.x.dg.nx ? T(it.x.dg.nx) : null, a:it.x.dg.a, d:it.x.dg.d } : null;
-const cxWhoChip = it => `<button class="mn" data-a="unopen" data-d="${itKey(it)}">${it.x.p === 'garry' ? ic('spark', 12) : noTip(av(it.x.p, 16))}<span>${esc(firstName(it.x.p))}</span></button>`;
+const cxWhoChip = it => `<button class="mn" data-a="unopen" data-d="${itKey(it)}">${it.x.p === 'garry' ? avAgent(16) : noTip(av(it.x.p, 16))}<span>${esc(firstName(it.x.p))}</span></button>`;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function cxDigest(gs) {
   const items = gs.flatMap(g => g.items); if (!items.length) return '';
@@ -3017,7 +3038,7 @@ function cxDigest(gs) {
   if (!nx.length && rest.length) nx.push({ a:'unopen', d:itKey(rest[rest.length - 1]), b:t('Открыть последнее', 'Open the latest'), s:snip(T(rest[rest.length - 1].x.text), 60) });
   const total = items.length;
   return `<section class="ag-dig" aria-label="${esc(t('Сводка Agent', 'Agent digest'))}">
-      <div class="ag-dig-k">${ic('spark', 13)}<span>${t('Agent · сводка', 'Agent · digest')}</span><em>${t(`${total} ${hplural(total, 'сообщение', 'сообщения', 'сообщений')}`, `${total} ${total === 1 ? 'message' : 'messages'}`)}</em></div>
+      <div class="ag-dig-k">${agentBy(t('сводка', 'digest'))}<em>${t(`${total} ${hplural(total, 'сообщение', 'сообщения', 'сообщений')}`, `${total} ${total === 1 ? 'message' : 'messages'}`)}</em></div>
       ${ps.map(p => `<p>${p}</p>`).join('')}
       ${nx.length ? `<div class="nx-list" data-pkscope>${nx.slice(0, 2).map(x => `<button class="nx" data-a="${x.a}" data-d="${esc(x.d)}"><span class="nx-ar">${NX_IC}</span><span class="nx-tx"><b>${esc(x.b)}</b> ${esc(x.s)}</span></button>`).join('')}</div>` : ''}
     </section>`;
@@ -3028,7 +3049,7 @@ function cxGroupSum(g) {
   if (ap.length) out.push(t(`${joinNames(ap)} ${ap.length === 1 ? 'ждёт' : 'ждут'} твоего ответа`, `${joinNames(ap)} ${ap.length === 1 ? 'is' : 'are'} waiting for your reply`));
   dones.forEach(it => out.push(cxPlain(dgOf(it).s)));
   if (rp.length) out.push(t(`${rp.length === 1 ? 'пишет' : 'пишут'} ${joinNames(rp)}`, `new from ${joinNames(rp)}`));
-  return out.length ? `<div class="ug-sum">${ic('spark', 12)}<span>${esc(cap(out.join('; ')))}.</span></div>` : '';
+  return out.length ? `<div class="ug-sum"><span>${esc(cap(out.join('; ')))}.</span></div>` : '';
 }
 function cxThSumHtml(m) {
   const reps = m.replies || [], n = reps.length, last = reps[n - 1];
@@ -3036,7 +3057,7 @@ function cxThSumHtml(m) {
   const lines = [t(`${n} ${hplural(n, 'ответ', 'ответа', 'ответов')}, участвуют ${joinNames(ppl)}.`, `${n} ${n === 1 ? 'reply' : 'replies'} from ${joinNames(ppl)}.`)];
   if (m.agent) lines.push(T(m.agent));
   if (last) lines.push(t(`Последнее — ${firstName(last.p)}: «${snip(T(last.text), 110)}»`, `Latest — ${firstName(last.p)}: “${snip(T(last.text), 110)}”`));
-  return `<div class="cx-thsum">${ic('spark', 13)}<div><b>${t('Agent · кратко', 'Agent · recap')}</b>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>`;
+  return `<div class="cx-thsum">${agentIc(14)}<div><b>Agent</b>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>`;
 }
 function cxChanSum(c) {
   const today = c.msgs.filter(m => (m.d || 0) === 0 && m.p !== 'garry');
@@ -3063,7 +3084,7 @@ const CMDS = [
   { k:'task', ru:'задача', en:'task', icon:'tasks', d:['Сделать задачу из текста', 'Turn text into a task'] },
   { k:'meet', ru:'встреча', en:'meeting', icon:'cal', d:['Запланировать встречу', 'Schedule a meeting'] },
   { k:'rem', ru:'напомнить', en:'remind', icon:'clock', d:['Напомнить позже', 'Remind me later'] },
-  { k:'sum', ru:'кратко', en:'summary', icon:'spark', d:['Кратко о канале за сегодня', 'Channel recap for today'] },
+  { k:'sum', ru:'кратко', en:'summary', icon:'list', d:['Кратко о канале за сегодня', 'Channel recap for today'] },
 ];
 let AC = null;
 function acItems(kind, q) {
@@ -3072,7 +3093,7 @@ function acItems(kind, q) {
   if (kind === '@') {
     const hit = names => !q || names.some(n => n.toLowerCase().split(/\s+/).some(w => w.startsWith(q)));
     const ppl = Object.keys(PEOPLE).filter(p => p !== 'yakov' && hit([PEOPLE[p][0], PEOPLE[p][1]])).sort((a, b) => mem.includes(b) - mem.includes(a));
-    return (hit(['Agent', 'Агент']) ? [{ ins:'@Agent ', lead:`<span class="ci">${ic('spark', 12)}</span>`, label:'Agent', sub:t('ассистент', 'assistant') }] : [])
+    return (hit(['Agent', 'Агент']) ? [{ ins:'@Agent ', lead:`<span class="cx-avp">${avAgent(20)}</span>`, label:'Agent', sub:t('ассистент', 'assistant') }] : [])
       .concat(ppl.map(p => ({ ins:'@' + firstName(p) + ' ', lead:`<span class="cx-avp">${noTip(av(p, 20))}<i class="pd ${presOf(p)}"></i></span>`, label:pn(p), sub:presLbl(presOf(p)) + (c && c.type === 'ch' && !mem.includes(p) ? t(' · вне канала', ' · outside channel') : '') }))).slice(0, 7);
   }
   if (kind === '#') return S.chats.filter(x => x.type === 'ch' && (!q || x.name.some(n => n.toLowerCase().startsWith(q)))).slice(0, 7)
@@ -3385,7 +3406,7 @@ function spotItems() {
   }
   if (q) {
     items.unshift({
-      grp:'Agent', icn:'spark',
+      grp:'Agent', icn:'chat',
       title:t(`Спросить Agent: «${S.spotQ.trim()}»`, `Ask Agent: "${S.spotQ.trim()}"`),
       sub:t('Ответит с учётом звонков, задач, почты, файлов и чатов','Answers across calls, tasks, mail, files and chats'),
       meta:'↵',
@@ -3397,7 +3418,7 @@ function spotItems() {
   out.forEach(i => { if (i.pk) i.run = () => { S.spotOpen = false; viewObj(i.pk[0], i.pk[1], { ts:i.pkTs, scope:keys.length > 1 ? keys : null }); }; });
   /* quick action: the tour. On top when the query asks for it, otherwise the last row (never the preselected one) */
   if (tab === 'all' && window.GARRY_TOUR) {
-    const act = { grp:t('Быстрые действия','Quick actions'), icn:'spark', title:t('Показать тур','Show the tour'), sub:t('Короткий обзор разделов Garry','A short walkthrough of Garry'), meta:'',
+    const act = { grp:t('Быстрые действия','Quick actions'), icn:'eye', title:t('Показать тур','Show the tour'), sub:t('Короткий обзор разделов Garry','A short walkthrough of Garry'), meta:'',
       run:() => { openSpot(false); setTimeout(() => window.GARRY_TOUR.start(), 80); } };
     const hit = /тур|tour|онбординг|onboard|обзор|помощь|help/i.test(q);
     if (hit) out.unshift(act); else if (!q) out.push(act);
@@ -3678,33 +3699,9 @@ function pkOpenSection() {
   pkGo(c.type, c.id, { ts:c.ts, sum:c.sum });
 }
 /* header extras shared by every drawer: back, ↑/↓ over the source list, «Открыть в разделе» */
-/* Fixed header slots, left → right: watch, previous, next, open-in-section, copy-link, star, close.
-   Every missing action is a same-size placeholder, so those buttons keep one x on every drawer. */
-function drSlots(h) {
-  h.querySelectorAll('[data-ph]').forEach(n => n.remove());
-  const slots = [
-    ['[data-a="twatch"]', 1],
-    ['[data-a="dnav"][data-d="-1"], [data-a="pknav"][data-d="-1"]', 2],
-    ['[data-a="dnav"][data-d="1"], [data-a="pknav"][data-d="1"]', 3],
-    ['[data-a="pksec"]', 4],
-    ['[data-a="copylink"]', 5],
-    ['.bmk', 6],
-    ['[data-a="drawer-close"]', 7],
-  ];
-  slots.forEach(([sel, ord]) => {
-    const e = h.querySelector(sel);
-    if (e) { e.style.order = String(ord); return; }
-    const ph = document.createElement('i');
-    ph.className = 'ib-ph';
-    ph.setAttribute('data-ph', '');
-    ph.setAttribute('aria-hidden', 'true');
-    ph.style.order = String(ord);
-    h.appendChild(ph);
-  });
-}
 function pkDecorate() {
   const h0 = document.querySelector('#drawer .dr-h'); if (!h0) return;
-  pkDecorate0(); drSlots(h0);
+  pkDecorate0();
 }
 function pkDecorate0() {
   const h = document.querySelector('#drawer .dr-h'), c = pkCur(); if (!h || !c) return;
@@ -3793,7 +3790,7 @@ function pkCallHtml(p) {
 }
 function pkMsgHtml(x, hl, ref) {
   const g = x.p === 'garry', key = ref.cid + ':' + ref.idx + (ref.ri >= 0 ? ':' + ref.ri : '');
-  return `<div class="cmsg ${g ? 'is-garry' : ''} ${hl ? 'hl' : ''} ${cxEditing(ref.cid, ref.idx, ref.ri) ? 'cx-editing' : ''}" data-cx="${esc(key)}">${g ? `<span class="av mono s26" style="background:var(--s5);color:var(--t1)">${ic('spark', 13)}</span>` : av(x.p, 26)}<div class="cbod"><div class="ch"><b>${g ? 'Agent' : esc(pn(x.p))}</b><span>${esc(x.time)}</span>${x.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${esc(T(x.text))}</p>${x.obj ? chatObj(x.obj) : ''}${cxLinksHtml(x)}<div class="rx-slot" data-rx="${esc(key)}">${cxRxRow(ref.cid, ref.idx, x)}</div></div></div>`;
+  return `<div class="cmsg ${g ? 'is-garry' : ''} ${hl ? 'hl' : ''} ${cxEditing(ref.cid, ref.idx, ref.ri) ? 'cx-editing' : ''}" data-cx="${esc(key)}">${avx(x.p, 26)}<div class="cbod"><div class="ch"><b>${g ? 'Agent' : esc(pn(x.p))}</b><span>${esc(x.time)}</span>${x.edited ? `<span class="cx-ed">${t('изменено', 'edited')}</span>` : ''}</div><p>${esc(T(x.text))}</p>${x.obj ? chatObj(x.obj) : ''}${cxLinksHtml(x)}<div class="rx-slot" data-rx="${esc(key)}">${cxRxRow(ref.cid, ref.idx, x)}</div></div></div>`;
 }
 function pkChatHtml(p) {
   const isChan = p.type === 'chan', r = isChan ? null : pkChatRef(p.id), c = isChan ? S.chats.find(x => x.id === p.id) : r && r.c;
@@ -3912,7 +3909,6 @@ function render() {
   syncThRes();
   if (S.section === 'mail') filterMail();
   if (S.section === 'tasks') filterTasks();
-  if (S.garryOpen) scrollGp();
   focusBack(fs);
   if (S.adding) { const i = $('#newtask'); if (i) i.focus(); }
   if (S.addingSub) { const i = $('#newsub'); if (i) i.focus(); }
@@ -3979,7 +3975,7 @@ function sendComment(v) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, d = el.dataset.d;
-  const keepAgent = S.garryOpen && !!el.closest('#gp') && ['mopen','opentask','fdoc','calev','chatopen','callsum','srccall','srcmail'].includes(a);
+  const keepAgent = S.garryOpen && !!el.closest('#gp') && ['mopen','opentask','fdoc','calev','chatopen','callsum','srccall','srcmail','unopen','fopen'].includes(a);
   switch (a) {
     case 'back': go(-1); break;
     case 'fwd': go(1); break;

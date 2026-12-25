@@ -411,7 +411,7 @@ function callMenu(r) {
   const X = A(), S = X.S, c = (X.MOD.CALLS_LIST || []).find(z => z.id === r.id); if (!c) return null;
   return { head:X.T(c.title), items:() => [
     openIt(r),
-    it(t('Итоги', 'Summary'), 'spark', () => X.viewObj('call', c.id, { sum:true })),
+    it(t('Итоги', 'Summary'), 'list', () => X.viewObj('call', c.id, { sum:true })),
     it(t('Транскрипт', 'Transcript'), 'list', () => { S.callTab = 'transcript'; X.pkGo('call', c.id); }),
     SEP,
     favIt('call', c.id),

@@ -812,7 +812,7 @@ function fxMenu(n, X) {
   const { h, S } = X, { t, ic } = h, on = !!S.fstar[n.id];
   return `<div class="fx-menu" data-menu="${n.id}">
     <button class="fx-mi" data-a="fdoc" data-d="${n.id}">${ic('arrow', 14)}<span>${t('Открыть', 'Open')}</span></button>
-    <button class="fx-mi" data-a="fask" data-d="${n.id}">${ic('spark', 14)}<span>${t('Спросить Agent', 'Ask Agent')}</span></button>
+    <button class="fx-mi" data-a="fask" data-d="${n.id}">${ic('chat', 14)}<span>${t('Спросить Agent', 'Ask Agent')}</span></button>
     <button class="fx-mi" data-a="fcopy" data-d="${n.id}">${ic('link', 14)}<span>${t('Скопировать ссылку', 'Copy link')}</span></button>
     <button class="fx-mi" data-a="fstar" data-d="${n.id}">${ic('star', 14)}<span>${on ? t('Убрать из избранного', 'Remove from favorites') : t('В избранное', 'Add to favorites')}</span></button>
     ${n.user ? `<div class="fx-sep"></div><button class="fx-mi danger" data-a="fdel" data-d="${n.id}">${ic('trash', 14)}<span>${t('Удалить', 'Delete')}</span></button>` : ''}
@@ -874,7 +874,7 @@ function fxRecentCard(r, X) {
   return `<div class="fx-rcard" data-a="fdoc" data-d="${n.id}" tabindex="0">
     <div class="top"><span class="fx-ic k-${n.kind}">${ic(fIc(n), 16)}</span><button class="fx-ab fx-st ${X.S.fstar[n.id] ? 'on' : ''}" data-a="fstar" data-d="${n.id}" aria-label="${esc(h.t('Избранное', 'Favorite'))}">${ic('star', 14)}</button></div>
     <div><b>${esc(T(n.name))}</b><span class="m">${av(n.owner, 16)}<span>${esc(pn(n.owner))} · ${esc(lcf(T(n.upd)))}</span></span></div>
-    <div class="ag">${ic('spark', 12)}<span>${esc(T(n.hint || ''))}</span></div>
+    <div class="ag"><span>${esc(T(n.hint || ''))}</span></div>
   </div>`;
 }
 function fxFavCard(r, X) {
@@ -1665,8 +1665,8 @@ function renderEventDrawer(ctx) {
         pr.last && pr.last.length ? { b:t('Последние решения', 'Latest decisions'), h:pr.last.map(x => `<li>${esc(T(x.t))}${x.a ? ` <button class="ev-src" data-a="${x.a}" data-d="${x.d}">${t('Источник', 'Source')}</button>` : ''}</li>`).join('') } : null].forEach(x => x && bl.push(x));
     }
     prep = fold('prep', t('Подготовка от Agent', 'Agent prep'), '', bl.length
-      ? `<div class="ev-prep">${ic('spark', 15)}<div class="bd">${lw('prep', bl, (x, c) => `<div class="ev-pb ${c}"><b>${x.b}</b><ul>${x.h}</ul></div>`, 2, 'div', 'ev-pbs')}</div></div>`
-      : `<div class="ev-prep">${ic('spark', 15)}<div class="bd"><div class="ev-pb"><ul><li>${esc(T(e.agenda || bi('Agent подготовит повестку по связанным материалам.', 'Agent will prepare an agenda from the linked material.')))}</li></ul></div></div></div>`, true);
+      ? `<div class="ev-prep"><div class="bd">${lw('prep', bl, (x, c) => `<div class="ev-pb ${c}"><b>${x.b}</b><ul>${x.h}</ul></div>`, 2, 'div', 'ev-pbs')}</div></div>`
+      : `<div class="ev-prep"><div class="bd"><div class="ev-pb"><ul><li>${esc(T(e.agenda || bi('Agent подготовит повестку по связанным материалам.', 'Agent will prepare an agenda from the linked material.')))}</li></ul></div></div></div>`, true);
   }
 
   /* ---- past: summary + notes, action items, recording ---- */
