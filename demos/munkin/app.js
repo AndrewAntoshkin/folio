@@ -11,6 +11,8 @@ const money = (n, signed) => `${signed ? sg(n) : ''}${fmt(n)}<i>₽</i>`;
 const I = n => `<img src="a/${n}.svg" alt="">`;
 const nb = s => s.replace(/ ₽/g, NB + '₽');
 const wait = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 60) : ms));
+const buzz = (p = 8) => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ───────── data ───────── */
 const CH = { cafe: ['🍔', 'КАФЕ', 'cafe'], ret: ['↩️', 'ВОЗВРАТ', 'ret'], bak: ['🥖', 'ПЕКАРНЯ', 'bak'] };
@@ -48,10 +50,10 @@ const recRow = (ico, tint, name, sub, amt, st, ok) => `<div class="item t70"><di
 const sec = (t, act, id) => `<div class="sec">${t}${act ? `<button type="button" ${id ? `data-go="${id}"` : ''}>${act}${I('chevr')}</button>` : ''}</div>`;
 const per = () => `<div class="per">${['1Н', '1М', '3М', 'Год', 'Всё'].map((p, i) => `<button type="button" class="${i === 1 ? 'on' : ''}">${p}</button>`).join('')}</div>`;
 const pcard = (bg, lg, lgc, name, who, num) => `<div class="pcard" style="background:${bg}"><div class="tp"><span class="lg" style="color:${lgc}">${lg}</span>${name}</div><div class="bt"><span>${who}</span><span>${num}</span></div></div>`;
-const ringHTML = ([e, n, cap, p, col]) => `<div class="ring"><div class="rg"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="28"/><circle class="pg" cx="32" cy="32" r="28" stroke="${col}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${C.toFixed(2)}" data-p="${p}"/></svg><div class="em">${e}</div></div><b class="m" data-count="${n}">${money(n)}</b><span>${cap}</span></div>`;
+const ringHTML = ([e, n, cap, p, col]) => `<div class="ring" data-go="3"><div class="rg"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="28"/><circle class="pg" cx="32" cy="32" r="28" stroke="${col}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${C.toFixed(2)}" data-p="${p}"/></svg><div class="em">${e}</div></div><b class="m" data-count="${n}">${money(n)}</b><span>${cap}</span></div>`;
 
 const PAGES = {
-  0: () => `<div class="card pf"><div class="lab"><span>СТОИМОСТЬ ПОРТФЕЛЯ</span></div>
+  0: () => `<div class="card pf"><div class="lab"><span>СТОИМОСТЬ ПОРТФЕЛЯ</span><span class="badge">${I('upright')}27%</span></div>
       <div class="val m"><span data-count="2482310">${fmt(2482310)}</span><i style="font-style:normal">₽</i></div>
       <div class="gain"><b>+528${NB}400${NB}₽</b><span>за месяц</span></div>
       <div class="leg"><span><i style="background:#3a7cf0"></i>Портфель <b style="color:#0b8a2f">+27%</b></span><span><i style="background:#a3aec4"></i>Индекс МосБиржи <b style="color:#4a5a73">+18%</b></span></div>
@@ -101,7 +103,7 @@ const PAGES = {
 
   5: () => `<div class="card nw"><div class="lab" style="font-size:10.5px;font-weight:600;letter-spacing:.09em;color:#7f899b">ЧИСТЫЙ КАПИТАЛ</div>
       <div class="val m"><span data-count="3184900">${fmt(3184900)}</span><i style="font-style:normal">₽</i></div>
-      <div class="leg"><span><i style="background:#3a7cf0"></i>Активы <b style="color:#0b2038;font-size:17px;letter-spacing:-.005em">4${NB}092${NB}600₽</b></span><span><i style="background:#fc9800"></i>Долги <b style="color:#0b2038;font-size:17px;letter-spacing:-.005em">907${NB}700₽</b></span></div>
+      <div class="leg two"><span><em><i style="background:#3a7cf0"></i>Активы</em><b>4${NB}092${NB}600₽</b></span><span><em><i style="background:#fc9800"></i>Долги</em><b>907${NB}700₽</b></span></div>
       <div class="gr" style="height:84px"><img src="a/assets.svg" alt="" width="309" height="84"><img src="a/debts.svg" alt="" width="309" height="84"></div>
       ${per()}</div>
     <div class="grp">${I('chevd-g')}БАНКОВСКИЕ КАРТЫ<span class="sum m">907${NB}700<i>₽</i></span></div>
@@ -128,12 +130,30 @@ const tabEls = TABS.map((t, i) => {
   b.type = 'button'; b.className = 'tab'; b.dataset.i = i; b.textContent = t; b.setAttribute('role', 'tab');
   tabRow.appendChild(b); return b;
 });
-tabEls.forEach(b => b.addEventListener('click', () => setTab(+b.dataset.i)));
+tabEls.forEach(b => b.addEventListener('click', () => { buzz(); setTab(+b.dataset.i); }));
 
+const PHONE = matchMedia('(max-width: 500px), (max-height: 500px) and (pointer: coarse)');
+const device = $('#device'), probe = document.createElement('i');
+probe.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';
+document.body.appendChild(probe);
 function fit() {
-  const w = innerWidth;
-  scale = w / 409;
-  stage.style.transform = `scale(${scale})`;
+  const phone = PHONE.matches;
+  document.documentElement.classList.toggle('is-phone', phone);
+  if (phone) {
+    scale = Math.min(innerWidth / 393, innerHeight / 660);
+    // The drawn status bar is hidden, so the screen moves up into its place.
+    const lift = Math.max(0, 48 - parseFloat(getComputedStyle(probe).paddingTop) / scale);
+    ph.style.setProperty('--h', `${innerHeight / scale + lift}px`);
+    ph.style.setProperty('--lift', `${lift}px`);
+    Object.assign(stage.style, { transform: `scale(${scale})`, left: `${(innerWidth - 393 * scale) / 2}px`, top: `${-lift * scale}px` });
+    device.style.width = device.style.height = '';
+  } else {
+    scale = Math.min(1, (innerHeight - 32) / 868);
+    ph.style.removeProperty('--h');
+    Object.assign(stage.style, { transform: `scale(${scale})`, left: '0px', top: '0px' });
+    device.style.width = `${409 * scale}px`;
+    device.style.height = `${868 * scale}px`;
+  }
 }
 addEventListener('resize', fit); fit();
 
@@ -146,26 +166,37 @@ function layoutPages(dx = 0, animate = true) {
     if (on) p.removeAttribute('inert'); else p.setAttribute('inert', '');
   });
 }
+function tabGeom(i) {
+  const t = tabEls[i];
+  const left = Math.max(393 - 9 - tabRow.scrollWidth, Math.min(9, 196.5 - (t.offsetLeft + t.offsetWidth / 2)));
+  return [left, t.offsetLeft, t.offsetWidth];
+}
+function moveTabs([row, x, w]) {
+  tabRow.style.transform = `translateX(${row}px)`;
+  tabSel.style.width = w + 'px';
+  tabSel.style.transform = `translateX(${x}px)`;
+}
 function placeTabs(instant) {
-  const t = tabEls[cur];
-  const rowW = tabRow.scrollWidth;
-  let left = 196.5 - (t.offsetLeft + t.offsetWidth / 2);
-  left = Math.max(393 - 9 - rowW, Math.min(9, left));
   if (instant) { tabRow.style.transition = 'none'; tabSel.style.transition = 'none'; }
-  tabRow.style.transform = `translateX(${left}px)`;
-  tabSel.style.width = t.offsetWidth + 'px';
-  tabSel.style.transform = `translateX(${t.offsetLeft}px)`;
+  moveTabs(tabGeom(cur));
   if (instant) { void tabRow.offsetWidth; tabRow.style.transition = ''; tabSel.style.transition = ''; }
+}
+function followTabs(dx) {
+  const next = clamp(cur - Math.sign(dx), 0, TABS.length - 1), k = Math.min(1, Math.abs(dx) / 393);
+  const a = tabGeom(cur), b = tabGeom(next);
+  tabRow.style.transition = 'none'; tabSel.style.transition = 'none';
+  moveTabs(a.map((v, i) => v + (b[i] - v) * k));
 }
 function setTab(i, o = {}) {
   i = Math.max(0, Math.min(TABS.length - 1, i));
   const prev = cur; cur = i;
+  tabRow.style.transition = ''; tabSel.style.transition = '';
   tabEls.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
   placeTabs(o.instant);
   layoutPages(0, !o.instant);
   if (prev !== i || o.force) {
-    pageEls[prev].classList.remove('on-screen');
-    enter(i);
+    if (prev !== i) pageEls[prev].classList.remove('on-screen');
+    if (!o.primed) enter(i);
   }
 }
 function enter(i) {
@@ -197,41 +228,206 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
-/* swipe between tabs */
-(() => {
-  let sx = 0, sy = 0, dx = 0, t0 = 0, st = 0, id = null;
-  pagesEl.addEventListener('pointerdown', e => {
-    if (e.target.closest('.rings,.assets')) return;
-    sx = e.clientX; sy = e.clientY; dx = 0; st = 1; id = e.pointerId; t0 = performance.now();
-  });
-  pagesEl.addEventListener('pointermove', e => {
-    if (!st || e.pointerId !== id) return;
-    const mx = (e.clientX - sx) / scale, my = (e.clientY - sy) / scale;
-    if (st === 1) {
-      if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.4) { st = 2; try { pagesEl.setPointerCapture(id); } catch (_) {} }
-      else if (Math.abs(my) > 10) { st = 0; return; }
+/* One gesture for touch and mouse. `claim` decides, after the first few pixels, whether it is ours;
+   what we do not claim is left to the browser, so lists keep their native scrolling. */
+function gesture(el, { start, hold, claim, move, end }) {
+  let s = null, dragged = false;
+  const begin = (x, y, target) => { s = start && start(target) === false ? null : { x, y, lx: x, ly: y, t: performance.now(), dx: 0, dy: 0, vx: 0, vy: 0, on: false, target }; };
+  const drag = (x, y, e) => {
+    if (!s) return;
+    s.dx = (x - s.x) / scale; s.dy = (y - s.y) / scale;
+    if (!s.on) {
+      // Held from the first move, or iOS starts rubber-banding the page before we know the gesture is ours.
+      if (hold?.(s.dx, s.dy, s.target) && e.cancelable) e.preventDefault();
+      if (Math.hypot(s.dx, s.dy) < 7) return;
+      if (!claim(Math.abs(s.dx) > Math.abs(s.dy) * 1.2 ? 'x' : 'y', s.dx, s.dy, s.target)) { s = null; return; }
+      s.on = true;
     }
-    if (st === 2) {
-      dx = mx;
-      if ((cur === 0 && dx > 0) || (cur === TABS.length - 1 && dx < 0)) dx *= .3;
-      layoutPages(dx, false);
-    }
-  });
-  const end = e => {
-    if (st === 2) {
-      const v = dx / Math.max(1, performance.now() - t0);
-      pagesEl._swiped = true; setTimeout(() => pagesEl._swiped = false, 60);
-      if (dx < -60 || v < -.4) setTab(cur + 1); else if (dx > 60 || v > .4) setTab(cur - 1); else layoutPages(0, true);
-    }
-    st = 0;
+    if (e.cancelable) e.preventDefault();
+    const now = performance.now(), dt = Math.max(1, now - s.t);
+    s.vx = (x - s.lx) / scale / dt; s.vy = (y - s.ly) / scale / dt; s.lx = x; s.ly = y; s.t = now;
+    move(s.dx, s.dy, x);
   };
-  pagesEl.addEventListener('pointerup', end); pagesEl.addEventListener('pointercancel', end);
-  pagesEl.addEventListener('click', e => { if (pagesEl._swiped) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const stop = () => {
+    if (s && s.on) {
+      const still = performance.now() - s.t > 100;
+      dragged = true; setTimeout(() => dragged = false, 60);
+      end(s.dx, s.dy, still ? 0 : s.vx, still ? 0 : s.vy);
+    }
+    s = null;
+  };
+  el.addEventListener('touchstart', e => e.touches.length === 1 ? begin(e.touches[0].clientX, e.touches[0].clientY, e.target) : stop(), { passive: true });
+  el.addEventListener('touchmove', e => drag(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+  el.addEventListener('touchend', stop);
+  el.addEventListener('touchcancel', stop);
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    begin(e.clientX, e.clientY, e.target);
+    const mm = ev => drag(ev.clientX, ev.clientY, ev);
+    const up = () => { removeEventListener('pointermove', mm); removeEventListener('pointerup', up); stop(); };
+    addEventListener('pointermove', mm); addEventListener('pointerup', up);
+  });
+  // A drag that ends over a button is not a tap on it.
+  el.addEventListener('click', e => { if (dragged && e.isTrusted) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+
+/* swipe between tabs: pages and the glass pill move together */
+(() => {
+  let primed = -1;
+  gesture(pagesEl, {
+    start: t => !t.closest('.rings,.assets,.review,.fc,.gr'),
+    claim: axis => axis === 'x',
+    move: dx => {
+      const next = cur - Math.sign(dx);
+      // The neighbour draws its charts while it slides in, not after.
+      if (next !== primed && next >= 0 && next < TABS.length) { primed = next; enter(next); }
+      if ((cur === 0 && dx > 0) || (cur === TABS.length - 1 && dx < 0)) dx *= .3;
+      layoutPages(dx, false); followTabs(dx);
+    },
+    end: (dx, dy, vx) => {
+      const next = dx < -130 || vx < -.4 ? cur + 1 : dx > 130 || vx > .4 ? cur - 1 : cur;
+      const to = clamp(next, 0, TABS.length - 1);
+      if (to !== cur) buzz();
+      setTab(to, { primed: to === primed });
+      primed = -1;
+    },
+  });
+})();
+
+/* sideways rows: touch scrolls them natively, the mouse drags them */
+function dragScroll(el) {
+  let from = 0;
+  gesture(el, { start: () => { from = el.scrollLeft; }, claim: axis => axis === 'x', move: dx => { el.scrollLeft = from - dx; }, end: (dx, dy, vx) => el.scrollBy({ left: -vx * 180, behavior: 'smooth' }) });
+}
+$$('.rings,.assets', pagesEl).forEach(dragScroll);
+
+/* swipe the review card: right approves, left declines */
+(() => {
+  const card = $('.review', pagesEl), yes = $('#btnApprove'), no = $('#btnDecline');
+  gesture(card, {
+    start: () => !reviewBusy,
+    claim: axis => axis === 'x',
+    move: dx => {
+      card.classList.add('drag');
+      card.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+      yes.classList.toggle('arm', dx > 110); no.classList.toggle('arm', dx < -110);
+    },
+    end: (dx, dy, vx) => {
+      card.classList.remove('drag');
+      yes.classList.remove('arm'); no.classList.remove('arm');
+      const side = dx > 110 || vx > .6 ? 1 : dx < -110 || vx < -.6 ? -1 : 0;
+      if (!side) { card.style.transform = ''; return; }
+      card.style.transform = `translateX(${side * 460}px) rotate(${side * 14}deg)`;
+      card.classList.add('gone');
+      buzz([8, 30, 14]);
+      review(side > 0 ? 'ОДОБРЕНО' : 'ОТКЛОНЕНО', side > 0, 260);
+    },
+  });
+})();
+
+/* run a finger along a chart */
+const svgHost = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svgHost.setAttribute('aria-hidden', 'true');
+svgHost.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+document.body.appendChild(svgHost);
+/** y for any x on the drawn line of an exported chart. */
+async function lineOf(name) {
+  const doc = new DOMParser().parseFromString(await (await fetch(`a/${name}.svg`)).text(), 'image/svg+xml');
+  const path = document.createElementNS(svgHost.namespaceURI, 'path');
+  path.setAttribute('d', doc.querySelector('path[stroke]').getAttribute('d'));
+  svgHost.appendChild(path);
+  const len = path.getTotalLength();
+  const pts = Array.from({ length: 200 }, (_, i) => path.getPointAtLength(len * i / 199));
+  const x0 = pts[0].x, x1 = pts.at(-1).x;
+  const at = x => {
+    const i = pts.findIndex(p => p.x >= x);
+    if (i <= 0) return i === 0 ? pts[0].y : pts.at(-1).y;
+    const a = pts[i - 1], b = pts[i];
+    return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x || 1);
+  };
+  return { x0, x1, at, first: pts[0].y, last: pts.at(-1).y };
+}
+const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const SPAN = { '1Н': 7, '1М': 30, '3М': 91, 'Год': 365, 'Всё': 730 };
+function dateAt(chart, k) {
+  const span = SPAN[$('.per button.on', chart.closest('.card')).textContent];
+  const d = new Date(2026, 11, 8 - Math.round(span * (1 - k)));
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}${span > 300 ? ' ' + String(d.getFullYear()).slice(2) : ''}`;
+}
+const mln = v => (v / 1e6).toFixed(2).replace('.', ',') + NB + 'млн';
+function scrub(chart, show, hide) {
+  let last = null;
+  const at = clientX => {
+    const r = chart.getBoundingClientRect();
+    const step = show(clamp((clientX - r.left) / (r.width / chart.offsetWidth), 0, chart.offsetWidth));
+    if (step !== last) { last = step; buzz(3); }
+  };
+  gesture(chart, {
+    claim: axis => axis === 'x',
+    move: (dx, dy, x) => { chart.classList.add('scrubbing'); at(x); },
+    end: () => { chart.classList.remove('scrubbing'); hide(); },
+  });
+}
+(async () => {
+  const [fact, port, assets, debts] = await Promise.all(['fact', 'port', 'assets', 'debts'].map(lineOf));
+
+  const fc = $('.fc'), dot = $('.dot', fc), flag = $('.flag', fc), note = $('b', flag), left = $('.hero .big span');
+  scrub(fc, x => {
+    const px = clamp(x - 6.5, fact.x0, fact.x1), y = fact.at(px);
+    const day = 1 + Math.round(7 * (px - fact.x0) / (fact.x1 - fact.x0));
+    const spent = Math.round(93600 * (fact.first - y) / (fact.first - fact.last) / 100) * 100;
+    dot.style.left = `${6.5 + px - 7}px`; dot.style.top = `${41 + y - 7}px`;
+    const flagX = clamp(6.5 + px - 63.5, 0, 182);
+    flag.style.left = `${flagX}px`; flag.style.top = `${41 + y - 37}px`;
+    $('img', flag).style.transform = `translateX(${6.5 + px - 63.5 - flagX}px)`;
+    note.textContent = `${day} дек · ${fmt(spent)}${NB}₽`;
+    left.textContent = fmt(162000 - spent);
+    return day;
+  }, () => {
+    dot.style.cssText = flag.style.cssText = $('img', flag).style.cssText = '';
+    note.textContent = '−800 ₽ ниже плана';
+    left.textContent = fmt(68400);
+  });
+
+  const pf = $('.pf .gr'), pt = $('.pt', pf), tip = $('.tip', pf), total = $('.pf .val span');
+  scrub(pf, x => {
+    const px = clamp(x, port.x0, port.x1), y = port.at(px), k = (px - port.x0) / (port.x1 - port.x0);
+    const value = 1953910 + (2482310 - 1953910) * (port.first - y) / (port.first - port.last);
+    pt.style.left = `${px - 6}px`; pt.style.top = `${y - 6}px`;
+    tip.textContent = `${dateAt(pf, k)} · ${mln(value)}`;
+    tip.style.left = `${clamp(px - tip.offsetWidth / 2, 0, 309 - tip.offsetWidth)}px`; tip.style.top = `${y - 34}px`;
+    total.textContent = fmt(Math.round(value / 10) * 10);
+    return Math.round(k * 28);
+  }, () => {
+    pt.style.cssText = 'left:303px;top:5.4px';
+    tip.style.cssText = 'left:170px;top:-4px';
+    tip.textContent = '8 дек · 2,48 млн';
+    total.textContent = fmt(2482310);
+  });
+
+  const nw = $('.nw .gr'), worth = $('.nw .val span');
+  let mark = null;
+  scrub(nw, x => {
+    if (!mark) {
+      nw.insertAdjacentHTML('beforeend', '<i class="pt"></i><span class="tip"></span>');
+      mark = [$('.pt', nw), $('.tip', nw)];
+    }
+    const px = clamp(x, assets.x0, assets.x1), y = assets.at(px), k = (px - assets.x0) / (assets.x1 - assets.x0);
+    const own = 4092600 * (1 - (y - assets.last) / 260), debt = 907700 * (1 - (debts.at(px) - debts.last) / 200);
+    mark[0].style.left = `${px - 6}px`; mark[0].style.top = `${y - 6}px`;
+    mark[1].textContent = dateAt(nw, k);
+    mark[1].style.left = `${clamp(px - mark[1].offsetWidth / 2, 0, 309 - mark[1].offsetWidth)}px`; mark[1].style.top = `${y - 34}px`;
+    worth.textContent = fmt(Math.round((own - debt) / 100) * 100);
+    return Math.round(k * 28);
+  }, () => {
+    mark?.forEach(el => el.remove()); mark = null;
+    worth.textContent = fmt(3184900);
+  });
 })();
 
 /* in-page interactions */
 pagesEl.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) return setTab(+go.dataset.go);
+  const go = e.target.closest('[data-go]'); if (go) { buzz(); return setTab(+go.dataset.go); }
   const row = e.target.closest('[data-tx]'); if (row) return openSheet(row.dataset.tx);
   const per = e.target.closest('.per button');
   if (per) {
@@ -243,16 +439,17 @@ pagesEl.addEventListener('click', e => {
   if (e.target.closest('#btnDecline')) return review('ОТКЛОНЕНО', false);
 });
 let reviewBusy = false;
-function review(label, ok) {
+function review(label, ok, delay = 750) {
   if (reviewBusy) return; reviewBusy = true;
   const b = $(ok ? '#btnApprove' : '#btnDecline');
   b.classList.add('done'); b.textContent = '✓ ' + label;
   $$('.btns button').forEach(x => x.style.pointerEvents = 'none');
-  setTimeout(() => $('#review').classList.add('shut'), RM ? 0 : 750);
+  setTimeout(() => $('#review').classList.add('shut'), RM ? 0 : delay);
 }
 function resetReview() {
   reviewBusy = false;
   $('#review').classList.remove('shut');
+  const card = $('.review'); card.classList.remove('gone'); card.style.transform = '';
   const a = $('#btnApprove'), d = $('#btnDecline');
   a.classList.remove('done'); a.textContent = 'ОДОБРИТЬ'; d.classList.remove('done'); d.textContent = 'ОТКЛОНИТЬ';
   $$('.btns button').forEach(x => x.style.pointerEvents = '');
@@ -269,11 +466,11 @@ function openSheet(id) {
       <div class="am m ${t.amt > 0 ? 'pos' : ''}">${money(t.amt, t.amt > 0)}</div><div class="dt">${t.date}</div>
       <div class="chips"><span class="chip ${c}"><em>${e}</em>${l}</span></div>
       <div class="pcard" style="background:linear-gradient(150deg,#3a3f4c 15%,#12151c 85%)"><div class="tp"><span class="lg" style="background:#ffdd2df2;color:#0b2038">Т</span>Platinum</div><div class="bt"><span></span><span style="font-size:12px;opacity:.9">1234</span></div></div></div>
-    <div class="acts"><button class="pill" id="btnExplain" type="button">${I('sparkle-l')}Объяснить</button>
-      <button class="pill g" type="button"><span>Разделить</span></button>
-      <button class="pill c" type="button" aria-label="Ещё">${I('more')}</button></div>
+    <div class="acts"><div><button class="pill round" id="btnAsk" type="button" aria-label="Спросить помощника">${I('nav-bar')}</button><button class="pill" id="btnExplain" type="button">Объяснить</button></div>
+      <button class="pill more" id="btnSplit" type="button">Разделить<i></i>${I('more')}</button></div>
     <div class="expl" id="expl"><div class="in"><div class="ttl">${I('nav-expl')}${t.amt > 0 ? 'Что это за возврат' : 'Почему больше обычного'}<img class="x" src="a/close.svg" alt="" id="explX"></div><div id="explBody"></div></div></div>`;
   sheet.setAttribute('aria-label', 'Детали транзакции: ' + t.name);
+  sheet.classList.remove('explained'); sheet.scrollTop = 0;
   scrim.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('show');
   setTimeout(() => $('#btnExplain')?.focus({ preventScroll: true }), 50);
 }
@@ -286,7 +483,7 @@ async function explain() {
   const t = curTx, g = ++explGen, ex = $('#expl'), body = $('#explBody'), btn = $('#btnExplain');
   btn.disabled = true;
   body.innerHTML = '<div class="sk"><i style="width:96%"></i><i style="width:88%"></i><i style="width:62%"></i></div>';
-  ex.classList.add('show');
+  ex.classList.add('show'); sheet.classList.add('explained');
   await wait(1100); if (g !== explGen) return;
   body.innerHTML = '<p id="explText"><span class="ca"></span></p>';
   const p = $('#explText'), words = nb(t.expl).split(' ');
@@ -300,25 +497,26 @@ async function explain() {
 }
 sheet.addEventListener('click', e => {
   if (e.target.closest('#btnExplain')) return explain();
-  if (e.target.closest('#explX')) { explGen++; $('#expl').classList.remove('show'); $('#btnExplain').disabled = false; return; }
-  if (e.target.closest('#btnDiscuss')) { const t = curTx; closeSheet(); setTimeout(() => openChat('tx', t), 120); }
+  if (e.target.closest('#explX')) { explGen++; $('#expl').classList.remove('show'); sheet.classList.remove('explained'); $('#btnExplain').disabled = false; return; }
+  const to = e.target.closest('#btnDiscuss,#btnAsk') ? 'tx' : e.target.closest('#btnSplit') ? 'split' : null;
+  if (to) { const t = curTx; closeSheet(); setTimeout(() => openChat(to, t), 120); }
 });
 scrim.addEventListener('click', closeSheet);
-/* drag sheet down */
-(() => {
-  let sy = 0, dy = 0, on = false, t0 = 0;
-  sheet.addEventListener('pointerdown', e => {
-    if (!e.target.closest('.grab,.hd')) return;
-    on = true; sy = e.clientY; dy = 0; t0 = performance.now(); sheet.setPointerCapture(e.pointerId); sheet.classList.add('drag');
-  });
-  sheet.addEventListener('pointermove', e => { if (!on) return; dy = Math.max(0, (e.clientY - sy) / scale); sheet.style.transform = `translateY(${dy}px)`; });
-  const up = () => {
-    if (!on) return; on = false; sheet.classList.remove('drag');
-    const v = dy / Math.max(1, performance.now() - t0);
-    if (dy > 110 || v > .6) closeSheet(); else sheet.style.transform = '';
-  };
-  sheet.addEventListener('pointerup', up); sheet.addEventListener('pointercancel', up);
-})();
+const rubber = d => (1 - 1 / (d * .55 / 60 + 1)) * 40;
+gesture(sheet, {
+  hold: (dx, dy) => dy > Math.abs(dx) && sheet.scrollTop <= 0,
+  claim: (axis, dx, dy) => axis === 'y' && sheet.scrollTop <= 0 && (dy > 0 || sheet.scrollHeight <= sheet.clientHeight),
+  move: (dx, dy) => {
+    sheet.classList.add('drag');
+    sheet.style.transform = `translateY(${dy > 0 ? dy : -rubber(-dy)}px)`;
+    scrim.style.transition = 'none';
+    scrim.style.opacity = 1 - clamp(dy / sheet.offsetHeight, 0, 1);
+  },
+  end: (dx, dy, vx, vy) => {
+    sheet.classList.remove('drag'); scrim.style.transition = ''; scrim.style.opacity = '';
+    if (dy > 120 || (dy > 0 && vy > .5)) { buzz(); closeSheet(); } else sheet.style.transform = '';
+  },
+});
 
 /* ───────── chat ───────── */
 const chat = $('#chat'), log = $('#log'), hintsEl = $('#hints'), inp = $('#inp'), inpText = $('#inpText');
@@ -358,7 +556,7 @@ function hintLeft(id) { const h = $(`.hint[data-h="${id}"]`); if (h) h.classList
 let busy = false;
 async function say(me, fn) {
   const g = chatGen; if (busy) return; busy = true;
-  try { addMe(me, true); await cw(500, g); await fn(g); } catch (e) { if (!(e instanceof Cancel)) throw e; } finally { busy = false; }
+  try { addMe(me, chatMode !== 'gen'); await cw(500, g); await fn(g); } catch (e) { if (!(e instanceof Cancel)) throw e; } finally { busy = false; }
 }
 const HINTS_TX = [['split', 'sparkle', 'Разделить с Анной'], ['limit', 'bolt', 'Поставить лимит на кафе'], ['past', 'receipt', 'Прошлые заказы'], ['more', 'sparkle', 'Что ещё подорожало']];
 const HINTS_GEN = [['why', 'sparkle', 'Почему кафе в минусе?'], ['move', 'sparkle', 'Перенести 5 000 ₽ в «Кафе»'], ['lim', 'bolt', 'Поставить лимит'], ['all', 'receipt', 'Все заказы']];
@@ -366,7 +564,7 @@ const HINTS_GEN = [['why', 'sparkle', 'Почему кафе в минусе?'],
 async function openChat(mode, t) {
   chatMode = mode; chatTx = t; const g = ++chatGen; busy = false;
   log.innerHTML = ''; hintsEl.innerHTML = ''; inpText.value = '';
-  $('#chatSub').textContent = GEN[mode === 'tx' ? 'tx' : 1];
+  $('#chatSub').textContent = GEN[mode === 'gen' ? 1 : 'tx'];
   chat.removeAttribute('inert'); void chat.offsetWidth; chat.classList.add('show');
   ph.classList.add('chat-open');
   busy = true;
@@ -376,8 +574,14 @@ async function openChat(mode, t) {
       log.insertAdjacentHTML('beforeend', txCard(t)); scrollLog();
       await bot(g, { src: t.src, text: t.expl, cards: t.receipt ? [receiptCard(t)] : [], pause: 800 });
       setHints(HINTS_TX);
+    } else if (mode === 'split') {
+      log.insertAdjacentHTML('beforeend', txCard(t)); scrollLog();
+      await cw(300, g);
+      const [me, fn] = SCRIPTS.split(t);
+      addMe(me, true); await cw(400, g); await fn(g);
+      setHints(HINTS_TX.filter(h => h[0] !== 'split'));
     } else {
-      addMe('Сколько я могу потратить до конца месяца?', true);
+      addMe('Сколько я могу потратить до конца месяца?');
       await cw(500, g);
       await bot(g, { text: 'До конца декабря остаётся 68 400 ₽ — около 2 850 ₽ в день. Вы идёте чуть лучше плана.', cards: [budgetCard()], rate: true });
       setHints(HINTS_GEN);
@@ -390,6 +594,17 @@ function closeChat() {
   ph.classList.remove('chat-open');
 }
 $('#chatClose').addEventListener('click', closeChat);
+gesture(chat, {
+  start: t => !t.closest('.inp,.hints'),
+  hold: (dx, dy, t) => dy > Math.abs(dx) && (!t.closest('.log') || log.scrollTop <= 0),
+  claim: (axis, dx, dy, t) => axis === 'y' && dy > 0 && (!t.closest('.log') || log.scrollTop <= 0),
+  move: (dx, dy) => { chat.classList.add('drag'); chat.style.transform = `translateY(${Math.max(0, dy)}px)`; },
+  end: (dx, dy, vx, vy) => {
+    chat.classList.remove('drag'); chat.style.transform = '';
+    if (dy > 180 || (dy > 40 && vy > .5)) { buzz(); closeChat(); }
+  },
+});
+dragScroll(hintsEl);
 
 const SCRIPTS = {
   split: t => ['Можно разделить с Анной?', g => bot(g, { text: `Конечно. Пополам выйдет по ${fmt(-t.amt / 2)} ₽. Отправить Анне запрос на перевод?`, acts: pillA('send', `Отправить запрос`) + pillA('other', 'Другая сумма', 'g') })],
@@ -438,7 +653,7 @@ addEventListener('keydown', e => {
 /* ───────── scenario (ghost finger) ───────── */
 const finger = $('#finger'), btnTour = $('#btnTour'), tourLabel = $('#tourLabel'), tourIcon = $('#tourIcon'), hintText = $('#hintText');
 const L = EN ? { hint: 'A live prototype — tap around', run: 'Scenario', stop: 'Stop', running: 'Scenario is running — tap to take over' } : { hint: 'Это живой прототип — нажимайте', run: 'Сценарий', stop: 'Стоп', running: 'Идёт сценарий — коснитесь, чтобы взять управление' };
-let tourGen = 0, touring = false, visible = false, userStopped = false;
+let tourGen = 0, touring = false;
 class Stop extends Error {}
 const tw = async (ms, g) => { await wait(ms); if (g !== tourGen) throw new Stop(); };
 function ui() {
@@ -446,8 +661,8 @@ function ui() {
   hintText.textContent = touring ? L.running : L.hint;
   tourIcon.setAttribute('d', touring ? 'M2 1h3v10H2zM7 1h3v10H7z' : 'M2 1l9 5-9 5z');
 }
-function stopTour(user) {
-  tourGen++; touring = false; if (user) userStopped = true;
+function stopTour() {
+  tourGen++; touring = false;
   finger.classList.remove('show', 'press'); ui();
 }
 function posOf(el) {
@@ -510,28 +725,28 @@ async function tour(g) {
   }
 }
 function startTour() {
-  if (touring) return; stopTour(false);
-  touring = true; userStopped = false; ui();
+  if (touring) return; stopTour();
+  touring = true; ui();
   const g = ++tourGen;
   tour(g).catch(e => { if (!(e instanceof Stop)) console.error(e); });
 }
-btnTour.addEventListener('click', () => touring ? stopTour(true) : startTour());
-ph.addEventListener('pointerdown', e => { if (touring && e.isTrusted) stopTour(true); }, true);
-ph.addEventListener('keydown', e => { if (touring && e.isTrusted) stopTour(true); }, true);
+btnTour.addEventListener('click', () => touring ? stopTour() : startTour());
+ph.addEventListener('pointerdown', e => { if (touring && e.isTrusted) stopTour(); }, true);
+ph.addEventListener('keydown', e => { if (touring && e.isTrusted) stopTour(); }, true);
 
-/* autoplay only while on screen */
-const io = new IntersectionObserver(([en]) => {
-  visible = en.isIntersecting;
-  if (visible && !userStopped && !touring && !RM && !document.hidden) setTimeout(() => { if (visible && !userStopped && !touring) startTour(); }, 900);
-  if (!visible && touring) stopTour(false);
-}, { threshold: .55 });
-document.addEventListener('visibilitychange', () => { if (document.hidden && touring) stopTour(false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && touring) stopTour(); });
+$('#btnReset').addEventListener('click', () => location.reload());
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = 'Munkin — interactive prototype';
+  $$('[data-en]').forEach(el => el.textContent = el.dataset.en);
+  $$('[data-en-href]').forEach(el => el.href = el.dataset.enHref);
+}
 
 /* ───────── boot ───────── */
 const boot = () => {
   setTab(1, { instant: true, force: true });
   void ph.offsetWidth; requestAnimationFrame(() => ph.classList.add('ready')); ui();
-  io.observe(ph);
 };
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(boot));
 window.__munkin = { setTab, openSheet, openChat, startTour, stopTour };

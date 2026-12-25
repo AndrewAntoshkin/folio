@@ -50,11 +50,13 @@ DEMO = [
 ]
 
 
-def demo_html(ru, caption, aria, play, pause):
-    src = "/demos/munkin/index.html" if ru else "/demos/munkin/index.html?lang=en"
-    return (f'<figure class="fig app-demo">\n'
-            f'  <iframe src="{src}" title="{esc(aria)}" loading="lazy" style="--ar:409/920"></iframe>\n'
-            f'  <figcaption>{esc(caption)}</figcaption>\n</figure>')
+ARROW = ('<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>')
+
+
+def proto_link(ru):
+    lang, label = ("ru", "Прототип") if ru else ("en", "Prototype")
+    return f'<p class="links"><a href="/demos/munkin/?lang={lang}" target="_blank" rel="noopener">{label}{ARROW}</a></p>'
 
 
 COPY = {
@@ -77,9 +79,6 @@ COPY = {
         "p2": "Мне нравится, как Munkin говорит про деньги: нет таблиц на весь экран и красных предупреждений на каждом шаге. На экране один вопрос — сколько осталось, что проверить, где перерасход.",
         "s3": "Как смотреть",
         "p3": "Сюжет сквозной: открываем дашборд, идём в транзакции и открываем заказ Dodo Pizza. Просим помощника объяснить, почему вышло дороже, и уходим в чат по этой транзакции. Дальше — повторы, инвестиции и счета, а по кнопке помощника открывается общий чат.",
-        "demo_caption": "Прототип собран в HTML по макетам Figma. Сценарий идёт сам — коснитесь экрана, чтобы управлять самому: вкладки листаются свайпом, транзакции открываются, помощник отвечает.",
-        "demo_aria": "Интерактивный прототип Munkin: дашборд, транзакции, объяснение помощника, чат, повторы, инвестиции и счета",
-        "play": "Продолжить", "pause": "Пауза",
         "s4": "Мой вижен по визуалу",
         "visual": [("Шапка", "Один градиент, без цветных пятен. Дальше белые карточки с тонкой тенью."),
                    ("Liquid Glass", "Только там, где он есть в оригинале: выбранная вкладка и плавающие кнопки снизу."),
@@ -118,9 +117,6 @@ COPY = {
         "p2": "I like how Munkin talks about money: no full-screen tables and no red warnings at every step. The screen asks one question: how much is left, what to check, where I overspent.",
         "s3": "How to read it",
         "p3": "The story runs end to end: open the dashboard, go to transactions and open the Dodo Pizza order. Ask the assistant to explain why it cost more, and move into the chat about that transaction. Then come recurring payments, investments and accounts, and the assistant button opens the general chat.",
-        "demo_caption": "A prototype rebuilt in HTML from the Figma screens. The scenario plays on its own — touch the screen to take over: tabs swipe, transactions open, the assistant replies.",
-        "demo_aria": "An interactive Munkin prototype: dashboard, transactions, the assistant’s explanation, chat, recurring, investments and accounts",
-        "play": "Play", "pause": "Pause",
         "s4": "My vision for the visuals",
         "visual": [("Header", "One gradient, no colour blotches. Below it, white cards with a thin shadow."),
                    ("Liquid Glass", "Only where the original has it: the selected tab and the floating buttons at the bottom."),
@@ -160,7 +156,7 @@ def build_main(lang):
     toc, out = [], []
     out.append(
         f'<main id="main" class="pg case">\n<article>\n<header class="art-h">\n<h1>{c["h1"]}</h1>\n'
-        f'<p class="meta">{esc(c["meta"])}</p>\n<p class="lead">{esc(c["desc"])}</p>\n</header>\n\n'
+        f'<p class="meta">{esc(c["meta"])}</p>\n<p class="lead">{esc(c["desc"])}</p>\n{proto_link(ru)}\n</header>\n\n'
         f'<div class="intro"><img src="/img/munkin/cover.jpg" alt="{esc(c["hero_alt"])}" width="1920" height="1080"></div>\n')
     n = 0
 
@@ -175,7 +171,7 @@ def build_main(lang):
                  f'  <div class="stat-big word"><strong>{esc(c["stat_big"])}</strong> <span>{esc(c["stat_label"])}</span></div>\n'
                  f'  <dl class="stat-rows">\n{rows}\n  </dl>\n</div>')
     sec(c["s2"], f'<p>{esc(c["p2"])}</p>')
-    sec(c["s3"], f'<p>{esc(c["p3"])}</p>\n' + demo_html(ru, c["demo_caption"], c["demo_aria"], c["play"], c["pause"]))
+    sec(c["s3"], f'<p>{esc(c["p3"])}</p>')
     sec(c["s4"], items(c["visual"]) + "\n" + figure("dash", ru))
     sec(c["s5"], items(c["func"]) + "\n" + figure("detail", ru) + "\n" + figure("chat", ru) + "\n" + figure("tabs", ru))
     sec(c["s6"], items(c["learn"]) + f"\n<p>{esc(c['learn_end'])}</p>")
@@ -200,6 +196,8 @@ def build(lang):
         return new
 
     s = tpl
+    # Hidden for now: not listed anywhere, reachable only by direct link.
+    s = sub(r'<title>', '<meta name="robots" content="noindex">\n<title>', s)
     s = sub(r"<title>.*?</title>", f"<title>{esc(c['title'])}</title>", s)
     s = sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{c["canon"]}">', s)
     s = sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(c["title"])}">', s)

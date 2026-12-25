@@ -3,12 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0064c7" media="(max-width:500px)">
+<meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <title>Munkin — интерактивный прототип</title>
+<meta name="description" content="Интерактивный прототип Munkin, приложения про личные финансы. Данные выдуманные.">
+<meta property="og:title" content="Munkin — интерактивный прототип">
+<meta property="og:image" content="https://antoshkin.tech/og/munkin.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="f/cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="icon" href="a/nav-bar.svg">
+<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="stage.css?v=1">
 </head>
 <body>
+<div class="sbar" aria-hidden="true"></div>
+<main class="page-stage">
+  <aside class="about">
+    <h1>Munkin</h1>
+    <p data-en="A personal finance app: what is left this month, spending, recurring payments, investments, accounts and an assistant that explains a purchase. A concept with made-up data.">Приложение про личные финансы: остаток на месяц, траты, повторы, инвестиции, счета и помощник, который объясняет покупку. Концепт с выдуманными данными.</p>
+    <ul>
+      <li data-en="Swipe between the tabs">Листайте вкладки свайпом</li>
+      <li data-en="Open Dodo Pizza in Transactions and tap «Объяснить»">Откройте Dodo Pizza в транзакциях и нажмите «Объяснить»</li>
+      <li data-en="Drag the sheet or the chat down to close it">Смахните шторку или чат вниз</li>
+      <li data-en="Swipe the card to check right or left">Карточку «На проверку» смахните вправо или влево</li>
+      <li data-en="Run a finger along any chart">Проведите пальцем по графику</li>
+    </ul>
+    <a class="about-link" href="/munkin" data-en="How it was made" data-en-href="/en/munkin">Как это сделано</a>
+  </aside>
+  <div class="device" id="device">
 <div class="stage" id="stage">
   <div class="ph" id="ph">
     <div class="hdr-bg"></div>
@@ -53,11 +76,16 @@
     <div class="home"></div>
     <div class="finger" id="finger"></div>
   </div>
-  <div class="ctl">
-    <p id="hintText">Это живой прототип — нажимайте</p>
-    <button id="btnTour" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="tourIcon" d="M2 1l9 5-9 5z"/></svg><span id="tourLabel">Сценарий</span></button>
-  </div>
 </div>
-<script src="app.js?v=3"></script>
+  </div>
+  <aside class="side">
+    <div class="controls">
+      <button id="btnTour" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="tourIcon" d="M2 1l9 5-9 5z"/></svg><span id="tourLabel">Сценарий</span></button>
+      <button id="btnReset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M4 5v5h5M4.5 10a8 8 0 1 1 .3 5"/></svg><span data-en="Start over">Сначала</span></button>
+    </div>
+    <p id="hintText">Это живой прототип — нажимайте</p>
+  </aside>
+</main>
+<script src="app.js?v=4"></script>
 </body>
 </html>
