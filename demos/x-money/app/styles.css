@@ -689,8 +689,10 @@ ul {
 .card-tilt {
   display: block;
   width: 100%;
+  /* Capped by width only: Safari ignores max-height on this button and the track cuts the card off. */
+  max-width: 400px;
+  margin-inline: auto;
   aspect-ratio: 1.586;
-  max-height: 221px;
   border-radius: 18px;
   transform-style: preserve-3d;
 }
@@ -925,24 +927,20 @@ ul {
 }
 
 .card-track {
-  display: flex;
-  gap: 10px;
-  padding: 8px 28px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  padding: 8px 0;
+  overflow-x: clip;
+  touch-action: pan-y;
 }
 
-.card-track::-webkit-scrollbar {
-  display: none;
+.card-rail {
+  display: flex;
+  gap: 10px;
+  padding: 0 28px;
 }
 
 .card-slide {
   flex: 0 0 100%;
   min-width: 0;
-  scroll-snap-align: center;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -2321,7 +2319,6 @@ ul {
 
 .split-stage > svg {
   position: absolute;
-  overflow: visible;
 }
 
 .split-bill {
@@ -2716,12 +2713,7 @@ ul {
 }
 
 .jelly-goo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: visible;
-  pointer-events: none;
-  fill: var(--primary);
+  color: var(--primary);
 }
 
 .jelly-ink {
@@ -2936,13 +2928,15 @@ ul {
   touch-action: none;
 }
 
-.subs-stage svg {
-  display: block;
+.goo-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
 
-/* opaque on purpose: the goo filter erases anything translucent */
-.pool {
-  fill: color-mix(in srgb, var(--pool-hot) calc(var(--p, 0) * 100%), var(--pool));
+.goo-model {
+  visibility: hidden;
 }
 
 .pool-label {

@@ -2,6 +2,7 @@ import { animate, AnimatePresence, motion, useMotionTemplate, useMotionValue, us
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import type { VirtualCard } from "./Cards"
 import { MY_HANDLE, shortMoney } from "./data"
+import { useSize } from "./fx"
 import { buzz, Icon, spring, XMark } from "./ui"
 import { phrase, t } from "./lang"
 
@@ -54,7 +55,8 @@ function Card({ card, frozen, flipped, tiltOn, onFlip }: { card?: VirtualCard; f
         className="card-stage"
         style={card && ({ "--hue": card.hue } as CSSProperties)}
         onPointerMove={(e) => {
-          if (reduced) return
+          // A finger on the card is swiping, not tilting; phones tilt it with the gyroscope.
+          if (reduced || e.pointerType === "touch") return
           const rect = e.currentTarget.getBoundingClientRect()
           px.set((e.clientX - rect.left) / rect.width)
           py.set((e.clientY - rect.top) / rect.height)
@@ -116,75 +118,80 @@ function Card({ card, frozen, flipped, tiltOn, onFlip }: { card?: VirtualCard; f
   )
 }
 
-/** All the cards side by side, full size. Swipe, trackpad or drag to move along. */
+/** All the cards side by side, full size. Swipe, two fingers on a trackpad or drag to move along. */
 export function CardCarousel({ cards, current, frozen, flipped, tiltOn, onChange, onFlip }: { cards: (VirtualCard | undefined)[]; current: number; frozen: string[]; flipped: boolean; tiltOn: boolean; onChange: (index: number) => void; onFlip: () => void }) {
-  const track = useRef<HTMLDivElement>(null)
-  const dragged = useRef(false)
-  const step = () => {
-    const slides = track.current!.children as HTMLCollectionOf<HTMLElement>
-    return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1
-  }
-  const goTo = (index: number) => track.current!.scrollTo({ left: step() * Math.max(0, Math.min(cards.length - 1, index)), behavior: "smooth" })
-  useLayoutEffect(() => {
-    track.current!.scrollLeft = step() * current
-  }, [])
+  // Moved from code: Safari's own scroll snapping could leave the track resting between two cards.
+  const [track, size] = useSize<HTMLDivElement>({ width: 390, height: 240 })
+  const step = size.width - 46 // one slide plus the gap, see .card-rail
+  const x = useMotionValue(-current * step)
+  const drag = useRef({ from: 0, scale: 1, moved: false })
+  const wheel = useRef({ sum: 0, locked: false, quiet: 0 })
+  useLayoutEffect(() => x.jump(-current * step), [step])
 
-  // Touch and trackpads scroll on their own; a mouse needs a hand.
-  const grab = (down: React.PointerEvent) => {
-    dragged.current = false
-    if (down.pointerType !== "mouse" || down.button !== 0) return
-    const node = track.current!
-    const from = { x: down.clientX, left: node.scrollLeft, index: current }
-    const move = (e: PointerEvent) => {
-      const travel = e.clientX - from.x
-      if (!dragged.current && Math.abs(travel) < 7) return
-      dragged.current = true
-      node.style.scrollSnapType = "none"
-      node.scrollLeft = from.left - travel
-    }
-    const up = (e: PointerEvent) => {
-      window.removeEventListener("pointermove", move)
-      window.removeEventListener("pointerup", up)
-      if (!dragged.current) return
-      const travel = e.clientX - from.x
-      goTo(from.index + (travel < -40 ? 1 : travel > 40 ? -1 : 0))
-      window.setTimeout(() => (node.style.scrollSnapType = ""), 450)
-    }
-    window.addEventListener("pointermove", move)
-    window.addEventListener("pointerup", up)
+  const settle = (index: number, velocity = 0) => {
+    const to = Math.max(0, Math.min(cards.length - 1, index))
+    animate(x, -to * step, { type: "spring", stiffness: 380, damping: 38, velocity })
+    if (to !== current) onChange(to)
   }
 
   return (
     <>
-      <div
+      <motion.div
         ref={track}
         className="card-track"
-        onPointerDown={grab}
-        onClickCapture={(e) => dragged.current && e.stopPropagation()}
-        onScroll={() => {
-          const index = Math.max(0, Math.min(cards.length - 1, Math.round(track.current!.scrollLeft / step())))
-          if (index === current) return
-          onChange(index)
+        onPointerDownCapture={() => (drag.current.moved = false)}
+        onPanStart={() => {
+          x.stop()
+          drag.current.from = x.get()
+          // The framed phone is scaled, so finger travel has to be converted back.
+          drag.current.scale = track.current!.getBoundingClientRect().width / track.current!.offsetWidth || 1
+        }}
+        onPan={(_, info) => {
+          const { from, scale } = drag.current
+          if (Math.abs(info.offset.x) > 7) drag.current.moved = true
+          const to = from + info.offset.x / scale
+          const end = -(cards.length - 1) * step
+          x.set(to > 0 ? to * 0.3 : to < end ? end + (to - end) * 0.3 : to)
+        }}
+        onPanEnd={(_, info) => {
+          const travel = info.offset.x / drag.current.scale
+          const speed = info.velocity.x / drag.current.scale
+          const next = travel < -50 || (speed < -350 && travel < -10) ? 1 : travel > 50 || (speed > 350 && travel > 10) ? -1 : 0
+          settle(current + next, speed)
+        }}
+        onClickCapture={(e) => e.detail !== 0 && drag.current.moved && e.stopPropagation()}
+        onWheel={(e) => {
+          const state = wheel.current
+          window.clearTimeout(state.quiet)
+          state.quiet = window.setTimeout(() => Object.assign(state, { sum: 0, locked: false }), 160)
+          if (state.locked || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+          state.sum += e.deltaX
+          if (Math.abs(state.sum) < 40) return
+          state.locked = true
+          settle(current + Math.sign(state.sum))
         }}
       >
-        {cards.map((card, i) => (
-          <div
-            key={card?.id ?? "main"}
-            className="card-slide"
-            // A tap on the card peeking in from the side brings it over instead of flipping it.
-            onClickCapture={(e) => {
-              if (i === current) return
-              e.stopPropagation()
-              goTo(i)
-            }}
-          >
-            <Card card={card} frozen={frozen.includes(card?.id ?? "main")} flipped={flipped && i === current} tiltOn={tiltOn && i === current} onFlip={onFlip} />
-          </div>
-        ))}
-      </div>
+        <motion.div className="card-rail" style={{ x }}>
+          {cards.map((card, i) => (
+            <div
+              key={card?.id ?? "main"}
+              className="card-slide"
+              onFocus={(e) => i !== current && e.target.matches(":focus-visible") && settle(i)}
+              // A tap on the card peeking in from the side brings it over instead of flipping it.
+              onClickCapture={(e) => {
+                if (i === current) return
+                e.stopPropagation()
+                settle(i)
+              }}
+            >
+              <Card card={card} frozen={frozen.includes(card?.id ?? "main")} flipped={flipped && i === current} tiltOn={tiltOn && i === current} onFlip={onFlip} />
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
       <div className="card-dots" role="group" aria-label={t().chooseCard}>
         {cards.map((card, i) => (
-          <button key={card?.id ?? "main"} type="button" aria-pressed={i === current} aria-label={t().cardNamed(phrase(card?.label ?? "Main"))} onClick={() => goTo(i)} />
+          <button key={card?.id ?? "main"} type="button" aria-pressed={i === current} aria-label={t().cardNamed(phrase(card?.label ?? "Main"))} onClick={() => settle(i)} />
         ))}
       </div>
     </>

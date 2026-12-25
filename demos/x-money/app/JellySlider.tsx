@@ -1,6 +1,7 @@
-import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react"
-import { useEffect, useId, useRef, useState } from "react"
+import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react"
+import { useEffect, useRef, useState } from "react"
 import { useSize } from "./fx"
+import { createGoo } from "./goo"
 import { buzz } from "./ui"
 
 const R = 12 // the thumb centre travels this far in from either end
@@ -20,7 +21,6 @@ export function JellySlider({ steps, value, label, format, onChange }: { steps: 
   const [ref, size] = useSize<HTMLDivElement>({ width: 350, height: 32 })
   const [dragging, setDragging] = useState(false)
   const [keyed, setKeyed] = useState(false)
-  const id = useId()
   const reduced = useReducedMotion()
   const span = Math.max(size.width - 2 * R, 1)
   const index = Math.max(0, steps.indexOf(value))
@@ -57,6 +57,28 @@ export function JellySlider({ steps, value, label, format, onChange }: { steps: 
   const inkScale = useTransform(lift, (l) => Math.max(0, 0.5 + 0.5 * l))
   const inkShown = useTransform(lift, [0.4, 0.9], [0, 1])
   const fill = useTransform(x, (v) => clamp(v, 0, size.width) * clamp((v - R) / R, 0, 1))
+
+  // The thumb and its drop are one liquid, so both are painted together on the graphics chip.
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const goo = useRef<ReturnType<typeof createGoo> | null>(null)
+  const painted = useRef("")
+  useEffect(() => {
+    const made = createGoo(canvas.current!)
+    goo.current = made
+    painted.current = ""
+    return made.release
+  }, [])
+  useAnimationFrame(() => {
+    const color = getComputedStyle(canvas.current!).color
+    const drops = [
+      { x: lag.get(), y: dropY.get(), r: dropR.get(), color },
+      { x: x.get(), y: CY, r: rx.get(), ry: ry.get(), color },
+    ]
+    const key = `${size.width} ${color} ${drops.map((d) => `${d.x.toFixed(1)},${d.y.toFixed(1)},${d.r.toFixed(1)}`).join(" ")} ${ry.get().toFixed(1)}`
+    if (!goo.current || key === painted.current) return
+    painted.current = key
+    goo.current.paint({ width: size.width, height: 34, sigma: 8, drops, top: 48, side: 36 })
+  })
 
   const pick = (i: number) => {
     const next = steps[clamp(i, 0, steps.length - 1)]
@@ -106,21 +128,7 @@ export function JellySlider({ steps, value, label, format, onChange }: { steps: 
       <div className="jelly-track">
         <motion.div className="jelly-fill" style={{ width: fill }} />
       </div>
-      <svg className="jelly-goo" width={size.width} height="32" aria-hidden="true">
-        <defs>
-          <filter id={id} x="-10%" y="-30%" width="120%" height="160%" colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-            <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
-            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-          </filter>
-        </defs>
-        <g filter={`url(#${id})`}>
-          {/* invisible, but it keeps the filter region big enough for the risen drop */}
-          <rect x="-40" y="-48" width={size.width + 80} height="96" fill="none" />
-          <motion.circle cx={lag} cy={dropY} r={dropR} />
-          <motion.ellipse cx={x} cy={CY} rx={rx} ry={ry} />
-        </g>
-      </svg>
+      <canvas ref={canvas} className="goo-canvas jelly-goo" aria-hidden="true" />
       <motion.span className="jelly-ink" style={{ x: inkX, y: inkY, rotate: tilt, scale: inkScale, opacity: inkShown }} aria-hidden="true">
         {format(value)}
       </motion.span>

@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from "motion/react"
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { money, shortMoney } from "./data"
 import type { Subscription } from "./forecast"
-import { GooFilter, useSize } from "./fx"
+import { useSize } from "./fx"
+import { createGoo, rgb, type Drop } from "./goo"
 import { Odometer } from "./Odometer"
 import { ToolPage } from "./ToolPage"
 import { buzz, Icon } from "./ui"
@@ -21,31 +22,14 @@ const REACH = 48
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
-/** A half-disc whose rim can stretch towards one direction like a tongue of liquid. */
-function poolPath(cx: number, cy: number, r: number, reach: number, angle: number) {
-  const steps = 56
-  let d = ""
-  for (let i = 0; i <= steps; i++) {
-    const a = -Math.PI + (Math.PI * i) / steps
-    const bulge = reach * Math.exp(-(((a - angle) / 0.34) ** 2)) * Math.min(1, Math.sin((Math.PI * i) / steps) * 2.5)
-    const length = r + bulge
-    d += `${i ? "L" : "M"}${(cx + Math.cos(a) * length).toFixed(1)} ${(cy + Math.sin(a) * length).toFixed(1)}`
-  }
-  // Run well below the edge so the goo blur cannot thin the flat side.
-  return `${d}L${cx + r} ${cy + 40}L${cx - r} ${cy + 40}Z`
-}
-
 /** A small physics world: bigger bills are bigger orbs, and the pool at the bottom swallows them. */
 export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore }: { subscriptions: Subscription[]; cancelled: Subscription[]; onClose: () => void; onCancel: (id: string) => void; onRestore: (id: string) => void }) {
   const [ref, size] = useSize<HTMLDivElement>({ width: 390, height: 600 })
   const [armed, setArmed] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
-  const id = useId()
   const bodies = useRef(new Map<string, Body>())
   const orbs = useRef(new Map<string, HTMLButtonElement>())
-  const blobs = useRef(new Map<string, SVGCircleElement>())
-  const pool = useRef<SVGPathElement>(null)
-  const collar = useRef<SVGCircleElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const label = useRef<HTMLSpanElement>(null)
   const shape = useRef({ r: POOL, vr: 0, reach: 0, vreach: 0, angle: -Math.PI / 2 })
   const held = useRef<{ id: string; dx: number; dy: number; lastX: number; lastY: number; moved: number } | null>(null)
@@ -57,6 +41,7 @@ export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore
   useEffect(() => {
     let frame = 0
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const { paint, release } = createGoo(canvas.current!)
     const step = () => {
       const { subscriptions, hx, width, height } = live.current
       const list: [string, Body][] = []
@@ -142,14 +127,14 @@ export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore
       s.reach += s.vreach
       if (target) s.angle += (clamp(Math.atan2(target.y - height, target.x - hx), -Math.PI + 0.35, -0.35) - s.angle) * 0.4
 
-      pool.current?.setAttribute("d", poolPath(hx, height, s.r, s.reach, s.angle))
-      pool.current?.style.setProperty("--p", near.toFixed(3))
-      collar.current?.style.setProperty("--p", near.toFixed(3))
+      // The theme can change while this is open, so the pool's colours are read as it goes.
+      const style = getComputedStyle(canvas.current!)
+      const cold = rgb(style.getPropertyValue("--pool").trim())
+      const hot = rgb(style.getPropertyValue("--pool-hot").trim())
       // A hidden drop under the orb gives the goo something to grab, which draws the neck.
       const scale = target ? Math.max(0, 1 - target.eaten) : 0
-      collar.current?.setAttribute("cx", String(target?.x ?? hx))
-      collar.current?.setAttribute("cy", String(target?.y ?? height))
-      collar.current?.setAttribute("r", String(target ? Math.max(0, target.r - 3) * Math.min(1, near * 1.5) * scale : 0))
+      const collar = { x: target?.x ?? hx, y: target?.y ?? height, r: target ? Math.max(0, target.r - 3) * Math.min(1, near * 1.5) * scale : 0 }
+      const drops: Drop[] = []
       if (label.current) {
         label.current.style.top = `${height - s.r * 0.46}px`
         label.current.style.setProperty("--p", near.toFixed(3))
@@ -162,10 +147,7 @@ export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore
           b.y = clamp(b.y, b.r, height - b.r)
         }
         const size = b.r * Math.max(0, 1 - b.eaten) * (held.current?.id === key ? 1.06 : 1)
-        const blob = blobs.current.get(key)
-        blob?.setAttribute("cx", b.x.toFixed(1))
-        blob?.setAttribute("cy", b.y.toFixed(1))
-        blob?.setAttribute("r", size.toFixed(1))
+        drops.push({ x: b.x, y: b.y, r: size, color: subscriptions.find((item) => item.id === key)!.color })
         const orb = orbs.current.get(key)
         if (orb) {
           const inHand = held.current?.id === key
@@ -180,10 +162,14 @@ export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore
         }
       }
 
+      paint({ width, height, sigma: 9, drops, pool: { x: hx, y: height, r: s.r, reach: s.reach, angle: s.angle, color: [0, 1, 2].map((i) => cold[i] + (hot[i] - cold[i]) * near) as [number, number, number], collar } })
       frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      release()
+    }
   }, [])
 
   const total = subscriptions.reduce((sum, s) => sum + s.cents, 0)
@@ -205,18 +191,7 @@ export function Bubbles({ subscriptions, cancelled, onClose, onCancel, onRestore
         </span>
       </div>
       <div ref={ref} className="subs-stage">
-        <svg width={size.width} height={size.height} aria-hidden="true">
-          <GooFilter id={id} blur={9} />
-          <g filter={`url(#${id})`}>
-            <path ref={pool} className="pool" />
-            <circle ref={collar} className="pool" r="0" />
-          </g>
-          <g filter={`url(#${id})`}>
-            {subscriptions.map((s) => (
-              <circle key={s.id} ref={(node) => void (node ? blobs.current.set(s.id, node) : blobs.current.delete(s.id))} fill={s.color} />
-            ))}
-          </g>
-        </svg>
+        <canvas ref={canvas} className="goo-canvas" aria-hidden="true" />
 
         <span ref={label} className={armed ? "pool-label is-armed" : "pool-label"} style={{ left: hx }} aria-hidden="true">
           {armed ? t().letGo : t().drop}

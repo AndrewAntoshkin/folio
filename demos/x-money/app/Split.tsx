@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react"
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { findPeople, money, MORE_CONTACTS, MY_HANDLE, PEOPLE, type Activity, type Person } from "./data"
-import { GooFilter, useSize } from "./fx"
+import { useSize } from "./fx"
+import { createGoo } from "./goo"
 import { Sheet } from "./Sheet"
 import { ToolPage } from "./ToolPage"
 import { Avatar, buzz, Icon } from "./ui"
@@ -43,7 +44,9 @@ export function Split({
   const [viewing, setViewing] = useState<Activity | null>(null)
   const [sent, setSent] = useState(false)
   const [ref, size] = useSize<HTMLDivElement>({ width: 390, height: 440 })
-  const id = useId()
+  // The circles in the SVG are only the moving model; the canvas is what you see.
+  const model = useRef<SVGSVGElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const timer = useRef(0)
   const row = useRef<HTMLDivElement>(null)
   const panned = useRef(false)
@@ -76,6 +79,35 @@ export function Split({
     const angle = -Math.PI / 2 + (i * Math.PI * 2) / chosen.length + (chosen.length === 2 ? Math.PI / 2 : 0)
     return { x: cx + Math.cos(angle) * orbit, y: cy + Math.sin(angle) * orbit }
   }
+
+  const sigma = drop < 42 ? 6 : 11
+  const look = useRef({ sigma, size })
+  look.current = { sigma, size }
+  useEffect(() => {
+    const { paint, release } = createGoo(canvas.current!)
+    let frame = 0
+    let last = ""
+    const step = () => {
+      const { sigma, size } = look.current
+      const circles = [...model.current!.querySelectorAll("circle")]
+      const color = getComputedStyle(circles[0]).fill
+      // motion animates these as CSS properties once it starts, and as attributes before that
+      const read = (c: SVGCircleElement, key: "cx" | "cy" | "r") => parseFloat(c.style.getPropertyValue(key) || c.getAttribute(key) || "0")
+      const drops = circles.map((c) => ({ x: read(c, "cx"), y: read(c, "cy"), r: read(c, "r"), color }))
+      // nothing is repainted while the drops sit still
+      const next = `${size.width} ${size.height} ${sigma} ${color} ${drops.map((d) => `${d.x.toFixed(1)},${d.y.toFixed(1)},${d.r.toFixed(1)}`).join(" ")}`
+      if (next !== last) {
+        last = next
+        paint({ width: size.width, height: size.height, sigma, drops, top: 120 })
+      }
+      frame = requestAnimationFrame(step)
+    }
+    step()
+    return () => {
+      cancelAnimationFrame(frame)
+      release()
+    }
+  }, [])
 
   const go = (step: number) => {
     if (sent || bills.length < 2 || !step) return
@@ -120,9 +152,9 @@ export function Split({
           if (Math.abs(info.offset.x) > 50 || Math.abs(info.velocity.x) > 400) go(info.offset.x < 0 ? 1 : -1)
         }}
       >
-        <svg width={size.width} height={size.height} aria-hidden="true">
-          <GooFilter id={id} blur={drop < 42 ? 6 : 11} />
-          <g filter={`url(#${id})`} className="goo-fill">
+        <canvas ref={canvas} className="goo-canvas" aria-hidden="true" />
+        <svg ref={model} className="goo-model" width={size.width} height={size.height} aria-hidden="true">
+          <g className="goo-fill">
             <motion.circle className="split-hub" cx={cx} cy={cy} animate={{ r: core }} transition={bud} initial={{ r: core }} />
             <AnimatePresence>
               {chosen.map((person, i) => (
